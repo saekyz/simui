@@ -2,7 +2,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { CardContent } from '@/components/ui/card';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
 import { Label } from '@/components/ui/label';
-import { Popover, PopoverTrigger } from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { type MaskitoOptions } from '@maskito/core';
 import { maskitoDate } from '@maskito/kit';
 import { useMaskito } from '@maskito/react';
@@ -23,12 +23,12 @@ export function Input38() {
 			setSelectedDate(date);
 		}
 	}
-	function onDateChange(date: Date | null, ctx: any): void {
+	function onDateChange(date: Date | undefined, ctx: { close: () => void }): void {
 		setSelectedDate(date);
 		setInputValue(formatDate(date));
 		ctx.close();
 	}
-	function formatDate(date: Date | null): string {
+	function formatDate(date: Date | null | undefined): string {
 		if (!date || !isValid(date)) {
 			return '';
 		}
@@ -57,8 +57,8 @@ export function Input38() {
 						placeholder="mm / dd / yyyy"
 						ref={maskitoRef}
 						value={inputValue}
-						onChange={(e) => setInputValue(e.target.value)}
 						onChange={(e) => {
+							setInputValue(e.target.value);
 							const event = e.target.value;
 							onInputChange(event);
 						}}
@@ -71,13 +71,17 @@ export function Input38() {
 						</PopoverTrigger>
 					</InputGroupAddon>
 				</InputGroup>
-				<CardContent className="bg-background rounded-2xl border p-0">
-					<Calendar
-						date={selectedDate}
-						onDateChange={setSelectedDate}
-						onDateChange={(event) => onDateChange(event, { close: () => setOpen(false) })}
-					/>
-				</CardContent>
+				<PopoverContent unstyled sideOffset={10} align="end" asChild>
+					<CardContent className="bg-background rounded-2xl border p-0">
+						<Calendar
+							date={selectedDate}
+							onDateChange={(event) => {
+								setSelectedDate(event);
+								onDateChange(event, { close: () => setOpen(false) });
+							}}
+						/>
+					</CardContent>
+				</PopoverContent>
 			</Popover>
 		</div>
 	);

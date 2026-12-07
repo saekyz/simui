@@ -73,7 +73,7 @@ export function Dialog22() {
 											{options.map((option, index) => (
 												<Label
 													key={option.value}
-													className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex flex-1 cursor-pointer flex-col items-start justify-center rounded-md border px-4 py-3 text-center text-sm transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-[state=checked]:z-10 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none"
+													className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex flex-1 cursor-pointer flex-col items-start justify-center rounded-md border px-4 py-3 text-center text-sm transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-data-[state=checked]:z-10 motion-reduce:transition-none"
 													htmlFor={option.value}>
 													<div className="flex w-full flex-row justify-center gap-1 text-left font-normal select-none">
 														<div className="flex flex-1 flex-col">
@@ -84,9 +84,9 @@ export function Dialog22() {
 															className="flex items-center justify-center"
 															id={option.value}
 															value={option.value}>
-															<div className="relative inline-flex size-4 group-[.brn-radio-disabled]:cursor-not-allowed group-[.brn-radio-disabled]:opacity-50">
-																<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-[.brn-radio-checked]:scale-[0.375] motion-reduce:transition-none" />
-																<div className="border-input ring-offset-background group-[.brn-radio-checked]:border-primary group-[.brn-radio-checked]:bg-primary group-[.cdk-keyboard-focused]:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-[.cdk-keyboard-focused]:ring-2 group-[.cdk-keyboard-focused]:ring-offset-2 motion-reduce:transition-none" />
+															<div className="relative inline-flex size-4 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50">
+																<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-data-[state=checked]:scale-[0.375] motion-reduce:transition-none" />
+																<div className="border-input ring-offset-background group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary group-focus-visible:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-focus-visible:ring-2 group-focus-visible:ring-offset-2 motion-reduce:transition-none" />
 															</div>
 														</RadioGroupItem>
 													</div>

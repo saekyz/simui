@@ -53,7 +53,7 @@ export function Popover01() {
 								id="real-time"
 								checked={filters.realTime}
 								onCheckedChange={(event) => {
-									updateFilter('realTime', event);
+									updateFilter('realTime', event === true);
 								}}
 							/>{' '}
 							Real Time
@@ -63,7 +63,7 @@ export function Popover01() {
 								id="top-channels"
 								checked={filters.topChannels}
 								onCheckedChange={(event) => {
-									updateFilter('topChannels', event);
+									updateFilter('topChannels', event === true);
 								}}
 							/>{' '}
 							Top Channels
@@ -73,7 +73,7 @@ export function Popover01() {
 								id="last-orders"
 								checked={filters.lastOrders}
 								onCheckedChange={(event) => {
-									updateFilter('lastOrders', event);
+									updateFilter('lastOrders', event === true);
 								}}
 							/>{' '}
 							Last Orders
@@ -83,7 +83,7 @@ export function Popover01() {
 								id="total-spent"
 								checked={filters.totalSpent}
 								onCheckedChange={(event) => {
-									updateFilter('totalSpent', event);
+									updateFilter('totalSpent', event === true);
 								}}
 							/>{' '}
 							Total Spent

@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import {
 	DropdownMenu,
 	DropdownMenuContent,
-	DropdownMenuGroup,
+	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -22,20 +22,20 @@ export function Dropdown07() {
 						</Button>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent className="w-35" align="center">
-						<DropdownMenuGroup>
-							<DropdownMenuRadioItem checked={value === 'angular'} onClick={() => setValue('angular')}>
+						<DropdownMenuRadioGroup value={value} onValueChange={setValue}>
+							<DropdownMenuRadioItem value="angular">
 								<span>Angular</span>
 							</DropdownMenuRadioItem>
-							<DropdownMenuRadioItem checked={value === 'typescript'} onClick={() => setValue('typescript')}>
+							<DropdownMenuRadioItem value="typescript">
 								<span>TypeScript</span>
 							</DropdownMenuRadioItem>
-							<DropdownMenuRadioItem checked={value === 'rxjs'} onClick={() => setValue('rxjs')}>
+							<DropdownMenuRadioItem value="rxjs">
 								<span>RxJS</span>
 							</DropdownMenuRadioItem>
-							<DropdownMenuRadioItem checked={value === 'tailwindcss'} onClick={() => setValue('tailwindcss')}>
+							<DropdownMenuRadioItem value="tailwindcss">
 								<span>TailwindCSS</span>
 							</DropdownMenuRadioItem>
-						</DropdownMenuGroup>
+						</DropdownMenuRadioGroup>
 					</DropdownMenuContent>
 				</DropdownMenu>
 			</div>

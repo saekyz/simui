@@ -13,7 +13,7 @@ export function Input18() {
 				<InputGroup>
 					<InputGroupInput id="input-18" type="text" placeholder="Email" />
 				</InputGroup>
-				<Button variant="outline" aria-label="Send" align="end">
+				<Button variant="outline" aria-label="Send">
 					Send
 				</Button>
 			</ButtonGroup>

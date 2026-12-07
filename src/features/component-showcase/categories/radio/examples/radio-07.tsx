@@ -48,13 +48,13 @@ const colorOptions: ColorOption[] = [
 
 export function Radio07() {
 	const id = useId();
-	const [color, setColor] = useState(colorOptions[0]);
+	const [color, setColor] = useState(colorOptions[0]!);
 	function uniqueId(suffix: string): string {
 		return `radio-07-${id}-${suffix}`;
 	}
 	function tagColor(color: string) {
 		return cn(
-			'ring-offset-background group-[.cdk-keyboard-focused]:ring-ring aspect-square rounded-full border group-[.cdk-keyboard-focused]:ring-2 group-[.cdk-keyboard-focused]:ring-offset-2',
+			'ring-offset-background group-focus-visible:ring-ring aspect-square rounded-full border group-focus-visible:ring-2 group-focus-visible:ring-offset-2',
 			color,
 		);
 	}
@@ -68,15 +68,15 @@ export function Radio07() {
 					<RadioGroup
 						className="mt-2 flex gap-2 rounded-md"
 						id={uniqueId('radio-07-1')}
-						value={color}
+						value={color.value}
 						onValueChange={(event) => {
-							setColor(event);
+							setColor(colorOptions.find((option) => option.value === event) ?? colorOptions[0]!);
 						}}>
 						{colorOptions.map((item, index) => (
-							<Label key={item} htmlFor={uniqueId(item.value + 'radio-07')}>
-								<RadioGroupItem className="gap-x-0" id={uniqueId(item.value + 'radio-07')} value={item}>
-									<div className="relative inline-flex size-6 group-[.brn-radio-disabled]:cursor-not-allowed group-[.brn-radio-disabled]:opacity-50">
-										<div className="bg-primary-foreground absolute inset-0 scale-0 rounded-full transition-transform duration-100 ease-out group-[.brn-radio-checked]:scale-[30%] motion-reduce:transition-none" />
+							<Label key={index} htmlFor={uniqueId(item.value + 'radio-07')}>
+								<RadioGroupItem className="gap-x-0" id={uniqueId(item.value + 'radio-07')} value={item.value}>
+									<div className="relative inline-flex size-6 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50">
+										<div className="bg-primary-foreground absolute inset-0 scale-0 rounded-full transition-transform duration-100 ease-out group-data-[state=checked]:scale-[30%] motion-reduce:transition-none" />
 										<div className={cn(tagColor(item.bgClass))} />
 									</div>
 								</RadioGroupItem>

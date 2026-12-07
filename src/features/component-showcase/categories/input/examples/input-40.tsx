@@ -1,7 +1,7 @@
 import { CalendarRange } from '@/components/ui/calendar';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
 import { Label } from '@/components/ui/label';
-import { Popover, PopoverTrigger } from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { type MaskitoOptions } from '@maskito/core';
 import { maskitoDateRange } from '@maskito/kit';
 import { useMaskito } from '@maskito/react';
@@ -22,8 +22,8 @@ const minDate: Date = new Date();
 const maxDate: Date = addDays(new Date(), 5);
 
 export function Input40() {
-	const [selectedStartDate, setSelectedStartDate] = useState<Date | undefined>(null);
-	const [selectedEndDate, setSelectedEndDate] = useState<Date | undefined>(null);
+	const [selectedStartDate, setSelectedStartDate] = useState<Date | undefined>(undefined);
+	const [selectedEndDate, setSelectedEndDate] = useState<Date | undefined>(undefined);
 	const [inputValue, setInputValue] = useState<string>(formatDateRange(selectedStartDate, selectedEndDate));
 	const maskitoRef = useMaskito({ options: mask });
 	const [open, setOpen] = useState(false);
@@ -36,14 +36,16 @@ export function Input40() {
 			setSelectedEndDate(endDate);
 		}
 	}
-	function onDateRangeChange(ctx: any): void {
-		setInputValue(formatDateRange(selectedStartDate, selectedEndDate));
+	function onDateRangeChange(start: Date | undefined, end: Date | undefined, ctx: { close: () => void }): void {
+		setSelectedStartDate(start);
+		setSelectedEndDate(end);
+		setInputValue(formatDateRange(start, end));
 		// Close popover when both dates are selected
-		if (selectedStartDate && selectedEndDate) {
+		if (start && end) {
 			ctx.close();
 		}
 	}
-	function formatDateRange(startDate: Date | null, endDate: Date | null): string {
+	function formatDateRange(startDate: Date | null | undefined, endDate: Date | null | undefined): string {
 		const start = startDate && isValid(startDate) ? format(startDate, 'MM/dd/yyyy') : '';
 		const end = endDate && isValid(endDate) ? format(endDate, 'MM/dd/yyyy') : '';
 		if (start && end) {
@@ -97,8 +99,8 @@ export function Input40() {
 						placeholder="mm/dd/yyyy - mm/dd/yyyy"
 						ref={maskitoRef}
 						value={inputValue}
-						onChange={(e) => setInputValue(e.target.value)}
 						onChange={(e) => {
+							setInputValue(e.target.value);
 							const event = e.target.value;
 							onInputChange(event);
 						}}
@@ -111,17 +113,15 @@ export function Input40() {
 						</PopoverTrigger>
 					</InputGroupAddon>
 				</InputGroup>
-				<div className="bg-background flex size-fit">
+				<PopoverContent unstyled sideOffset={5} align="end" className="bg-background flex size-fit">
 					<CalendarRange
 						min={minDate}
 						max={maxDate}
 						startDate={selectedStartDate}
-						onStartDateChange={setSelectedStartDate}
 						endDate={selectedEndDate}
-						onEndDateChange={setSelectedEndDate}
-						onEndDateChange={() => onDateRangeChange({ close: () => setOpen(false) })}
+						onRangeChange={({ start, end }) => onDateRangeChange(start, end, { close: () => setOpen(false) })}
 					/>
-				</div>
+				</PopoverContent>
 			</Popover>
 		</div>
 	);

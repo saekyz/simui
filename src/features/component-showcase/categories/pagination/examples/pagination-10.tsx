@@ -9,17 +9,16 @@ import {
 	PaginationPrevious,
 } from '@/components/ui/pagination';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { usePageQuery } from '@/hooks/use-page-query';
 import { cn } from '@/lib/utils';
 import { ChevronFirstIcon, ChevronLastIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router';
 
 const pages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const pageSizes = [5, 10, 20, 50, 100];
 
 export function Pagination10() {
-	// TODO inject: private readonly _route = inject(ActivatedRoute);
-	// TODO toSignal: private readonly _pageQuery = toSignal( this._route.queryParamMap.pipe( map((params) => { const pageQuery = params.get('page'); return pageQuery ? numberAttribute(pageQuery, 1) : undefined; }), ), );
+	const { page: _pageQuery, pageLink } = usePageQuery();
 	const [itemsPerPage, setItemsPerPage] = useState(pageSizes[1]);
 	const currentPage = _pageQuery ?? 1;
 	const totalPages = pages.length;
@@ -33,14 +32,14 @@ export function Pagination10() {
 			<div className="flex items-center justify-between gap-3">
 				<div className="flex items-center gap-3">
 					<Label htmlFor="row-select">Rows per page</Label>
-					<Select className="ml-auto" value={itemsPerPage} onValueChange={setItemsPerPage}>
-						<SelectTrigger className="w-fit" id="row-select">
+					<Select value={String(itemsPerPage)} onValueChange={(value) => setItemsPerPage(Number(value))}>
+						<SelectTrigger className="ml-auto w-fit" id="row-select">
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>
 							<SelectGroup>
 								{pageSizes.map((pageSize, index) => (
-									<SelectItem key={pageSize} value={pageSize}>
+									<SelectItem key={pageSize} value={String(pageSize)}>
 										{pageSize}
 									</SelectItem>
 								))}
@@ -57,47 +56,27 @@ export function Pagination10() {
 					<Pagination className="mx-0 w-fit">
 						<PaginationContent>
 							<PaginationItem>
-								<PaginationLink
-									className={cn(computedPreviousClass)}
-									queryParamsHandling="merge"
-									queryParams={{ page: 1 }}
-									asChild>
-									<Link to=".">
-										<Button size="icon" variant="ghost">
-											<ChevronFirstIcon className="size-4" />
-										</Button>
-									</Link>
+								<PaginationLink className={cn(computedPreviousClass)} {...pageLink(1)}>
+									<Button size="icon" variant="ghost">
+										<ChevronFirstIcon className="size-4" />
+									</Button>
 								</PaginationLink>
 							</PaginationItem>
 							<PaginationItem>
 								<PaginationPrevious
 									className={cn(computedPreviousClass)}
-									to="."
-									queryParamsHandling="merge"
-									queryParams={{ page: currentPage - 1 }}
+									{...pageLink(currentPage - 1)}
 									iconOnly={true}
 								/>
 							</PaginationItem>
 							<PaginationItem>
-								<PaginationNext
-									className={cn(computedNextClass)}
-									to="."
-									queryParamsHandling="merge"
-									iconOnly="true"
-									queryParams={{ page: currentPage + 1 }}
-								/>
+								<PaginationNext className={cn(computedNextClass)} iconOnly {...pageLink(currentPage + 1)} />
 							</PaginationItem>
 							<PaginationItem>
-								<PaginationLink
-									className={cn(computedNextClass)}
-									queryParamsHandling="merge"
-									queryParams={{ page: 10 }}
-									asChild>
-									<Link to=".">
-										<Button size="icon" variant="ghost">
-											<ChevronLastIcon className="size-4" />
-										</Button>
-									</Link>
+								<PaginationLink className={cn(computedNextClass)} {...pageLink(10)}>
+									<Button size="icon" variant="ghost">
+										<ChevronLastIcon className="size-4" />
+									</Button>
 								</PaginationLink>
 							</PaginationItem>
 						</PaginationContent>

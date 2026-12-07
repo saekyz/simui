@@ -98,9 +98,8 @@ function Sidebar11Content({ showFullscreenButton = true }: { showFullscreenButto
 	const sidebar = useSidebar();
 	const [activeItem, setActiveItem] = useState<(typeof SIDEBAR_ITEMS)[number]['id']>('dashboard');
 	const [selectedWorkspaceId, setSelectedWorkspaceId] = useState<(typeof WORKSPACES)[number]['id']>(WORKSPACES[0].id);
-	// TODO @let
-	const currentWorkspace = selectedWorkspace;
 	const selectedWorkspace = WORKSPACES.find((workspace) => workspace.id === selectedWorkspaceId) ?? WORKSPACES[0];
+	const currentWorkspace = selectedWorkspace;
 	const isOpen = sidebar.isMobile ? sidebar.openMobile : sidebar.open;
 	const menuSide = sidebar.isMobile ? 'top' : 'right';
 	return (

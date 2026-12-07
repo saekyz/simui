@@ -141,7 +141,9 @@ export function FieldSeparator({ children, className, ...props }: React.Componen
 			{...props}>
 			<Separator className="absolute inset-0 top-1/2" />
 			{children && (
-				<span data-slot="field-separator-content" className="text-muted-foreground bg-background relative mx-auto block w-fit px-2">
+				<span
+					data-slot="field-separator-content"
+					className="text-muted-foreground bg-background relative mx-auto block w-fit px-2">
 					{children}
 				</span>
 			)}
@@ -157,18 +159,22 @@ export function FieldError({
 }: React.ComponentProps<'div'> & { errors?: Array<{ message?: string } | undefined> }) {
 	const content =
 		children ??
-		(errors?.length
-			? errors.length === 1
-				? errors[0]?.message
-				: (
-						<ul className="ml-4 flex list-disc flex-col gap-1">
-							{errors.map((error, index) => error?.message && <li key={index}>{error.message}</li>)}
-						</ul>
-					)
-			: null);
+		(errors?.length ? (
+			errors.length === 1 ? (
+				errors[0]?.message
+			) : (
+				<ul className="ml-4 flex list-disc flex-col gap-1">
+					{errors.map((error, index) => error?.message && <li key={index}>{error.message}</li>)}
+				</ul>
+			)
+		) : null);
 	if (!content) return null;
 	return (
-		<div role="alert" data-slot="field-error" className={cn('text-destructive text-sm font-normal', className)} {...props}>
+		<div
+			role="alert"
+			data-slot="field-error"
+			className={cn('text-destructive text-sm font-normal', className)}
+			{...props}>
 			{content}
 		</div>
 	);

@@ -6,13 +6,13 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from '@/components/ui/pagination';
+import { usePageQuery } from '@/hooks/use-page-query';
 import { cn } from '@/lib/utils';
 
 const pages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 export function Pagination05() {
-	// TODO inject: private readonly _route = inject(ActivatedRoute);
-	// TODO toSignal: private readonly _pageQuery = toSignal( this._route.queryParamMap.pipe( map((params) => { const pageQuery = params.get('page'); return pageQuery ? numberAttribute(pageQuery, 1) : undefined; }), ), );
+	const { page: _pageQuery, pageLink } = usePageQuery();
 	const currentPage = _pageQuery ?? 1;
 	const totalPages = pages.length;
 	const computedPreviousClass = navButtonClass(currentPage <= 1);
@@ -36,20 +36,10 @@ export function Pagination05() {
 					<PaginationContent className="gap-3">
 						<PaginationItem />
 						<PaginationItem>
-							<PaginationPrevious
-								className={cn(computedPreviousClass)}
-								to="."
-								queryParamsHandling="merge"
-								queryParams={{ page: currentPage - 1 }}
-							/>
+							<PaginationPrevious className={cn(computedPreviousClass)} {...pageLink(currentPage - 1)} />
 						</PaginationItem>
 						<PaginationItem>
-							<PaginationNext
-								className={cn(computedNextClass)}
-								to="."
-								queryParamsHandling="merge"
-								queryParams={{ page: currentPage + 1 }}
-							/>
+							<PaginationNext className={cn(computedNextClass)} {...pageLink(currentPage + 1)} />
 						</PaginationItem>
 					</PaginationContent>
 				</Pagination>

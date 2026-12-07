@@ -1,4 +1,10 @@
-import { useFileDragDrop } from '@/components/sim/file';
+import {
+	formatBytes,
+	useFileDragDrop,
+	type FileMetadata,
+	type FileUploadState,
+	type FileWithPreview,
+} from '@/components/sim/file';
 import {
 	Attachment,
 	AttachmentAction,
@@ -311,7 +317,7 @@ function ProgressBar({ fileId, uploadProgress = [] }: { fileId?: string; uploadP
 					<div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
 						<div
 							className="bg-primary h-full transition-all duration-300 ease-out motion-reduce:transition-none"
-							style={progress}
+							style={{ width: `${progress}%` }}
 						/>
 					</div>
 					<span className="text-muted-foreground w-10 text-xs tabular-nums">{progress}%</span>

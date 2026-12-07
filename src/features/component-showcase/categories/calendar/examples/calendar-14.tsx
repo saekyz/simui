@@ -1,7 +1,7 @@
-import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { format } from 'date-fns';
 import { useState } from 'react';
 
 interface TimeSlot {

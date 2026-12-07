@@ -30,17 +30,17 @@ export function Dialog11() {
 							<RadioGroup
 								className="mt-2 flex gap-0 -space-x-px rounded-md shadow-xs"
 								id="rating-group-11"
-								value={ratingNumber}
+								value={ratingNumber === undefined ? '' : String(ratingNumber)}
 								onValueChange={(event) => {
-									setRatingNumber(event);
+									setRatingNumber(Number(event));
 								}}>
 								{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((item, index) => (
 									<Label
 										key={item}
-										className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex size-9 flex-1 cursor-pointer flex-col items-center justify-center border text-center text-sm transition-[color,box-shadow] duration-150 outline-none first:rounded-s-md last:rounded-e-md has-focus-visible:ring-[3px] has-data-[state=checked]:z-10 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none"
+										className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex size-9 flex-1 cursor-pointer flex-col items-center justify-center border text-center text-sm transition-[color,box-shadow] duration-150 outline-none first:rounded-s-md last:rounded-e-md has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-data-[state=checked]:z-10 motion-reduce:transition-none"
 										htmlFor={item + 'radio'}>
 										<div>
-											{item} <RadioGroupItem value={item} id={item + 'radio'} />
+											{item} <RadioGroupItem value={String(item)} id={item + 'radio'} />
 										</div>
 									</Label>
 								))}

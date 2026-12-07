@@ -178,10 +178,10 @@ export function Slider17() {
 								type="number"
 								disabled
 								placeholder="Min price"
-								value={minPrice}
+								value={minPrice[0]}
 								onChange={(e) => {
 									const event = e.target.value;
-									setMinPrice(event);
+									setMinPrice([Number(event)]);
 								}}
 							/>
 						</div>
@@ -196,10 +196,10 @@ export function Slider17() {
 								className="ps-6"
 								type="number"
 								placeholder="Max price"
-								value={maxPrice}
+								value={maxPrice[0]}
 								onChange={(e) => {
 									const event = e.target.value;
-									setMaxPrice(event);
+									setMaxPrice([Number(event)]);
 								}}
 							/>
 						</div>

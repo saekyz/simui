@@ -3,10 +3,8 @@ import { Label } from '@/components/ui/label';
 import { maskitoNumber, maskitoParseNumber } from '@maskito/kit';
 import { useMaskito } from '@maskito/react';
 import { ChevronDownIcon, ChevronUpIcon, EuroIcon } from 'lucide-react';
+import { useState } from 'react';
 
-const form = new FormGroup({
-	control: new FormControl('99.00'),
-});
 const numberMaskedInput = maskitoNumber({
 	maximumFractionDigits: 2,
 	thousandSeparator: ',',
@@ -14,25 +12,25 @@ const numberMaskedInput = maskitoNumber({
 });
 
 export function Input26() {
-	// TODO toSignal: protected readonly formValueChange = toSignal(this.form.valueChanges);
+	const [control, setControl] = useState('99.00');
 	const maskitoRef = useMaskito({ options: numberMaskedInput });
-	const isDecreaseDisabled = formValueChange?.control === '0';
+	const isDecreaseDisabled = control === '0';
 	function descreaseValue(): void {
-		const currentValue = form.get('control')?.value ?? '';
+		const currentValue = control;
 		const value = maskitoParseNumber(currentValue);
 		if (!Number.isNaN(value) && value > 0) {
 			const newValue = value - 1;
-			form.get('control')?.setValue(newValue.toFixed(2));
+			setControl(newValue.toFixed(2));
 		}
 	}
 	function increaseValue(): void {
-		const currentValue = form.get('control')?.value ?? '';
+		const currentValue = control;
 		const value = maskitoParseNumber(currentValue);
 		if (!Number.isNaN(value) && value >= 0) {
 			const newValue = value + 1;
-			form.get('control')?.setValue(newValue.toFixed(2));
+			setControl(newValue.toFixed(2));
 		} else if (currentValue === '') {
-			form.get('control')?.setValue('1');
+			setControl('1');
 		}
 	}
 	return (
@@ -48,7 +46,9 @@ export function Input26() {
 					className="z-20 flex overflow-hidden ps-8 pe-8"
 					id="input-26"
 					type="text"
-					formControlName="control"
+					value={control}
+					onInput={(event) => setControl(event.currentTarget.value)}
+					onChange={() => undefined}
 					ref={maskitoRef}
 				/>
 				<div className="absolute inset-y-0 end-0 mr-px flex flex-col items-center justify-between overflow-hidden rounded-md py-px pr-px pl-1.5">

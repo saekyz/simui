@@ -40,7 +40,7 @@ export function Accordion11() {
 				<Accordion className="gap-2" type="single">
 					{items.map((item, index) => (
 						<AccordionItem key={item.id} className="rounded-md border px-4">
-							<AccordionTrigger triggerClass="py-3">{item.title}</AccordionTrigger>
+							<AccordionTrigger className="py-3">{item.title}</AccordionTrigger>
 							<AccordionContent>{item.content}</AccordionContent>
 						</AccordionItem>
 					))}

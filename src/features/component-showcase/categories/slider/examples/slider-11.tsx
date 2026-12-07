@@ -33,7 +33,7 @@ export function Slider11() {
 						value={value[0]}
 						onChange={(e) => {
 							const event = e.target.value;
-							setValue([event]);
+							setValue([Number(event)]);
 						}}
 					/>
 				</div>

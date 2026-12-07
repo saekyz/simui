@@ -64,7 +64,12 @@ export function AttachmentMedia({
 	...props
 }: React.ComponentProps<'div'> & VariantProps<typeof attachmentMediaVariants>) {
 	return (
-		<div data-slot="attachment-media" data-variant={variant} className={cn(attachmentMediaVariants({ variant }), className)} {...props} />
+		<div
+			data-slot="attachment-media"
+			data-variant={variant}
+			className={cn(attachmentMediaVariants({ variant }), className)}
+			{...props}
+		/>
 	);
 }
 
@@ -72,7 +77,10 @@ export function AttachmentContent({ className, ...props }: React.ComponentProps<
 	return (
 		<div
 			data-slot="attachment-content"
-			className={cn('max-w-full min-w-0 flex-1 leading-normal group-data-[orientation=vertical]/attachment:px-1', className)}
+			className={cn(
+				'max-w-full min-w-0 flex-1 leading-normal group-data-[orientation=vertical]/attachment:px-1',
+				className,
+			)}
 			{...props}
 		/>
 	);

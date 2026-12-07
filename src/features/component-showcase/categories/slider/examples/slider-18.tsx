@@ -195,7 +195,7 @@ export function Slider18() {
 			<ScrollArea className="h-25">
 				<div className="flex w-full flex-row flex-wrap gap-2 py-2">
 					{savedProfile.map((savedProfile, i) => (
-						<div key={index}>
+						<div key={i}>
 							<div className="relative w-fit">
 								<Button className="flex-1" variant="outline" onClick={() => onLoadProfile(savedProfile.settings)}>
 									{savedProfile.name}

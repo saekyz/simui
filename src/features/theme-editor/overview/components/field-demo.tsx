@@ -46,9 +46,9 @@ export function FieldDemo() {
 							<div className="grid grid-cols-2 gap-4">
 								<Field>
 									<FieldLabel htmlFor={uniqueId('exp-month--trigger')}>Month</FieldLabel>
-									<Select className="inline-block">
+									<Select>
 										<SelectTrigger
-											className="w-full"
+											className="inline-block w-full"
 											value="01"
 											id={uniqueId('exp-month--trigger')}
 											id={uniqueId('exp-month')}>
@@ -74,8 +74,8 @@ export function FieldDemo() {
 								</Field>
 								<Field>
 									<FieldLabel htmlFor={uniqueId('exp-year--trigger')}>Year</FieldLabel>
-									<Select className="inline-block">
-										<SelectTrigger className="w-full" id={uniqueId('exp-year--trigger')} id={uniqueId('exp-year')}>
+									<Select>
+										<SelectTrigger className="inline-block w-full" id={uniqueId('exp-year--trigger')} id={uniqueId('exp-year')}>
 											<SelectValue placeholder="YYYY" />
 										</SelectTrigger>
 										<SelectContent>

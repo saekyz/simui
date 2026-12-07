@@ -27,7 +27,7 @@ export function EmptyState06({
 							<div key={index} className="flex items-center justify-center gap-3">
 								{row.map((icon, index) => (
 									<span
-										key={icon}
+										key={index}
 										className="bg-background text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-xl border shadow-xs">
 										{createElement(icon, { className: 'size-6' })}
 									</span>

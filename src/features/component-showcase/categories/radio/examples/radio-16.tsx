@@ -34,13 +34,13 @@ export function Radio16() {
 				<div className="flex-1">
 					<RadioGroup
 						className="group mt-2 flex gap-0 rounded-md"
-						value={rating}
+						value={String(rating)}
 						onValueChange={(event) => {
-							setRating(event);
+							setRating(Number(event));
 						}}>
 						{items.map((item, index) => (
 							<Label
-								key={item}
+								key={index}
 								className="group has-focus-visible:border-ring has-focus-visible:ring-ring/50 relative cursor-pointer rounded p-1 transition-all outline-none hover:scale-110 has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none"
 								htmlFor={uniqueId('radio-16-' + item.value)}
 								onMouseEnter={() => setHoverRating(item.value)}
@@ -48,7 +48,11 @@ export function Radio16() {
 								<span className={cn(computedStarClass(item.value))}>
 									<RiStarFill className="size-6" />
 								</span>
-								<RadioGroupItem className="space-x-0" value={item.value} id={uniqueId('radio-16-' + item.value)} />
+								<RadioGroupItem
+									className="space-x-0"
+									value={String(item.value)}
+									id={uniqueId('radio-16-' + item.value)}
+								/>
 							</Label>
 						))}
 					</RadioGroup>

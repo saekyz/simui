@@ -86,8 +86,8 @@ export function Dialog26() {
 								<Label
 									key={item.id}
 									className="border-input has-data-[state=checked]:border-ring ease relative flex w-fit cursor-pointer items-center justify-center gap-1 rounded-md border py-0.75 pr-2.5 pl-2 shadow-xs transition-colors duration-200 motion-reduce:transition-none"
-									htmlFor={item.id}>
-									<Checkbox className="hidden" id={item.id} />
+									htmlFor={String(item.id)}>
+									<Checkbox className="hidden" id={String(item.id)} />
 									<item.icon className="size-3 opacity-60" />
 									<div className="text-secondary-foreground text-sm select-none">{item.text}</div>
 								</Label>

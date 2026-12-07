@@ -30,17 +30,21 @@ export function Radio18() {
 				<RadioGroup
 					className="mt-2 flex w-full gap-0 -space-x-px"
 					id={uniqueId('radio18')}
-					value={rating}
+					value={String(rating)}
 					onValueChange={(event) => {
-						setRating(event);
+						setRating(Number(event));
 					}}>
 					{items.map((item, index) => (
 						<Label
-							key={item}
-							className="hover:bg-accent/80 border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex h-9 flex-1 cursor-pointer flex-col items-center justify-center border text-center text-sm shadow-xs transition-[color,box-shadow] duration-150 outline-none first:rounded-l-md last:rounded-r-md has-focus-visible:ring-[3px] has-data-[state=checked]:z-10 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none"
+							key={index}
+							className="hover:bg-accent/80 border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex h-9 flex-1 cursor-pointer flex-col items-center justify-center border text-center text-sm shadow-xs transition-[color,box-shadow] duration-150 outline-none first:rounded-l-md last:rounded-r-md has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-data-[state=checked]:z-10 motion-reduce:transition-none"
 							htmlFor={uniqueId('radio-18-' + item.value)}>
 							{item.label}{' '}
-							<RadioGroupItem className="hidden space-x-0" value={item.value} id={uniqueId('radio-18-' + item.value)} />
+							<RadioGroupItem
+								className="hidden space-x-0"
+								value={String(item.value)}
+								id={uniqueId('radio-18-' + item.value)}
+							/>
 						</Label>
 					))}
 				</RadioGroup>

@@ -7,7 +7,7 @@ import {
 	type ColorPickerFormat,
 } from '@/components/sim/color-picker';
 import { Button } from '@/components/ui/button';
-import { Popover, PopoverTrigger } from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useState } from 'react';
 
 const PRESETS = [
@@ -42,7 +42,10 @@ export function ColorPicker07() {
 						<span className="truncate">{value}</span>
 					</Button>
 				</PopoverTrigger>
-				<div className="w-auto max-w-[calc(100vw-1rem)] bg-transparent p-0 shadow-none ring-0">
+				<PopoverContent
+					unstyled
+					sideOffset={8}
+					className="w-auto max-w-[calc(100vw-1rem)] bg-transparent p-0 shadow-none ring-0">
 					<ColorPicker
 						className="w-[380px] max-w-[calc(100vw-1rem)] gap-4 rounded-2xl p-5"
 						value={value}
@@ -61,7 +64,7 @@ export function ColorPicker07() {
 							label="Saved"
 						/>
 					</ColorPicker>
-				</div>
+				</PopoverContent>
 			</Popover>
 		</div>
 	);

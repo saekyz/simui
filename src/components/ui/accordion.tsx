@@ -11,7 +11,9 @@ export function Accordion({ className, ...props }: AccordionProps) {
 	const rootProps = (props.type === 'single' ? { collapsible: true, ...props } : props) as React.ComponentProps<
 		typeof AccordionPrimitive.Root
 	>;
-	return <AccordionPrimitive.Root data-slot="accordion" className={cn('flex w-full flex-col', className)} {...rootProps} />;
+	return (
+		<AccordionPrimitive.Root data-slot="accordion" className={cn('flex w-full flex-col', className)} {...rootProps} />
+	);
 }
 
 /** `value` is optional: a stable generated id is used when it is omitted. */

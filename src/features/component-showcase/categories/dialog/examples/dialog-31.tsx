@@ -87,12 +87,7 @@ export function Dialog31() {
 						<div className="flex flex-col gap-3">
 							<Label className="flex flex-col items-start gap-2">
 								Project name{' '}
-								<Input
-									className="w-full text-sm"
-									formControlName="fullName"
-									type="text"
-									placeholder="e.g. Demo AI project"
-								/>
+								<Input className="w-full text-sm" name="fullName" type="text" placeholder="e.g. Demo AI project" />
 							</Label>
 						</div>
 						<div className="flex gap-2">

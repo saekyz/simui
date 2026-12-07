@@ -105,7 +105,7 @@ export function Dialog20() {
 											value={field.value}
 											onValueChange={field.onChange}>
 											<Label
-												className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex h-fit flex-1 cursor-pointer flex-col items-start justify-center rounded-md border px-4 py-3 text-center text-sm transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-[state=checked]:z-10 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none"
+												className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex h-fit flex-1 cursor-pointer flex-col items-start justify-center rounded-md border px-4 py-3 text-center text-sm transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-data-[state=checked]:z-10 motion-reduce:transition-none"
 												htmlFor="monthly-20">
 												<div className="flex w-full flex-col gap-1 text-left font-normal select-none">
 													<span>Monthly</span>
@@ -114,7 +114,7 @@ export function Dialog20() {
 												<RadioGroupItem id="monthly-20" value="monthly" />
 											</Label>
 											<Label
-												className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex h-fit flex-1 cursor-pointer flex-col items-start justify-center rounded-md border px-4 py-3 text-center text-sm transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-[state=checked]:z-10 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none"
+												className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex h-fit flex-1 cursor-pointer flex-col items-start justify-center rounded-md border px-4 py-3 text-center text-sm transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-data-[state=checked]:z-10 motion-reduce:transition-none"
 												htmlFor="yearly-20">
 												<div className="flex w-full flex-col gap-1 text-left font-normal select-none">
 													<div className="flex flex-1 justify-between">
@@ -145,7 +145,7 @@ export function Dialog20() {
 								<div className="flex flex-col -space-y-px">
 									<div className="w-full text-sm">
 										<div className="relative">
-											<Label className="flex flex-col items-start gap-2 text-sm *:[[hlmInput]]:my-0">
+											<Label className="flex flex-col items-start gap-2 text-sm *:[[data-slot=input]]:my-0">
 												Card detail{' '}
 												<Input
 													className="peer mt-0 mb-0 w-full rounded-none rounded-t-md ps-12 text-sm focus-visible:z-10"

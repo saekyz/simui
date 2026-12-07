@@ -10,8 +10,13 @@ export function Input42() {
 			<Label className="mb-2 text-sm" htmlFor="input-42">
 				OTP input double group
 			</Label>
-			<InputOTP containerClassName="mt-2" id="input-42" maxLength={6} className="disabled:cursor-not-allowed" value={otpValue}>
-				<InputOTPGroup className="flex items-center justify-center -space-x-px [&>hlm-input-otp-slot]:first:rounded-l-md [&>hlm-input-otp-slot]:last:rounded-r-md">
+			<InputOTP
+				containerClassName="mt-2"
+				id="input-42"
+				maxLength={6}
+				className="disabled:cursor-not-allowed"
+				value={otpValue}>
+				<InputOTPGroup className="flex items-center justify-center -space-x-px [&>[data-slot=input-otp-slot]]:first:rounded-l-md [&>[data-slot=input-otp-slot]]:last:rounded-r-md">
 					<InputOTPSlot className="size-9 border" index={0} />
 					<InputOTPSlot className="size-9 border" index={1} />
 					<InputOTPSlot className="size-9 border" index={2} />
@@ -19,7 +24,7 @@ export function Input42() {
 				<div className="text-muted-foreground/80">
 					<MinusIcon className="size-4" aria-hidden="true" />
 				</div>
-				<InputOTPGroup className="flex items-center justify-center -space-x-px [&>hlm-input-otp-slot]:first:rounded-l-md [&>hlm-input-otp-slot]:last:rounded-r-md">
+				<InputOTPGroup className="flex items-center justify-center -space-x-px [&>[data-slot=input-otp-slot]]:first:rounded-l-md [&>[data-slot=input-otp-slot]]:last:rounded-r-md">
 					<InputOTPSlot className="size-9 border" index={3} />
 					<InputOTPSlot className="size-9 border" index={4} />
 					<InputOTPSlot className="size-9 border" index={5} />

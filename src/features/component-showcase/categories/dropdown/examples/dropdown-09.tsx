@@ -5,6 +5,7 @@ import {
 	DropdownMenuContent,
 	DropdownMenuGroup,
 	DropdownMenuItem,
+	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuSeparator,
 	DropdownMenuShortcut,
@@ -50,7 +51,7 @@ export function Dropdown09() {
 							</DropdownMenuItem>
 						</DropdownMenuGroup>
 						<DropdownMenuSeparator />
-						<DropdownMenuGroup>
+						<DropdownMenuRadioGroup value={value} onValueChange={setValue}>
 							<DropdownMenuSub>
 								<DropdownMenuSubTrigger className="flex justify-between">
 									<div className="flex items-center gap-2">
@@ -59,17 +60,17 @@ export function Dropdown09() {
 									</div>
 									<ChevronRightIcon className="size-4" />
 								</DropdownMenuSubTrigger>
-								<DropdownMenuSubContent className="w-40" side="right" align="start">
-									<DropdownMenuRadioItem checked={value === 'angular'} onClick={() => setValue('angular')}>
+								<DropdownMenuSubContent className="w-40" align="start">
+									<DropdownMenuRadioItem value="angular">
 										<span>Angular</span>
 									</DropdownMenuRadioItem>
-									<DropdownMenuRadioItem checked={value === 'typescript'} onClick={() => setValue('typescript')}>
+									<DropdownMenuRadioItem value="typescript">
 										<span>TypeScript</span>
 									</DropdownMenuRadioItem>
-									<DropdownMenuRadioItem checked={value === 'rxjs'} onClick={() => setValue('rxjs')}>
+									<DropdownMenuRadioItem value="rxjs">
 										<span>RxJS</span>
 									</DropdownMenuRadioItem>
-									<DropdownMenuRadioItem checked={value === 'tailwindcss'} onClick={() => setValue('tailwindcss')}>
+									<DropdownMenuRadioItem value="tailwindcss">
 										<span>TailwindCSS</span>
 									</DropdownMenuRadioItem>
 								</DropdownMenuSubContent>
@@ -82,7 +83,7 @@ export function Dropdown09() {
 									</div>
 									<ChevronRightIcon className="size-4" />
 								</DropdownMenuSubTrigger>
-								<DropdownMenuSubContent className="w-40" side="right" align="start">
+								<DropdownMenuSubContent className="w-40" align="start">
 									<DropdownMenuCheckboxItem checked={email} onClick={() => setEmail(!email)}>
 										<span>Email</span>
 									</DropdownMenuCheckboxItem>
@@ -91,7 +92,7 @@ export function Dropdown09() {
 									</DropdownMenuCheckboxItem>
 								</DropdownMenuSubContent>
 							</DropdownMenuSub>
-						</DropdownMenuGroup>
+						</DropdownMenuRadioGroup>
 						<DropdownMenuSeparator />
 						<DropdownMenuGroup>
 							<DropdownMenuItem>

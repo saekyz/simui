@@ -6,7 +6,7 @@ export function RadioGroup({ className, ...props }: React.ComponentProps<typeof 
 	return (
 		<RadioGroupPrimitive.Root
 			data-slot="radio-group"
-			className={cn('grid gap-3 aria-invalid:text-destructive', className)}
+			className={cn('aria-invalid:text-destructive grid gap-3', className)}
 			{...props}
 		/>
 	);

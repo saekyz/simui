@@ -5,10 +5,8 @@ import { Label } from '@/components/ui/label';
 import { maskitoNumber, maskitoParseNumber } from '@maskito/kit';
 import { useMaskito } from '@maskito/react';
 import { MinusIcon, PlusIcon } from 'lucide-react';
+import { useState } from 'react';
 
-const form = new FormGroup({
-	control: new FormControl('2048'),
-});
 const numberMaskedInput = maskitoNumber({
 	maximumFractionDigits: 2,
 	thousandSeparator: ',',
@@ -16,25 +14,25 @@ const numberMaskedInput = maskitoNumber({
 });
 
 export function Input25() {
-	// TODO toSignal: private readonly formValueChange = toSignal(this.form.valueChanges);
+	const [control, setControl] = useState('2048');
 	const maskitoRef = useMaskito({ options: numberMaskedInput });
-	const isDecreaseDisabled = formValueChange?.control === '0';
+	const isDecreaseDisabled = control === '0';
 	function descreaseValue(): void {
-		const currentValue = form.get('control')?.value ?? '';
+		const currentValue = control;
 		const value = maskitoParseNumber(currentValue);
 		if (!Number.isNaN(value) && value > 0) {
 			const newValue = value - 1;
-			form.get('control')?.setValue(newValue.toString());
+			setControl(newValue.toString());
 		}
 	}
 	function increaseValue(): void {
-		const currentValue = form.get('control')?.value ?? '';
+		const currentValue = control;
 		const value = maskitoParseNumber(currentValue);
 		if (!Number.isNaN(value) && value >= 0) {
 			const newValue = value + 1;
-			form.get('control')?.setValue(newValue.toString());
+			setControl(newValue.toString());
 		} else if (currentValue === '') {
-			form.get('control')?.setValue('1');
+			setControl('1');
 		}
 	}
 	return (
@@ -51,7 +49,9 @@ export function Input25() {
 						className="text-center"
 						id="input-25"
 						type="text"
-						formControlName="control"
+						value={control}
+						onInput={(event) => setControl(event.currentTarget.value)}
+						onChange={() => undefined}
 						ref={maskitoRef}
 					/>
 				</InputGroup>

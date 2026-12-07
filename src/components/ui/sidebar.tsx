@@ -119,7 +119,9 @@ export function SidebarProvider({
 		<SidebarContext.Provider value={value}>
 			<div
 				data-slot="sidebar-wrapper"
-				style={{ '--sidebar-width': sidebarWidth, '--sidebar-width-icon': sidebarWidthIcon, ...style } as React.CSSProperties}
+				style={
+					{ '--sidebar-width': sidebarWidth, '--sidebar-width-icon': sidebarWidthIcon, ...style } as React.CSSProperties
+				}
 				className={cn('group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full', className)}
 				{...props}>
 				{children}
@@ -250,7 +252,11 @@ export function SidebarTrigger({
 	);
 }
 
-export function SidebarRail({ className, 'aria-label': ariaLabel = 'Toggle Sidebar', ...props }: React.ComponentProps<'button'>) {
+export function SidebarRail({
+	className,
+	'aria-label': ariaLabel = 'Toggle Sidebar',
+	...props
+}: React.ComponentProps<'button'>) {
 	const { toggleSidebar } = useSidebar();
 	return (
 		<button
@@ -287,7 +293,14 @@ export function SidebarInset({ className, ...props }: React.ComponentProps<'main
 }
 
 export function SidebarInput({ className, ...props }: React.ComponentProps<typeof Input>) {
-	return <Input data-slot="sidebar-input" data-sidebar="input" className={cn('bg-background h-8 w-full shadow-none', className)} {...props} />;
+	return (
+		<Input
+			data-slot="sidebar-input"
+			data-sidebar="input"
+			className={cn('bg-background h-8 w-full shadow-none', className)}
+			{...props}
+		/>
+	);
 }
 
 function simpleSlot(slot: string, base: string) {
@@ -306,10 +319,21 @@ export const SidebarGroup = simpleSlot('group', 'relative flex w-full min-w-0 fl
 export const SidebarGroupContent = simpleSlot('group-content', 'w-full text-sm');
 
 export function SidebarSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
-	return <Separator data-slot="sidebar-separator" data-sidebar="separator" className={cn('bg-sidebar-border mx-2 w-auto', className)} {...props} />;
+	return (
+		<Separator
+			data-slot="sidebar-separator"
+			data-sidebar="separator"
+			className={cn('bg-sidebar-border mx-2 w-auto', className)}
+			{...props}
+		/>
+	);
 }
 
-export function SidebarGroupLabel({ className, asChild = false, ...props }: React.ComponentProps<'div'> & { asChild?: boolean }) {
+export function SidebarGroupLabel({
+	className,
+	asChild = false,
+	...props
+}: React.ComponentProps<'div'> & { asChild?: boolean }) {
 	const Comp = asChild ? Slot.Root : 'div';
 	return (
 		<Comp
@@ -324,7 +348,11 @@ export function SidebarGroupLabel({ className, asChild = false, ...props }: Reac
 	);
 }
 
-export function SidebarGroupAction({ className, asChild = false, ...props }: React.ComponentProps<'button'> & { asChild?: boolean }) {
+export function SidebarGroupAction({
+	className,
+	asChild = false,
+	...props
+}: React.ComponentProps<'button'> & { asChild?: boolean }) {
 	const Comp = asChild ? Slot.Root : 'button';
 	return (
 		<Comp
@@ -340,11 +368,25 @@ export function SidebarGroupAction({ className, asChild = false, ...props }: Rea
 }
 
 export function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>) {
-	return <ul data-slot="sidebar-menu" data-sidebar="menu" className={cn('flex w-full min-w-0 flex-col gap-1', className)} {...props} />;
+	return (
+		<ul
+			data-slot="sidebar-menu"
+			data-sidebar="menu"
+			className={cn('flex w-full min-w-0 flex-col gap-1', className)}
+			{...props}
+		/>
+	);
 }
 
 export function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
-	return <li data-slot="sidebar-menu-item" data-sidebar="menu-item" className={cn('group/menu-item relative', className)} {...props} />;
+	return (
+		<li
+			data-slot="sidebar-menu-item"
+			data-sidebar="menu-item"
+			className={cn('group/menu-item relative', className)}
+			{...props}
+		/>
+	);
 }
 
 export const sidebarMenuButtonVariants = cva(
@@ -445,10 +487,18 @@ export function SidebarMenuBadge({ className, ...props }: React.ComponentProps<'
 	);
 }
 
-export function SidebarMenuSkeleton({ className, showIcon = false, ...props }: React.ComponentProps<'div'> & { showIcon?: boolean }) {
+export function SidebarMenuSkeleton({
+	className,
+	showIcon = false,
+	...props
+}: React.ComponentProps<'div'> & { showIcon?: boolean }) {
 	const width = React.useMemo(() => `${Math.floor(Math.random() * 40) + 50}%`, []);
 	return (
-		<div data-slot="sidebar-menu-skeleton" data-sidebar="menu-skeleton" className={cn('flex h-8 items-center gap-2 rounded-md px-2', className)} {...props}>
+		<div
+			data-slot="sidebar-menu-skeleton"
+			data-sidebar="menu-skeleton"
+			className={cn('flex h-8 items-center gap-2 rounded-md px-2', className)}
+			{...props}>
 			{showIcon && <Skeleton className="size-4 rounded-md" data-sidebar="menu-skeleton-icon" />}
 			<Skeleton
 				className="h-4 max-w-(--skeleton-width) flex-1"
@@ -474,7 +524,14 @@ export function SidebarMenuSub({ className, ...props }: React.ComponentProps<'ul
 }
 
 export function SidebarMenuSubItem({ className, ...props }: React.ComponentProps<'li'>) {
-	return <li data-slot="sidebar-menu-sub-item" data-sidebar="menu-sub-item" className={cn('group/menu-sub-item relative', className)} {...props} />;
+	return (
+		<li
+			data-slot="sidebar-menu-sub-item"
+			data-sidebar="menu-sub-item"
+			className={cn('group/menu-sub-item relative', className)}
+			{...props}
+		/>
+	);
 }
 
 export function SidebarMenuSubButton({

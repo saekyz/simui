@@ -42,7 +42,7 @@ export function ColorPicker02() {
 					<span>{displayValue.slice(1)}</span>
 				</div>
 				<ColorPresets className="mx-3 **:data-[slot=color-preset]:rounded-full [&>span]:sr-only" />
-				<ColorValueEditor className="mx-3 w-auto [&_hlm-native-select]:hidden [&_label]:sr-only [&>div]:grid-cols-1" />
+				<ColorValueEditor className="mx-3 w-auto [&_[data-slot=native-select]]:hidden [&_label]:sr-only [&>div]:grid-cols-1" />
 			</ColorPicker>
 		</div>
 	);

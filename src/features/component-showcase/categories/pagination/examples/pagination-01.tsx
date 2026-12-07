@@ -5,13 +5,13 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from '@/components/ui/pagination';
+import { usePageQuery } from '@/hooks/use-page-query';
 import { cn } from '@/lib/utils';
 
 const pages = [1, 2, 3, 4];
 
 export function Pagination01() {
-	// TODO inject: private readonly _route = inject(ActivatedRoute);
-	// TODO toSignal: private readonly _pageQuery = toSignal( this._route.queryParamMap.pipe( map((params) => { const pageQuery = params.get('page'); return pageQuery ? numberAttribute(pageQuery, 1) : undefined; }), ), );
+	const { page: _pageQuery, pageLink } = usePageQuery();
 	const currentPage = _pageQuery ?? 1;
 	const computedPreviousClass = navButtonClass(currentPage <= 1);
 	const computedNextClass = navButtonClass(currentPage >= pages.length);
@@ -23,20 +23,10 @@ export function Pagination01() {
 			<Pagination className="w-full">
 				<PaginationContent className="w-full justify-between">
 					<PaginationItem>
-						<PaginationPrevious
-							className={cn(computedPreviousClass)}
-							to="."
-							queryParamsHandling="merge"
-							queryParams={{ page: currentPage - 1 }}
-						/>
+						<PaginationPrevious className={cn(computedPreviousClass)} {...pageLink(currentPage - 1)} />
 					</PaginationItem>
 					<PaginationItem>
-						<PaginationNext
-							className={cn(computedNextClass)}
-							to="."
-							queryParamsHandling="merge"
-							queryParams={{ page: currentPage + 1 }}
-						/>
+						<PaginationNext className={cn(computedNextClass)} {...pageLink(currentPage + 1)} />
 					</PaginationItem>
 				</PaginationContent>
 			</Pagination>

@@ -5,9 +5,19 @@ import * as React from 'react';
 import { buttonVariants, type ButtonVariants } from './button';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from './select';
 
-export function Pagination({ className, 'aria-label': ariaLabel = 'pagination', ...props }: React.ComponentProps<'nav'>) {
+export function Pagination({
+	className,
+	'aria-label': ariaLabel = 'pagination',
+	...props
+}: React.ComponentProps<'nav'>) {
 	return (
-		<nav role="navigation" aria-label={ariaLabel} data-slot="pagination" className={cn('mx-auto flex w-full justify-center', className)} {...props} />
+		<nav
+			role="navigation"
+			aria-label={ariaLabel}
+			data-slot="pagination"
+			className={cn('mx-auto flex w-full justify-center', className)}
+			{...props}
+		/>
 	);
 }
 
@@ -32,7 +42,12 @@ export function PaginationLink({ className, isActive, size = 'icon', asChild, ..
 			aria-current={isActive ? 'page' : undefined}
 			data-slot="pagination-link"
 			data-active={isActive}
-			className={cn('relative', buttonVariants({ variant: isActive ? 'outline' : 'ghost', size }), !props.href && 'cursor-pointer', className)}
+			className={cn(
+				'relative',
+				buttonVariants({ variant: isActive ? 'outline' : 'ghost', size }),
+				!props.href && 'cursor-pointer',
+				className,
+			)}
 			{...props}
 		/>
 	);
@@ -46,7 +61,11 @@ export function PaginationPrevious({
 	...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string; iconOnly?: boolean }) {
 	return (
-		<PaginationLink aria-label={ariaLabel} size={iconOnly ? 'icon' : 'default'} className={cn(!iconOnly && 'ps-2!', className)} {...props}>
+		<PaginationLink
+			aria-label={ariaLabel}
+			size={iconOnly ? 'icon' : 'default'}
+			className={cn(!iconOnly && 'ps-2!', className)}
+			{...props}>
 			<ChevronLeft className="rtl:rotate-180" />
 			<span className={iconOnly ? 'sr-only' : 'hidden sm:block'}>{text}</span>
 		</PaginationLink>
@@ -61,7 +80,11 @@ export function PaginationNext({
 	...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string; iconOnly?: boolean }) {
 	return (
-		<PaginationLink aria-label={ariaLabel} size={iconOnly ? 'icon' : 'default'} className={cn(!iconOnly && 'pe-2!', className)} {...props}>
+		<PaginationLink
+			aria-label={ariaLabel}
+			size={iconOnly ? 'icon' : 'default'}
+			className={cn(!iconOnly && 'pe-2!', className)}
+			{...props}>
 			<span className={iconOnly ? 'sr-only' : 'hidden sm:block'}>{text}</span>
 			<ChevronRight className="rtl:rotate-180" />
 		</PaginationLink>
@@ -77,7 +100,10 @@ export function PaginationEllipsis({
 		<span
 			aria-hidden
 			data-slot="pagination-ellipsis"
-			className={cn("flex size-9 items-center justify-center [&_svg:not([class*='text-'])]:text-[length:--spacing(4)]", className)}
+			className={cn(
+				"flex size-9 items-center justify-center [&_svg:not([class*='text-'])]:text-[length:--spacing(4)]",
+				className,
+			)}
 			{...props}>
 			<Ellipsis />
 			<span className="sr-only">{srOnlyText}</span>
@@ -107,7 +133,12 @@ function calculatePageNumber(i: number, currentPage: number, paginationRange: nu
 }
 
 /** Page labels with ellipses (algorithm from ngx-pagination, as used by Spartan). */
-export function createPageArray(currentPage: number, itemsPerPage: number, totalItems: number, paginationRange: number): Page[] {
+export function createPageArray(
+	currentPage: number,
+	itemsPerPage: number,
+	totalItems: number,
+	paginationRange: number,
+): Page[] {
 	const pages: Page[] = [];
 	const totalPages = Math.max(Math.ceil(totalItems / itemsPerPage), 1);
 	const halfWay = Math.ceil(paginationRange / 2);

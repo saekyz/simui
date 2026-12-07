@@ -115,7 +115,7 @@ function Sidebar09Content({ showFullscreenButton = true }: { showFullscreenButto
 	}
 	return (
 		<>
-			<Sidebar className="block" collapsible="icon" sidebarContainerClass="flex">
+			<Sidebar className="block" collapsible="icon" containerClassName="flex">
 				<SidebarHeader>
 					<SidebarMenu>
 						<SidebarMenuItem>
@@ -140,7 +140,7 @@ function Sidebar09Content({ showFullscreenButton = true }: { showFullscreenButto
 				</SidebarHeader>
 				<SidebarContent className="gap-0">
 					{itemGroups.map((group, index) => (
-						<SidebarGroup key={group}>
+						<SidebarGroup key={index}>
 							<div className="mb-4 px-1">
 								<div className="bg-border h-px" />
 							</div>
@@ -187,7 +187,7 @@ function Sidebar09Content({ showFullscreenButton = true }: { showFullscreenButto
 										<p className="text-muted-foreground text-xs">
 											Your team has used 80% of your available space. Need more?
 										</p>
-										<Progress className="bg-muted-foreground/30 w-full" value="80" aria-label="Storage used" />
+										<Progress className="bg-muted-foreground/30 w-full" value={80} aria-label="Storage used" />
 										<div className="flex justify-end">
 											<Button type="button" size="xs" variant="ghost" onClick={() => closeCta()}>
 												Dismiss
@@ -275,9 +275,9 @@ function Sidebar09Content({ showFullscreenButton = true }: { showFullscreenButto
 														</div>
 													</div>
 													<RadioGroupItem className="gap-x-0" id={'sidebar-09-' + account.email} value={account.email}>
-														<div className="relative inline-flex size-4 group-[.brn-radio-disabled]:cursor-not-allowed group-[.brn-radio-disabled]:opacity-50">
-															<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-[.brn-radio-checked]:scale-[0.375] motion-reduce:transition-none" />
-															<div className="border-input ring-offset-background group-[.brn-radio-checked]:border-primary group-[.brn-radio-checked]:bg-primary group-[.cdk-keyboard-focused]:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-[.cdk-keyboard-focused]:ring-2 group-[.cdk-keyboard-focused]:ring-offset-2 motion-reduce:transition-none" />
+														<div className="relative inline-flex size-4 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50">
+															<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-data-[state=checked]:scale-[0.375] motion-reduce:transition-none" />
+															<div className="border-input ring-offset-background group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary group-focus-visible:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-focus-visible:ring-2 group-focus-visible:ring-offset-2 motion-reduce:transition-none" />
 														</div>
 													</RadioGroupItem>
 												</Label>

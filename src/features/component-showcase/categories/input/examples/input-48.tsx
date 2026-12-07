@@ -78,7 +78,7 @@ export function Input48() {
 				aria-valuemin={0}
 				aria-valuemax={4}
 				aria-valuenow={score}>
-				<div className={cn(strengthColor)} style={score / 4} />
+				<div className={cn(strengthColor)} style={{ transform: `scaleX(${score / 4})` }} />
 			</div>
 			<p className="mt-3 mb-2 text-sm">{strengthText}. Must contain:</p>
 			<ul className="space-y-1.5" aria-label="Password requirements">

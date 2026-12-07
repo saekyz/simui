@@ -17,7 +17,11 @@ export function Progress({
 			{...props}>
 			<ProgressPrimitive.Indicator
 				data-slot="progress-indicator"
-				className={cn('bg-primary h-full w-full flex-1 transition-all', indeterminate && 'animate-indeterminate', indicatorClassName)}
+				className={cn(
+					'bg-primary h-full w-full flex-1 transition-all',
+					indeterminate && 'animate-indeterminate',
+					indicatorClassName,
+				)}
 				style={indeterminate ? undefined : { transform: `translateX(-${100 - (value ?? 0)}%)` }}
 			/>
 		</ProgressPrimitive.Root>

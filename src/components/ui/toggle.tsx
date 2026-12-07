@@ -29,5 +29,7 @@ export function Toggle({
 	size,
 	...props
 }: React.ComponentProps<typeof TogglePrimitive.Root> & ToggleVariants) {
-	return <TogglePrimitive.Root data-slot="toggle" className={cn(toggleVariants({ variant, size }), className)} {...props} />;
+	return (
+		<TogglePrimitive.Root data-slot="toggle" className={cn(toggleVariants({ variant, size }), className)} {...props} />
+	);
 }

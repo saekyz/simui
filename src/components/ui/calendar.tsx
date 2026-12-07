@@ -170,7 +170,7 @@ function CalendarCore({
 		<Select
 			value={String(focusedDate.getMonth())}
 			onValueChange={(value) => setFocusedDate(constrain(setMonth(focusedDate, Number(value)), min, max))}>
-			<SelectTrigger size="sm" className={cn(selectClass, 'order-1')}>
+			<SelectTrigger size="sm" data-calendar-select="month" className={cn(selectClass, 'order-1')}>
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent className="max-h-80">
@@ -188,7 +188,7 @@ function CalendarCore({
 		<Select
 			value={String(focusedDate.getFullYear())}
 			onValueChange={(value) => setFocusedDate(constrain(setYear(focusedDate, Number(value)), min, max))}>
-			<SelectTrigger size="sm" className={cn(selectClass, 'order-3')}>
+			<SelectTrigger size="sm" data-calendar-select="year" className={cn(selectClass, 'order-3')}>
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent className="max-h-80">
@@ -215,6 +215,7 @@ function CalendarCore({
 					<Button
 						variant="ghost"
 						aria-label="Go to the previous month"
+						data-calendar-nav="previous"
 						aria-disabled={previousDisabled || undefined}
 						disabled={previousDisabled}
 						className="order-first size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
@@ -230,27 +231,28 @@ function CalendarCore({
 					{captionLayout === 'dropdown-months' && (
 						<>
 							{monthSelect}
-							<div className="order-4 text-sm font-medium" aria-live="polite">
+							<div className="order-4 text-sm font-medium" data-calendar-header="" aria-live="polite">
 								{calendarI18n.formatYear(focusedDate.getFullYear())}
 							</div>
 						</>
 					)}
 					{captionLayout === 'dropdown-years' && (
 						<>
-							<div className="order-2 text-sm font-medium" aria-live="polite">
+							<div className="order-2 text-sm font-medium" data-calendar-header="" aria-live="polite">
 								{calendarI18n.formatMonth(focusedDate.getMonth())}
 							</div>
 							{yearSelect}
 						</>
 					)}
 					{captionLayout === 'label' && (
-						<div className="order-5 text-sm font-medium" aria-live="polite">
+						<div className="order-5 text-sm font-medium" data-calendar-header="" aria-live="polite">
 							{calendarI18n.formatHeader(focusedDate.getMonth(), focusedDate.getFullYear())}
 						</div>
 					)}
 					<Button
 						variant="ghost"
 						aria-label="Go to the next month"
+						data-calendar-nav="next"
 						aria-disabled={nextDisabled || undefined}
 						disabled={nextDisabled}
 						className="order-last size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
@@ -288,6 +290,7 @@ function CalendarCore({
 											className={variant === 'range' ? rangeCellClass : singleCellClass}>
 											<button
 												type="button"
+												data-calendar-day=""
 												tabIndex={focusable ? 0 : -1}
 												aria-pressed={state.selected}
 												aria-disabled={dayDisabled || undefined}
@@ -295,7 +298,9 @@ function CalendarCore({
 												data-today={(isSameDay(date, today) && !state.selected) || undefined}
 												data-outside={(!state.selected && outside && !state.end && !state.start) || undefined}
 												data-selected={state.selected || undefined}
-												data-selected-single={(state.selected && !state.start && !state.end && !state.between) || undefined}
+												data-selected-single={
+													(state.selected && !state.start && !state.end && !state.between) || undefined
+												}
 												data-range-start={state.start || undefined}
 												data-range-end={state.end || undefined}
 												data-range-middle={state.between || undefined}

@@ -11,7 +11,7 @@ export function Calendar05() {
 		<div>
 			<CardContent className="rounded-2xl border p-0">
 				<Calendar
-					className="[&_button[brncalendarcellbutton]]:rounded-full!"
+					className="[&_[data-calendar-day]]:rounded-full!"
 					date={selectedDate}
 					onDateChange={setSelectedDate}
 					min={minDate}

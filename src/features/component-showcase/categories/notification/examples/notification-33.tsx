@@ -2,9 +2,7 @@ import { Button } from '@/components/ui/button';
 import { XIcon } from 'lucide-react';
 import { toast } from 'sonner';
 
-const notificationId = 0;
-
-function MacOsNotification({ notificationId }: { notificationId: number }) {
+function MacOsNotification({ notificationId }: { notificationId: string | number }) {
 	function onDismiss(): void {
 		toast.dismiss(notificationId);
 	}
@@ -138,12 +136,9 @@ function MacOsNotification({ notificationId }: { notificationId: number }) {
 
 export function Notification33() {
 	function showNotification(): void {
-		toast(MacOsNotificationComponent, {
+		toast.custom((id) => <MacOsNotification notificationId={id} />, {
 			unstyled: true,
 			position: 'top-right',
-			componentProps: {
-				notificationId: notificationId++,
-			},
 		});
 	}
 	return (

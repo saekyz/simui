@@ -12,7 +12,7 @@ export function Calendar06() {
 		<div>
 			<CardContent className="rounded-2xl border p-0">
 				<CalendarRange
-					className="[&_button[brncalendarcellbutton]]:rounded-full [&_button[data-range-between]]:rounded-none!"
+					className="[&_[data-calendar-day]]:rounded-full [&_button[data-range-middle]]:rounded-none!"
 					startDate={start}
 					onStartDateChange={setStart}
 					endDate={end}

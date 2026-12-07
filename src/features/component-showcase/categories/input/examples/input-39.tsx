@@ -2,7 +2,7 @@ import { CalendarRange } from '@/components/ui/calendar';
 import { CardContent } from '@/components/ui/card';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
 import { Label } from '@/components/ui/label';
-import { Popover, PopoverTrigger } from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { type MaskitoOptions } from '@maskito/core';
 import { maskitoDateRange } from '@maskito/kit';
 import { useMaskito } from '@maskito/react';
@@ -35,14 +35,16 @@ export function Input39() {
 			setSelectedEndDate(endDate);
 		}
 	}
-	function onDateRangeChange(ctx: any): void {
-		setInputValue(formatDateRange(selectedStartDate, selectedEndDate));
+	function onDateRangeChange(start: Date | undefined, end: Date | undefined, ctx: { close: () => void }): void {
+		setSelectedStartDate(start);
+		setSelectedEndDate(end);
+		setInputValue(formatDateRange(start, end));
 		// Close popover when both dates are selected
-		if (selectedStartDate && selectedEndDate) {
+		if (start && end) {
 			ctx.close();
 		}
 	}
-	function formatDateRange(startDate: Date | null, endDate: Date | null): string {
+	function formatDateRange(startDate: Date | null | undefined, endDate: Date | null | undefined): string {
 		const start = startDate && isValid(startDate) ? format(startDate, 'MM/dd/yyyy') : '';
 		const end = endDate && isValid(endDate) ? format(endDate, 'MM/dd/yyyy') : '';
 		if (start && end) {
@@ -96,8 +98,8 @@ export function Input39() {
 						placeholder="mm/dd/yyyy - mm/dd/yyyy"
 						ref={maskitoRef}
 						value={inputValue}
-						onChange={(e) => setInputValue(e.target.value)}
 						onChange={(e) => {
+							setInputValue(e.target.value);
 							const event = e.target.value;
 							onInputChange(event);
 						}}
@@ -110,15 +112,15 @@ export function Input39() {
 						</PopoverTrigger>
 					</InputGroupAddon>
 				</InputGroup>
-				<CardContent className="bg-background rounded-2xl border p-0">
-					<CalendarRange
-						startDate={selectedStartDate}
-						onStartDateChange={setSelectedStartDate}
-						endDate={selectedEndDate}
-						onEndDateChange={setSelectedEndDate}
-						onEndDateChange={() => onDateRangeChange({ close: () => setOpen(false) })}
-					/>
-				</CardContent>
+				<PopoverContent unstyled sideOffset={10} align="end" asChild>
+					<CardContent className="bg-background rounded-2xl border p-0">
+						<CalendarRange
+							startDate={selectedStartDate}
+							endDate={selectedEndDate}
+							onRangeChange={({ start, end }) => onDateRangeChange(start, end, { close: () => setOpen(false) })}
+						/>
+					</CardContent>
+				</PopoverContent>
 			</Popover>
 		</div>
 	);

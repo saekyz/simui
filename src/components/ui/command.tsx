@@ -9,7 +9,10 @@ export function Command({ className, ...props }: React.ComponentProps<typeof Com
 	return (
 		<CommandPrimitive
 			data-slot="command"
-			className={cn('bg-popover text-popover-foreground flex size-full flex-col overflow-hidden rounded-xl! p-1', className)}
+			className={cn(
+				'bg-popover text-popover-foreground flex size-full flex-col overflow-hidden rounded-xl! p-1',
+				className,
+			)}
 			{...props}
 		/>
 	);
@@ -41,7 +44,11 @@ export function CommandDialog({
 	);
 }
 
-export function CommandInput({ className, wrapperClassName, ...props }: React.ComponentProps<typeof CommandPrimitive.Input> & { wrapperClassName?: string }) {
+export function CommandInput({
+	className,
+	wrapperClassName,
+	...props
+}: React.ComponentProps<typeof CommandPrimitive.Input> & { wrapperClassName?: string }) {
 	return (
 		<div data-slot="command-input-wrapper" className={cn('p-1 pb-0', wrapperClassName)}>
 			<InputGroup className="bg-input/30 border-input/30 h-8! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:pl-2!">
@@ -69,7 +76,13 @@ export function CommandList({ className, ...props }: React.ComponentProps<typeof
 }
 
 export function CommandEmpty({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
-	return <CommandPrimitive.Empty data-slot="command-empty" className={cn('py-6 text-center text-sm', className)} {...props} />;
+	return (
+		<CommandPrimitive.Empty
+			data-slot="command-empty"
+			className={cn('py-6 text-center text-sm', className)}
+			{...props}
+		/>
+	);
 }
 
 export function CommandGroup({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Group>) {
@@ -86,7 +99,13 @@ export function CommandGroup({ className, ...props }: React.ComponentProps<typeo
 }
 
 export function CommandSeparator({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Separator>) {
-	return <CommandPrimitive.Separator data-slot="command-separator" className={cn('bg-border -mx-1 block h-px w-auto', className)} {...props} />;
+	return (
+		<CommandPrimitive.Separator
+			data-slot="command-separator"
+			className={cn('bg-border -mx-1 block h-px w-auto', className)}
+			{...props}
+		/>
+	);
 }
 
 export function CommandItem({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Item>) {
@@ -94,7 +113,7 @@ export function CommandItem({ className, ...props }: React.ComponentProps<typeof
 		<CommandPrimitive.Item
 			data-slot="command-item"
 			className={cn(
-				"data-selected:bg-muted data-selected:text-foreground group/command-item relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-disabled:pointer-events-none data-disabled:opacity-50 [&>svg]:pointer-events-none [&>svg]:shrink-0 [&_svg:not([class*='text-'])]:text-[length:--spacing(4)]",
+				"data-selected:bg-muted data-selected:text-foreground group/command-item relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg:not([class*='text-'])]:text-[length:--spacing(4)] [&>svg]:pointer-events-none [&>svg]:shrink-0",
 				className,
 			)}
 			{...props}
@@ -106,7 +125,10 @@ export function CommandShortcut({ className, ...props }: React.ComponentProps<'s
 	return (
 		<span
 			data-slot="command-shortcut"
-			className={cn('text-muted-foreground group-data-selected/command-item:text-foreground ms-auto text-xs tracking-widest', className)}
+			className={cn(
+				'text-muted-foreground group-data-selected/command-item:text-foreground ms-auto text-xs tracking-widest',
+				className,
+			)}
 			{...props}
 		/>
 	);

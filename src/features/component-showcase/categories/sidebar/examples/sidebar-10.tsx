@@ -263,7 +263,7 @@ export function Sidebar10({ showFullscreenButton = true }: { showFullscreenButto
 										data-state={theme}
 										value={theme}
 										onValueChange={(event) => {
-											setTheme(event);
+											setTheme(event as 'light' | 'dark');
 										}}>
 										<label
 											className="has-data-[state=unchecked]:text-muted-foreground has-focus-visible:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-focus-visible:ring-2"

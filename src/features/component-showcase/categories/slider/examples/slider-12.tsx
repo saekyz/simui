@@ -13,10 +13,10 @@ export function Slider12() {
 				<Slider value={value} onValueChange={setValue} />
 				<Input
 					className="h-7 w-12 shrink-0 px-2 py-0"
-					value={value}
+					value={value[0]}
 					onChange={(e) => {
 						const event = e.target.value;
-						setValue(event);
+						setValue([Number(event)]);
 					}}
 				/>
 			</div>

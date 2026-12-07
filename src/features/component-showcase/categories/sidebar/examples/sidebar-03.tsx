@@ -120,7 +120,7 @@ const accounts = [
 
 function Sidebar03Content({ showFullscreenButton = true }: { showFullscreenButton?: boolean }) {
 	const sidebar = useSidebar();
-	const [activeSidebarItem, setActiveSidebarItem] = useState<(typeof this.sidebarItems)[number] | null>(null);
+	const [activeSidebarItem, setActiveSidebarItem] = useState<(typeof sidebarItems)[number] | null>(null);
 	const [selectedAccountEmail, setSelectedAccountEmail] = useState<string>(accounts[0].email);
 	const [showStorageCta, setShowStorageCta] = useState(true);
 	const menuSide = sidebar.isMobile ? 'top' : 'right';
@@ -257,9 +257,9 @@ function Sidebar03Content({ showFullscreenButton = true }: { showFullscreenButto
 															className="gap-x-0"
 															id={'sidebar-03-' + account.email}
 															value={account.email}>
-															<div className="relative inline-flex size-4 group-[.brn-radio-disabled]:cursor-not-allowed group-[.brn-radio-disabled]:opacity-50">
-																<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-[.brn-radio-checked]:scale-[0.375] motion-reduce:transition-none" />
-																<div className="border-input ring-offset-background group-[.brn-radio-checked]:border-primary group-[.brn-radio-checked]:bg-primary group-[.cdk-keyboard-focused]:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-[.cdk-keyboard-focused]:ring-2 group-[.cdk-keyboard-focused]:ring-offset-2 motion-reduce:transition-none" />
+															<div className="relative inline-flex size-4 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50">
+																<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-data-[state=checked]:scale-[0.375] motion-reduce:transition-none" />
+																<div className="border-input ring-offset-background group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary group-focus-visible:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-focus-visible:ring-2 group-focus-visible:ring-offset-2 motion-reduce:transition-none" />
 															</div>
 														</RadioGroupItem>
 													</Label>
@@ -330,7 +330,7 @@ function Sidebar03Content({ showFullscreenButton = true }: { showFullscreenButto
 														<p className="text-muted-foreground text-xs">
 															Your team has used 80% of your available space. Need more?
 														</p>
-														<Progress className="bg-muted-foreground/30 w-full" value="80" aria-label="Storage used" />
+														<Progress className="bg-muted-foreground/30 w-full" value={80} aria-label="Storage used" />
 														<div className="flex justify-end">
 															<Button type="button" size="xs" variant="ghost" onClick={() => dismissStorageCta()}>
 																Dismiss

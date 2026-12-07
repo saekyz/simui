@@ -123,11 +123,8 @@ function Sidebar12Content({ showFullscreenButton = true }: { showFullscreenButto
 	const sidebar = useSidebar();
 	const [selectedWorkspaceId, setSelectedWorkspaceId] = useState<WorkspaceId>(DEFAULT_WORKSPACE.id);
 	const [activeItemId, setActiveItemId] = useState<SidebarItemId>('dashboard');
-	// TODO @let
-	const currentWorkspace = selectedWorkspace;
-	// TODO @let
-	const isActive = activeItemId === item.id;
 	const selectedWorkspace = WORKSPACES.find((workspace) => workspace.id === selectedWorkspaceId) ?? DEFAULT_WORKSPACE;
+	const currentWorkspace = selectedWorkspace;
 	const isOpen = sidebar.isMobile ? sidebar.openMobile : sidebar.open;
 	const menuSide = sidebar.isMobile ? 'top' : 'right';
 	function selectSidebarItem(itemId: SidebarItemId): void {
@@ -202,8 +199,8 @@ function Sidebar12Content({ showFullscreenButton = true }: { showFullscreenButto
 									<SidebarMenuButton
 										className="hover:bg-background active:bg-background data-active:bg-background opacity-60 data-active:opacity-100 data-active:shadow-xs"
 										type="button"
-										isActive={isActive}
-										aria-pressed={isActive}
+										isActive={activeItemId === item.id}
+										aria-pressed={activeItemId === item.id}
 										onClick={() => selectSidebarItem(item.id)}>
 										<item.icon />
 										<span>{item.title}</span>

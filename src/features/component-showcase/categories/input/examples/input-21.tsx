@@ -1,14 +1,12 @@
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
 import { Label } from '@/components/ui/label';
 import { CircleXIcon } from 'lucide-react';
-
-const form = new FormGroup({
-	something: new FormControl('You can clear me!'),
-});
+import { useState } from 'react';
 
 export function Input21() {
+	const [value, setValue] = useState('You can clear me!');
 	function clearInput(): void {
-		form.get('something')?.setValue('');
+		setValue('');
 	}
 	return (
 		<div className="w-full max-w-[350px]">
@@ -16,8 +14,14 @@ export function Input21() {
 				Input with clear button
 			</Label>
 			<InputGroup>
-				<InputGroupInput id="input-21" formControlName="something" type="text" placeholder="Type something" />
-				{!!form.get('something')?.value ? (
+				<InputGroupInput
+					id="input-21"
+					value={value}
+					onChange={(event) => setValue(event.target.value)}
+					type="text"
+					placeholder="Type something"
+				/>
+				{value ? (
 					<InputGroupAddon align="inline-end">
 						<InputGroupButton
 							aria-label="Send"

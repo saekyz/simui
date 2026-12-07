@@ -24,6 +24,10 @@ export function FileUpload08() {
 			type: 'image/jpeg',
 		},
 	]);
+	const fileInputRef = useRef<HTMLInputElement>(null);
+	const files = filesState?.files ?? [];
+	const errors = filesState?.errors ?? [];
+	const disabled = files.length >= 1;
 	const fileUploadDirective = useFileDragDrop({
 		dragClass: 'bg-accent/50',
 		maxSize: maxSize,
@@ -33,10 +37,6 @@ export function FileUpload08() {
 			onFileStateChange(event);
 		},
 	});
-	const fileInputRef = useRef<HTMLInputElement>(null);
-	const files = filesState?.files ?? [];
-	const errors = filesState?.errors ?? [];
-	const disabled = files.length >= 1;
 	function onFileSelected(event: React.SyntheticEvent): void {
 		const input = event.target as HTMLInputElement;
 		if (input.files && input.files.length > 0) {

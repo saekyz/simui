@@ -2,7 +2,10 @@ import { cn } from '@/lib/utils';
 import * as React from 'react';
 import * as ResizablePrimitive from 'react-resizable-panels';
 
-export function ResizablePanelGroup({ className, ...props }: React.ComponentProps<typeof ResizablePrimitive.PanelGroup>) {
+export function ResizablePanelGroup({
+	className,
+	...props
+}: React.ComponentProps<typeof ResizablePrimitive.PanelGroup>) {
 	return (
 		<ResizablePrimitive.PanelGroup
 			data-slot="resizable-group"

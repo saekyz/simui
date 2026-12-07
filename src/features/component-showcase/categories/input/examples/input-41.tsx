@@ -9,8 +9,13 @@ export function Input41() {
 			<Label className="mb-2 text-sm" htmlFor="input-41">
 				OTP input single
 			</Label>
-			<InputOTP containerClassName="mt-2" id="input-41" maxLength={4} className="disabled:cursor-not-allowed" value={otpValue}>
-				<InputOTPGroup className="flex items-center justify-center -space-x-px [&>hlm-input-otp-slot]:first:rounded-l-md [&>hlm-input-otp-slot]:last:rounded-r-md">
+			<InputOTP
+				containerClassName="mt-2"
+				id="input-41"
+				maxLength={4}
+				className="disabled:cursor-not-allowed"
+				value={otpValue}>
+				<InputOTPGroup className="flex items-center justify-center -space-x-px [&>[data-slot=input-otp-slot]]:first:rounded-l-md [&>[data-slot=input-otp-slot]]:last:rounded-r-md">
 					<InputOTPSlot className="size-9 border" index={0} />
 					<InputOTPSlot className="size-9 border" index={1} />
 					<InputOTPSlot className="size-9 border" index={2} />

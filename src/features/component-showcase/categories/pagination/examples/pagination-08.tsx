@@ -6,9 +6,9 @@ import {
 	PaginationItem,
 	PaginationLink,
 } from '@/components/ui/pagination';
+import { usePageQuery } from '@/hooks/use-page-query';
 import { cn } from '@/lib/utils';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
-import { Link } from 'react-router';
 
 interface PaginationReturn {
 	pages: number[];
@@ -64,8 +64,7 @@ function calculatePaginationRange(
 const pages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 export function Pagination08() {
-	// TODO inject: private readonly _route = inject(ActivatedRoute);
-	// TODO toSignal: private readonly _pageQuery = toSignal( this._route.queryParamMap.pipe( map((params) => { const pageQuery = params.get('page'); return pageQuery ? numberAttribute(pageQuery, 1) : undefined; }), ), );
+	const { page: _pageQuery, pageLink } = usePageQuery();
 	const currentPage = _pageQuery ?? 1;
 	const totalPages = pages.length;
 	const paginationRange = calculatePaginationRange(currentPage, totalPages, 5);
@@ -108,12 +107,10 @@ export function Pagination08() {
 			<Pagination>
 				<PaginationContent className="inline-flex gap-0 -space-x-px rounded-md shadow-xs rtl:space-x-reverse">
 					<PaginationItem className={cn(computedPreviousClass)}>
-						<PaginationLink queryParamsHandling="merge" queryParams={{ page: currentPage - 1 }} asChild>
-							<Link to=".">
-								<Button className="rounded-e-none shadow-none" size="icon" variant="outline">
-									<ChevronLeftIcon className="size-4" />
-								</Button>
-							</Link>
+						<PaginationLink {...pageLink(currentPage - 1)}>
+							<Button className="rounded-e-none shadow-none" size="icon" variant="outline">
+								<ChevronLeftIcon className="size-4" />
+							</Button>
 						</PaginationLink>
 					</PaginationItem>
 					{paginationRange.showLeftEllipsis ? (
@@ -123,17 +120,15 @@ export function Pagination08() {
 					) : null}
 					{paginationRange.pages.map((page, index) => (
 						<PaginationItem key={page}>
-							<PaginationLink queryParamsHandling="merge" queryParams={{ page: page }} asChild>
-								<Link to=".">
-									<Button
-										className={cn(
-											'rounded-none shadow-none focus-visible:z-10 ' + (currentPage === page ? 'bg-accent' : ''),
-										)}
-										size="icon"
-										variant="outline">
-										{page}
-									</Button>
-								</Link>
+							<PaginationLink {...pageLink(page)}>
+								<Button
+									className={cn(
+										'rounded-none shadow-none focus-visible:z-10 ' + (currentPage === page ? 'bg-accent' : ''),
+									)}
+									size="icon"
+									variant="outline">
+									{page}
+								</Button>
 							</PaginationLink>
 						</PaginationItem>
 					))}
@@ -143,12 +138,10 @@ export function Pagination08() {
 						</PaginationItem>
 					) : null}
 					<PaginationItem className={cn(computedNextClass)}>
-						<PaginationLink queryParamsHandling="merge" queryParams={{ page: currentPage + 1 }} asChild>
-							<Link to=".">
-								<Button className="rounded-s-none shadow-none" size="icon" variant="outline">
-									<ChevronRightIcon className="size-4" />
-								</Button>
-							</Link>
+						<PaginationLink {...pageLink(currentPage + 1)}>
+							<Button className="rounded-s-none shadow-none" size="icon" variant="outline">
+								<ChevronRightIcon className="size-4" />
+							</Button>
 						</PaginationLink>
 					</PaginationItem>
 				</PaginationContent>

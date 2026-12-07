@@ -22,26 +22,26 @@ export function Breadcrumb09() {
 					<BreadcrumbSeparator className="flex items-center" />
 					<BreadcrumbItem>
 						<div className="w-[150px]">
-<Select defaultValue="Accounts">
-							<SelectTrigger className="w-full" id="select-breadcrumb">
-								<span className="flex items-center gap-2">
-									<div className="flex items-center">
-										<DatabaseIcon className="size-4" />
-									</div>
-									<span className="truncate">
-<SelectValue />
-</span>
-								</span>
-							</SelectTrigger>
-							<SelectContent>
-								<SelectGroup>
-									<SelectItem value="Accounts">Accounts</SelectItem>
-									<SelectItem value="Appointments">Appointments</SelectItem>
-									<SelectItem value="Schedule">Schedule</SelectItem>
-								</SelectGroup>
-							</SelectContent>
-						</Select>
-</div>
+							<Select defaultValue="Accounts">
+								<SelectTrigger className="w-full" id="select-breadcrumb">
+									<span className="flex items-center gap-2">
+										<div className="flex items-center">
+											<DatabaseIcon className="size-4" />
+										</div>
+										<span className="truncate">
+											<SelectValue />
+										</span>
+									</span>
+								</SelectTrigger>
+								<SelectContent>
+									<SelectGroup>
+										<SelectItem value="Accounts">Accounts</SelectItem>
+										<SelectItem value="Appointments">Appointments</SelectItem>
+										<SelectItem value="Schedule">Schedule</SelectItem>
+									</SelectGroup>
+								</SelectContent>
+							</Select>
+						</div>
 					</BreadcrumbItem>
 				</BreadcrumbList>
 			</Breadcrumb>

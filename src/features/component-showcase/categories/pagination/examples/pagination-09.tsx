@@ -8,9 +8,9 @@ import {
 	PaginationPrevious,
 } from '@/components/ui/pagination';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { usePageQuery } from '@/hooks/use-page-query';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
-import { Link } from 'react-router';
 
 interface PaginationReturn {
 	pages: number[];
@@ -67,8 +67,7 @@ const pages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const pageSizes = [5, 10, 20, 50, 100];
 
 export function Pagination09() {
-	// TODO inject: private readonly _route = inject(ActivatedRoute);
-	// TODO toSignal: private readonly _pageQuery = toSignal( this._route.queryParamMap.pipe( map((params) => { const pageQuery = params.get('page'); return pageQuery ? numberAttribute(pageQuery, 1) : undefined; }), ), );
+	const { page: _pageQuery, pageLink } = usePageQuery();
 	const [itemsPerPage, setItemsPerPage] = useState(pageSizes[1]);
 	const currentPage = _pageQuery ?? 1;
 	const totalPages = pages.length;
@@ -91,10 +90,8 @@ export function Pagination09() {
 							<PaginationItem>
 								<PaginationPrevious
 									className={cn(computedPreviousClass)}
-									to="."
-									queryParamsHandling="merge"
 									iconOnly={true}
-									queryParams={{ page: currentPage - 1 }}
+									{...pageLink(currentPage - 1)}
 								/>
 							</PaginationItem>
 							{paginationRange.showLeftEllipsis ? (
@@ -104,12 +101,8 @@ export function Pagination09() {
 							) : null}
 							{paginationRange.pages.map((page, index) => (
 								<PaginationItem key={page}>
-									<PaginationLink
-										queryParamsHandling="merge"
-										isActive={currentPage === page}
-										queryParams={{ page: page }}
-										asChild>
-										<Link to=".">{page}</Link>
+									<PaginationLink isActive={currentPage === page} {...pageLink(page)}>
+										{page}
 									</PaginationLink>
 								</PaginationItem>
 							))}
@@ -119,26 +112,20 @@ export function Pagination09() {
 								</PaginationItem>
 							) : null}
 							<PaginationItem>
-								<PaginationNext
-									className={cn(computedNextClass)}
-									to="."
-									queryParamsHandling="merge"
-									iconOnly={true}
-									queryParams={{ page: currentPage + 1 }}
-								/>
+								<PaginationNext className={cn(computedNextClass)} iconOnly={true} {...pageLink(currentPage + 1)} />
 							</PaginationItem>
 						</PaginationContent>
 					</Pagination>
 				</div>
 				<div className="flex flex-1 justify-end">
-					<Select className="ml-auto" value={itemsPerPage} onValueChange={setItemsPerPage}>
-						<SelectTrigger className="w-fit">
+					<Select value={String(itemsPerPage)} onValueChange={(value) => setItemsPerPage(Number(value))}>
+						<SelectTrigger className="ml-auto w-fit">
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>
 							<SelectGroup>
 								{pageSizes.map((pageSize, index) => (
-									<SelectItem key={pageSize} value={pageSize}>
+									<SelectItem key={pageSize} value={String(pageSize)}>
 										{pageSize} / page
 									</SelectItem>
 								))}

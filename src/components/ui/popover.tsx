@@ -21,15 +21,19 @@ export function PopoverContent({
 	className,
 	align = 'center',
 	sideOffset = 0,
+	unstyled = false,
 	...props
-}: React.ComponentProps<typeof PopoverPrimitive.Content>) {
+}: React.ComponentProps<typeof PopoverPrimitive.Content> & {
+	/** Render only the positioned layer, without the popover surface styles (Helm `*hlmPopoverPortal` on a plain element). */
+	unstyled?: boolean;
+}) {
 	return (
 		<PopoverPrimitive.Portal>
 			<PopoverPrimitive.Content
 				data-slot="popover-content"
 				align={align}
 				sideOffset={sideOffset}
-				className={cn(popoverContentClass, className)}
+				className={cn(unstyled ? 'z-50 outline-none' : popoverContentClass, className)}
 				{...props}
 			/>
 		</PopoverPrimitive.Portal>

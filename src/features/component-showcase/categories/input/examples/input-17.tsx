@@ -14,7 +14,7 @@ export function Input17() {
 				<InputGroup>
 					<InputGroupInput id="input-17" type="text" placeholder="Media link" />
 				</InputGroup>
-				<Button variant="outline" aria-label="Download" align="end" size="icon">
+				<Button variant="outline" aria-label="Download" size="icon">
 					<DownloadIcon />
 				</Button>
 			</ButtonGroup>

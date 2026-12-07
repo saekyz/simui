@@ -21,13 +21,7 @@ export function Input50() {
 				Copy to clipboard
 			</Label>
 			<InputGroup>
-				<InputGroupInput
-					className="peer w-full pe-9 text-sm"
-					readOnly
-					id="input-50"
-					type="email"
-					value={shareUrl}
-				/>
+				<InputGroupInput className="peer w-full pe-9 text-sm" readOnly id="input-50" type="email" value={shareUrl} />
 				<InputGroupAddon align="inline-end">
 					<InputGroupButton
 						className="text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 ease absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-md transition-[color,box-shadow] duration-150 outline-none focus:z-10 focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed motion-reduce:transition-none"

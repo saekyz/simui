@@ -15,7 +15,11 @@ export function ScrollArea({
 	viewportRef?: React.Ref<HTMLDivElement>;
 }) {
 	return (
-		<ScrollAreaPrimitive.Root data-slot="scroll-area" type="hover" className={cn('relative block rounded-md', className)} {...props}>
+		<ScrollAreaPrimitive.Root
+			data-slot="scroll-area"
+			type="hover"
+			className={cn('relative block rounded-md', className)}
+			{...props}>
 			<ScrollAreaPrimitive.Viewport
 				ref={viewportRef}
 				data-slot="scroll-area-viewport"
@@ -48,7 +52,10 @@ export function ScrollBar({
 				className,
 			)}
 			{...props}>
-			<ScrollAreaPrimitive.ScrollAreaThumb data-slot="scroll-area-thumb" className="bg-border relative flex-1 rounded-full" />
+			<ScrollAreaPrimitive.ScrollAreaThumb
+				data-slot="scroll-area-thumb"
+				className="bg-border relative flex-1 rounded-full"
+			/>
 		</ScrollAreaPrimitive.ScrollAreaScrollbar>
 	);
 }

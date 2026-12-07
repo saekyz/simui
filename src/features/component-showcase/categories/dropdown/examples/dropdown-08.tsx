@@ -52,7 +52,7 @@ export function Dropdown08() {
 									<span>More</span>
 									<ChevronRightIcon className="size-4" />
 								</DropdownMenuSubTrigger>
-								<DropdownMenuSubContent className="w-40" side="right" align="start">
+								<DropdownMenuSubContent className="w-40" align="start">
 									<DropdownMenuItem>Move to project</DropdownMenuItem>
 									<DropdownMenuItem>Move to folder</DropdownMenuItem>
 									<DropdownMenuSeparator />

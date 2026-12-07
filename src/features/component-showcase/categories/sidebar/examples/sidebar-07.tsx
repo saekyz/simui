@@ -158,11 +158,12 @@ export function Sidebar07({ showFullscreenButton = true }: { showFullscreenButto
 						<SidebarGroup className="pl-5">
 							<SidebarMenu>
 								{sidebarItems.map((item, index) => (
-									<Collapsible key={item.id} asChild>
-										<SidebarMenuItem
-											className="group/collapsible"
-											expanded={expandedItem === item.id}
-											onExpandedChange={(event) => setExpandedItem(item.id, event)}>
+									<Collapsible
+										key={item.id}
+										asChild
+										open={expandedItem === item.id}
+										onOpenChange={(event) => setExpandedItem(item.id, event)}>
+										<SidebarMenuItem className="group/collapsible">
 											<CollapsibleTrigger asChild>
 												<SidebarMenuButton
 													type="button"
@@ -221,10 +222,10 @@ export function Sidebar07({ showFullscreenButton = true }: { showFullscreenButto
 										data-state={theme}
 										value={theme}
 										onValueChange={(event) => {
-											setTheme(event);
+											setTheme(event as 'light' | 'dark');
 										}}>
 										<label
-											className="has-data-[state=unchecked]:text-muted-foreground has-[.cdk-keyboard-focused]:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-[.cdk-keyboard-focused]:ring-2"
+											className="has-data-[state=unchecked]:text-muted-foreground has-focus-visible:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-focus-visible:ring-2"
 											htmlFor="sidebar-07-dark-theme">
 											<MoonIcon className="text-xl" />
 											<RadioGroupItem
@@ -235,7 +236,7 @@ export function Sidebar07({ showFullscreenButton = true }: { showFullscreenButto
 											/>
 										</label>
 										<label
-											className="has-data-[state=unchecked]:text-muted-foreground has-[.cdk-keyboard-focused]:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-[.cdk-keyboard-focused]:ring-2"
+											className="has-data-[state=unchecked]:text-muted-foreground has-focus-visible:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-focus-visible:ring-2"
 											htmlFor="sidebar-07-light-theme">
 											<SunIcon className="text-xl" />
 											<RadioGroupItem
@@ -353,9 +354,9 @@ export function Sidebar07({ showFullscreenButton = true }: { showFullscreenButto
 														</div>
 													</div>
 													<RadioGroupItem className="gap-x-0" id={'sidebar-07-' + account.email} value={account.email}>
-														<div className="relative inline-flex size-4 group-[.brn-radio-disabled]:cursor-not-allowed group-[.brn-radio-disabled]:opacity-50">
-															<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-[.brn-radio-checked]:scale-[0.375] motion-reduce:transition-none" />
-															<div className="border-input ring-offset-background group-[.brn-radio-checked]:border-primary group-[.brn-radio-checked]:bg-primary group-[.cdk-keyboard-focused]:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-[.cdk-keyboard-focused]:ring-2 group-[.cdk-keyboard-focused]:ring-offset-2 motion-reduce:transition-none" />
+														<div className="relative inline-flex size-4 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50">
+															<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-data-[state=checked]:scale-[0.375] motion-reduce:transition-none" />
+															<div className="border-input ring-offset-background group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary group-focus-visible:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-focus-visible:ring-2 group-focus-visible:ring-offset-2 motion-reduce:transition-none" />
 														</div>
 													</RadioGroupItem>
 												</Label>

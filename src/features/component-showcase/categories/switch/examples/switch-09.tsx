@@ -17,7 +17,7 @@ export function Switch09() {
 					Off
 				</span>
 				<Switch
-					className="h-6! w-10! border-2 [&>hlm-switch-thumb]:size-5! [&>hlm-switch-thumb[data-state=checked]]:translate-x-[calc(100%-4px)]!"
+					className="h-6! w-10! border-2 [&>[data-slot=switch-thumb]]:size-5! [&>[data-slot=switch-thumb][data-state=checked]]:translate-x-[calc(100%-4px)]!"
 					id="switch-09"
 					checked={value}
 					onCheckedChange={setValue}

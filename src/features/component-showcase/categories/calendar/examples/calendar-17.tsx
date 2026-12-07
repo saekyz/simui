@@ -7,7 +7,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { useState } from 'react';
 
 const baseCalendarClass =
-	'[&_button[brncalendarnextbutton]]:opacity-0! [&_button[brncalendarpreviousbutton]]:opacity-0! border-none [&_[data-outside]]:hidden bg-transparent';
+	'[&_[data-calendar-nav=next]]:opacity-0! [&_[data-calendar-nav=previous]]:opacity-0! border-none [&_[data-outside]]:hidden bg-transparent';
 
 export function Calendar17() {
 	const [start, setStart] = useState<Date | undefined>(new Date());

@@ -11,7 +11,7 @@ export function Calendar07() {
 		<div>
 			<CardContent className="rounded-2xl border p-0">
 				<Calendar
-					className="[&_button[brncalendarpreviousbutton]]:order-2 [&_div:has(>[brncalendarheader])]:justify-start [&_div:has(>[brncalendarheader])]:pl-2! [&_div[brncalendarheader]]:order-1 [&_div[brncalendarheader]]:mr-auto"
+					className="[&_[data-calendar-header]]:order-1 [&_[data-calendar-header]]:mr-auto [&_[data-calendar-nav=previous]]:order-2 [&_div:has(>[data-calendar-header])]:justify-start [&_div:has(>[data-calendar-header])]:pl-2!"
 					date={selectedDate}
 					onDateChange={setSelectedDate}
 					min={minDate}

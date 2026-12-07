@@ -1,7 +1,7 @@
-import { format } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { format } from 'date-fns';
 import { ArrowDownIcon, ArrowLeftRightIcon } from 'lucide-react';
 import { useState } from 'react';
 
@@ -23,13 +23,20 @@ const currentDate = new Date();
 const currencies = CURRENCIES;
 
 /** Equivalent of Angular's CurrencyPipe (`digitsInfo` = "minInt.minFrac-maxFrac"). */
-function formatCurrency(amount: number, code: string, display: 'symbol' | 'symbol-narrow' = 'symbol', digitsInfo?: string): string {
+function formatCurrency(
+	amount: number,
+	code: string,
+	display: 'symbol' | 'symbol-narrow' = 'symbol',
+	digitsInfo?: string,
+): string {
 	const [, minFrac, maxFrac] = digitsInfo?.match(/^\d+\.(\d+)-(\d+)$/) ?? [];
 	return new Intl.NumberFormat('en-US', {
 		style: 'currency',
 		currency: code,
 		currencyDisplay: display === 'symbol-narrow' ? 'narrowSymbol' : 'symbol',
-		...(minFrac !== undefined ? { minimumFractionDigits: Number(minFrac), maximumFractionDigits: Number(maxFrac) } : {}),
+		...(minFrac !== undefined
+			? { minimumFractionDigits: Number(minFrac), maximumFractionDigits: Number(maxFrac) }
+			: {}),
 	}).format(amount);
 }
 
@@ -173,12 +180,11 @@ export function Card12() {
 								<div className="relative overflow-hidden">
 									<span className="invisible text-2xl whitespace-nowrap tabular-nums" aria-hidden="true">
 										{formatCurrency(
-												sendAmountSlot.amount,
-												sendAmountSlot.code,
-												'symbol-narrow',
-												sendAmountSlot.decimals,
-											)
-										}
+											sendAmountSlot.amount,
+											sendAmountSlot.code,
+											'symbol-narrow',
+											sendAmountSlot.decimals,
+										)}
 									</span>
 									{[sendAmountSlot].map((slot, index) => (
 										<span
@@ -239,25 +245,13 @@ export function Card12() {
 								<span className="text-muted-foreground text-right text-xs">THEY GET</span>
 								<div className="relative overflow-hidden">
 									<span className="invisible text-2xl whitespace-nowrap tabular-nums" aria-hidden="true">
-										{formatCurrency(
-												amountSlot.amount,
-												getCurrency.code,
-												'symbol-narrow',
-												getCurrency.decimals,
-											)
-										}
+										{formatCurrency(amountSlot.amount, getCurrency.code, 'symbol-narrow', getCurrency.decimals)}
 									</span>
 									{[amountSlot].map((slot, index) => (
 										<span
 											key={slot.key}
 											className="absolute inset-0 flex items-center justify-end text-right text-2xl whitespace-nowrap tabular-nums">
-											{formatCurrency(
-													slot.amount,
-													getCurrency.code,
-													'symbol-narrow',
-													getCurrency.decimals,
-												)
-											}
+											{formatCurrency(slot.amount, getCurrency.code, 'symbol-narrow', getCurrency.decimals)}
 										</span>
 									))}
 								</div>

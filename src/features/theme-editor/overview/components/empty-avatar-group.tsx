@@ -9,7 +9,7 @@ export function EmptyAvatarGroup() {
 			<Empty className="border border-dashed">
 				<EmptyHeader>
 					<EmptyMedia>
-						<div className="[&>hlm-avatar]:ring-background flex -space-x-2 [&>hlm-avatar]:size-12 [&>hlm-avatar]:ring-2 [&>hlm-avatar]:grayscale">
+						<div className="[&>[data-slot=avatar]]:ring-background flex -space-x-2 [&>[data-slot=avatar]]:size-12 [&>[data-slot=avatar]]:ring-2 [&>[data-slot=avatar]]:grayscale">
 							<Avatar className="size-12">
 								<AvatarImage src="/assets/backgrounds/bg-01.jpg" alt="avatar 1" />
 								<AvatarFallback className="bg-[#FD005B] text-white">A1</AvatarFallback>

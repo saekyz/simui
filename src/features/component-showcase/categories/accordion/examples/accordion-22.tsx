@@ -4,7 +4,7 @@ import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, MinusIcon } from 'lucide-react';
 import { Accordion as AccordionPrimitive } from 'radix-ui';
-import { Fragment, useEffect } from 'react';
+import { Fragment, useState } from 'react';
 
 interface AccordionOption {
 	id: string;
@@ -66,27 +66,14 @@ const items: AccordionItemData[] = [
 ];
 
 export function Accordion22() {
-	// TODO inject: private readonly fb = inject(FormBuilder);
-	const form = fb.group({});
-	function initFormGroups(): void {
-		items.forEach((item) => {
-			const group = fb.group({});
-			item.options.forEach((option) => {
-				group.addControl(option.id, fb.control(false));
-			});
-			form.addControl(item.id, group);
-		});
-	}
+	const [checked, setChecked] = useState<Record<string, boolean>>({});
 	function isGroupFullyChecked(groupId: string): boolean {
-		const group = form.get(groupId) as FormGroup;
+		const group = items.find((item) => item.id === groupId);
 		if (!group) {
 			return false;
 		}
-		return Object.keys(group.controls).every((key) => group.get(key)?.value === true);
+		return group.options.every((option) => checked[option.id] === true);
 	}
-	useEffect(() => {
-		initFormGroups();
-	}, []);
 	return (
 		<div className="w-full max-w-[600px]">
 			<div className="space-y-4">
@@ -135,14 +122,22 @@ export function Accordion22() {
 									className={cn('text-muted-foreground ml-5 border-l ps-8 [&>div>p]:pb-0', {
 										'border-sky-600/20': isGroupFullyChecked(item.id),
 									})}>
-									<div formGroupName={item.id}>
+									<div>
 										<div className="space-y-4">
 											<p className="mb-4">{item.content}</p>
 											<div className="grid gap-2">
 												{item.options.map((option, index) => (
 													<div key={option.id} className="flex items-center space-x-2">
 														<Label className="text-primary flex items-center" htmlFor={option.id}>
-															<Checkbox className="mr-2" id={option.id} /> {option.label}
+															<Checkbox
+																className="mr-2"
+																id={option.id}
+																checked={checked[option.id] ?? false}
+																onCheckedChange={(value) =>
+																	setChecked((prev) => ({ ...prev, [option.id]: value === true }))
+																}
+															/>{' '}
+															{option.label}
 														</Label>
 													</div>
 												))}

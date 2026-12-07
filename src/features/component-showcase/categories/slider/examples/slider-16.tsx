@@ -34,7 +34,7 @@ export function Slider16() {
 						value={objectX[0]}
 						onChange={(e) => {
 							const event = e.target.value;
-							setObjectX([event]);
+							setObjectX([Number(event)]);
 						}}
 					/>
 				</div>
@@ -46,7 +46,7 @@ export function Slider16() {
 						value={objectY[0]}
 						onChange={(e) => {
 							const event = e.target.value;
-							setObjectY([event]);
+							setObjectY([Number(event)]);
 						}}
 					/>
 				</div>
@@ -58,7 +58,7 @@ export function Slider16() {
 						value={objectZ[0]}
 						onChange={(e) => {
 							const event = e.target.value;
-							setObjectZ([event]);
+							setObjectZ([Number(event)]);
 						}}
 					/>
 				</div>

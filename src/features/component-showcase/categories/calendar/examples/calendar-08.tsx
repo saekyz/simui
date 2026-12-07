@@ -14,7 +14,7 @@ export function Calendar08() {
 		<div>
 			<CardContent className="relative rounded-2xl border p-0">
 				<Calendar
-					className="[&_button[brncalendarnextbutton]]:hidden! [&_button[brncalendarpreviousbutton]]:hidden! **:[[brncalendarmonthselect]]:flex-1! **:[[brnselecttrigger]]:w-full!"
+					className="[&_[data-calendar-nav=next]]:hidden! [&_[data-calendar-nav=previous]]:hidden! **:[[data-calendar-select=month]]:flex-1! **:[[data-slot=select-trigger]]:w-full!"
 					date={selectedDate}
 					onDateChange={setSelectedDate}
 					captionLayout={_captionLayout}

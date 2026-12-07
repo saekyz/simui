@@ -16,18 +16,23 @@ export function Empty({ className, ...props }: React.ComponentProps<'div'>) {
 }
 
 export function EmptyHeader({ className, ...props }: React.ComponentProps<'div'>) {
-	return <div data-slot="empty-header" className={cn('flex max-w-sm flex-col items-center gap-2', className)} {...props} />;
+	return (
+		<div data-slot="empty-header" className={cn('flex max-w-sm flex-col items-center gap-2', className)} {...props} />
+	);
 }
 
-export const emptyMediaVariants = cva('mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0', {
-	variants: {
-		variant: {
-			default: 'bg-transparent',
-			icon: "bg-muted text-foreground flex size-10 shrink-0 items-center justify-center rounded-lg [&_svg:not([class*='text-'])]:text-[length:--spacing(6)]",
+export const emptyMediaVariants = cva(
+	'mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0',
+	{
+		variants: {
+			variant: {
+				default: 'bg-transparent',
+				icon: "bg-muted text-foreground flex size-10 shrink-0 items-center justify-center rounded-lg [&_svg:not([class*='text-'])]:text-[length:--spacing(6)]",
+			},
 		},
+		defaultVariants: { variant: 'default' },
 	},
-	defaultVariants: { variant: 'default' },
-});
+);
 
 export function EmptyMedia({
 	className,
@@ -35,7 +40,12 @@ export function EmptyMedia({
 	...props
 }: React.ComponentProps<'div'> & VariantProps<typeof emptyMediaVariants>) {
 	return (
-		<div data-slot="empty-media" data-variant={variant} className={cn(emptyMediaVariants({ variant }), className)} {...props} />
+		<div
+			data-slot="empty-media"
+			data-variant={variant}
+			className={cn(emptyMediaVariants({ variant }), className)}
+			{...props}
+		/>
 	);
 }
 
@@ -47,7 +57,10 @@ export function EmptyDescription({ className, ...props }: React.ComponentProps<'
 	return (
 		<p
 			data-slot="empty-description"
-			className={cn('text-muted-foreground [&>a:hover]:text-primary text-sm/relaxed [&>a]:underline [&>a]:underline-offset-4', className)}
+			className={cn(
+				'text-muted-foreground [&>a:hover]:text-primary text-sm/relaxed [&>a]:underline [&>a]:underline-offset-4',
+				className,
+			)}
 			{...props}
 		/>
 	);

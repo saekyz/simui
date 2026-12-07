@@ -10,7 +10,7 @@ export function Switch18() {
 				className="group relative inline-grid h-9 grid-cols-[1fr_1fr] items-center text-sm font-medium"
 				data-state={value ? 'checked' : 'unchecked'}>
 				<Switch
-					className="absolute inset-0 h-[inherit]! w-auto! rounded-xl border-2 data-[state=checked]:bg-blue-950 data-[state=unchecked]:bg-amber-300 dark:data-[state=unchecked]:bg-amber-500 [&_span]:h-full [&_span]:w-1/2 [&_span]:transition-transform [&_span]:duration-300 [&_span]:ease-[cubic-bezier(0.16,1,0.3,1)] [&_span]:data-[state=checked]:translate-x-full [&_span]:motion-reduce:transition-none [&_span]:data-[state=checked]:rtl:-translate-x-full [&>hlm-switch-thumb]:size-8! [&>hlm-switch-thumb]:rounded-[12px]! [&>hlm-switch-thumb[data-state=checked]]:translate-x-[calc(100%)]!"
+					className="absolute inset-0 h-[inherit]! w-auto! rounded-xl border-2 data-[state=checked]:bg-blue-950 data-[state=unchecked]:bg-amber-300 dark:data-[state=unchecked]:bg-amber-500 [&_span]:h-full [&_span]:w-1/2 [&_span]:transition-transform [&_span]:duration-300 [&_span]:ease-[cubic-bezier(0.16,1,0.3,1)] [&_span]:data-[state=checked]:translate-x-full [&_span]:motion-reduce:transition-none [&_span]:data-[state=checked]:rtl:-translate-x-full [&>[data-slot=switch-thumb]]:size-8! [&>[data-slot=switch-thumb]]:rounded-[12px]! [&>[data-slot=switch-thumb][data-state=checked]]:translate-x-[calc(100%)]!"
 					id="switch-12"
 					checked={value}
 					onCheckedChange={setValue}

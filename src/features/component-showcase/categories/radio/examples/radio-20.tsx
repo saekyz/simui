@@ -16,7 +16,7 @@ export function Radio20() {
 					data-state={value}
 					value={value}
 					onValueChange={(event) => {
-						setValue(event);
+						setValue(event as 'month' | 'year');
 					}}>
 					<Label
 						className="has-data-[state=unchecked]:text-muted-foreground/70 z-10 flex items-center justify-center px-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50"

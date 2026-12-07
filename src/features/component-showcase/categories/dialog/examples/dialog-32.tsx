@@ -76,7 +76,7 @@ export function Dialog32() {
 							<InputOTP
 								containerClassName="mt-2"
 								maxLength={6}
-								className="disabled:cursor-not-allowed flex w-100"
+								className="flex w-100 disabled:cursor-not-allowed"
 								value={otpValue}>
 								<InputOTPGroup className="flex flex-1 items-center justify-center gap-2 text-lg">
 									<InputOTPSlot className="size-12 rounded-md border text-4xl sm:size-16 sm:text-5xl" index={0} />

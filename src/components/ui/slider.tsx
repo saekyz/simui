@@ -55,7 +55,7 @@ export function Slider({
 			data-inverted={inverted ? '' : undefined}
 			data-disabled={props.disabled ? '' : undefined}
 			className={cn(
-				'group flex w-full touch-none flex-col select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-row',
+				'group flex w-full touch-none flex-col select-none data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-row data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
 				className,
 			)}>
 			<SliderPrimitive.Root
@@ -77,7 +77,10 @@ export function Slider({
 					)}>
 					<SliderPrimitive.Range
 						data-slot="slider-range"
-						className={cn('bg-primary absolute select-none data-horizontal:h-full data-vertical:w-full', rangeClassName)}
+						className={cn(
+							'bg-primary absolute select-none data-horizontal:h-full data-vertical:w-full',
+							rangeClassName,
+						)}
 					/>
 				</SliderPrimitive.Track>
 				{values.map((_, index) => (

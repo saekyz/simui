@@ -12,12 +12,7 @@ export function Avatar21() {
 					<div className="flex items-center justify-center gap-0.5">
 						<span className="text-lg font-semibold">Mathilde Lewis</span>
 						<div className="size-7 p-1.5">
-							<svg
-								width="16"
-								height="16"
-								viewBox="0 0 16 16"
-								fill="none"
-								xmlns="http://www.w3.org/2000/svg">
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<g clipPath="url(#clip0_292_756)">
 									<path
 										className="stroke-background"
