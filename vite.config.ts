@@ -8,6 +8,7 @@ export default defineConfig({
 	server: { port: 4200 },
 	test: {
 		environment: 'jsdom',
+		globals: true,
 		include: ['src/**/*.spec.{ts,tsx}'],
 	},
 } as never);
