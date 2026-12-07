@@ -5,6 +5,7 @@ import {
 	AttachmentContent,
 	AttachmentDescription,
 	AttachmentTitle,
+	type AttachmentState,
 } from '@/components/ui/attachment';
 import { PauseIcon, PlayIcon, RotateCcwIcon, XIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -97,9 +98,7 @@ export function Attachment13() {
 		completionTimeoutId.current = undefined;
 	}
 	useEffect(() => {
-		// TODO constructor
-
-		destroyRef.onDestroy(() => stopTimers());
+		return () => stopTimers();
 	}, []);
 	return (
 		<div className="w-full max-w-sm">
@@ -143,8 +142,8 @@ export function Attachment13() {
 						className="sr-only"
 						role="progressbar"
 						aria-label="Upload progress for create-ui.xlsx"
-						aria-valuemin="0"
-						aria-valuemax="100"
+						aria-valuemin={0}
+						aria-valuemax={100}
 						aria-valuenow={progressValue}
 						aria-valuetext={statusText}
 					/>

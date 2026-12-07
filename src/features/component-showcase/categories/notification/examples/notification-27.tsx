@@ -1,11 +1,11 @@
+import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 
 export function Notification27() {
-	// TODO inject: private readonly datePipe = inject(DatePipe);
 	function showNotification(): void {
 		toast('Your request is created!', {
-			description: datePipe.transform(new Date(), "EEEE, MMMM dd 'at' hh:mm:ss a") ?? '',
+			description: format(new Date(), "EEEE, MMMM dd 'at' hh:mm:ss a"),
 		});
 	}
 	return (

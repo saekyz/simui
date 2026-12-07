@@ -19,6 +19,17 @@ const _btnClass = cn(
 );
 const _selectClass = 'gap-0 px-1.5 py-2 [&>ng-icon]:ml-1';
 
+/** Equivalent of Angular's CurrencyPipe (`digitsInfo` = "minInt.minFrac-maxFrac"). */
+function formatCurrency(amount: number, code: string, display: 'symbol' | 'symbol-narrow' = 'symbol', digitsInfo?: string): string {
+	const [, minFrac, maxFrac] = digitsInfo?.match(/^\d+\.(\d+)-(\d+)$/) ?? [];
+	return new Intl.NumberFormat('en-US', {
+		style: 'currency',
+		currency: code,
+		currencyDisplay: display === 'symbol-narrow' ? 'narrowSymbol' : 'symbol',
+		...(minFrac !== undefined ? { minimumFractionDigits: Number(minFrac), maximumFractionDigits: Number(maxFrac) } : {}),
+	}).format(amount);
+}
+
 export function Calendar19({
 	calendarClass = '',
 	min,
@@ -207,7 +218,7 @@ export function Calendar19({
 															'text-muted-foreground group-data-selected:text-primary-foreground/70 text-[10px] font-medium',
 															{ 'text-emerald-500!': isGoodPrice(getPriceForDate(date)) },
 														)}>
-														{/* TODO pipe currency */ currencyPipe(getPriceForDate(date), 'USD', 'symbol', '1.0-0')}
+														{formatCurrency(getPriceForDate(date), 'USD', 'symbol', '1.0-0')}
 													</span>
 												) : null}
 											</span>

@@ -71,8 +71,6 @@ export function Dialog13() {
 		}
 	}
 	useEffect(() => {
-		// TODO constructor
-
 		afterNextRender(() => startCountdown());
 
 		return () => {

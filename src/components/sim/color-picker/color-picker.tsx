@@ -8,7 +8,7 @@ import { PercentIcon, PipetteIcon } from 'lucide-react';
 import { Slider as SliderPrimitive } from 'radix-ui';
 import * as React from 'react';
 import { COLOR_PICKER_DEFAULT_PRESETS, COLOR_PICKER_KEYBOARD_LARGE_STEP, COLOR_PICKER_KEYBOARD_STEP } from './constants';
-import { COLOR_PICKER_DEFAULT_PALETTE, type ColorPalette } from './palette';
+import { COLOR_PICKER_DEFAULT_PALETTE, type ColorPickerPalette } from './palette';
 import type { ColorPickerFormat, ColorPickerHsva, ColorPickerPreset } from './type';
 import { clamp, clampHsva, colorsEqual, formatColor, parseColor } from './utils';
 
@@ -233,7 +233,7 @@ export function ColorArea({ className, ...props }: React.ComponentProps<'div'>) 
 
 export type ColorPaletteProps = React.ComponentProps<'div'> & {
 	/** Palette rows to render. All rows should contain the same number of colors. */
-	colors?: ColorPalette;
+	colors?: ColorPickerPalette;
 };
 
 /** Grid of fixed color swatches. */

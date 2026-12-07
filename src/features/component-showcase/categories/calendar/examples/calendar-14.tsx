@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -36,7 +37,7 @@ export function Calendar14() {
 			<div className="relative flex flex-col items-start overflow-hidden rounded-2xl border sm:flex-row">
 				<Calendar className="border-none" date={selectedDate} onDateChange={setSelectedDate} />
 				<div className="flex h-full w-full flex-1 flex-col items-start gap-2 max-sm:border-t sm:border-l">
-					<p className="px-3 pt-3 text-sm font-medium">{/* TODO pipe date */ datePipe(selectedDate, 'EEE, dd')}</p>
+					<p className="px-3 pt-3 text-sm font-medium">{format(selectedDate!, 'EEE, dd')}</p>
 					<ScrollArea className="h-40 w-full sm:h-72 sm:w-40">
 						<div className="grid gap-1.5 px-4 pb-2 max-sm:grid-cols-2">
 							{timeSlots.map((timeslot, index) => (

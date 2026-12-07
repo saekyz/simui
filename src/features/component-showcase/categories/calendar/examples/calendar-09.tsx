@@ -6,7 +6,7 @@ const minDate = new Date(2023, 0, 1);
 const maxDate = new Date(2030, 11, 31);
 
 export function Calendar09() {
-	const [selectedDate, setSelectedDate] = useState(new Date());
+	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 	const [_captionLayout, setCaptionLayout] = useState<'dropdown' | 'label' | 'dropdown-months' | 'dropdown-years'>(
 		'dropdown-years',
 	);

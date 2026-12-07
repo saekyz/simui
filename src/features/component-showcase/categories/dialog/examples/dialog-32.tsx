@@ -33,8 +33,6 @@ export function Dialog32() {
 		}
 	}
 	useEffect(() => {
-		// TODO constructor
-
 		afterNextRender(() => startCountdown());
 	}, []);
 	return (

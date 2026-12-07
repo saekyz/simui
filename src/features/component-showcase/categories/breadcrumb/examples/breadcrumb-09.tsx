@@ -5,7 +5,7 @@ import {
 	BreadcrumbList,
 	BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger } from '@/components/ui/select';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DatabaseIcon } from 'lucide-react';
 import { Link } from 'react-router';
 
@@ -21,14 +21,16 @@ export function Breadcrumb09() {
 					</BreadcrumbItem>
 					<BreadcrumbSeparator className="flex items-center" />
 					<BreadcrumbItem>
-						<Select className="w-[150px]" defaultValue="Accounts">
+						<div className="w-[150px]">
+<Select defaultValue="Accounts">
 							<SelectTrigger className="w-full" id="select-breadcrumb">
-								{/* TODO select value template */}
 								<span className="flex items-center gap-2">
 									<div className="flex items-center">
 										<DatabaseIcon className="size-4" />
 									</div>
-									<span className="truncate">{value}</span>
+									<span className="truncate">
+<SelectValue />
+</span>
 								</span>
 							</SelectTrigger>
 							<SelectContent>
@@ -39,6 +41,7 @@ export function Breadcrumb09() {
 								</SelectGroup>
 							</SelectContent>
 						</Select>
+</div>
 					</BreadcrumbItem>
 				</BreadcrumbList>
 			</Breadcrumb>

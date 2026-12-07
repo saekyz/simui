@@ -6,6 +6,7 @@ import {
 	AttachmentDescription,
 	AttachmentMedia,
 	AttachmentTitle,
+	type AttachmentState,
 } from '@/components/ui/attachment';
 import { CircleCheckIcon, RefreshCwIcon, TriangleAlertIcon } from 'lucide-react';
 import { createElement, useState } from 'react';

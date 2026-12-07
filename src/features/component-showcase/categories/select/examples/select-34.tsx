@@ -40,14 +40,12 @@ export function Select34() {
 		}
 	}
 	useEffect(() => {
-		// TODO constructor
-
 		afterNextRender(() => {
 			const el = triggerBtn34Ref.current;
 			setTriggerWidth(el.offsetWidth);
 			const observer = new ResizeObserver(() => setTriggerWidth(el.offsetWidth));
 			observer.observe(el);
-			destroyRef.onDestroy(() => observer.disconnect());
+			return () => observer.disconnect();
 		});
 	}, []);
 	return (

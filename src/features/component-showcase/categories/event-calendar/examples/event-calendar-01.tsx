@@ -1,4 +1,4 @@
-import { EventCalendar } from '@/components/sim/event-calendar';
+import { EventCalendar, type CalendarEvent } from '@/components/sim/event-calendar';
 import { addDays, setHours, setMinutes, subDays } from 'date-fns';
 import { useState } from 'react';
 
@@ -128,7 +128,7 @@ const initialEvents: CalendarEvent[] = [
 export function EventCalendar01() {
 	const [events, setEvents] = useState<CalendarEvent[]>(initialEvents);
 	function handleEventAdd(event: CalendarEvent): void {
-		setEvents([...events, event]);
+		setEvents((current) => [...current, event]);
 	}
 	function handleEventUpdate(updatedEvent: CalendarEvent): void {
 		const updatedEvents = events.map((event) => {
@@ -146,9 +146,9 @@ export function EventCalendar01() {
 		<div className="size-full">
 			<EventCalendar
 				events={events}
-				onOnEventAdded={(event) => handleEventAdd(event)}
-				onOnEventDelete={(event) => handleEventDelete(event)}
-				onOnEventUpdate={(event) => handleEventUpdate(event)}
+				onEventAdded={(event) => handleEventAdd(event)}
+				onEventDelete={(event) => handleEventDelete(event)}
+				onEventUpdate={(event) => handleEventUpdate(event)}
 			/>
 		</div>
 	);

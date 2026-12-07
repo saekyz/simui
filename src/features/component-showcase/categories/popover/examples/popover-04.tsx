@@ -10,10 +10,9 @@ const shareUrl = 'https://simui.dev/JGGH0N';
 
 export function Popover04() {
 	const [copied, setCopied] = useState<boolean>(false);
-	// TODO inject: private readonly clipboard = inject(Clipboard);
 	function onCopy(): void {
 		setCopied(true);
-		clipboard.copy(shareUrl);
+		navigator.clipboard.writeText(shareUrl);
 		setTimeout(() => {
 			setCopied(false);
 		}, 1500);

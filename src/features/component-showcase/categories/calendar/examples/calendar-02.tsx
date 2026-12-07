@@ -6,8 +6,8 @@ const minDate = new Date(2023, 0, 1);
 const maxDate = new Date(2030, 11, 31);
 
 export function Calendar02() {
-	const [start, setStart] = useState(new Date());
-	const [end, setEnd] = useState(new Date(start.getTime() + 5 * 24 * 60 * 60 * 1000));
+	const [start, setStart] = useState<Date | undefined>(new Date());
+	const [end, setEnd] = useState<Date | undefined>(new Date(Date.now() + 5 * 24 * 60 * 60 * 1000));
 	return (
 		<div>
 			<CardContent className="rounded-2xl border p-0">

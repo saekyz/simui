@@ -24,7 +24,7 @@ export function ImageCropper09() {
 				{cropArea ? (
 					<div className="bg-muted text-foreground/80 w-full overflow-auto rounded-md border px-4 py-3 font-mono text-xs">
 						<code>
-							<pre>{/* TODO pipe json */ jsonPipe(cropArea)}</pre>
+							<pre>{JSON.stringify(cropArea, null, 2)}</pre>
 						</code>
 					</div>
 				) : null}

@@ -85,8 +85,6 @@ export function Accordion22() {
 		return Object.keys(group.controls).every((key) => group.get(key)?.value === true);
 	}
 	useEffect(() => {
-		// TODO constructor
-
 		initFormGroups();
 	}, []);
 	return (

@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { MinusIcon, PlusIcon, Volume1Icon, Volume2Icon, VolumeIcon, VolumeXIcon } from 'lucide-react';
+import { type LucideIcon, MinusIcon, PlusIcon, Volume1Icon, Volume2Icon, VolumeIcon, VolumeXIcon } from 'lucide-react';
 import { createElement, useState } from 'react';
 
 export function Button29() {
@@ -17,7 +17,7 @@ export function Button29() {
 		}
 		setVolume(volume + 1);
 	}
-	function getVolumeIcon(): string {
+	function getVolumeIcon(): LucideIcon {
 		const vol = volume;
 		if (vol === 0) {
 			return VolumeXIcon;

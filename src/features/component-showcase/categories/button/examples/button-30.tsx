@@ -5,11 +5,10 @@ import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export function Button30() {
-	// TODO inject: protected readonly clipboard = inject(Clipboard);
 	const [copied, setCopied] = useState<boolean>(false);
 	function onSelect(): void {
 		setCopied(true);
-		clipboard.copy('I love Angular!');
+		navigator.clipboard.writeText('I love React!');
 		setTimeout(() => {
 			setCopied(false);
 		}, 1500);

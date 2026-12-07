@@ -9,7 +9,6 @@ import { useEffect, useState } from 'react';
 export function Dialog17() {
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const [copied, setCopied] = useState<boolean>(false);
-	// TODO inject: protected readonly clipboard = inject(Clipboard);
 	// TODO inject: private readonly _formBuilder = inject(FormBuilder);
 	const [form, setForm] = useState<FormGroup>(undefined);
 	const members = (() => {
@@ -26,14 +25,12 @@ export function Dialog17() {
 	}
 	function onSelect(): void {
 		setCopied(true);
-		clipboard.copy('https://simui.dev/reference/12374');
+		navigator.clipboard.writeText('https://simui.dev/reference/12374');
 		setTimeout(() => {
 			setCopied(false);
 		}, 1500);
 	}
 	useEffect(() => {
-		// TODO constructor
-
 		setForm(
 			_formBuilder.group({
 				members: _formBuilder.array(['alancooper@simui.com', 'christina@siumui.com']),

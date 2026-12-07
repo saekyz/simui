@@ -1,9 +1,9 @@
 import type { ColorPickerPreset } from './type';
 
-export type ColorPalette = readonly (readonly ColorPickerPreset[])[];
+export type ColorPickerPalette = readonly (readonly ColorPickerPreset[])[];
 
 /** The 17-by-11 palette from the SimUI color-palette design. */
-export const COLOR_PICKER_DEFAULT_PALETTE: ColorPalette = [
+export const COLOR_PICKER_DEFAULT_PALETTE: ColorPickerPalette = [
 	[
 		'#F7FEE7',
 		'#F0FDF4',

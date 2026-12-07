@@ -17,7 +17,6 @@ export function Avatar21() {
 								height="16"
 								viewBox="0 0 16 16"
 								fill="none"
-								outline="bg-background"
 								xmlns="http://www.w3.org/2000/svg">
 								<g clipPath="url(#clip0_292_756)">
 									<path

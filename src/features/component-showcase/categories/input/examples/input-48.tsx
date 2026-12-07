@@ -75,8 +75,8 @@ export function Input48() {
 				className="bg-border mt-3 mb-4 h-1 w-full overflow-hidden rounded-full"
 				role="progressbar"
 				aria-label="Password strength"
-				aria-valuemin="0"
-				aria-valuemax="4"
+				aria-valuemin={0}
+				aria-valuemax={4}
 				aria-valuenow={score}>
 				<div className={cn(strengthColor)} style={score / 4} />
 			</div>

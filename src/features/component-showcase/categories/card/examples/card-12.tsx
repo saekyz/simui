@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,6 +21,17 @@ const CURRENCIES: CurrencyDef[] = [
 ];
 const currentDate = new Date();
 const currencies = CURRENCIES;
+
+/** Equivalent of Angular's CurrencyPipe (`digitsInfo` = "minInt.minFrac-maxFrac"). */
+function formatCurrency(amount: number, code: string, display: 'symbol' | 'symbol-narrow' = 'symbol', digitsInfo?: string): string {
+	const [, minFrac, maxFrac] = digitsInfo?.match(/^\d+\.(\d+)-(\d+)$/) ?? [];
+	return new Intl.NumberFormat('en-US', {
+		style: 'currency',
+		currency: code,
+		currencyDisplay: display === 'symbol-narrow' ? 'narrowSymbol' : 'symbol',
+		...(minFrac !== undefined ? { minimumFractionDigits: Number(minFrac), maximumFractionDigits: Number(maxFrac) } : {}),
+	}).format(amount);
+}
 
 export function Card12() {
 	const [sendSlot, setSendSlot] = useState({ key: 0, currency: CURRENCIES[0] });
@@ -114,7 +126,7 @@ export function Card12() {
 						<div className="size-1.5 rounded-full bg-emerald-500" />
 						<span>Live</span>
 						<span>·</span>
-						<span>{/* TODO pipe date */ datePipe(currentDate, 'shortTime')}</span>
+						<span>{format(currentDate, 'h:mm a')}</span>
 					</Badge>
 				</CardHeader>
 				<Card className="ring-background! w-full rounded-3xl py-4">
@@ -160,8 +172,7 @@ export function Card12() {
 								<span className="text-muted-foreground text-right text-xs">YOU SEND</span>
 								<div className="relative overflow-hidden">
 									<span className="invisible text-2xl whitespace-nowrap tabular-nums" aria-hidden="true">
-										{
-											/* TODO pipe currency */ currencyPipe(
+										{formatCurrency(
 												sendAmountSlot.amount,
 												sendAmountSlot.code,
 												'symbol-narrow',
@@ -173,7 +184,7 @@ export function Card12() {
 										<span
 											key={slot.key}
 											className="absolute inset-0 flex items-center justify-end text-right text-2xl whitespace-nowrap tabular-nums">
-											{/* TODO pipe currency */ currencyPipe(slot.amount, slot.code, 'symbol-narrow', slot.decimals)}
+											{formatCurrency(slot.amount, slot.code, 'symbol-narrow', slot.decimals)}
 										</span>
 									))}
 								</div>
@@ -228,8 +239,7 @@ export function Card12() {
 								<span className="text-muted-foreground text-right text-xs">THEY GET</span>
 								<div className="relative overflow-hidden">
 									<span className="invisible text-2xl whitespace-nowrap tabular-nums" aria-hidden="true">
-										{
-											/* TODO pipe currency */ currencyPipe(
+										{formatCurrency(
 												amountSlot.amount,
 												getCurrency.code,
 												'symbol-narrow',
@@ -241,8 +251,7 @@ export function Card12() {
 										<span
 											key={slot.key}
 											className="absolute inset-0 flex items-center justify-end text-right text-2xl whitespace-nowrap tabular-nums">
-											{
-												/* TODO pipe currency */ currencyPipe(
+											{formatCurrency(
 													slot.amount,
 													getCurrency.code,
 													'symbol-narrow',

@@ -1,3 +1,4 @@
+import { MoonIcon } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { useId } from 'react';
@@ -10,7 +11,7 @@ export function Checkbox03() {
 	return (
 		<div>
 			<div className="flex items-center gap-3">
-				<Checkbox checkIconName="lucideMoon" id={uniqueId('checkbox03')} />
+				<Checkbox checkIcon={<MoonIcon />} id={uniqueId('checkbox03')} />
 				<Label className="flex items-center" htmlFor={uniqueId('checkbox03')}>
 					Custom icon
 				</Label>

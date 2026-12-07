@@ -68,8 +68,6 @@ export function Select38() {
 		}
 	}
 	useEffect(() => {
-		// TODO constructor
-
 		afterNextRender(() => {
 			const el = triggerBtn38Ref.current;
 			setTriggerWidth(el.offsetWidth);
@@ -80,7 +78,7 @@ export function Select38() {
 				}
 			});
 			observer.observe(el);
-			destroyRef.onDestroy(() => observer.disconnect());
+			return () => observer.disconnect();
 		});
 	}, []);
 	return (

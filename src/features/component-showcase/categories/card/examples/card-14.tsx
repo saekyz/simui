@@ -76,8 +76,6 @@ export function Card14() {
 		return new Promise((resolve) => setTimeout(resolve, ms));
 	}
 	useEffect(() => {
-		// TODO constructor
-
 		afterNextRender(() => startPipeline());
 
 		return () => {

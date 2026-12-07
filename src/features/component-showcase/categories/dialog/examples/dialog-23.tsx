@@ -38,8 +38,6 @@ export function Dialog23() {
 		setDialogOpen(false);
 	}
 	useEffect(() => {
-		// TODO constructor
-
 		setLengthCount(form.get('biography')?.value.length);
 		form.get('biography')?.valueChanges.subscribe((value) => {
 			setLengthCount(value.length);

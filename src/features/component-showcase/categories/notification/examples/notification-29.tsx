@@ -1,8 +1,8 @@
+import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 
 export function Notification29() {
-	// TODO inject: private readonly datePipe = inject(DatePipe);
 	function showNotification(): void {
 		toast('Event has been created', {
 			action: {

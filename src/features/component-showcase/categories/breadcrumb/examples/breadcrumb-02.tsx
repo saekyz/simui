@@ -1,3 +1,4 @@
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -21,7 +22,22 @@ export function Breadcrumb02() {
 					</BreadcrumbItem>
 					<BreadcrumbSeparator className="flex items-center" />
 					<BreadcrumbItem>
-						<AlignJustifyIcon className="size-4" hlmDropdownMenuTrigger={breadcrumbDropdown} />
+						<DropdownMenu>
+							<DropdownMenuTrigger asChild>
+								<AlignJustifyIcon className="size-4" />
+							</DropdownMenuTrigger>
+							<DropdownMenuContent>
+								<DropdownMenuItem id="document">
+									<span>Documentation</span>
+								</DropdownMenuItem>
+								<DropdownMenuItem id="themes">
+									<span>Themes</span>
+								</DropdownMenuItem>
+								<DropdownMenuItem id="github">
+									<span>Github</span>
+								</DropdownMenuItem>
+							</DropdownMenuContent>
+						</DropdownMenu>
 					</BreadcrumbItem>
 					<BreadcrumbSeparator className="flex items-center" />
 					<BreadcrumbItem>

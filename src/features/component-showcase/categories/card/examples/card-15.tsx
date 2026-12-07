@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
@@ -231,7 +232,7 @@ export function Card15() {
 		<div>
 			<section className="bg-muted flex flex-col gap-4 rounded-2xl p-1.5 pt-0 shadow-none">
 				<CardHeader className="flex w-full items-center justify-between px-4 pt-4">
-					<CardTitle>{/* TODO pipe date */ datePipe(selectedDate, 'MMM yyyy')}</CardTitle>
+					<CardTitle>{format(selectedDate!, 'MMM yyyy')}</CardTitle>
 					<div className="flex items-center gap-1">
 						<Button className="rounded-full" variant="outline" size="sm" onClick={() => setCurrentMonth()}>
 							Today
@@ -255,7 +256,7 @@ export function Card15() {
 					/>
 					<div className="flex w-full flex-col items-start justify-center gap-2 border-t py-3">
 						<div className="text-muted-foreground text-sm">
-							{/* TODO pipe date */ datePipe(selectedDate, 'EEEE, MMM dd')}
+							{format(selectedDate!, 'EEEE, MMM dd')}
 						</div>
 						<div className="flex w-full flex-col gap-2">
 							{selectedDateEvents.length ? (

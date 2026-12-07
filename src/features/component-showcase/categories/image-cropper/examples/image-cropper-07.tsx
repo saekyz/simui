@@ -26,7 +26,7 @@ export function ImageCropper07() {
 				</Cropper>
 				<div className="mx-auto flex w-full max-w-80 items-center gap-3">
 					<Slider min={1} max={3} step={0.1} value={value} onValueChange={setValue} />
-					<span className="text-sm">{/* TODO pipe number */ numberPipe(zoomValue, '1.0-1')}x</span>
+					<span className="text-sm">{zoomValue.toLocaleString('en-US', { maximumFractionDigits: 1 })}x</span>
 				</div>
 			</div>
 			<p className="text-muted-foreground mt-2 w-full text-center text-xs">
