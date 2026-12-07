@@ -46,6 +46,10 @@ type CalendarBaseProps = {
 	highlightDays?: Date[];
 	defaultFocusedDate?: Date;
 	captionLayout?: CalendarCaptionLayout;
+	/** Custom day cell content (defaults to the day of month). */
+	renderDay?: (date: Date) => React.ReactNode;
+	/** Extra classes merged into every day button. */
+	dayClassName?: string;
 };
 
 type CellState = {
@@ -95,6 +99,8 @@ function CalendarCore({
 	weekStartsOn = 0,
 	highlightDays = [],
 	captionLayout = 'label',
+	renderDay,
+	dayClassName,
 	initialFocus,
 	resetKey,
 	cellState,
@@ -294,14 +300,14 @@ function CalendarCore({
 												data-range-end={state.end || undefined}
 												data-range-middle={state.between || undefined}
 												data-highlighted={highlightDays.some((d) => isSameDay(d, date)) || undefined}
-												className={dayButtonClass}
+												className={cn(dayButtonClass, dayClassName)}
 												onClick={() => {
 													if (dayDisabled) return;
 													setFocusedDate(date);
 													onSelect(date);
 												}}
 												onKeyDown={(event) => handleKeyDown(event, date)}>
-												{date.getDate()}
+												{renderDay ? renderDay(date) : date.getDate()}
 											</button>
 										</td>
 									);

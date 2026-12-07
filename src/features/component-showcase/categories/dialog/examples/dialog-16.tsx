@@ -2,18 +2,13 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 
 export function Dialog16() {
 	const [dialogOpen, setDialogOpen] = useState(false);
-	// TODO inject: private readonly formBuilder = inject(FormBuilder);
-	const form = formBuilder.group({
-		email: ['', Validators.compose([Validators.required, Validators.email])],
-	});
+	const form = useForm({ defaultValues: { email: '' } });
 	function closeDialog(): void {
-		form.updateValueAndValidity();
-		if (form.valid) {
-			setDialogOpen(false);
-		}
+		setDialogOpen(false);
 	}
 	return (
 		<div>
@@ -24,7 +19,7 @@ export function Dialog16() {
 					</Button>
 				</DialogTrigger>
 				<DialogContent className="w-[calc(100vw-2rem)] sm:max-w-[400px]">
-					<form onSubmit={() => closeDialog()}>
+					<form noValidate onSubmit={form.handleSubmit(closeDialog)}>
 						<div className="flex flex-col items-center gap-1">
 							<div className="flex shrink-0 items-center justify-center rounded-full border p-2">
 								<svg
@@ -55,7 +50,7 @@ export function Dialog16() {
 							<div className="mt-4 flex w-full flex-col gap-4">
 								<Input
 									className="h-9 w-full"
-									formControlName="email"
+									{...form.register('email', { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ })}
 									type="email"
 									placeholder="Enter your email"
 									autoComplete="email"

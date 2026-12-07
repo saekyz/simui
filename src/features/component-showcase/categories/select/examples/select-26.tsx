@@ -27,13 +27,12 @@ export function Select26() {
 			<FieldGroup>
 				<Field className="gap-2">
 					<FieldLabel htmlFor="select-26">Timezone select</FieldLabel>
-					<Select scrollable="true" defaultValue="Asia/Saigon">
+					<Select defaultValue="Asia/Saigon">
 						<SelectTrigger className="w-full" id="select-26">
 							<SelectValue placeholder="Select an option" />
 						</SelectTrigger>
 						<SelectContent
-							className="max-h-96 [&>div]:[scrollbar-width:none] [&>div]:[-ms-overflow-style:none] [&>div]:[-webkit-overflow-scrolling:touch] [&>div]:[&::-webkit-scrollbar]:hidden"
-							showScroll>
+							className="max-h-96 [&>div]:[scrollbar-width:none] [&>div]:[-ms-overflow-style:none] [&>div]:[-webkit-overflow-scrolling:touch] [&>div]:[&::-webkit-scrollbar]:hidden">
 							<SelectGroup>
 								{formattedTimezones.map((timezone, index) => (
 									<SelectItem key={timezone.label} value={timezone.value}>

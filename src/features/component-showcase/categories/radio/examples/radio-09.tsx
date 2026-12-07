@@ -10,9 +10,9 @@ export function Radio09() {
 	return (
 		<div>
 			<RadioGroup className="flex flex-col gap-3 text-sm font-medium" defaultValue="1">
-				<div className="border-input has-data-[checked=true]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
+				<div className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
 					<Label
-						className="flex items-start gap-2 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-70"
+						className="flex items-start gap-2 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-70"
 						htmlFor={uniqueId('radio-09-1')}>
 						<div>
 							<svg width="46" height="32" viewBox="0 0 46 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -59,9 +59,9 @@ export function Radio09() {
 						</RadioGroupItem>
 					</Label>
 				</div>
-				<div className="border-input has-data-[checked=true]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
+				<div className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
 					<Label
-						className="flex items-start gap-2 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-70"
+						className="flex items-start gap-2 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-70"
 						htmlFor={uniqueId('radio-09-2')}>
 						<div>
 							<svg width="46" height="32" viewBox="0 0 46 32" fill="none" xmlns="http://www.w3.org/2000/svg">

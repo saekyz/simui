@@ -120,7 +120,7 @@ function Sidebar13Content({ showFullscreenButton = true }: { showFullscreenButto
 										tooltip="Switch workspace"
 										aria-label={'Switch workspace, current workspace ' + currentWorkspace.name}>
 										<span className={cn(currentWorkspace.color)}>
-											<img className="size-full mix-blend-screen" src="assets/logos/logo-square.svg" alt="SimUI" />
+											<img className="size-full mix-blend-screen" src="/assets/logos/logo-square.svg" alt="SimUI" />
 										</span>
 										{isOpen ? (
 											<>
@@ -138,7 +138,7 @@ function Sidebar13Content({ showFullscreenButton = true }: { showFullscreenButto
 									{workspaces.map((workspace, index) => (
 										<DropdownMenuItem key={workspace.id} onClick={() => selectWorkspace(workspace.id)}>
 											<span className={cn(workspace.color)}>
-												<img className="size-full mix-blend-screen" src="assets/logos/logo-square.svg" alt="SimUI" />
+												<img className="size-full mix-blend-screen" src="/assets/logos/logo-square.svg" alt="SimUI" />
 											</span>
 											<span className="grid min-w-0 flex-1 text-left">
 												<span className="truncate">{workspace.name} Team</span>

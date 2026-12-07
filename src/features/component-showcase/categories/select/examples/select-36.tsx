@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandList } from '@/components/ui/command';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -76,13 +76,12 @@ export function Select36() {
 		}
 	}
 	useEffect(() => {
-		afterNextRender(() => {
-			const el = triggerBtn36Ref.current;
-			setTriggerWidth(el.offsetWidth);
-			const observer = new ResizeObserver(() => setTriggerWidth(el.offsetWidth));
-			observer.observe(el);
-			return () => observer.disconnect();
-		});
+		const el = triggerBtn36Ref.current;
+		if (!el) return;
+		setTriggerWidth(el.offsetWidth);
+		const observer = new ResizeObserver(() => setTriggerWidth(el.offsetWidth));
+		observer.observe(el);
+		return () => observer.disconnect();
 	}, []);
 	return (
 		<div className="w-full max-w-[350px]">
@@ -119,27 +118,24 @@ export function Select36() {
 						<PopoverContent asChild>
 							<Command className="gap-0 p-0" style={{ width: `${triggerWidth}px` }}>
 								<CommandInput placeholder="Search country..." />
-								<CommandEmpty>
-									<CommandEmpty>No results found.</CommandEmpty>
-								</CommandEmpty>
+								<CommandEmpty>No results found.</CommandEmpty>
 								<CommandList>
 									{countries.map((country, index) => (
 										<CommandGroup key={country.continent} heading={<>{country.continent}</>}>
 											{country.items.map((item, index) => (
-												<button
+												<CommandItem
 													key={item.label}
-													hlmCommandItem=""
+
 													value={item.value}
-													onSelected={() => commandSelected(item)}>
+													onSelect={() => commandSelected(item)}>
 													<span className="flex gap-2 truncate">
 														<span className="text-lg leading-none">{item.flag}</span>
 														<span className="truncate">{item.label}</span>
 													</span>
 													<CheckIcon
 														className={cn('ml-auto size-4', currentCountry?.value !== item.value && 'opacity-0')}
-														hlmCommandIcon
 													/>
-												</button>
+												</CommandItem>
 											))}
 										</CommandGroup>
 									))}

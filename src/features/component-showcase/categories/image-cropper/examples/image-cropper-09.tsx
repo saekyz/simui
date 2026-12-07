@@ -14,7 +14,7 @@ export function ImageCropper09() {
 			<div className="flex w-full max-w-[600px] flex-col items-center gap-2">
 				<Cropper
 					className="h-80 w-full cursor-move"
-					image="assets/backgrounds/bg-11.webp"
+					image="/assets/backgrounds/bg-11.webp"
 					onCropChange={(event) => onCropChange(event)}
 					onZoomChange={(event) => onZoomChange(event)}>
 					<CropperDescription className="sr-only" />

@@ -50,21 +50,21 @@ const WORKSPACES = [
 		name: 'Olivia Martin',
 		initials: 'OM',
 		email: 'olivia.martin@example.com',
-		avatar: 'assets/avatars/olivia-rhye.jpg',
+		avatar: '/assets/avatars/olivia-rhye.jpg',
 	},
 	{
 		id: 'jackson-lee',
 		name: 'Jackson Lee',
 		initials: 'JL',
 		email: 'jackson.lee@example.com',
-		avatar: 'assets/avatars/james-gouse.jpg',
+		avatar: '/assets/avatars/james-gouse.jpg',
 	},
 	{
 		id: 'isabella-nguyen',
 		name: 'Isabella Nguyen',
 		initials: 'IN',
 		email: 'isabella.nguyen@example.com',
-		avatar: 'assets/avatars/candice-wu.jpg',
+		avatar: '/assets/avatars/candice-wu.jpg',
 	},
 ] as const;
 
@@ -149,7 +149,7 @@ function Sidebar12Content({ showFullscreenButton = true }: { showFullscreenButto
 										type="button"
 										tooltip="Switch workspace"
 										aria-label={'Switch workspace, current workspace ' + currentWorkspace.name}>
-										<img className="size-8 rounded-md" src="assets/logos/logo-square.svg" alt="SimUI" />
+										<img className="size-8 rounded-md" src="/assets/logos/logo-square.svg" alt="SimUI" />
 										{isOpen ? (
 											<>
 												<span className="flex flex-1 items-center justify-between">

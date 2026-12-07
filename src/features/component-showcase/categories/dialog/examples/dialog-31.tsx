@@ -89,7 +89,6 @@ export function Dialog31() {
 								Project name{' '}
 								<Input
 									className="w-full text-sm"
-									size="sm"
 									formControlName="fullName"
 									type="text"
 									placeholder="e.g. Demo AI project"

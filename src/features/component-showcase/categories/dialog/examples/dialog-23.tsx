@@ -9,43 +9,39 @@ import {
 	DialogHeader,
 	DialogTrigger,
 } from '@/components/ui/dialog';
-import { inputClass } from '@/components/ui/input';
+import { Input, inputClass } from '@/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { CheckIcon, ImagePlusIcon, Link2Icon, XIcon } from 'lucide-react';
 import * as React from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useForm } from 'react-hook-form';
 
 const maxLength = 180;
 
 export function Dialog23() {
-	// TODO inject: private readonly formBuilder = inject(FormBuilder);
 	const [dialogOpen, setDialogOpen] = useState(false);
-	const [lengthCount, setLengthCount] = useState<number>(0);
-	const [isValidUserName, setIsValidUserName] = useState<boolean>(true);
-	const form: FormGroup = formBuilder.group({
-		firstName: ['Alan'],
-		lastName: ['Cooper'],
-		userName: ['alan-cooper-dev-12'],
-		website: ['www.simui.dev'],
-		biography: [
-			'Hi, I am Alan Cooper. I am a software engineer and designer. I love to create beautiful and functional user interfaces.',
-		],
+	const form = useForm({
+		defaultValues: {
+			firstName: 'Alan',
+			lastName: 'Cooper',
+			userName: 'alan-cooper-dev-12',
+			website: 'www.simui.dev',
+			biography:
+				'Hi, I am Alan Cooper. I am a software engineer and designer. I love to create beautiful and functional user interfaces.',
+		},
 	});
+	const firstNameField = form.register('firstName');
+	const lastNameField = form.register('lastName');
+	const userNameField = form.register('userName');
+	const biographyField = form.register('biography');
+	const lengthCount = form.watch('biography').length;
+	const isValidUserName = form.watch('userName').length > 17;
 	const leftCharacters = maxLength - lengthCount;
 	function closeDialog(): void {
 		setDialogOpen(false);
 	}
-	useEffect(() => {
-		setLengthCount(form.get('biography')?.value.length);
-		form.get('biography')?.valueChanges.subscribe((value) => {
-			setLengthCount(value.length);
-		});
-		form.get('userName')?.valueChanges.subscribe((value) => {
-			setIsValidUserName(value.length > 17);
-		});
-	}, []);
 	return (
 		<div>
 			<Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -69,10 +65,10 @@ export function Dialog23() {
 										First name{' '}
 										<Input
 											className="w-full text-sm"
-											size="sm"
 											id="firstName"
 											type="text"
-											formControlName="firstName"
+											{...firstNameField}
+											aria-invalid={!!form.formState.errors.firstName || undefined}
 											placeholder="First name"
 										/>
 									</Label>
@@ -80,10 +76,10 @@ export function Dialog23() {
 										Last name{' '}
 										<Input
 											className="w-full text-sm"
-											size="sm"
 											id="lastName"
 											type="text"
-											formControlName="lastName"
+											{...lastNameField}
+											aria-invalid={!!form.formState.errors.lastName || undefined}
 											placeholder="Last name"
 										/>
 									</Label>
@@ -95,7 +91,8 @@ export function Dialog23() {
 											<Input
 												className="peer h-9 w-full pe-9 text-sm"
 												id="userName"
-												formControlName="userName"
+												{...userNameField}
+												aria-invalid={!!form.formState.errors.userName || undefined}
 												type="text"
 												placeholder="Your user name"
 											/>
@@ -116,7 +113,11 @@ export function Dialog23() {
 											<Label htmlFor="website">https://</Label>
 										</ButtonGroupText>
 										<InputGroup>
-											<InputGroupInput id="website" formControlName="userName" />
+											<InputGroupInput
+												id="website"
+												{...userNameField}
+												aria-invalid={!!form.formState.errors.userName || undefined}
+											/>
 											<InputGroupAddon align="inline-end">
 												<Link2Icon />
 											</InputGroupAddon>
@@ -128,7 +129,8 @@ export function Dialog23() {
 									<textarea
 										className={cn(inputClass, 'min-h-20 w-full')}
 										id="biography"
-										formControlName="biography"
+										{...biographyField}
+										aria-invalid={!!form.formState.errors.biography || undefined}
 										placeholder="Tell us about yourself"
 										maxLength={maxLength}
 									/>
@@ -154,7 +156,7 @@ export function Dialog23() {
 }
 
 function ProfileAvatar() {
-	const [avatarUrl, setAvatarUrl] = useState<string>('assets/avatars/mathilde-lewis.png');
+	const [avatarUrl, setAvatarUrl] = useState<string>('/assets/avatars/mathilde-lewis.png');
 	const fileInputRef = useRef<HTMLInputElement>(null);
 	function onFileSelected(event: React.SyntheticEvent): void {
 		const input = event.target as HTMLInputElement;
@@ -188,7 +190,7 @@ function ProfileAvatar() {
 }
 
 function ProfileBackground() {
-	const [backgroundUrl, setBackgroundUrl] = useState<string | null>('assets/backgrounds/bg-01.jpg');
+	const [backgroundUrl, setBackgroundUrl] = useState<string | null>('/assets/backgrounds/bg-01.jpg');
 	const fileInputRef = useRef<HTMLInputElement>(null);
 	function removeBackground(): void {
 		setBackgroundUrl(null);

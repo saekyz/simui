@@ -26,7 +26,6 @@ export function Input50() {
 					readOnly
 					id="input-50"
 					type="email"
-					size="sm"
 					value={shareUrl}
 				/>
 				<InputGroupAddon align="inline-end">

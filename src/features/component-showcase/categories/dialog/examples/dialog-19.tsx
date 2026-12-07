@@ -8,6 +8,7 @@ import { type MaskitoOptions } from '@maskito/core';
 import { useMaskito } from '@maskito/react';
 import { WalletCardsIcon } from 'lucide-react';
 import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 
 const cvcMask: MaskitoOptions = {
 	mask: [/\d/, /\d/, /\d/],
@@ -55,31 +56,23 @@ const creditCardMask: MaskitoOptions = {
 };
 
 export function Dialog19() {
-	// TODO inject: private readonly formBuilder = inject(FormBuilder);
 	const [isProcessing, setIsProcessing] = useState(false);
 	const [dialogOpen, setDialogOpen] = useState(false);
-	const form: FormGroup = formBuilder.group(
-		{
-			fullName: ['', Validators.required],
-			cardNumber: ['', Validators.required],
-			expiryDate: ['', Validators.required],
-			isDefault: [false],
-			cvc: ['', Validators.required],
-		},
-		{ updateOn: 'submit' },
-	);
+	const form = useForm({ defaultValues: { fullName: '', cardNumber: '', expiryDate: '', isDefault: false, cvc: '' } });
+	const fullNameField = form.register('fullName', { required: true });
+	const cardNumberField = form.register('cardNumber', { required: true });
+	const expiryDateField = form.register('expiryDate', { required: true });
+	const cvcField = form.register('cvc', { required: true });
 	const maskitoRef = useMaskito({ options: nameMask });
 	const maskitoRef2 = useMaskito({ options: creditCardMask });
 	const maskitoRef3 = useMaskito({ options: expiryDateMask });
 	const maskitoRef4 = useMaskito({ options: cvcMask });
 	function onSubmit(): void {
-		if (form.valid) {
-			setIsProcessing(true);
-			setTimeout(() => {
-				setIsProcessing(false);
-				setDialogOpen(false);
-			}, 2000);
-		}
+		setIsProcessing(true);
+		setTimeout(() => {
+			setIsProcessing(false);
+			setDialogOpen(false);
+		}, 2000);
 	}
 	return (
 		<div>
@@ -99,18 +92,21 @@ export function Dialog19() {
 							<p className="text-muted-foreground text-sm">Your new card will replace your current card.</p>
 						</div>
 					</div>
-					<form onSubmit={() => onSubmit()}>
+					<form noValidate onSubmit={form.handleSubmit(() => onSubmit())}>
 						<div className="flex flex-col gap-2 sm:flex-row">
 							<div className="flex flex-1 flex-col gap-4">
 								<Label className="flex flex-col items-start gap-2 text-sm">
 									Name on card{' '}
 									<Input
 										className="w-full text-sm"
-										formControlName="fullName"
+										{...fullNameField}
+										aria-invalid={!!form.formState.errors.fullName || undefined}
 										type="text"
 										placeholder="Name on your card"
-										size="sm"
-										ref={maskitoRef}
+										ref={(el) => {
+											fullNameField.ref(el);
+											maskitoRef(el);
+										}}
 									/>
 								</Label>
 								<div className="w-full text-sm">
@@ -120,11 +116,14 @@ export function Dialog19() {
 											<Input
 												className="peer w-full ps-12 text-sm"
 												id="card-number-input"
-												formControlName="cardNumber"
+												{...cardNumberField}
+												aria-invalid={!!form.formState.errors.cardNumber || undefined}
 												type="text"
 												placeholder="Your card number"
-												size="sm"
-												ref={maskitoRef2}
+												ref={(el) => {
+													cardNumberField.ref(el);
+													maskitoRef2(el);
+												}}
 											/>
 											<div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-end justify-center ps-3 pb-2.5 peer-disabled:opacity-50">
 												<div className="border-input flex h-4.5 w-6.5 items-center justify-center rounded-[3px] border">
@@ -158,22 +157,28 @@ export function Dialog19() {
 									Expiry date{' '}
 									<Input
 										className="w-full text-sm sm:max-w-20"
-										formControlName="expiryDate"
+										{...expiryDateField}
+										aria-invalid={!!form.formState.errors.expiryDate || undefined}
 										type="text"
 										placeholder="MM/YY"
-										size="sm"
-										ref={maskitoRef3}
+										ref={(el) => {
+											expiryDateField.ref(el);
+											maskitoRef3(el);
+										}}
 									/>
 								</Label>
 								<Label className="flex flex-col items-start gap-2 text-sm">
 									CVC{' '}
 									<Input
 										className="w-full text-sm sm:max-w-20"
-										formControlName="cvc"
+										{...cvcField}
+										aria-invalid={!!form.formState.errors.cvc || undefined}
 										type="text"
 										placeholder="000"
-										size="sm"
-										ref={maskitoRef4}
+										ref={(el) => {
+											cvcField.ref(el);
+											maskitoRef4(el);
+										}}
 									/>
 								</Label>
 							</div>
@@ -181,8 +186,19 @@ export function Dialog19() {
 						<Label
 							className="text-muted-foreground mt-4 flex items-center gap-2 text-sm font-normal"
 							htmlFor="is-default">
-							<Checkbox className="border-input" id="is-default" formControlName="isDefault" /> Set as default payment
-							method
+							<Controller
+								control={form.control}
+								name="isDefault"
+								render={({ field }) => (
+									<Checkbox
+										className="border-input"
+										id="is-default"
+										checked={field.value}
+										onCheckedChange={field.onChange}
+									/>
+								)}
+							/>{' '}
+							Set as default payment method
 						</Label>
 						<Button className="mt-4 w-full" type="submit" size="sm" disabled={isProcessing}>
 							{isProcessing ? (

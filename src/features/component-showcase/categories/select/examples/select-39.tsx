@@ -1,4 +1,4 @@
-import { Command, CommandEmpty, CommandGroup, CommandList } from '@/components/ui/command';
+import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from '@/components/ui/command';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -45,7 +45,6 @@ export function Select39() {
 		setState(state);
 	}
 	function commandSelected(framework: Option): void {
-		const currentFramework = currentFramework;
 		const isValueExist = currentFramework?.some((f) => f.value.toLowerCase() === framework.value.toLowerCase());
 		if (!isValueExist) {
 			const newFramework: Option = { ...framework };
@@ -61,25 +60,22 @@ export function Select39() {
 		if (filterValue) {
 			return;
 		}
-		const currentFramework = currentFramework;
 		if (currentFramework && currentFramework.length > 0) {
-			currentFramework.pop();
-			setCurrentFramework([...currentFramework]);
+			setCurrentFramework(currentFramework.slice(0, -1));
 		}
 	}
 	useEffect(() => {
-		afterNextRender(() => {
-			const el = triggerBtn39Ref.current;
+		const el = triggerBtn39Ref.current;
+		if (!el) return;
+		setTriggerWidth(el.offsetWidth);
+		const observer = new ResizeObserver(() => {
 			setTriggerWidth(el.offsetWidth);
-			const observer = new ResizeObserver(() => {
-				setTriggerWidth(el.offsetWidth);
-				if (state === 'open') {
-					window.dispatchEvent(new Event('resize'));
-				}
-			});
-			observer.observe(el);
-			return () => observer.disconnect();
+			if (state === 'open') {
+				window.dispatchEvent(new Event('resize'));
+			}
 		});
+		observer.observe(el);
+		return () => observer.disconnect();
 	}, []);
 	return (
 		<div className="w-full max-w-[350px]">
@@ -96,12 +92,11 @@ export function Select39() {
 							<button
 								className={cn('w-full', !currentFramework && 'text-muted-foreground')}
 								id="select-39"
-								variant="outline"
 								onClick={() => setState('open')}
 								ref={triggerBtn39Ref}>
 								<div className="border-input bg-background focus-within:border-ring focus-within:ring-ring/50 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive ease relative rounded-md border shadow-xs transition-[color,box-shadow] duration-150 outline-none focus-within:ring-[3px] has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-[input:is(:disabled)]:*:pointer-events-none motion-reduce:transition-none">
 									<div className="flex flex-row flex-wrap gap-1 p-1">
-										{currentFramework.map((framework, index) => (
+										{(currentFramework ?? []).map((framework, index) => (
 											<span
 												key={framework.value}
 												className="text-secondary-foreground animate-fadeIn bg-background border-input hover:bg-background relative inline-flex h-7 cursor-default items-center rounded-md border border-solid ps-2 pe-7 pl-2 text-xs font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:animate-none motion-reduce:transition-none">
@@ -138,23 +133,18 @@ export function Select39() {
 						</PopoverTrigger>
 						<PopoverContent asChild>
 							<Command className="p-0" style={{ width: `${triggerWidth}px` }}>
-								<CommandEmpty>
-									<CommandEmpty>No results found.</CommandEmpty>
-								</CommandEmpty>
+								<CommandEmpty>No results found.</CommandEmpty>
 								<CommandList autoFocus>
 									<CommandGroup>
 										{displayedFrameworks.map((framework, index) => (
-											<button
+											<CommandItem
 												key={framework.value}
-												hlmCommandItem=""
+
 												value={framework.value}
-												onSelected={() => commandSelected(framework)}>
+												onSelect={() => commandSelected(framework)}>
 												<span>{framework.label}</span>
-												<CheckIcon
-													className={cn('ml-auto size-4', !isSelected(framework) && 'opacity-0')}
-													hlmCommandIcon
-												/>
-											</button>
+												<CheckIcon className={cn('ml-auto size-4', !isSelected(framework) && 'opacity-0')} />
+											</CommandItem>
 										))}
 									</CommandGroup>
 								</CommandList>

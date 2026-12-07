@@ -38,7 +38,7 @@ export function Dropdown16() {
 					<DropdownMenuContent className="w-55" align="center">
 						<DropdownMenuGroup className="flex items-center gap-2 px-2 py-1.5">
 							<Avatar className="border-border/50 size-8 border">
-								<AvatarImage src="assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
+								<AvatarImage src="/assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
 								<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 							</Avatar>
 							<div className="flex flex-1 flex-col">

@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandList } from '@/components/ui/command';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -47,13 +47,12 @@ export function Select33() {
 		}
 	}
 	useEffect(() => {
-		afterNextRender(() => {
-			const el = triggerBtn33Ref.current;
-			setTriggerWidth(el.offsetWidth);
-			const observer = new ResizeObserver(() => setTriggerWidth(el.offsetWidth));
-			observer.observe(el);
-			return () => observer.disconnect();
-		});
+		const el = triggerBtn33Ref.current;
+		if (!el) return;
+		setTriggerWidth(el.offsetWidth);
+		const observer = new ResizeObserver(() => setTriggerWidth(el.offsetWidth));
+		observer.observe(el);
+		return () => observer.disconnect();
 	}, []);
 	return (
 		<div className="w-full max-w-[350px]">
@@ -83,23 +82,20 @@ export function Select33() {
 						<PopoverContent asChild>
 							<Command className="gap-0 p-0" style={{ width: `${triggerWidth}px` }}>
 								<CommandInput placeholder="Search framework..." />
-								<CommandEmpty>
-									<CommandEmpty>No results found.</CommandEmpty>
-								</CommandEmpty>
+								<CommandEmpty>No results found.</CommandEmpty>
 								<CommandList>
 									<CommandGroup>
 										{frameworks.map((framework, index) => (
-											<button
-												key={framework}
-												hlmCommandItem=""
+											<CommandItem
+												key={framework.value}
+
 												value={framework.value}
-												onSelected={() => commandSelected(framework)}>
+												onSelect={() => commandSelected(framework)}>
 												<span>{framework.label}</span>
 												<CheckIcon
 													className={cn('ml-auto size-4', currentFramework?.value !== framework.value && 'opacity-0')}
-													hlmCommandIcon
 												/>
-											</button>
+											</CommandItem>
 										))}
 									</CommandGroup>
 								</CommandList>

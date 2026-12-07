@@ -10,9 +10,9 @@ interface ImageAttachment {
 
 export function Attachment10() {
 	const [attachments, setAttachments] = useState<ImageAttachment[]>([
-		{ id: 1, name: 'bg-03.jpg', preview: 'assets/backgrounds/bg-03.jpg' },
-		{ id: 2, name: 'bg-04.jpg', preview: 'assets/backgrounds/bg-04.jpg' },
-		{ id: 3, name: 'bg-05.jpg', preview: 'assets/backgrounds/bg-05.jpg' },
+		{ id: 1, name: 'bg-03.jpg', preview: '/assets/backgrounds/bg-03.jpg' },
+		{ id: 2, name: 'bg-04.jpg', preview: '/assets/backgrounds/bg-04.jpg' },
+		{ id: 3, name: 'bg-05.jpg', preview: '/assets/backgrounds/bg-05.jpg' },
 	]);
 	function remove(id: number): void {
 		setAttachments((attachments) => attachments.filter((attachment) => attachment.id !== id));

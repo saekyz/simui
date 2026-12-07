@@ -56,7 +56,7 @@ export function Dialog24() {
 					<div className="p-2">
 						<img
 							className="w-full rounded-md"
-							src="assets/logos/logo-with-bg.png"
+							src="/assets/logos/logo-with-bg.png"
 							alt="Logo"
 							width="382"
 							height="216"

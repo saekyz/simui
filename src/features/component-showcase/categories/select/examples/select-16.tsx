@@ -11,7 +11,7 @@ export function Select16() {
 					<Select>
 						<SelectTrigger className="relative w-full ps-9" id="select-16">
 							<div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 group-has-[select[disabled]]:opacity-50">
-								<ClockIcon className="size-4" style={{ '--%NS%ng-icon__size': '16px' }} />
+								<ClockIcon className="size-4" />
 							</div>
 							<SelectValue placeholder="Select a timeslot" />
 						</SelectTrigger>

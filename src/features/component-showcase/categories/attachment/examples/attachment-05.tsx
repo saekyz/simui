@@ -16,7 +16,7 @@ export function Attachment05() {
 			<AttachmentGroup className="mx-auto max-w-fit" role="list" aria-label="Image attachments">
 				<Attachment orientation="vertical" role="listitem">
 					<AttachmentMedia variant="image">
-						<img src="assets/backgrounds/bg-03.jpg" alt="Coastal landscape preview" width="120" height="120" />
+						<img src="/assets/backgrounds/bg-03.jpg" alt="Coastal landscape preview" width="120" height="120" />
 					</AttachmentMedia>
 					<AttachmentContent>
 						<AttachmentTitle>coast.jpg</AttachmentTitle>
@@ -30,7 +30,7 @@ export function Attachment05() {
 				</Attachment>
 				<Attachment orientation="vertical" role="listitem">
 					<AttachmentMedia variant="image">
-						<img src="assets/backgrounds/bg-05.jpg" alt="Abstract landscape preview" width="120" height="120" />
+						<img src="/assets/backgrounds/bg-05.jpg" alt="Abstract landscape preview" width="120" height="120" />
 					</AttachmentMedia>
 					<AttachmentContent>
 						<AttachmentTitle>cover-art.jpg</AttachmentTitle>

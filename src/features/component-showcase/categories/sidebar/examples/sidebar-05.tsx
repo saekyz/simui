@@ -62,9 +62,9 @@ const PROJECTS = [
 		totalTasks: 25,
 		dueDate: 'Due Aug 18',
 		members: [
-			{ name: 'Mathilde Lewis', initials: 'ML', avatar: 'assets/avatars/mathilde-lewis.png' },
-			{ name: 'Olivia Rhye', initials: 'OR', avatar: 'assets/avatars/olivia-rhye.jpg' },
-			{ name: 'Phoenix Baker', initials: 'PB', avatar: 'assets/avatars/phoenix-baker.jpg' },
+			{ name: 'Mathilde Lewis', initials: 'ML', avatar: '/assets/avatars/mathilde-lewis.png' },
+			{ name: 'Olivia Rhye', initials: 'OR', avatar: '/assets/avatars/olivia-rhye.jpg' },
+			{ name: 'Phoenix Baker', initials: 'PB', avatar: '/assets/avatars/phoenix-baker.jpg' },
 		],
 		milestones: [
 			{ id: 'content', label: 'Content handoff', date: 'Aug 8', state: 'Ready', dotClass: 'bg-emerald-500' },
@@ -94,7 +94,7 @@ const PROJECTS = [
 		completedTasks: 12,
 		totalTasks: 12,
 		dueDate: 'Completed Jul 29',
-		members: [{ name: 'Alex Stanton', initials: 'AS', avatar: 'assets/avatars/alex-stanton.png' }],
+		members: [{ name: 'Alex Stanton', initials: 'AS', avatar: '/assets/avatars/alex-stanton.png' }],
 		milestones: [
 			{ id: 'archive', label: 'Archive delivered', date: 'Jul 29', state: 'Complete', dotClass: 'bg-emerald-500' },
 		],
@@ -114,13 +114,13 @@ const ACCOUNTS = [
 		name: 'Mathilde Lewis',
 		initials: 'ML',
 		email: 'mathilde.lewis@simui.com',
-		avatar: 'assets/avatars/mathilde-lewis.png',
+		avatar: '/assets/avatars/mathilde-lewis.png',
 	},
 	{
 		name: 'Olivia Rhye',
 		initials: 'OR',
 		email: 'olivia.rhye@simui.com',
-		avatar: 'assets/avatars/olivia-rhye.jpg',
+		avatar: '/assets/avatars/olivia-rhye.jpg',
 	},
 ] as const;
 const projects = PROJECTS;

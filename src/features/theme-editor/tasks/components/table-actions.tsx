@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandList } from '@/components/ui/command';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import {
 	DropdownMenu,
 	DropdownMenuCheckboxItem,
@@ -108,19 +108,17 @@ export function TableActions() {
 							<PopoverContent asChild>
 								<Command className="w-[200px] p-0">
 									<CommandInput placeholder="Status" />
-									<CommandEmpty>
-										<CommandEmpty>No results found.</CommandEmpty>
-									</CommandEmpty>
+									<CommandEmpty>No results found.</CommandEmpty>
 									<CommandList>
 										<CommandGroup>
 											{_statuses.map((status, index) => (
-												<button key={status} hlmCommandItem="" value={status} onSelected={() => statusSelected(status)}>
+												<CommandItem key={status} value={status} onSelect={() => statusSelected(status)}>
 													<Checkbox className="mr-2" checked={isStatusSelected(status)} />
 													{createElement(/* TODO pipe statusIcon */ statusIconPipe(status), {
 														className: 'size-4 text-muted-foreground mx-2',
 													})}{' '}
 													{status}
-												</button>
+												</CommandItem>
 											))}
 										</CommandGroup>
 									</CommandList>
@@ -156,23 +154,21 @@ export function TableActions() {
 							<PopoverContent asChild>
 								<Command className="w-[200px] p-0">
 									<CommandInput placeholder="Priority" />
-									<CommandEmpty>
-										<CommandEmpty>No results found.</CommandEmpty>
-									</CommandEmpty>
+									<CommandEmpty>No results found.</CommandEmpty>
 									<CommandList>
 										<CommandGroup>
 											{_priorities.map((priority, index) => (
-												<button
+												<CommandItem
 													key={priority}
-													hlmCommandItem=""
+
 													value={priority}
-													onSelected={() => prioritySelected(priority)}>
+													onSelect={() => prioritySelected(priority)}>
 													<Checkbox className="mr-2" checked={isPrioritySelected(priority)} />
 													{createElement(/* TODO pipe priorityIcon */ priorityIconPipe(priority), {
 														className: 'size-4 text-muted-foreground mx-2',
 													})}{' '}
 													{priority}
-												</button>
+												</CommandItem>
 											))}
 										</CommandGroup>
 									</CommandList>

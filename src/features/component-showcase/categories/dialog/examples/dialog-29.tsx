@@ -25,7 +25,11 @@ export function Dialog29() {
 					<div className="flex flex-col gap-6">
 						<div className="px-2 pt-2">
 							<AspectRatio ratio={4 / 3}>
-								<img className="w-full rounded-md" ngSrc="assets/backgrounds/bg-01.jpg" fill="" alt="Logo" />
+								<img
+									className="absolute inset-0 size-full rounded-md object-cover"
+									src="/assets/backgrounds/bg-01.jpg"
+									alt="Logo"
+								/>
 							</AspectRatio>
 						</div>
 						<div className="flex flex-col gap-1 px-6 text-center">

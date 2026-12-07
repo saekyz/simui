@@ -128,7 +128,7 @@ export function TasksExample() {
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
 							<Avatar className="grayscale">
-								<AvatarImage src="assets/avatars/phuong-tran-dong.jpg" alt="Phuong Tran Dong (SimUI's Author)" />
+								<AvatarImage src="/assets/avatars/phuong-tran-dong.jpg" alt="Phuong Tran Dong (SimUI's Author)" />
 								<AvatarFallback className="bg-destructive text-white">PT</AvatarFallback>
 							</Avatar>
 						</DropdownMenuTrigger>

@@ -4,21 +4,24 @@ import { Input } from '@/components/ui/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { CheckIcon, CopyIcon, Trash2Icon, UserPlusIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 
 export function Dialog17() {
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const [copied, setCopied] = useState<boolean>(false);
-	// TODO inject: private readonly _formBuilder = inject(FormBuilder);
-	const [form, setForm] = useState<FormGroup>(undefined);
-	const members = (() => {
-		return form.get('members') as FormArray;
-	})();
+	const [members, setMembers] = useState<{ id: number; email: string }[]>([
+		{ id: 1, email: 'alancooper@simui.com' },
+		{ id: 2, email: 'christina@siumui.com' },
+	]);
+	const nextId = useRef(3);
 	function addMember(): void {
-		members.push(_formBuilder.control('', Validators.email));
+		setMembers((list) => [...list, { id: nextId.current++, email: '' }]);
 	}
 	function removeMember(index: number): void {
-		members.removeAt(index, { emitEvent: true });
+		setMembers((list) => list.filter((_, i) => i !== index));
+	}
+	function updateMember(index: number, email: string): void {
+		setMembers((list) => list.map((member, i) => (i === index ? { ...member, email } : member)));
 	}
 	function closeDialog(): void {
 		setDialogOpen(false);
@@ -30,13 +33,6 @@ export function Dialog17() {
 			setCopied(false);
 		}, 1500);
 	}
-	useEffect(() => {
-		setForm(
-			_formBuilder.group({
-				members: _formBuilder.array(['alancooper@simui.com', 'christina@siumui.com']),
-			}),
-		);
-	}, []);
 	return (
 		<div>
 			<Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -58,17 +54,28 @@ export function Dialog17() {
 								</p>
 							</div>
 						</div>
-						<form>
-							<div className="flex flex-col gap-3" formArrayName="members">
+						<form
+							onSubmit={(event) => {
+								event.preventDefault();
+								closeDialog();
+							}}>
+							<div className="flex flex-col gap-3">
 								<span className="text-foreground text-sm">Invite via email</span>
-								{members.controls.map((memberControl, index) => (
-									<div key={memberControl} className="flex gap-2">
-										<Input className="flex-1 text-sm" size="sm" placeholder="Email" />
+								{members.map((member, index) => (
+									<div key={member.id} className="flex gap-2">
+										<Input
+											className="flex-1 text-sm"
+											type="email"
+											placeholder="Email"
+											value={member.email}
+											onChange={(event) => updateMember(index, event.target.value)}
+										/>
 										{members.length > 1 ? (
 											<Button
 												className="size-9 shrink-0"
 												variant="ghost"
 												size="icon"
+												type="button"
 												onClick={() => removeMember(index)}>
 												<Trash2Icon className="size-4" />
 											</Button>
@@ -92,7 +99,6 @@ export function Dialog17() {
 								<Input
 									className="peer w-full pe-9 text-sm"
 									type="email"
-									size="sm"
 									readOnly
 									value="https://simui.dev/reference/12374"
 								/>

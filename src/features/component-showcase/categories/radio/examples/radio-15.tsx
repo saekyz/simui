@@ -30,9 +30,9 @@ export function Radio15() {
 					{items.map((item, index) => (
 						<div
 							key={item.id}
-							className="border-input has-data-[checked=true]:border-primary/50 has-data-[checked=true]:bg-accent relative flex w-full border shadow-xs outline-none first:rounded-t-md last:rounded-b-md has-data-[checked=true]:z-10">
+							className="border-input has-data-[state=checked]:border-primary/50 has-data-[state=checked]:bg-accent relative flex w-full border shadow-xs outline-none first:rounded-t-md last:rounded-b-md has-data-[state=checked]:z-10">
 							<Label
-								className="flex w-full items-center justify-start gap-2 p-4 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-70"
+								className="flex w-full items-center justify-start gap-2 p-4 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-70"
 								htmlFor={uniqueId('radio-15-' + item.value)}>
 								<RadioGroupItem className="gap-x-0" value={item.value} id={uniqueId('radio-15-' + item.value)}>
 									<div className="relative inline-flex size-4 group-[.brn-radio-disabled]:cursor-not-allowed group-[.brn-radio-disabled]:opacity-50">

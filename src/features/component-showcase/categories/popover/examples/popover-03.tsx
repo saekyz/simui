@@ -23,7 +23,7 @@ export function Popover03() {
 			subject: 'PR #42: Feature implementation',
 			time: '15 minutes ago',
 			unread: true,
-			avatar: 'assets/avatars/alan-cooper.png',
+			avatar: '/assets/avatars/alan-cooper.png',
 			initials: 'AC',
 		},
 		{
@@ -32,7 +32,7 @@ export function Popover03() {
 			subject: 'New component library',
 			time: '45 minutes ago',
 			unread: true,
-			avatar: 'assets/avatars/alexis-sears.png',
+			avatar: '/assets/avatars/alexis-sears.png',
 			initials: 'AS',
 		},
 		{
@@ -41,7 +41,7 @@ export function Popover03() {
 			subject: 'API integration task',
 			time: '4 hours ago',
 			unread: false,
-			avatar: 'assets/avatars/jessica-lambert.png',
+			avatar: '/assets/avatars/jessica-lambert.png',
 			initials: 'JL',
 		},
 		{
@@ -50,7 +50,7 @@ export function Popover03() {
 			subject: 'Authentication flow',
 			time: '12 hours ago',
 			unread: false,
-			avatar: 'assets/avatars/skylar-dias.png',
+			avatar: '/assets/avatars/skylar-dias.png',
 			initials: 'SD',
 		},
 	]);

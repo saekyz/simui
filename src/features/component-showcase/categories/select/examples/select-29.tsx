@@ -5,10 +5,10 @@ import {
 	SelectGroup,
 	SelectItem,
 	SelectLabel,
-	SelectScrollDownButton,
-	SelectScrollUpButton,
 	SelectTrigger,
+	SelectValue,
 } from '@/components/ui/select';
+import { useState } from 'react';
 
 interface CountryItem {
 	flag: string;
@@ -63,34 +63,35 @@ const countries: CountryGroup[] = [
 ];
 
 export function Select29() {
-	const selectedCountry = countries[2].items[0];
+	const [value, setValue] = useState<CountryItem>(countries[2]!.items[0]!);
+	const findOption = (next: string) =>
+		countries.flatMap((group) => group.items).find((item) => item.value === next) ?? value;
 	return (
 		<div className="w-full max-w-[350px]">
 			<FieldGroup>
 				<Field className="gap-2">
 					<FieldLabel htmlFor="select-29">Select with flag</FieldLabel>
-					<Select className="inline-block w-full" scrollable="true" formControlName="country" value={selectedCountry}>
+					<Select value={value.value} onValueChange={(next) => setValue(findOption(next))}>
 						<SelectTrigger className="h-9 w-full" id="select-29">
-							{/* TODO select value template */}
-							<div className="flex items-center gap-x-2">
-								<span className="text-lg leading-none">{value.flag}</span>
-								<span className="truncate">{value.label}</span>
-							</div>
+							<SelectValue>
+								<div className="flex items-center gap-x-2">
+									<span className="text-lg leading-none">{value.flag}</span>
+									<span className="truncate">{value.label}</span>
+								</div>
+							</SelectValue>
 						</SelectTrigger>
 						<SelectContent className="max-h-96 [&>div]:[scrollbar-width:none] [&>div]:[-ms-overflow-style:none] [&>div]:[-webkit-overflow-scrolling:touch] [&>div]:[&::-webkit-scrollbar]:hidden">
-							<SelectScrollUpButton />
 							{countries.map((country, index) => (
 								<SelectGroup key={country.continent}>
 									<SelectLabel>{country.continent}</SelectLabel>
 									{country.items.map((item, index) => (
-										<SelectItem key={item.label} className="gap-2" value={item}>
+										<SelectItem key={item.label} className="gap-2" value={item.value}>
 											<span className="text-lg leading-none">{item.flag}</span>
 											<span className="truncate">{item.label}</span>
 										</SelectItem>
 									))}
 								</SelectGroup>
 							))}
-							<SelectScrollDownButton />
 						</SelectContent>
 					</Select>
 				</Field>

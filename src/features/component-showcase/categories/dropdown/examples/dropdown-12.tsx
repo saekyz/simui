@@ -26,7 +26,7 @@ export function Dropdown12() {
 					<DropdownMenuTrigger asChild>
 						<Button className="rounded-full py-[5px] has-[>ng-icon]:px-[3px]" variant="ghost" size="lg">
 							<Avatar className="border-border/50 size-8 border">
-								<AvatarImage src="assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
+								<AvatarImage src="/assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
 								<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 							</Avatar>
 							<ChevronDownIcon className="size-4" />

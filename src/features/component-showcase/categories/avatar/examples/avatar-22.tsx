@@ -22,7 +22,7 @@ export function Avatar22() {
 							</text>
 						</svg>
 						<Avatar className="border-background size-14 border-2">
-							<AvatarImage src="assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
+							<AvatarImage src="/assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
 							<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 						</Avatar>
 					</div>
@@ -45,7 +45,7 @@ export function Avatar22() {
 							</text>
 						</svg>
 						<Avatar className="border-background size-14 border-2">
-							<AvatarImage src="assets/avatars/alan-cooper.png" alt="Alan Cooper" />
+							<AvatarImage src="/assets/avatars/alan-cooper.png" alt="Alan Cooper" />
 							<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 						</Avatar>
 					</div>
@@ -68,7 +68,7 @@ export function Avatar22() {
 							</text>
 						</svg>
 						<Avatar className="border-background size-14 border-2">
-							<AvatarImage src="assets/avatars/skylar-dias.png" alt="Skylar Dias" />
+							<AvatarImage src="/assets/avatars/skylar-dias.png" alt="Skylar Dias" />
 							<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 						</Avatar>
 					</div>
@@ -91,7 +91,7 @@ export function Avatar22() {
 							</text>
 						</svg>
 						<Avatar className="border-background size-14 border-2">
-							<AvatarImage src="assets/avatars/alexis-sears.png" alt="Alexis Sears" />
+							<AvatarImage src="/assets/avatars/alexis-sears.png" alt="Alexis Sears" />
 							<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 						</Avatar>
 					</div>

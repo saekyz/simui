@@ -1,6 +1,15 @@
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger } from '@/components/ui/select';
+import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectLabel,
+	SelectTrigger,
+	SelectValue,
+} from '@/components/ui/select';
 import { cn } from '@/lib/utils';
+import { useState } from 'react';
 
 interface Option {
 	value: string;
@@ -16,24 +25,27 @@ const options: Option[] = [
 ];
 
 export function Select31() {
+	const [value, setValue] = useState<Option>(options[0]);
+	const findOption = (next: string) => options.find((item) => item.value === next) ?? value;
 	return (
 		<div className="w-full max-w-[350px]">
 			<FieldGroup>
 				<Field className="gap-2">
 					<FieldLabel htmlFor="select-31">Select with placeholder avatar</FieldLabel>
-					<Select value={options[0]}>
+					<Select value={value.value} onValueChange={(next) => setValue(findOption(next))}>
 						<SelectTrigger className="w-full" id="select-31">
-							{/* TODO select value template */}
-							<span className="flex items-center gap-2">
-								<PlaceholderAvatar option={value} />
-								<span className="truncate">{value.label}</span>
-							</span>
+							<SelectValue>
+								<span className="flex items-center gap-2">
+									<PlaceholderAvatar option={value} />
+									<span className="truncate">{value.label}</span>
+								</span>
+							</SelectValue>
 						</SelectTrigger>
 						<SelectContent>
 							<SelectGroup>
 								<SelectLabel>Engineering team</SelectLabel>
 								{options.map((option, index) => (
-									<SelectItem key={option.label} value={option}>
+									<SelectItem key={option.label} value={option.value!}>
 										<span className="flex items-center gap-2">
 											<PlaceholderAvatar option={option} />
 											<span className="truncate">{option.label}</span>

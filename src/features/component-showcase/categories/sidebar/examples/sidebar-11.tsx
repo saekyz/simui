@@ -116,7 +116,7 @@ function Sidebar11Content({ showFullscreenButton = true }: { showFullscreenButto
 										type="button"
 										tooltip="Switch workspace"
 										aria-label={'Switch workspace, current workspace ' + currentWorkspace.name}>
-										<img className="size-8 rounded-md" src="assets/logos/logo-square.svg" alt="SimUI" />
+										<img className="size-8 rounded-md" src="/assets/logos/logo-square.svg" alt="SimUI" />
 										{isOpen ? (
 											<>
 												<span className="grid min-w-0 flex-1 text-left text-sm leading-tight">

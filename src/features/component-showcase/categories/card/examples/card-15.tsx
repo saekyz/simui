@@ -1,4 +1,3 @@
-import { format } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
@@ -11,16 +10,9 @@ import { cn } from '@/lib/utils';
 import { type MaskitoOptions } from '@maskito/core';
 import { maskitoTime } from '@maskito/kit';
 import { useMaskito } from '@maskito/react';
+import { format } from 'date-fns';
 import { ChevronLeftIcon, ChevronRightIcon, PlusIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
-
-@Injectable()
-class ShowOnSubmitErrorStateMatcher implements ErrorStateMatcher {
-	readonly submitted = signal(false);
-	isInvalid(control: AbstractControl): boolean {
-		return !!(control?.invalid && this.submitted());
-	}
-}
 
 interface CalendarEvent {
 	id: string;
@@ -135,10 +127,7 @@ const colorOptions: ColorOption[] = [
 	},
 ];
 const calendarClass = cn(
-	'border-none px-0',
-	'[&_button[brncalendarnextbutton]]:relative! [&_button[brncalendarpreviousbutton]]:relative!',
-	'[&_button[brncalendarcellbutton]]:size-12 [&_td[brncalendarcell]]:size-12 [&_th]:w-12',
-	'[&_div:has(>[brncalendarheader])]:justify-start! [&_div:has(>[brncalendarheader])]:pl-2!',
+	'border-none px-0 [--cell-size:--spacing(12)]',
 	'[&_thead]:border-b [&_thead_th]:pb-2',
 	'[&_div:has(+_table)]:hidden',
 );
@@ -147,7 +136,7 @@ export function Card15() {
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 	const [focusedDate, setFocusedDate] = useState(new Date());
 	const [mode, setMode] = useState<'edit' | 'view'>('view');
-	// TODO inject: private readonly _submitMatcher = inject(ShowOnSubmitErrorStateMatcher);
+	const [submitted, setSubmitted] = useState(false);
 	const [events, setEvents] = useState<CalendarEvent[]>([
 		{
 			id: '1',
@@ -170,19 +159,15 @@ export function Card15() {
 		time: '',
 		category: null,
 	});
-	const eventForm = form(_eventModel, (schema) => {
-		required(schema.eventName);
-		required(schema.time);
-		required(schema.category);
-	});
 	const maskitoRef = useMaskito({ options: timeMask });
 	const selectedDateEvents = (() => {
 		const selected = selectedDate;
+		if (!selected) return [];
 		return events.filter((event) => event.date.toDateString() === selected.toDateString());
 	})();
 	function tagColor(color: string): string {
 		return cn(
-			'ring-offset-background group-[.cdk-keyboard-focused]:ring-ring aspect-square rounded-full border group-[.brn-radio-disabled]:cursor-not-allowed group-[.brn-radio-disabled]:opacity-50 group-[.cdk-keyboard-focused]:ring-2 group-[.cdk-keyboard-focused]:ring-offset-2',
+			'ring-offset-background group-focus-visible:ring-ring aspect-square rounded-full border group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50 group-focus-visible:ring-2 group-focus-visible:ring-offset-2',
 			color,
 		);
 	}
@@ -196,43 +181,42 @@ export function Card15() {
 	}
 	function jumpToPreviousMonth(): void {
 		const newDate = new Date(focusedDate);
-		newDate.setMonth(newDate.getMonth() - 2);
+		newDate.setMonth(newDate.getMonth() - 1);
 		setFocusedDate(newDate);
 	}
 	function jumpToNextMonth(): void {
 		const newDate = new Date(focusedDate);
-		newDate.setMonth(newDate.getMonth() + 2);
+		newDate.setMonth(newDate.getMonth() + 1);
 		setFocusedDate(newDate);
 	}
 	function cancelEdit(): void {
-		_submitMatcher.submitted.set(false);
+		setSubmitted(false);
 		setEventModel({ eventName: '', time: '', category: null });
 		setMode('view');
 	}
 	function onSubmit(): void {
-		_submitMatcher.submitted.set(true);
-		submit(eventForm, async () => {
-			const model = _eventModel;
-			setEvents((events) => [
-				...events,
-				{
-					id: crypto.randomUUID(),
-					eventName: model.eventName,
-					time: model.time,
-					date: selectedDate,
-					category: model.category!,
-				},
-			]);
-			_submitMatcher.submitted.set(false);
-			setEventModel({ eventName: '', time: '', category: null });
-			setMode('view');
-		});
+		setSubmitted(true);
+		const model = _eventModel;
+		if (!model.eventName || !model.time || !model.category || !selectedDate) return;
+		setEvents((events) => [
+			...events,
+			{
+				id: crypto.randomUUID(),
+				eventName: model.eventName,
+				time: model.time,
+				date: selectedDate,
+				category: model.category!,
+			},
+		]);
+		setSubmitted(false);
+		setEventModel({ eventName: '', time: '', category: null });
+		setMode('view');
 	}
 	return (
 		<div>
 			<section className="bg-muted flex flex-col gap-4 rounded-2xl p-1.5 pt-0 shadow-none">
 				<CardHeader className="flex w-full items-center justify-between px-4 pt-4">
-					<CardTitle>{format(selectedDate!, 'MMM yyyy')}</CardTitle>
+					<CardTitle>{format(selectedDate ?? focusedDate, 'MMM yyyy')}</CardTitle>
 					<div className="flex items-center gap-1">
 						<Button className="rounded-full" variant="outline" size="sm" onClick={() => setCurrentMonth()}>
 							Today
@@ -255,9 +239,7 @@ export function Card15() {
 						defaultFocusedDate={focusedDate}
 					/>
 					<div className="flex w-full flex-col items-start justify-center gap-2 border-t py-3">
-						<div className="text-muted-foreground text-sm">
-							{format(selectedDate!, 'EEEE, MMM dd')}
-						</div>
+						<div className="text-muted-foreground text-sm">{format(selectedDate ?? focusedDate, 'EEEE, MMM dd')}</div>
 						<div className="flex w-full flex-col gap-2">
 							{selectedDateEvents.length ? (
 								selectedDateEvents.map((event, index) => (
@@ -303,26 +285,37 @@ export function Card15() {
 											<Input
 												className="w-full flex-1 rounded-none rounded-tl-md border-none text-sm shadow-none focus-visible:z-10"
 												type="text"
-												size="sm"
 												placeholder="What's on?"
+												value={_eventModel.eventName}
+												onChange={(e) => setEventModel((m) => ({ ...m, eventName: e.target.value }))}
+												aria-invalid={(submitted && !_eventModel.eventName) || undefined}
 											/>
 											<Separator className="bg-border" orientation="vertical" />
 											<Input
 												className="w-20 rounded-none rounded-tr-md border-none text-sm shadow-none focus-visible:z-10"
 												type="text"
 												placeholder="--:--"
-												size="sm"
 												ref={maskitoRef}
+												value={_eventModel.time}
+												onInput={(e) => setEventModel((m) => ({ ...m, time: e.currentTarget.value }))}
+												aria-invalid={(submitted && !_eventModel.time) || undefined}
 											/>
 										</div>
 										<div className="bg-muted flex w-full justify-between rounded-b-md p-2">
 											<div className="flex items-center gap-2">
-												<RadioGroup className="flex gap-1 rounded-md">
+												<RadioGroup
+													className="flex gap-1 rounded-md"
+													value={_eventModel.category?.value ?? ''}
+													onValueChange={(value) => {
+														const option = colorOptions.find((o) => o.value === value);
+														if (option) selectCategory(option);
+													}}
+													aria-invalid={(submitted && !_eventModel.category) || undefined}>
 													{colorOptions.map((item, index) => (
-														<Label key={item} htmlFor={item.value} onClick={() => selectCategory(item)}>
-															<RadioGroupItem className="[&_brn-radio]:gap-x-0" id={item.value} value={item}>
+														<Label key={item.value} htmlFor={item.value}>
+															<RadioGroupItem className="gap-x-0" id={item.value} value={item.value}>
 																<div className="relative inline-flex size-6">
-																	<div className="bg-primary-foreground absolute inset-0 scale-0 rounded-full transition-transform duration-100 ease-out group-[.brn-radio-checked]:scale-[30%]" />
+																	<div className="bg-primary-foreground absolute inset-0 scale-0 rounded-full transition-transform duration-100 ease-out group-data-[state=checked]:scale-[30%]" />
 																	<div
 																		className={cn(tagColor(item.bgClass))}
 																		data-state={_eventModel.category?.value === item.value ? 'checked' : null}

@@ -37,7 +37,7 @@ export function FileUpload12() {
 		{
 			id: '123',
 			name: 'bg-03.jpg',
-			url: 'assets/backgrounds/bg-03.jpg',
+			url: '/assets/backgrounds/bg-03.jpg',
 			type: 'image/jpeg',
 			size: 1.2 * 1024 * 1024,
 		},

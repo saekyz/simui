@@ -5,14 +5,9 @@ import { Label } from '@/components/ui/label';
 import { CircleDollarSignIcon } from 'lucide-react';
 import { useState } from 'react';
 
-const formGroup = new FormGroup({
-	visa: new FormControl(true),
-	mastercard: new FormControl(false),
-	applepay: new FormControl(false),
-});
-
 export function Dialog33() {
 	const [open, setOpen] = useState(false);
+	const [methods, setMethods] = useState({ visa: true, mastercard: false, applepay: false });
 	return (
 		<div>
 			<Dialog open={open} onOpenChange={setOpen}>
@@ -55,7 +50,11 @@ export function Dialog33() {
 										<span>Visa ending in</span>
 										<span className="text-muted-foreground truncate text-xs">Expiry 06/2024</span>
 									</div>
-									<Checkbox id="checkbox-visa" formControlName="visa" />
+									<Checkbox
+										id="checkbox-visa"
+										checked={methods.visa}
+										onCheckedChange={(checked) => setMethods((m) => ({ ...m, visa: checked === true }))}
+									/>
 								</div>
 							</Label>
 							<Label
@@ -94,7 +93,11 @@ export function Dialog33() {
 										<span>Mastercard ending in 1234</span>
 										<span className="text-muted-foreground truncate text-xs">Expiry 06/2024</span>
 									</div>
-									<Checkbox id="checkbox-mtcard" formControlName="mastercard" />
+									<Checkbox
+										id="checkbox-mtcard"
+										checked={methods.mastercard}
+										onCheckedChange={(checked) => setMethods((m) => ({ ...m, mastercard: checked === true }))}
+									/>
 								</div>
 							</Label>
 							<Label
@@ -119,7 +122,11 @@ export function Dialog33() {
 										<span>Apple Pay ending in 2299</span>
 										<span className="text-muted-foreground truncate text-xs">Expiry 11/2026</span>
 									</div>
-									<Checkbox id="checkbox-apple" formControlName="applepay" />
+									<Checkbox
+										id="checkbox-apple"
+										checked={methods.applepay}
+										onCheckedChange={(checked) => setMethods((m) => ({ ...m, applepay: checked === true }))}
+									/>
 								</div>
 							</Label>
 						</div>

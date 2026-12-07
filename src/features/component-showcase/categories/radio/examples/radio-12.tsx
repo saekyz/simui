@@ -27,9 +27,9 @@ export function Radio12() {
 				{items.map((item, index) => (
 					<div
 						key={item.id}
-						className="border-input has-data-[checked=true]:border-primary/50 relative flex w-full rounded-md border shadow-xs outline-none">
+						className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full rounded-md border shadow-xs outline-none">
 						<Label
-							className="flex w-full cursor-pointer flex-col items-start justify-between px-2 py-3 has-data-[disabled=true]:cursor-not-allowed! has-data-[disabled=true]:opacity-70"
+							className="flex w-full cursor-pointer flex-col items-start justify-between px-2 py-3 has-data-disabled:cursor-not-allowed! has-data-disabled:opacity-70"
 							htmlFor={uniqueId('radio-12-' + item.value)}>
 							<div className="flex w-full flex-1 flex-col items-center justify-center gap-2">
 								<item.icon className="size-4 opacity-60" />

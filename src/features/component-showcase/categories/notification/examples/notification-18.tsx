@@ -9,7 +9,7 @@ export function Notification18() {
 				<div className="flex gap-3">
 					<div className="relative items-start">
 						<Avatar className="border-border/50 size-10 border">
-							<AvatarImage src="assets/avatars/alan-cooper.png" alt="Alan Cooper" />
+							<AvatarImage src="/assets/avatars/alan-cooper.png" alt="Alan Cooper" />
 							<AvatarFallback className="bg-primary text-primary-foreground">AC</AvatarFallback>
 						</Avatar>
 						<div className="border-background absolute top-7.5 right-0 size-3 rounded-full border-2 bg-emerald-500" />

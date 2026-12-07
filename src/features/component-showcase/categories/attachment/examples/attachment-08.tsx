@@ -20,7 +20,7 @@ interface FileIconConfig {
 
 export function Attachment08() {
 	const [attachments, setAttachments] = useState<SquareAttachment[]>([
-		{ id: 1, name: 'coast.jpg', preview: 'assets/backgrounds/bg-03.jpg' },
+		{ id: 1, name: 'coast.jpg', preview: '/assets/backgrounds/bg-03.jpg' },
 		{ id: 2, name: 'timetable.docx' },
 		{ id: 3, name: 'presentation.pptx' },
 		{ id: 4, name: 'reactype.ts' },

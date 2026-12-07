@@ -4,20 +4,13 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTrigger }
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 
 export function Dialog15() {
 	const [dialogOpen, setDialogOpen] = useState(false);
-	// TODO inject: private readonly formBuilder = inject(FormBuilder);
-	const form = formBuilder.group({
-		email: ['', Validators.compose([Validators.required, Validators.email])],
-		password: ['', Validators.required],
-		rememberMe: [false],
-	});
+	const form = useForm({ defaultValues: { email: '', password: '', rememberMe: false } });
 	function closeDialog(): void {
-		form.updateValueAndValidity();
-		if (form.valid) {
-			setDialogOpen(false);
-		}
+		setDialogOpen(false);
 	}
 	return (
 		<div>
@@ -28,7 +21,7 @@ export function Dialog15() {
 					</Button>
 				</DialogTrigger>
 				<DialogContent className="w-[calc(100vw-2rem)] sm:max-w-[400px]">
-					<form onSubmit={() => closeDialog()}>
+					<form noValidate onSubmit={form.handleSubmit(closeDialog)}>
 						<div className="flex flex-col items-center gap-1">
 							<div className="flex shrink-0 items-center justify-center rounded-full border p-2">
 								<svg
@@ -61,7 +54,7 @@ export function Dialog15() {
 									Email{' '}
 									<Input
 										className="h-9 w-full"
-										formControlName="email"
+										{...form.register('email', { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ })}
 										type="email"
 										placeholder="phuongtran@simui.com"
 										autoComplete="email"
@@ -71,7 +64,7 @@ export function Dialog15() {
 									Password{' '}
 									<Input
 										className="h-9 w-full"
-										formControlName="password"
+										{...form.register('password', { required: true })}
 										type="password"
 										autoComplete="new-password"
 										placeholder="Enter your password"
@@ -79,7 +72,7 @@ export function Dialog15() {
 								</Label>
 								<div className="flex items-center justify-between">
 									<Label className="flex items-center" htmlFor="remember-me">
-										<Checkbox id="remember-me" formControlName="rememberMe" /> Remember me
+										<Checkbox id="remember-me" {...form.register('rememberMe')} /> Remember me
 									</Label>
 									<span className="hover:text-primary text-muted-foreground cursor-pointer text-sm underline hover:no-underline">
 										Forgot password?

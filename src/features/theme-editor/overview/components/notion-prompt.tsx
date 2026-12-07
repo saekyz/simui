@@ -1,5 +1,5 @@
 import { Badge } from '@/components/ui/badge';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandList } from '@/components/ui/command';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import {
 	DropdownMenu,
 	DropdownMenuCheckboxItem,
@@ -185,23 +185,21 @@ export function NotionPrompt() {
 											id={groupType}
 											heading={<>{groupType === 'page' ? 'Pages' : 'Users'}</>}>
 											{_grouped[groupType].map((item, index) => (
-												<button
+												<CommandItem
 													key={item.title}
-													hlmCommandItem=""
+
 													value={item.title}
 													onClick={() => {
 														addMention(item);
 														setOpen(false);
 													}}>
 													<app-mentionable-item item={item} /> {item.title}
-												</button>
+												</CommandItem>
 											))}
 										</CommandGroup>
 									))}
 								</CommandList>
-								<CommandEmpty>
-									<CommandEmpty>No results found.</CommandEmpty>
-								</CommandEmpty>
+								<CommandEmpty>No results found.</CommandEmpty>
 							</Command>
 						</PopoverContent>
 					</Popover>

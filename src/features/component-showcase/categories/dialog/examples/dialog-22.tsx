@@ -5,6 +5,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Spinner } from '@/components/ui/spinner';
 import { CheckIcon, RefreshCwIcon } from 'lucide-react';
 import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 
 interface PlanOption {
 	title: string;
@@ -30,20 +31,15 @@ const options: PlanOption[] = [
 ];
 
 export function Dialog22() {
-	// TODO inject: private readonly formBuilder = inject(FormBuilder);
 	const [dialogOpen, setDialogOpen] = useState(false);
-	const form: FormGroup = formBuilder.group({
-		plan: ['standard'],
-	});
+	const form = useForm({ defaultValues: { plan: 'standard' } });
 	const [isProcessing, setIsProcessing] = useState(false);
 	function onSubmit(): void {
-		if (form.valid) {
-			setIsProcessing(true);
-			setTimeout(() => {
-				setIsProcessing(false);
-				setDialogOpen(false);
-			}, 2000);
-		}
+		setIsProcessing(true);
+		setTimeout(() => {
+			setIsProcessing(false);
+			setDialogOpen(false);
+		}, 2000);
 	}
 	return (
 		<div>
@@ -64,32 +60,41 @@ export function Dialog22() {
 								<p className="text-muted-foreground text-sm">Pick one of the following plans.</p>
 							</div>
 						</div>
-						<form onSubmit={() => onSubmit()}>
+						<form noValidate onSubmit={form.handleSubmit(() => onSubmit())}>
 							<div className="mt-4 flex flex-col gap-4">
-								<RadioGroup className="flex flex-col gap-2 rounded-md shadow-xs" formControlName="plan">
-									{options.map((option, index) => (
-										<Label
-											key={option.value}
-											className="border-input has-data-[checked=true]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex flex-1 cursor-pointer flex-col items-start justify-center rounded-md border px-4 py-3 text-center text-sm transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-[checked=true]:z-10 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-50 motion-reduce:transition-none"
-											htmlFor={option.value}>
-											<div className="flex w-full flex-row justify-center gap-1 text-left font-normal select-none">
-												<div className="flex flex-1 flex-col">
-													<span className="text-sm">{option.title}</span>
-													<span className="text-muted-foreground text-xs">{option.subtitle}</span>
-												</div>
-												<RadioGroupItem
-													className="flex items-center justify-center"
-													id={option.value}
-													value={option.value}>
-													<div className="relative inline-flex size-4 group-[.brn-radio-disabled]:cursor-not-allowed group-[.brn-radio-disabled]:opacity-50">
-														<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-[.brn-radio-checked]:scale-[0.375] motion-reduce:transition-none" />
-														<div className="border-input ring-offset-background group-[.brn-radio-checked]:border-primary group-[.brn-radio-checked]:bg-primary group-[.cdk-keyboard-focused]:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-[.cdk-keyboard-focused]:ring-2 group-[.cdk-keyboard-focused]:ring-offset-2 motion-reduce:transition-none" />
+								<Controller
+									control={form.control}
+									name="plan"
+									render={({ field }) => (
+										<RadioGroup
+											className="flex flex-col gap-2 rounded-md shadow-xs"
+											value={field.value}
+											onValueChange={field.onChange}>
+											{options.map((option, index) => (
+												<Label
+													key={option.value}
+													className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex flex-1 cursor-pointer flex-col items-start justify-center rounded-md border px-4 py-3 text-center text-sm transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-[state=checked]:z-10 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none"
+													htmlFor={option.value}>
+													<div className="flex w-full flex-row justify-center gap-1 text-left font-normal select-none">
+														<div className="flex flex-1 flex-col">
+															<span className="text-sm">{option.title}</span>
+															<span className="text-muted-foreground text-xs">{option.subtitle}</span>
+														</div>
+														<RadioGroupItem
+															className="flex items-center justify-center"
+															id={option.value}
+															value={option.value}>
+															<div className="relative inline-flex size-4 group-[.brn-radio-disabled]:cursor-not-allowed group-[.brn-radio-disabled]:opacity-50">
+																<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-[.brn-radio-checked]:scale-[0.375] motion-reduce:transition-none" />
+																<div className="border-input ring-offset-background group-[.brn-radio-checked]:border-primary group-[.brn-radio-checked]:bg-primary group-[.cdk-keyboard-focused]:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-[.cdk-keyboard-focused]:ring-2 group-[.cdk-keyboard-focused]:ring-offset-2 motion-reduce:transition-none" />
+															</div>
+														</RadioGroupItem>
 													</div>
-												</RadioGroupItem>
-											</div>
-										</Label>
-									))}
-								</RadioGroup>
+												</Label>
+											))}
+										</RadioGroup>
+									)}
+								/>
 								<div className="flex flex-col gap-3">
 									<span className="text-sm">Features include:</span>
 									<div className="text-muted-foreground flex flex-col gap-1">

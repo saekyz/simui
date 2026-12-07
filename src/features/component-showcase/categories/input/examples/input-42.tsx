@@ -10,7 +10,7 @@ export function Input42() {
 			<Label className="mb-2 text-sm" htmlFor="input-42">
 				OTP input double group
 			</Label>
-			<InputOTP className="mt-2" id="input-42" length="6" inputClass="disabled:cursor-not-allowed" value={otpValue}>
+			<InputOTP containerClassName="mt-2" id="input-42" maxLength={6} className="disabled:cursor-not-allowed" value={otpValue}>
 				<InputOTPGroup className="flex items-center justify-center -space-x-px [&>hlm-input-otp-slot]:first:rounded-l-md [&>hlm-input-otp-slot]:last:rounded-r-md">
 					<InputOTPSlot className="size-9 border" index={0} />
 					<InputOTPSlot className="size-9 border" index={1} />

@@ -108,13 +108,13 @@ const accounts = [
 		name: 'Mathilde Lewis',
 		initials: 'ML',
 		email: 'mathilde.lewis@simui.com',
-		avatar: 'assets/avatars/mathilde-lewis.png',
+		avatar: '/assets/avatars/mathilde-lewis.png',
 	},
 	{
 		name: 'Olivia Rhye',
 		initials: 'OR',
 		email: 'olivia.rhye@simui.com',
-		avatar: 'assets/avatars/olivia-rhye.jpg',
+		avatar: '/assets/avatars/olivia-rhye.jpg',
 	},
 ] as const;
 
@@ -146,7 +146,7 @@ function Sidebar03Content({ showFullscreenButton = true }: { showFullscreenButto
 							<SidebarMenuItem>
 								<SidebarMenuButton size="lg" type="button">
 									<div className="flex gap-2">
-										<img className="size-8 rounded-md" src="assets/logos/logo-square.svg" alt="SimUI" />
+										<img className="size-8 rounded-md" src="/assets/logos/logo-square.svg" alt="SimUI" />
 										<div className="grid flex-1 text-left text-sm leading-tight">
 											<span className="truncate font-medium">SimUI Inc</span>
 											<span className="truncate text-xs">Enterprise</span>

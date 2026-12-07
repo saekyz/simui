@@ -1,5 +1,5 @@
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger } from '@/components/ui/select';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import {
 	AlertCircleIcon,
@@ -9,12 +9,13 @@ import {
 	SquareXIcon,
 	type LucideIcon,
 } from 'lucide-react';
+import { useState } from 'react';
 
 interface Option {
 	value: string;
 	label: string;
 	icon: LucideIcon;
-	iconColor: LucideIcon;
+	iconColor: string;
 }
 const options: Option[] = [
 	{ value: 'completed', label: 'Completed', icon: SquareCheckIcon, iconColor: 'text-emerald-500' },
@@ -25,23 +26,26 @@ const options: Option[] = [
 ];
 
 export function Select28() {
+	const [value, setValue] = useState<Option>(options[0]);
+	const findOption = (next: string) => options.find((item) => item.value === next) ?? value;
 	return (
 		<div className="w-full max-w-[350px]">
 			<FieldGroup>
 				<Field className="gap-2">
 					<FieldLabel htmlFor="select-28">Simple select with icon</FieldLabel>
-					<Select value={options[0]}>
+					<Select value={value.value} onValueChange={(next) => setValue(findOption(next))}>
 						<SelectTrigger className="w-full" id="select-28">
-							{/* TODO select value template */}
-							<span className="flex items-center gap-2">
-								<value.icon className={cn('size-4', value.iconColor)} />
-								<span className="truncate">{value.label}</span>
-							</span>
+							<SelectValue>
+								<span className="flex items-center gap-2">
+									<value.icon className={cn('size-4', value.iconColor)} />
+									<span className="truncate">{value.label}</span>
+								</span>
+							</SelectValue>
 						</SelectTrigger>
 						<SelectContent className="[&_*[role=option]>span>svg]:text-muted-foreground/80 [&_*[role=option]]:ps-2 [&_*[role=option]]:pe-8 [&_*[role=option]>span]:start-auto [&_*[role=option]>span]:end-2 [&_*[role=option]>span]:flex [&_*[role=option]>span]:items-center [&_*[role=option]>span]:gap-2 [&_*[role=option]>span>svg]:shrink-0">
 							<SelectGroup>
 								{options.map((option, index) => (
-									<SelectItem key={option.label} value={option}>
+									<SelectItem key={option.label} value={option.value!}>
 										<span className="flex items-center gap-2">
 											<option.icon className={cn('size-4', option.iconColor)} />
 											<span className="truncate">{option.label}</span>

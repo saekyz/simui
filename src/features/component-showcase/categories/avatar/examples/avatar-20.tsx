@@ -6,7 +6,7 @@ export function Avatar20() {
 			<div className="flex gap-4">
 				<div className="relative">
 					<Avatar className="border-border/50 size-14 border">
-						<AvatarImage src="assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
+						<AvatarImage src="/assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
 						<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 					</Avatar>
 					<div className="absolute top-10.5 right-0.5">

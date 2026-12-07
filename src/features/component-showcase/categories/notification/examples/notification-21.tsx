@@ -10,7 +10,7 @@ export function Notification21() {
 					<img
 						className="rounded-r-0 h-[134px] w-50 overflow-hidden rounded-l-md border border-r-0"
 						alt="noti-21-background"
-						src="assets/backgrounds/bg-01.jpg"
+						src="/assets/backgrounds/bg-01.jpg"
 					/>
 				</AspectRatio>
 				<div className="bg-background rounded-l-0 z-15 flex max-w-[400px] flex-col gap-4 rounded-r-md border p-4">

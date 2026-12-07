@@ -78,13 +78,13 @@ const ACCOUNTS = [
 		name: 'Mathilde Lewis',
 		initials: 'ML',
 		email: 'mathilde.lewis@simui.com',
-		avatar: 'assets/avatars/mathilde-lewis.png',
+		avatar: '/assets/avatars/mathilde-lewis.png',
 	},
 	{
 		name: 'Olivia Rhye',
 		initials: 'OR',
 		email: 'olivia.rhye@simui.com',
-		avatar: 'assets/avatars/olivia-rhye.jpg',
+		avatar: '/assets/avatars/olivia-rhye.jpg',
 	},
 ] as const;
 

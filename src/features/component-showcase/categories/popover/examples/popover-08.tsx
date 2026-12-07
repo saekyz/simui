@@ -9,9 +9,9 @@ interface User {
 	avatar: string;
 }
 const users: User[] = [
-	{ name: 'Alan Cooper', initials: 'AC', avatar: 'assets/avatars/alan-cooper.png' },
-	{ name: 'Skylar Dias', initials: 'JW', avatar: 'assets/avatars/skylar-dias.png' },
-	{ name: 'Alexis Sears', initials: 'AS', avatar: 'assets/avatars/alexis-sears.png' },
+	{ name: 'Alan Cooper', initials: 'AC', avatar: '/assets/avatars/alan-cooper.png' },
+	{ name: 'Skylar Dias', initials: 'JW', avatar: '/assets/avatars/skylar-dias.png' },
+	{ name: 'Alexis Sears', initials: 'AS', avatar: '/assets/avatars/alexis-sears.png' },
 ];
 
 export function Popover08() {

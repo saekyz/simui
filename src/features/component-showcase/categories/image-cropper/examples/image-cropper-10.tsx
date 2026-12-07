@@ -2,7 +2,7 @@ import { Cropper, CropperCropArea, CropperDescription, CropperImage, type Area }
 import { Button } from '@/components/ui/button';
 import { useEffect, useRef, useState } from 'react';
 
-const imageUrl = 'assets/backgrounds/bg-12.webp';
+const imageUrl = '/assets/backgrounds/bg-12.webp';
 
 export function ImageCropper10() {
 	const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);

@@ -11,15 +11,15 @@ export function EmptyAvatarGroup() {
 					<EmptyMedia>
 						<div className="[&>hlm-avatar]:ring-background flex -space-x-2 [&>hlm-avatar]:size-12 [&>hlm-avatar]:ring-2 [&>hlm-avatar]:grayscale">
 							<Avatar className="size-12">
-								<AvatarImage src="assets/backgrounds/bg-01.jpg" alt="avatar 1" />
+								<AvatarImage src="/assets/backgrounds/bg-01.jpg" alt="avatar 1" />
 								<AvatarFallback className="bg-[#FD005B] text-white">A1</AvatarFallback>
 							</Avatar>
 							<Avatar className="size-12">
-								<AvatarImage src="assets/backgrounds/bg-02.jpg" alt="avatar 2" />
+								<AvatarImage src="/assets/backgrounds/bg-02.jpg" alt="avatar 2" />
 								<AvatarFallback className="bg-[#FD005B] text-white">A2</AvatarFallback>
 							</Avatar>
 							<Avatar className="size-12">
-								<AvatarImage src="assets/backgrounds/bg-03.jpg" alt="avatar 3" />
+								<AvatarImage src="/assets/backgrounds/bg-03.jpg" alt="avatar 3" />
 								<AvatarFallback className="bg-[#FD005B] text-white">A3</AvatarFallback>
 							</Avatar>
 						</div>

@@ -15,7 +15,7 @@ export function Checkbox16() {
 				htmlFor={uniqueId('checkbox16')}>
 				<div className="flex flex-1 items-start gap-2">
 					<Avatar className="size-10">
-						<AvatarImage src="assets/avatars/alan-cooper.png" alt="Alan Cooper" />
+						<AvatarImage src="/assets/avatars/alan-cooper.png" alt="Alan Cooper" />
 						<AvatarFallback className="bg-primary text-primary-foreground">AC</AvatarFallback>
 					</Avatar>
 					<div className="grid grow gap-2 pt-0.5">

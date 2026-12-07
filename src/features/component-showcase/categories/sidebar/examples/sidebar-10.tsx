@@ -61,9 +61,9 @@ const SIDEBAR_ITEMS = [
 ] as const;
 
 const TEAMMATES = [
-	{ name: 'Mathilde Lewis', initials: 'ML', avatar: 'assets/avatars/mathilde-lewis.png' },
-	{ name: 'Olivia Rhye', initials: 'OR', avatar: 'assets/avatars/olivia-rhye.jpg' },
-	{ name: 'Phoenix Baker', initials: 'PB', avatar: 'assets/avatars/phoenix-baker.jpg' },
+	{ name: 'Mathilde Lewis', initials: 'ML', avatar: '/assets/avatars/mathilde-lewis.png' },
+	{ name: 'Olivia Rhye', initials: 'OR', avatar: '/assets/avatars/olivia-rhye.jpg' },
+	{ name: 'Phoenix Baker', initials: 'PB', avatar: '/assets/avatars/phoenix-baker.jpg' },
 ] as const;
 
 const APPLICANT_COLUMNS = [
@@ -76,7 +76,7 @@ const APPLICANT_COLUMNS = [
 				id: 'alex-stanton',
 				name: 'Alex Stanton',
 				initials: 'AS',
-				avatar: 'assets/avatars/alex-stanton.png',
+				avatar: '/assets/avatars/alex-stanton.png',
 				match: 84,
 				role: 'Product Designer',
 				location: 'New York, NY',
@@ -85,7 +85,7 @@ const APPLICANT_COLUMNS = [
 				id: 'anna-white',
 				name: 'Anna White',
 				initials: 'AW',
-				avatar: 'assets/avatars/anna-white.png',
+				avatar: '/assets/avatars/anna-white.png',
 				match: 81,
 				role: 'Product Designer',
 				location: 'Austin, TX',
@@ -94,7 +94,7 @@ const APPLICANT_COLUMNS = [
 				id: 'marcus-levin',
 				name: 'Marcus Levin',
 				initials: 'ML',
-				avatar: 'assets/avatars/marcus-levin.png',
+				avatar: '/assets/avatars/marcus-levin.png',
 				match: 76,
 				role: 'Product Designer',
 				location: 'Portland, OR',
@@ -110,7 +110,7 @@ const APPLICANT_COLUMNS = [
 				id: 'candice-wu',
 				name: 'Candice Wu',
 				initials: 'CW',
-				avatar: 'assets/avatars/candice-wu.jpg',
+				avatar: '/assets/avatars/candice-wu.jpg',
 				match: 92,
 				role: 'Product Designer',
 				location: 'San Francisco, CA',
@@ -119,7 +119,7 @@ const APPLICANT_COLUMNS = [
 				id: 'james-gouse',
 				name: 'James Gouse',
 				initials: 'JG',
-				avatar: 'assets/avatars/james-gouse.jpg',
+				avatar: '/assets/avatars/james-gouse.jpg',
 				match: 89,
 				role: 'Product Designer',
 				location: 'Seattle, WA',
@@ -135,7 +135,7 @@ const APPLICANT_COLUMNS = [
 				id: 'jessica-lambert',
 				name: 'Jessica Lambert',
 				initials: 'JL',
-				avatar: 'assets/avatars/jessica-lambert.png',
+				avatar: '/assets/avatars/jessica-lambert.png',
 				match: 96,
 				role: 'Product Designer',
 				location: 'Boston, MA',
@@ -144,7 +144,7 @@ const APPLICANT_COLUMNS = [
 				id: 'julia-philips',
 				name: 'Julia Philips',
 				initials: 'JP',
-				avatar: 'assets/avatars/julia-philips.png',
+				avatar: '/assets/avatars/julia-philips.png',
 				match: 94,
 				role: 'Product Designer',
 				location: 'Chicago, IL',
@@ -162,7 +162,7 @@ export function Sidebar10({ showFullscreenButton = true }: { showFullscreenButto
 	return (
 		<div className="relative">
 			<header className="absolute z-11 flex w-full items-center gap-2 px-6 py-4">
-				<img className="size-10 rounded-md" src="assets/logos/logo-square.svg" alt="SimUI" />
+				<img className="size-10 rounded-md" src="/assets/logos/logo-square.svg" alt="SimUI" />
 				<SidebarTrigger className="bg-sidebar md:hidden" type="button" variant="secondary" size="icon">
 					<span className="sr-only">Toggle sidebar</span>
 				</SidebarTrigger>
@@ -266,7 +266,7 @@ export function Sidebar10({ showFullscreenButton = true }: { showFullscreenButto
 											setTheme(event);
 										}}>
 										<label
-											className="has-data-[checked=false]:text-muted-foreground has-focus-visible:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-focus-visible:ring-2"
+											className="has-data-[state=unchecked]:text-muted-foreground has-focus-visible:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-focus-visible:ring-2"
 											htmlFor="sidebar-10-dark-theme">
 											<MoonIcon className="text-xl" />
 											<RadioGroupItem
@@ -277,7 +277,7 @@ export function Sidebar10({ showFullscreenButton = true }: { showFullscreenButto
 											/>
 										</label>
 										<label
-											className="has-data-[checked=false]:text-muted-foreground has-focus-visible:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-focus-visible:ring-2"
+											className="has-data-[state=unchecked]:text-muted-foreground has-focus-visible:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-focus-visible:ring-2"
 											htmlFor="sidebar-10-light-theme">
 											<SunIcon className="text-xl" />
 											<RadioGroupItem

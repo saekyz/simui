@@ -4,12 +4,12 @@ import { cn } from '@/lib/utils';
 import { BellIcon, EllipsisVerticalIcon, RefreshCwIcon } from 'lucide-react';
 
 const avatars = [
-	{ src: 'assets/avatars/olivia-rhye.jpg', top: 10, left: 10 },
-	{ src: 'assets/avatars/phoenix-baker.jpg', top: 18, left: 85 },
-	{ src: 'assets/avatars/candice-wu.jpg', top: 47, left: 3 },
-	{ src: 'assets/avatars/julia-philips.png', top: 43, left: 90 },
-	{ src: 'assets/avatars/james-gouse.jpg', top: 76, left: 9 },
-	{ src: 'assets/avatars/jessica-lambert.png', top: 79, left: 83 },
+	{ src: '/assets/avatars/olivia-rhye.jpg', top: 10, left: 10 },
+	{ src: '/assets/avatars/phoenix-baker.jpg', top: 18, left: 85 },
+	{ src: '/assets/avatars/candice-wu.jpg', top: 47, left: 3 },
+	{ src: '/assets/avatars/julia-philips.png', top: 43, left: 90 },
+	{ src: '/assets/avatars/james-gouse.jpg', top: 76, left: 9 },
+	{ src: '/assets/avatars/jessica-lambert.png', top: 79, left: 83 },
 ] as const;
 
 export function EmptyState09({

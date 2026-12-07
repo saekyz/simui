@@ -10,9 +10,9 @@ export function Radio08() {
 	return (
 		<div>
 			<RadioGroup className="flex flex-col gap-3 text-sm font-medium" defaultValue="1">
-				<div className="border-input has-data-[checked=true]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
+				<div className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
 					<Label
-						className="flex items-start gap-2 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-70"
+						className="flex items-start gap-2 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-70"
 						htmlFor={uniqueId('radio-08-1')}>
 						<div className="flex flex-col gap-2">
 							<span className="flex items-center gap-1">
@@ -29,9 +29,9 @@ export function Radio08() {
 						</RadioGroupItem>
 					</Label>
 				</div>
-				<div className="border-input has-data-[checked=true]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
+				<div className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
 					<Label
-						className="flex items-start gap-2 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-70"
+						className="flex items-start gap-2 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-70"
 						htmlFor={uniqueId('radio-08-2')}>
 						<div className="flex flex-col gap-2">
 							<span className="flex items-center gap-1">

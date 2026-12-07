@@ -11,12 +11,12 @@ export function Radio10() {
 	return (
 		<div>
 			<RadioGroup className="flex flex-col gap-3 text-sm font-medium" defaultValue="1">
-				<div className="border-input has-data-[checked=true]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
+				<div className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
 					<Label
-						className="flex flex-1 items-start gap-2 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-70"
+						className="flex flex-1 items-start gap-2 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-70"
 						htmlFor={uniqueId('radio-10-1')}>
 						<Avatar className="size-10">
-							<AvatarImage src="assets/avatars/alan-cooper.png" alt="Alan Cooper" />
+							<AvatarImage src="/assets/avatars/alan-cooper.png" alt="Alan Cooper" />
 							<AvatarFallback className="bg-primary text-primary-foreground">AC</AvatarFallback>
 						</Avatar>
 						<div className="flex flex-1 flex-col gap-2">
@@ -34,12 +34,12 @@ export function Radio10() {
 						</RadioGroupItem>
 					</Label>
 				</div>
-				<div className="border-input has-data-[checked=true]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
+				<div className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border p-4 shadow-xs outline-none">
 					<Label
-						className="flex flex-1 items-start gap-2 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-70"
+						className="flex flex-1 items-start gap-2 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-70"
 						htmlFor={uniqueId('radio-10-2')}>
 						<Avatar className="size-10">
-							<AvatarImage src="assets/avatars/jessica-lambert.png" alt="Jessica Lambert" />
+							<AvatarImage src="/assets/avatars/jessica-lambert.png" alt="Jessica Lambert" />
 							<AvatarFallback className="bg-primary text-primary-foreground">JL</AvatarFallback>
 						</Avatar>
 						<div className="flex flex-1 flex-col gap-2">

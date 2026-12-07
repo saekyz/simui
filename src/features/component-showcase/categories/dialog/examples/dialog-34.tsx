@@ -6,15 +6,15 @@ import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { Label, labelClass } from '@/components/ui/label';
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger } from '@/components/ui/select';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
-import { Link2Icon, MailIcon, SaveIcon, type LucideIcon } from 'lucide-react';
+import { Link2Icon, MailIcon, SaveIcon } from 'lucide-react';
 import { useState } from 'react';
 
 interface Country {
 	id: number;
 	label: string;
-	icon: LucideIcon;
+	icon: string;
 	timezone: string;
 }
 const countries: Country[] = [
@@ -64,13 +64,7 @@ const countries: Country[] = [
 
 export function Dialog34() {
 	const [isEmailVerified, setIsEmailVerified] = useState(true);
-	const formGroup = new FormGroup({
-		firstName: new FormControl('Mathilde'),
-		lastName: new FormControl('Lewis'),
-		email: new FormControl('mathilde@simui.dev'),
-		userName: new FormControl('mathilde.lewis842'),
-		country: new FormControl(countries[0]),
-	});
+	const [country, setCountry] = useState<Country>(countries[0]!);
 	const [open, setOpen] = useState(false);
 	return (
 		<div>
@@ -82,10 +76,14 @@ export function Dialog34() {
 					<div className="flex-1 overflow-y-auto">
 						<div className="relative p-2">
 							<AspectRatio className="shadow-xs" ratio={39 / 8}>
-								<img className="rounded-lg" alt="dialog-24-background" ngSrc="assets/backgrounds/bg-02.jpg" fill="" />
+								<img
+									className="absolute inset-0 size-full rounded-lg object-cover"
+									alt="dialog-24-background"
+									src="/assets/backgrounds/bg-02.jpg"
+								/>
 							</AspectRatio>
 							<Avatar className="border-background peer -mt-10 ml-6 size-20 border-4">
-								<AvatarImage src="assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
+								<AvatarImage src="/assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
 								<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 							</Avatar>
 						</div>
@@ -94,13 +92,7 @@ export function Dialog34() {
 								<div className="flex items-center justify-start gap-0.5">
 									<span className="text-lg font-semibold">Mathilde Lewis</span>
 									<div className="size-7 p-1.5">
-										<svg
-											width="16"
-											height="16"
-											viewBox="0 0 16 16"
-											fill="none"
-											outline="bg-background"
-											xmlns="http://www.w3.org/2000/svg">
+										<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 											<g clipPath="url(#clip0_292_756)">
 												<path
 													className="stroke-background"
@@ -143,7 +135,7 @@ export function Dialog34() {
 								</div>
 							</div>
 						</div>
-						<form>
+						<form onSubmit={(e) => e.preventDefault()}>
 							<div className="mt-6 flex w-full flex-col gap-4 px-6">
 								<div className="flex flex-col gap-2 border-t-2 border-dotted pt-4 sm:flex-row sm:justify-between">
 									<span className={cn(labelClass, 'text-secondary-foreground text-sm')} id="name-label">
@@ -156,14 +148,16 @@ export function Dialog34() {
 										<Input
 											className="flex-1 sm:max-w-43"
 											aria-label="First name"
-											formControlName="firstName"
+											defaultValue="Mathilde"
+											name="firstName"
 											type="text"
 											placeholder="First name"
 										/>
 										<Input
 											className="flex-1 sm:max-w-43"
 											aria-label="Last name"
-											formControlName="lastName"
+											defaultValue="Lewis"
+											name="lastName"
 											type="text"
 											placeholder="Last name"
 										/>
@@ -175,19 +169,19 @@ export function Dialog34() {
 									</Label>
 									<div className="flex w-full flex-1 flex-col gap-2 sm:max-w-90">
 										<InputGroup>
-											<InputGroupInput id="email" type="email" placeholder="Enter your email" formControlName="email" />
+											<InputGroupInput
+												id="email"
+												type="email"
+												placeholder="Enter your email"
+												defaultValue="mathilde@simui.dev"
+												name="email"
+											/>
 											<InputGroupAddon>
 												<MailIcon />
 											</InputGroupAddon>
 										</InputGroup>
 										<span className="flex items-start justify-start gap-1 text-xs font-semibold text-[#2E90FA]">
-											<svg
-												width="16"
-												height="16"
-												viewBox="0 0 16 16"
-												fill="none"
-												outline="bg-background"
-												xmlns="http://www.w3.org/2000/svg">
+											<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<g clipPath="url(#clip0_292_756)">
 													<path
 														className="stroke-background"
@@ -218,7 +212,7 @@ export function Dialog34() {
 											<Label htmlFor="website">simui.dev/@</Label>
 										</ButtonGroupText>
 										<InputGroup>
-											<InputGroupInput id="website" formControlName="userName" />
+											<InputGroupInput id="website" defaultValue="mathilde.lewis842" name="userName" />
 											<InputGroupAddon align="inline-end">
 												<Link2Icon />
 											</InputGroupAddon>
@@ -230,20 +224,23 @@ export function Dialog34() {
 										Country
 									</Label>
 									<div className="flex flex-1 flex-col items-start gap-1 sm:max-w-90">
-										<Select className="inline-block w-full" formControlName="country">
+										<Select
+											value={String(country.id)}
+											onValueChange={(id) => setCountry(countries.find((c) => String(c.id) === id) ?? countries[0]!)}>
 											<SelectTrigger className="h-9 w-full" id="country">
-												{/* TODO select value template */}
-												<div className="flex items-center gap-x-2">
-													<img alt="flag-icon" src={'assets/flags/' + value.icon} />
-													<span className="text-secondary-foreground text-sm font-medium">{value.label}</span>
-													<span className="text-muted-foreground text-sm">{value.timezone}</span>
-												</div>
+												<SelectValue>
+													<div className="flex items-center gap-x-2">
+														<img alt="flag-icon" src={'/assets/flags/' + country.icon} />
+														<span className="text-secondary-foreground text-sm font-medium">{country.label}</span>
+														<span className="text-muted-foreground text-sm">{country.timezone}</span>
+													</div>
+												</SelectValue>
 											</SelectTrigger>
 											<SelectContent>
 												<SelectGroup>
 													{countries.map((country, index) => (
-														<SelectItem key={country.label} className="gap-2" value={country}>
-															<img alt="flag-icon" src={'assets/flags/' + country.icon} />
+														<SelectItem key={country.label} className="gap-2" value={String(country.id)}>
+															<img alt="flag-icon" src={'/assets/flags/' + country.icon} />
 															<span className="text-secondary-foreground text-sm font-medium">{country.label}</span>
 															<span className="text-muted-foreground text-sm">{country.timezone}</span>
 														</SelectItem>

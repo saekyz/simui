@@ -13,11 +13,11 @@ interface CurrencyDef {
 }
 
 const CURRENCIES: CurrencyDef[] = [
-	{ code: 'VND', flag: 'assets/flags/VN.svg', rateToVND: 1, decimals: '1.0-0' },
-	{ code: 'USD', flag: 'assets/flags/US.svg', rateToVND: 25000, decimals: '1.2-2' },
+	{ code: 'VND', flag: '/assets/flags/VN.svg', rateToVND: 1, decimals: '1.0-0' },
+	{ code: 'USD', flag: '/assets/flags/US.svg', rateToVND: 25000, decimals: '1.2-2' },
 	{ code: 'EUR', flag: null, rateToVND: 27000, decimals: '1.2-2' },
-	{ code: 'JPY', flag: 'assets/flags/JP.svg', rateToVND: 165, decimals: '1.0-0' },
-	{ code: 'AUD', flag: 'assets/flags/AU.svg', rateToVND: 16000, decimals: '1.2-2' },
+	{ code: 'JPY', flag: '/assets/flags/JP.svg', rateToVND: 165, decimals: '1.0-0' },
+	{ code: 'AUD', flag: '/assets/flags/AU.svg', rateToVND: 16000, decimals: '1.2-2' },
 ];
 const currentDate = new Date();
 const currencies = CURRENCIES;

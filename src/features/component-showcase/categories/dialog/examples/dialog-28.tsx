@@ -15,15 +15,15 @@ export function Dialog28() {
 					<div className="flex-1 overflow-y-auto">
 						<div className="flex items-end justify-center -space-x-3.5 px-6 pt-6">
 							<Avatar className="border-background size-[50px] border">
-								<AvatarImage src="assets/avatars/alan-cooper.png" alt="Mathilde Lewis" />
+								<AvatarImage src="/assets/avatars/alan-cooper.png" alt="Mathilde Lewis" />
 								<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 							</Avatar>
 							<Avatar className="border-background z-10 size-[58px] border">
-								<AvatarImage src="assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
+								<AvatarImage src="/assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
 								<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 							</Avatar>
 							<Avatar className="border-background size-[50px] border">
-								<AvatarImage src="assets/avatars/jessica-lambert.png" alt="Mathilde Lewis" />
+								<AvatarImage src="/assets/avatars/jessica-lambert.png" alt="Mathilde Lewis" />
 								<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 							</Avatar>
 						</div>

@@ -71,7 +71,7 @@ export function Dialog12() {
 		}
 	}
 	useEffect(() => {
-		afterNextRender(() => startCountdown());
+		startCountdown();
 
 		return () => {
 			setOtpValue('');
@@ -125,9 +125,9 @@ export function Dialog12() {
 								</DialogDescription>
 							</DialogHeader>
 							<InputOTP
-								className="mt-2"
-								length="4"
-								inputClass="disabled:cursor-not-allowed"
+								containerClassName="mt-2"
+								maxLength={4}
+								className="disabled:cursor-not-allowed"
 								value={otpValue}
 								onChange={(event) => {
 									otpChanged(event);

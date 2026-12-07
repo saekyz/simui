@@ -76,7 +76,7 @@ export function Card14() {
 		return new Promise((resolve) => setTimeout(resolve, ms));
 	}
 	useEffect(() => {
-		afterNextRender(() => startPipeline());
+		startPipeline();
 
 		return () => {
 			clearTimer();

@@ -20,15 +20,15 @@ export function EmptyState05({
 						<div className="flex items-center justify-center gap-3">
 							<div className="flex items-center gap-3">
 								<Avatar className="ring-background ring-4" aria-hidden="true">
-									<AvatarImage src="assets/avatars/olivia-rhye.jpg" alt="" />
+									<AvatarImage src="/assets/avatars/olivia-rhye.jpg" alt="" />
 									<AvatarFallback>OR</AvatarFallback>
 								</Avatar>
 								<Avatar className="ring-background ring-4" aria-hidden="true">
-									<AvatarImage src="assets/avatars/phoenix-baker.jpg" alt="" />
+									<AvatarImage src="/assets/avatars/phoenix-baker.jpg" alt="" />
 									<AvatarFallback>PB</AvatarFallback>
 								</Avatar>
 								<Avatar className="ring-background ring-4" aria-hidden="true">
-									<AvatarImage src="assets/avatars/candice-wu.jpg" alt="" />
+									<AvatarImage src="/assets/avatars/candice-wu.jpg" alt="" />
 									<AvatarFallback>CW</AvatarFallback>
 								</Avatar>
 							</div>
@@ -37,15 +37,15 @@ export function EmptyState05({
 							</span>
 							<div className="flex items-center gap-3">
 								<Avatar className="ring-background ring-4" aria-hidden="true">
-									<AvatarImage src="assets/avatars/julia-philips.png" alt="" />
+									<AvatarImage src="/assets/avatars/julia-philips.png" alt="" />
 									<AvatarFallback>JP</AvatarFallback>
 								</Avatar>
 								<Avatar className="ring-background ring-4" aria-hidden="true">
-									<AvatarImage src="assets/avatars/james-gouse.jpg" alt="" />
+									<AvatarImage src="/assets/avatars/james-gouse.jpg" alt="" />
 									<AvatarFallback>JG</AvatarFallback>
 								</Avatar>
 								<Avatar className="ring-background ring-4" aria-hidden="true">
-									<AvatarImage src="assets/avatars/jessica-lambert.png" alt="" />
+									<AvatarImage src="/assets/avatars/jessica-lambert.png" alt="" />
 									<AvatarFallback>JL</AvatarFallback>
 								</Avatar>
 							</div>

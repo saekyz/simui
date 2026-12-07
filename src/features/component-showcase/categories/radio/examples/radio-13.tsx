@@ -29,9 +29,9 @@ export function Radio13() {
 					{items.map((item, index) => (
 						<div
 							key={item.id}
-							className="border-input has-data-[checked=true]:border-primary/50 relative flex w-full rounded-md border shadow-xs outline-none">
+							className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full rounded-md border shadow-xs outline-none">
 							<Label
-								className="flex w-full flex-col items-center justify-between px-2 py-3 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-50"
+								className="flex w-full flex-col items-center justify-between px-2 py-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50"
 								htmlFor={uniqueId('radio-13-' + item.value)}>
 								<div>
 									<p className="text-foreground text-sm leading-none font-medium select-none">{item.label}</p>

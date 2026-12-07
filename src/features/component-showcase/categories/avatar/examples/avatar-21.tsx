@@ -5,7 +5,7 @@ export function Avatar21() {
 		<div>
 			<div className="flex gap-4">
 				<Avatar className="border-border/50 size-14 border">
-					<AvatarImage src="assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
+					<AvatarImage src="/assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
 					<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 				</Avatar>
 				<div className="flex flex-col justify-center py-0.5">

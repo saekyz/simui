@@ -26,7 +26,7 @@ export function Dialog27() {
 							</div>
 							<div className="flex gap-2">
 								<Avatar className="border-border/50 size-[42px] border">
-									<AvatarImage src="assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
+									<AvatarImage src="/assets/avatars/mathilde-lewis.png" alt="Mathilde Lewis" />
 									<AvatarFallback className="bg-primary text-primary-foreground">ML</AvatarFallback>
 								</Avatar>
 								<div className="flex flex-col text-sm">

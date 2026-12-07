@@ -11,7 +11,7 @@ export function ImageCropper08() {
 		<div className="flex size-full flex-col items-center gap-2">
 			<Cropper
 				className="h-80 w-full max-w-[600px] cursor-move"
-				image="assets/backgrounds/bg-10.webp"
+				image="/assets/backgrounds/bg-10.webp"
 				minZoom={2}
 				maxZoom={10}
 				onCropChange={(event) => onCropChange(event)}

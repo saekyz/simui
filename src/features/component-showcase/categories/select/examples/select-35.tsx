@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandList } from '@/components/ui/command';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -12,6 +12,25 @@ interface Option {
 }
 const timezones = Intl.supportedValuesOf('timeZone');
 
+const formattedTimezones = (() => {
+	return timezones
+		.map((timezone) => {
+			const formatter = new Intl.DateTimeFormat('en', {
+				timeZone: timezone,
+				timeZoneName: 'shortOffset',
+			});
+			const parts = formatter.formatToParts(new Date());
+			const offset = parts.find((part) => part.type === 'timeZoneName')?.value || '';
+			const modifiedOffset = offset === 'GMT' ? 'GMT+0' : offset;
+			return {
+				label: `(${modifiedOffset}) ${timezone.replaceAll('_', ' ')}`,
+				numericOffset: Number.parseInt(offset.replace('GMT', '').replace('+', '') || '0', 10),
+				value: `(${modifiedOffset}) ${timezone.replaceAll('_', ' ')}`,
+			};
+		})
+		.sort((a, b) => a.numericOffset - b.numericOffset);
+})();
+
 export function Select35() {
 	const triggerBtn35Ref = useRef<HTMLButtonElement>(null);
 	// TODO inject: private readonly destroyRef = inject(DestroyRef);
@@ -20,24 +39,6 @@ export function Select35() {
 	const [currentTimezone, setCurrentTimezone] = useState<Option | undefined>(
 		formattedTimezones.find((tz) => tz.value.includes('Saigon')),
 	);
-	const formattedTimezones = (() => {
-		return timezones
-			.map((timezone) => {
-				const formatter = new Intl.DateTimeFormat('en', {
-					timeZone: timezone,
-					timeZoneName: 'shortOffset',
-				});
-				const parts = formatter.formatToParts(new Date());
-				const offset = parts.find((part) => part.type === 'timeZoneName')?.value || '';
-				const modifiedOffset = offset === 'GMT' ? 'GMT+0' : offset;
-				return {
-					label: `(${modifiedOffset}) ${timezone.replaceAll('_', ' ')}`,
-					numericOffset: Number.parseInt(offset.replace('GMT', '').replace('+', '') || '0', 10),
-					value: `(${modifiedOffset}) ${timezone.replaceAll('_', ' ')}`,
-				};
-			})
-			.sort((a, b) => a.numericOffset - b.numericOffset);
-	})();
 	function stateChanged(state: 'open' | 'closed'): void {
 		setState(state);
 	}
@@ -50,13 +51,12 @@ export function Select35() {
 		}
 	}
 	useEffect(() => {
-		afterNextRender(() => {
-			const el = triggerBtn35Ref.current;
-			setTriggerWidth(el.offsetWidth);
-			const observer = new ResizeObserver(() => setTriggerWidth(el.offsetWidth));
-			observer.observe(el);
-			return () => observer.disconnect();
-		});
+		const el = triggerBtn35Ref.current;
+		if (!el) return;
+		setTriggerWidth(el.offsetWidth);
+		const observer = new ResizeObserver(() => setTriggerWidth(el.offsetWidth));
+		observer.observe(el);
+		return () => observer.disconnect();
 	}, []);
 	return (
 		<div className="w-full max-w-[350px]">
@@ -86,23 +86,20 @@ export function Select35() {
 						<PopoverContent asChild>
 							<Command className="gap-0 p-0" style={{ width: `${triggerWidth}px` }}>
 								<CommandInput placeholder="Search timezone..." />
-								<CommandEmpty>
-									<CommandEmpty>No results found.</CommandEmpty>
-								</CommandEmpty>
+								<CommandEmpty>No results found.</CommandEmpty>
 								<CommandList>
 									<CommandGroup>
 										{formattedTimezones.map((timezone, index) => (
-											<button
-												key={timezone}
-												hlmCommandItem=""
+											<CommandItem
+												key={timezone.value}
+
 												value={timezone.value}
-												onSelected={() => commandSelected(timezone)}>
+												onSelect={() => commandSelected(timezone)}>
 												<span className="truncate">{timezone.label}</span>
 												<CheckIcon
 													className={cn('ml-auto size-4', currentTimezone?.value !== timezone.value && 'opacity-0')}
-													hlmCommandIcon
 												/>
-											</button>
+											</CommandItem>
 										))}
 									</CommandGroup>
 								</CommandList>

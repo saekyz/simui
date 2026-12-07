@@ -120,13 +120,13 @@ const ACCOUNTS = [
 		name: 'Mathilde Lewis',
 		initials: 'ML',
 		email: 'mathilde.lewis@simui.com',
-		avatar: 'assets/avatars/mathilde-lewis.png',
+		avatar: '/assets/avatars/mathilde-lewis.png',
 	},
 	{
 		name: 'Olivia Rhye',
 		initials: 'OR',
 		email: 'olivia.rhye@simui.com',
-		avatar: 'assets/avatars/olivia-rhye.jpg',
+		avatar: '/assets/avatars/olivia-rhye.jpg',
 	},
 ] as const;
 const sidebarItems = SIDEBAR_ITEMS;
@@ -149,7 +149,7 @@ export function Sidebar07({ showFullscreenButton = true }: { showFullscreenButto
 						<SidebarMenu>
 							<SidebarMenuItem>
 								<div className="flex gap-2 p-2">
-									<img className="size-10 rounded-md" src="assets/logos/logo-square.svg" alt="SimUI" />
+									<img className="size-10 rounded-md" src="/assets/logos/logo-square.svg" alt="SimUI" />
 								</div>
 							</SidebarMenuItem>
 						</SidebarMenu>
@@ -224,7 +224,7 @@ export function Sidebar07({ showFullscreenButton = true }: { showFullscreenButto
 											setTheme(event);
 										}}>
 										<label
-											className="has-data-[checked=false]:text-muted-foreground has-[.cdk-keyboard-focused]:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-[.cdk-keyboard-focused]:ring-2"
+											className="has-data-[state=unchecked]:text-muted-foreground has-[.cdk-keyboard-focused]:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-[.cdk-keyboard-focused]:ring-2"
 											htmlFor="sidebar-07-dark-theme">
 											<MoonIcon className="text-xl" />
 											<RadioGroupItem
@@ -235,7 +235,7 @@ export function Sidebar07({ showFullscreenButton = true }: { showFullscreenButto
 											/>
 										</label>
 										<label
-											className="has-data-[checked=false]:text-muted-foreground has-[.cdk-keyboard-focused]:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-[.cdk-keyboard-focused]:ring-2"
+											className="has-data-[state=unchecked]:text-muted-foreground has-[.cdk-keyboard-focused]:ring-ring z-10 flex cursor-pointer items-center justify-center rounded-full has-[.cdk-keyboard-focused]:ring-2"
 											htmlFor="sidebar-07-light-theme">
 											<SunIcon className="text-xl" />
 											<RadioGroupItem

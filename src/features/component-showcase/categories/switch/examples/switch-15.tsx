@@ -7,10 +7,10 @@ export function Switch15() {
 	return (
 		<div>
 			<div
-				className="border-input data-[checked=true]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border shadow-xs outline-none"
-				data-checked={value ? 'true' : 'false'}>
+				className="border-input data-[state=checked]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border shadow-xs outline-none"
+				data-state={value ? 'checked' : 'unchecked'}>
 				<Label
-					className="flex items-start gap-2 p-4 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-70"
+					className="flex items-start gap-2 p-4 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-70"
 					htmlFor="switch-15">
 					<div className="flex flex-col gap-2">
 						<span className="flex items-center gap-1">

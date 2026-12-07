@@ -7,10 +7,10 @@ export function Switch16() {
 	return (
 		<div>
 			<div
-				className="border-input data-[checked=true]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border shadow-xs outline-none"
-				data-checked={value ? 'true' : 'false'}>
+				className="border-input data-[state=checked]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border shadow-xs outline-none"
+				data-state={value ? 'checked' : 'unchecked'}>
 				<Label
-					className="flex items-start gap-2 p-4 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-70"
+					className="flex items-start gap-2 p-4 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-70"
 					htmlFor="switch-16">
 					<svg width="46" height="32" viewBox="0 0 46 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<path

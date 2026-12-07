@@ -43,15 +43,10 @@ const creditCardMask: MaskitoOptions = {
 };
 
 export function Input47() {
-	// TODO inject: private readonly _formBuilder = inject(FormBuilder);
-	const form: FormGroup = _formBuilder.group(
-		{
-			cardNumber: ['', Validators.required],
-			expiryDate: ['', Validators.required],
-			cvc: ['', Validators.required],
-		},
-		{ updateOn: 'submit' },
-	);
+	const form = useForm({ defaultValues: { cardNumber: '', expiryDate: '', cvc: '' } });
+	const cardNumberField = form.register('cardNumber', { required: true });
+	const expiryDateField = form.register('expiryDate', { required: true });
+	const cvcField = form.register('cvc', { required: true });
 	const maskitoRef = useMaskito({ options: creditCardMask });
 	const maskitoRef2 = useMaskito({ options: expiryDateMask });
 	const maskitoRef3 = useMaskito({ options: cvcMask });
@@ -67,11 +62,14 @@ export function Input47() {
 							className="peer mt-0 mb-0 w-full rounded-none rounded-t-md pe-12 text-sm shadow-none focus-visible:z-10"
 							id="card-number-input"
 							aria-label="Card number"
-							formControlName="cardNumber"
+							{...cardNumberField}
+							aria-invalid={!!form.formState.errors.cardNumber || undefined}
 							type="text"
 							placeholder="Your card number"
-							size="sm"
-							ref={maskitoRef}
+							ref={(el) => {
+								cardNumberField.ref(el);
+								maskitoRef(el);
+							}}
 						/>
 						<div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 end-0 flex items-end justify-center pe-3 pb-2 peer-disabled:opacity-50">
 							<div className="border-input flex h-4.5 w-6.5 items-center justify-center rounded-[3px] border">
@@ -97,20 +95,26 @@ export function Input47() {
 					<Input
 						className="w-full flex-1 rounded-none rounded-bl-md text-sm shadow-none focus-visible:z-10"
 						aria-label="Expiry date"
-						formControlName="expiryDate"
+						{...expiryDateField}
+						aria-invalid={!!form.formState.errors.expiryDate || undefined}
 						type="text"
 						placeholder="MM / YY"
-						size="sm"
-						ref={maskitoRef2}
+						ref={(el) => {
+							expiryDateField.ref(el);
+							maskitoRef2(el);
+						}}
 					/>
 					<Input
 						className="w-full flex-1 rounded-none rounded-br-md text-sm shadow-none focus-visible:z-10"
 						aria-label="CVC"
-						formControlName="cvc"
+						{...cvcField}
+						aria-invalid={!!form.formState.errors.cvc || undefined}
 						type="text"
 						placeholder="000"
-						size="sm"
-						ref={maskitoRef3}
+						ref={(el) => {
+							cvcField.ref(el);
+							maskitoRef3(el);
+						}}
 					/>
 				</div>
 			</div>

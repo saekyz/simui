@@ -36,7 +36,7 @@ export function Radio19() {
 					{items.map((item, index) => (
 						<Label
 							key={item.id}
-							className="group flex w-full flex-col items-start justify-start gap-2 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-50"
+							className="group flex w-full flex-col items-start justify-start gap-2 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50"
 							htmlFor={uniqueId('radio-19-' + item.value)}>
 							<img
 								className={cn(

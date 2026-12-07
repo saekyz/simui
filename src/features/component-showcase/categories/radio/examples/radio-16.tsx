@@ -41,7 +41,7 @@ export function Radio16() {
 						{items.map((item, index) => (
 							<Label
 								key={item}
-								className="group has-focus-visible:border-ring has-focus-visible:ring-ring/50 relative cursor-pointer rounded p-1 transition-all outline-none hover:scale-110 has-focus-visible:ring-[3px] has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-50 motion-reduce:transition-none"
+								className="group has-focus-visible:border-ring has-focus-visible:ring-ring/50 relative cursor-pointer rounded p-1 transition-all outline-none hover:scale-110 has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none"
 								htmlFor={uniqueId('radio-16-' + item.value)}
 								onMouseEnter={() => setHoverRating(item.value)}
 								onMouseLeave={() => setHoverRating(null)}>

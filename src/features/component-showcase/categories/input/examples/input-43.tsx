@@ -9,7 +9,7 @@ export function Input43() {
 			<Label className="mb-2 text-sm" htmlFor="input-43">
 				OTP input with space
 			</Label>
-			<InputOTP className="mt-2" id="input-43" length="4" inputClass="disabled:cursor-not-allowed" value={otpValue}>
+			<InputOTP containerClassName="mt-2" id="input-43" maxLength={4} className="disabled:cursor-not-allowed" value={otpValue}>
 				<InputOTPGroup className="flex items-center justify-center gap-2">
 					<InputOTPSlot className="size-9 rounded-md border" index={0} />
 					<InputOTPSlot className="size-9 rounded-md border" index={1} />

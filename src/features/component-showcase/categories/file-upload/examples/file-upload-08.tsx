@@ -17,7 +17,7 @@ export function FileUpload08() {
 	const [filesState, setFilesState] = useState<FileUploadState | null>(null);
 	const [initialFiles, setInitialFiles] = useState<FileMetadata[]>([
 		{
-			url: 'assets/backgrounds/bg-03.jpg',
+			url: '/assets/backgrounds/bg-03.jpg',
 			name: 'background-01.jpg',
 			size: 1258291.2,
 			id: '123',

@@ -14,7 +14,7 @@ export function Attachment02() {
 		<div className="w-full max-w-sm">
 			<Attachment className="w-full">
 				<AttachmentMedia variant="image">
-					<img src="assets/backgrounds/bg-01.jpg" alt="Mountain landscape preview" width="40" height="40" />
+					<img src="/assets/backgrounds/bg-01.jpg" alt="Mountain landscape preview" width="40" height="40" />
 				</AttachmentMedia>
 				<AttachmentContent>
 					<AttachmentTitle>mountain-view.jpg</AttachmentTitle>

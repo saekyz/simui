@@ -11,7 +11,7 @@ export function ImageCropper05() {
 		<div className="flex size-full flex-col items-center justify-center gap-2">
 			<Cropper
 				className="aspect-square size-80 cursor-move"
-				image="assets/backgrounds/bg-07.webp"
+				image="/assets/backgrounds/bg-07.webp"
 				cropPadding={0}
 				onCropChange={(event) => onCropChange(event)}
 				onZoomChange={(event) => onZoomChange(event)}>

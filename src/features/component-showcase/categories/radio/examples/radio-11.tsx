@@ -27,9 +27,9 @@ export function Radio11() {
 				{items.map((item, index) => (
 					<div
 						key={item.id}
-						className="border-input has-data-[checked=true]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border shadow-xs outline-none">
+						className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border shadow-xs outline-none">
 						<Label
-							className="flex w-full items-start justify-between gap-2 p-4 has-data-[disabled=true]:cursor-not-allowed has-data-[disabled=true]:opacity-70"
+							className="flex w-full items-start justify-between gap-2 p-4 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-70"
 							htmlFor={uniqueId('radio-11-' + item.value)}>
 							<div className="flex flex-col gap-2">
 								<item.icon className="size-4 opacity-60" />

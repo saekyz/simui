@@ -4,6 +4,7 @@ import {
 	CommandEmpty,
 	CommandGroup,
 	CommandInput,
+	CommandItem,
 	CommandList,
 	CommandSeparator,
 } from '@/components/ui/command';
@@ -40,13 +41,12 @@ export function Select34() {
 		}
 	}
 	useEffect(() => {
-		afterNextRender(() => {
-			const el = triggerBtn34Ref.current;
-			setTriggerWidth(el.offsetWidth);
-			const observer = new ResizeObserver(() => setTriggerWidth(el.offsetWidth));
-			observer.observe(el);
-			return () => observer.disconnect();
-		});
+		const el = triggerBtn34Ref.current;
+		if (!el) return;
+		setTriggerWidth(el.offsetWidth);
+		const observer = new ResizeObserver(() => setTriggerWidth(el.offsetWidth));
+		observer.observe(el);
+		return () => observer.disconnect();
 	}, []);
 	return (
 		<div className="w-full max-w-[350px]">
@@ -77,31 +77,28 @@ export function Select34() {
 							<Command className="gap-0 p-0" style={{ width: `${triggerWidth}px` }}>
 								<CommandInput placeholder="Search framework" />
 								<CommandSeparator className="mt-1" />
-								<CommandEmpty>
-									<CommandEmpty>No results found.</CommandEmpty>
-								</CommandEmpty>
+								<CommandEmpty>No results found.</CommandEmpty>
 								<CommandList>
 									<CommandGroup>
 										{frameworks.map((framework, index) => (
-											<button
-												key={framework}
-												hlmCommandItem=""
+											<CommandItem
+												key={framework.value}
+
 												value={framework.value}
-												onSelected={() => commandSelected(framework)}>
+												onSelect={() => commandSelected(framework)}>
 												<span>{framework.label}</span>
 												<CheckIcon
 													className={cn('ml-auto size-4', currentFramework?.value !== framework.value && 'opacity-0')}
-													hlmCommandIcon
 												/>
-											</button>
+											</CommandItem>
 										))}
 									</CommandGroup>
 									<CommandSeparator />
 									<CommandGroup>
-										<button hlmCommandItem="" value={'new'}>
+										<CommandItem value={'new'}>
 											<PlusIcon className="size-4" />
 											<span className="mr-auto">New project</span>
-										</button>
+										</CommandItem>
 									</CommandGroup>
 								</CommandList>
 							</Command>

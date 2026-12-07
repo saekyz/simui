@@ -33,7 +33,7 @@ export function Dialog32() {
 		}
 	}
 	useEffect(() => {
-		afterNextRender(() => startCountdown());
+		startCountdown();
 	}, []);
 	return (
 		<div>
@@ -61,7 +61,7 @@ export function Dialog32() {
 									<div className="border-primary size-3 rounded-tl-[3px] border-t-2 border-l-2" />
 									<div className="border-primary size-3 rounded-tr-[3px] border-t-2 border-r-2" />
 								</div>
-								<img className="mx-auto size-32 rounded-xs" src="assets/qr-code.jpg" alt="qr-code" />
+								<img className="mx-auto size-32 rounded-xs" src="/assets/qr-code.jpg" alt="qr-code" />
 								<div className="animate-scan-line via-primary/70 absolute left-0 h-1 w-full bg-linear-to-r from-transparent to-transparent" />
 								<div className="flex h-3 flex-1 justify-between">
 									<div className="border-primary size-3 rounded-bl-[3px] border-b-2 border-l-2" />
@@ -74,9 +74,9 @@ export function Dialog32() {
 								<span className="text-secondary-foreground text-sm font-medium">Verification code</span>
 							</div>
 							<InputOTP
-								className="mt-2"
-								length="6"
-								inputClass="disabled:cursor-not-allowed flex w-100"
+								containerClassName="mt-2"
+								maxLength={6}
+								className="disabled:cursor-not-allowed flex w-100"
 								value={otpValue}>
 								<InputOTPGroup className="flex flex-1 items-center justify-center gap-2 text-lg">
 									<InputOTPSlot className="size-12 rounded-md border text-4xl sm:size-16 sm:text-5xl" index={0} />

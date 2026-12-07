@@ -3,20 +3,13 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTrigger }
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 
 export function Dialog14() {
 	const [dialogOpen, setDialogOpen] = useState(false);
-	// TODO inject: private readonly formBuilder = inject(FormBuilder);
-	const form = formBuilder.group({
-		fullName: ['', Validators.required],
-		email: ['', Validators.compose([Validators.required, Validators.email])],
-		password: ['', Validators.required],
-	});
+	const form = useForm({ defaultValues: { fullName: '', email: '', password: '' } });
 	function closeDialog(): void {
-		form.updateValueAndValidity();
-		if (form.valid) {
-			setDialogOpen(false);
-		}
+		setDialogOpen(false);
 	}
 	return (
 		<div>
@@ -27,7 +20,7 @@ export function Dialog14() {
 					</Button>
 				</DialogTrigger>
 				<DialogContent className="w-[calc(100vw-2rem)] sm:max-w-[400px]">
-					<form onSubmit={() => closeDialog()}>
+					<form noValidate onSubmit={form.handleSubmit(closeDialog)}>
 						<div className="flex flex-col items-center gap-1">
 							<div className="flex shrink-0 items-center justify-center rounded-full border p-2">
 								<svg
@@ -60,7 +53,7 @@ export function Dialog14() {
 									Full Name{' '}
 									<Input
 										className="h-9 w-full"
-										formControlName="fullName"
+										{...form.register('fullName', { required: true })}
 										type="text"
 										placeholder="Phuong Tran"
 										autoComplete="username"
@@ -70,7 +63,7 @@ export function Dialog14() {
 									Email{' '}
 									<Input
 										className="h-9 w-full"
-										formControlName="email"
+										{...form.register('email', { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ })}
 										type="email"
 										placeholder="phuongtran@simui.com"
 										autoComplete="email"
@@ -80,7 +73,7 @@ export function Dialog14() {
 									Password{' '}
 									<Input
 										className="h-9 w-full"
-										formControlName="password"
+										{...form.register('password', { required: true })}
 										type="password"
 										autoComplete="new-password"
 										placeholder="Enter your password"

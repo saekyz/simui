@@ -20,7 +20,7 @@ export function Notification20() {
 					</Button>
 				</div>
 				<AspectRatio className="shadow-xs" ratio={16 / 9}>
-					<img className="rounded-md" alt="Mountain views" src="assets/backgrounds/bg-01.jpg" />
+					<img className="rounded-md" alt="Mountain views" src="/assets/backgrounds/bg-01.jpg" />
 				</AspectRatio>
 				<div className="flex gap-3">
 					<button className="text-secondary-foreground h-5 text-xs hover:underline">Dismiss</button>

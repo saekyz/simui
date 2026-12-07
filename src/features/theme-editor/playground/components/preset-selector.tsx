@@ -4,6 +4,7 @@ import {
 	CommandEmpty,
 	CommandGroup,
 	CommandInput,
+	CommandItem,
 	CommandList,
 	CommandSeparator,
 } from '@/components/ui/command';
@@ -32,9 +33,9 @@ export function PresetSelector({ presets }: { presets: Preset[] }) {
 						<CommandList>
 							<CommandGroup heading={<>Examples</>}>
 								{presets.map((preset, index) => (
-									<button
+									<CommandItem
 										key={preset.id}
-										hlmCommandItem=""
+
 										value={preset.id}
 										onClick={() => {
 											setSelectedPreset(preset);
@@ -47,14 +48,12 @@ export function PresetSelector({ presets }: { presets: Preset[] }) {
 												'opacity-100': selectedPreset?.id === preset.id,
 											})}
 										/>
-									</button>
+									</CommandItem>
 								))}
 							</CommandGroup>
 							<CommandSeparator />
 						</CommandList>
-						<CommandEmpty>
-							<CommandEmpty>No results found.</CommandEmpty>
-						</CommandEmpty>
+						<CommandEmpty>No results found.</CommandEmpty>
 					</Command>
 				</PopoverContent>
 			</Popover>

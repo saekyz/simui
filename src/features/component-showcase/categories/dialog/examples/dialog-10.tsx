@@ -41,7 +41,7 @@ export function Dialog10() {
 							for community help.
 						</DialogDescription>
 					</DialogHeader>
-					<textarea className={cn(inputClass, 'min-h-20')} type="text" placeholder="How can we improve Sim UI?" />
+					<textarea className={cn(inputClass, 'min-h-20')} placeholder="How can we improve Sim UI?" />
 					<DialogFooter>
 						<Button size="sm" type="submit" onClick={() => closeDialog()}>
 							Send feedback

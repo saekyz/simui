@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandList } from '@/components/ui/command';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { labelClass } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -28,9 +28,9 @@ export function ModelSelector({ models, types }: { models: Model[]; types: Model
 							{types.map((type, index) => (
 								<CommandGroup key={type} heading={<>{type}</>}>
 									{getModelsByType(type).map((model, index) => (
-										<button
+										<CommandItem
 											key={model.id}
-											hlmCommandItem=""
+
 											value={model.id}
 											onClick={() => {
 												setSelectedModel(model);
@@ -43,14 +43,12 @@ export function ModelSelector({ models, types }: { models: Model[]; types: Model
 													'opacity-100': selectedModel?.id === model.id,
 												})}
 											/>
-										</button>
+										</CommandItem>
 									))}
 								</CommandGroup>
 							))}
 						</CommandList>
-						<CommandEmpty>
-							<CommandEmpty>No results found.</CommandEmpty>
-						</CommandEmpty>
+						<CommandEmpty>No results found.</CommandEmpty>
 					</Command>
 				</PopoverContent>
 			</Popover>

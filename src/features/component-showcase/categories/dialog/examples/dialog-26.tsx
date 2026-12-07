@@ -72,7 +72,7 @@ export function Dialog26() {
 				<DialogContent className="w-[calc(100vw-2rem)] gap-0 p-0 sm:max-w-[450px]">
 					<div className="flex-1 overflow-y-auto">
 						<DialogHeader className="flex flex-col items-center gap-5 p-6">
-							<img className="size-14 w-full rounded-md" src="assets/logos/logo-square.svg" alt="Logo" />
+							<img className="size-14 w-full rounded-md" src="/assets/logos/logo-square.svg" alt="Logo" />
 							<div className="flex flex-col items-center px-8 text-center">
 								<span className="text-muted-foreground text-lg font-semibold">Hi Alexa</span>
 								<span className="text-lg font-semibold">Welcome back! How can I help you?</span>
@@ -99,7 +99,6 @@ export function Dialog26() {
 									<div className="relative">
 										<textarea
 											className={cn(inputClass, 'bg-background min-h-20 w-full')}
-											type="text"
 											placeholder="Ask me anything..."
 										/>
 										<div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 end-0 flex cursor-pointer items-start justify-center pe-3 pt-2.5 peer-disabled:opacity-50">
@@ -110,7 +109,7 @@ export function Dialog26() {
 								<div className="flex justify-between">
 									<Button className="flex gap-1 rounded-full pl-1.5" variant="ghost" size="sm">
 										<Avatar className="size-4">
-											<AvatarImage src="assets/avatars/alan-cooper.png" alt="Alan Cooper" />
+											<AvatarImage src="/assets/avatars/alan-cooper.png" alt="Alan Cooper" />
 											<AvatarFallback className="bg-primary text-primary-foreground">AC</AvatarFallback>
 										</Avatar>
 										<span className="text-sm">Alexa</span>

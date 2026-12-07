@@ -71,7 +71,7 @@ export function Dialog13() {
 		}
 	}
 	useEffect(() => {
-		afterNextRender(() => startCountdown());
+		startCountdown();
 
 		return () => {
 			setOtpValue('');
@@ -103,8 +103,8 @@ export function Dialog13() {
 									<DialogDescription className="text-center">We've sent a code to alan@siumui.dev</DialogDescription>
 								</DialogHeader>
 								<InputOTP
-									length="4"
-									inputClass="disabled:cursor-not-allowed"
+									maxLength={4}
+									className="disabled:cursor-not-allowed"
 									value={otpValue}
 									onChange={(event) => {
 										otpChanged(event);

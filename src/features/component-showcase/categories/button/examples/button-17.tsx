@@ -6,7 +6,7 @@ export function Button17() {
 		<div>
 			<Button className="rounded-full pl-1" size="sm">
 				<Avatar className="size-6">
-					<AvatarImage src="assets/avatars/alan-cooper.png" alt="Alan Cooper" />
+					<AvatarImage src="/assets/avatars/alan-cooper.png" alt="Alan Cooper" />
 					<AvatarFallback className="bg-primary text-primary-foreground">AC</AvatarFallback>
 				</Avatar>{' '}
 				@alancooper
