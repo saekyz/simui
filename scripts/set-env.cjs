@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Pre-build script that generates Angular environment files from environment variables.
+ * Pre-build script that generates the app environment files (src/environments) from environment variables.
  *
  * Local development: create a .env file based on .env.example
  * CI/CD (Netlify): set variables in the Netlify dashboard

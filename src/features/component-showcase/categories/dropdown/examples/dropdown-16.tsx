@@ -1,3 +1,4 @@
+import { SlackIcon } from '@/components/icons/brand-icons';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -9,20 +10,7 @@ import {
 	DropdownMenuShortcut,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-	BoxIcon,
-	ChevronDownIcon,
-	Layers2Icon,
-	LogOutIcon,
-	MessageCircleQuestionIcon,
-	SettingsIcon,
-	SlackIcon,
-	UserIcon,
-	UserPlusIcon,
-	UsersIcon,
-	WarehouseIcon,
-	ZapIcon,
-} from 'lucide-react';
+import { BoxIcon, ChevronDownIcon, Layers2Icon, LogOutIcon, MessageCircleQuestionIcon, SettingsIcon, UserIcon, UserPlusIcon, UsersIcon, WarehouseIcon, ZapIcon } from 'lucide-react';
 
 export function Dropdown16() {
 	return (

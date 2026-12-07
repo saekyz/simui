@@ -1,8 +1,9 @@
+import { FacebookIcon, LinkedinIcon } from '@/components/icons/brand-icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
-import { CheckIcon, CodeIcon, CopyIcon, FacebookIcon, LinkedinIcon, MailIcon } from 'lucide-react';
+import { CheckIcon, CodeIcon, CopyIcon, MailIcon } from 'lucide-react';
 import { useState } from 'react';
 
 const shareUrl = 'https://simui.dev/JGGH0N';

@@ -1,15 +1,7 @@
+import { ChromeIcon, FigmaIcon, GithubIcon, GitlabIcon, SlackIcon, TrelloIcon } from '@/components/icons/brand-icons';
 import { Button } from '@/components/ui/button';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
-import {
-	ChromeIcon,
-	CommandIcon,
-	FigmaIcon,
-	GithubIcon,
-	GitlabIcon,
-	PlusIcon,
-	SlackIcon,
-	TrelloIcon,
-} from 'lucide-react';
+import { CommandIcon, PlusIcon } from 'lucide-react';
 import { createElement } from 'react';
 
 const iconRows = [
