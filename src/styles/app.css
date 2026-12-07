@@ -135,3 +135,130 @@
 		top: 0%;
 	}
 }
+
+/* Code preview (ported from the Angular CodePreviewComponent styles) */
+.sim-code-preview .shiki {
+	margin: 0;
+	min-width: max-content;
+	background: transparent !important;
+	color: var(--shiki-light);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+	font-size: inherit;
+	line-height: 1;
+	tab-size: 2;
+}
+
+.sim-code-preview .shiki code {
+	display: block;
+	min-width: max-content;
+	padding-block: 0.5rem;
+	white-space: pre;
+}
+
+.sim-code-preview .shiki span {
+	color: var(--shiki-light);
+}
+
+.dark .sim-code-preview .shiki,
+.dark .sim-code-preview .shiki span {
+	color: var(--shiki-dark);
+}
+
+.sim-code-preview .line {
+	display: block;
+	min-width: 100%;
+	padding-inline-end: 1rem;
+	padding-inline-start: 3.75rem;
+	width: max-content;
+}
+
+.sim-code-preview--line-numbers .shiki code {
+	counter-reset: line;
+	position: relative;
+}
+
+.sim-code-preview--line-numbers .shiki code::before {
+	border-inline-end: 1px solid var(--border);
+	bottom: 0;
+	content: '';
+	inset-inline-start: 2.75rem;
+	position: absolute;
+	top: 0;
+}
+
+.sim-code-preview--line-numbers .line {
+	counter-increment: line;
+	position: relative;
+}
+
+.sim-code-preview--line-numbers .line::before {
+	box-sizing: border-box;
+	color: var(--muted-foreground);
+	content: counter(line);
+	display: inline-block;
+	margin-inline-end: 1rem;
+	margin-inline-start: -3.75rem;
+	padding-inline-end: 0.75rem;
+	text-align: right;
+	user-select: none;
+	width: 2.75rem;
+}
+
+/* Full view preview swipe animations */
+@keyframes previewNextEnter {
+	from {
+		transform: translate3d(100%, 0, 0);
+	}
+	to {
+		transform: translate3d(0, 0, 0);
+	}
+}
+@keyframes previewNextLeave {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(-100%, 0, 0);
+	}
+}
+@keyframes previewPreviousEnter {
+	from {
+		transform: translate3d(-100%, 0, 0);
+	}
+	to {
+		transform: translate3d(0, 0, 0);
+	}
+}
+@keyframes previewPreviousLeave {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(100%, 0, 0);
+	}
+}
+.preview-swipe-next-enter {
+	animation: previewNextEnter 220ms cubic-bezier(0.645, 0.045, 0.355, 1) both;
+	will-change: transform, opacity;
+}
+.preview-swipe-next-leave {
+	animation: previewNextLeave 220ms cubic-bezier(0.645, 0.045, 0.355, 1) both;
+	will-change: transform, opacity;
+}
+.preview-swipe-previous-enter {
+	animation: previewPreviousEnter 220ms cubic-bezier(0.645, 0.045, 0.355, 1) both;
+	will-change: transform, opacity;
+}
+.preview-swipe-previous-leave {
+	animation: previewPreviousLeave 220ms cubic-bezier(0.645, 0.045, 0.355, 1) both;
+	will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+	.preview-swipe-next-enter,
+	.preview-swipe-next-leave,
+	.preview-swipe-previous-enter,
+	.preview-swipe-previous-leave {
+		animation: none;
+		will-change: auto;
+	}
+}

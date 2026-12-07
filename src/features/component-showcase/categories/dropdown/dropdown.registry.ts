@@ -1,0 +1,118 @@
+import type { ComponentCardItem } from '@features/component-showcase/shared/types';
+import {
+	Dropdown01,
+	Dropdown02,
+	Dropdown03,
+	Dropdown04,
+	Dropdown05,
+	Dropdown06,
+	Dropdown07,
+	Dropdown08,
+	Dropdown09,
+	Dropdown10,
+	Dropdown11,
+	Dropdown12,
+	Dropdown13,
+	Dropdown14,
+	Dropdown15,
+	Dropdown16,
+} from './examples';
+
+export const dropdownComponents: ComponentCardItem[] = [
+	{
+		component: Dropdown01,
+		id: 'dropdown-01',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown02,
+		id: 'dropdown-02',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown03,
+		id: 'dropdown-03',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown04,
+		id: 'dropdown-04',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown05,
+		id: 'dropdown-05',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown06,
+		id: 'dropdown-06',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown07,
+		id: 'dropdown-07',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown08,
+		id: 'dropdown-08',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown09,
+		id: 'dropdown-09',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown10,
+		id: 'dropdown-10',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown11,
+		id: 'dropdown-11',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown12,
+		id: 'dropdown-12',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown16,
+		id: 'dropdown-16',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown13,
+		id: 'dropdown-13',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown14,
+		id: 'dropdown-14',
+		layout: 'third',
+		alignment: 'center',
+	},
+	{
+		component: Dropdown15,
+		id: 'dropdown-15',
+		layout: 'third',
+		alignment: 'center',
+	},
+];

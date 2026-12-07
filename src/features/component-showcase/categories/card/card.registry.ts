@@ -1,0 +1,118 @@
+import type { ComponentCardItem } from '@features/component-showcase/shared/types';
+import {
+	Card01,
+	Card02,
+	Card03,
+	Card04,
+	Card05,
+	Card06,
+	Card07,
+	Card08,
+	Card09,
+	Card10,
+	Card11,
+	Card12,
+	Card13,
+	Card14,
+	Card15,
+	Card16,
+} from './examples';
+
+export const cardComponents: ComponentCardItem[] = [
+	{
+		component: Card01,
+		id: 'card-01',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card02,
+		id: 'card-02',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card03,
+		id: 'card-03',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card04,
+		id: 'card-04',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card05,
+		id: 'card-05',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card06,
+		id: 'card-06',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card07,
+		id: 'card-07',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card08,
+		id: 'card-08',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card09,
+		id: 'card-09',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card10,
+		id: 'card-10',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card11,
+		id: 'card-11',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card12,
+		id: 'card-12',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card13,
+		id: 'card-13',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card14,
+		id: 'card-14',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card15,
+		id: 'card-15',
+		layout: 'half',
+		alignment: 'center',
+	},
+	{
+		component: Card16,
+		id: 'card-16',
+		layout: 'half',
+		alignment: 'center',
+	},
+];

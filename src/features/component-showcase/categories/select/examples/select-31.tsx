@@ -15,7 +15,7 @@ const options: Option[] = [
 	{ value: 'user5', label: 'Jane Smith', style: 'bg-red-400/20 text-red-500' },
 ];
 
-function Select31() {
+export function Select31() {
 	return (
 		<div className="w-full max-w-[350px]">
 			<FieldGroup>
@@ -49,7 +49,7 @@ function Select31() {
 	);
 }
 
-export function PlaceholderAvatar({ option }: { option: Option }) {
+function PlaceholderAvatar({ option }: { option: Option }) {
 	const computedAvatarClass = (() => {
 		return cn(
 			'flex size-5 items-center justify-center rounded bg-muted font-medium text-muted-foreground text-xs',
@@ -60,10 +60,8 @@ export function PlaceholderAvatar({ option }: { option: Option }) {
 		return option.label[0].toUpperCase();
 	})();
 	return (
-		<div>
-			<span className={cn(computedAvatarClass)} aria-hidden="true">
-				{avatarText}
-			</span>
-		</div>
+		<span className={cn(computedAvatarClass)} aria-hidden="true">
+			{avatarText}
+		</span>
 	);
 }

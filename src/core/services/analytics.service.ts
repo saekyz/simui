@@ -125,10 +125,10 @@ export class AnalyticsService {
 		this.trackComponentEvent(ANALYTICS_EVENTS.componentFullViewRequested, componentId);
 	}
 
-	trackInstallCliCopied(componentId: string, command: string, spartanVersion?: string): void {
+	trackInstallCliCopied(componentId: string, command: string, registryVersion?: string): void {
 		this.trackComponentEvent(ANALYTICS_EVENTS.componentInstallCliCopied, componentId, {
 			command,
-			spartan_version: spartanVersion,
+			registry_version: registryVersion,
 		});
 	}
 
@@ -138,14 +138,14 @@ export class AnalyticsService {
 			fileName?: string;
 			language?: string;
 			copyKind?: AnalyticsCopyKind;
-			spartanVersion?: string;
+			registryVersion?: string;
 		},
 	): void {
 		this.trackComponentEvent(ANALYTICS_EVENTS.componentCodeCopied, componentId, {
 			file_name: properties?.fileName,
 			language: properties?.language,
 			copy_kind: properties?.copyKind,
-			spartan_version: properties?.spartanVersion,
+			registry_version: properties?.registryVersion,
 		});
 	}
 

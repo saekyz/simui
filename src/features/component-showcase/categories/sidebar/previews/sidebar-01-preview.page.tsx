@@ -1,0 +1,11 @@
+import { Sidebar01 } from '../examples';
+
+export function Sidebar01PreviewPage() {
+	return (
+		<div className="bg-background fixed inset-0 z-60 block overflow-auto">
+			<div className="block min-h-svh w-full">
+				<Sidebar01 showFullscreenButton={false} />
+			</div>
+		</div>
+	);
+}

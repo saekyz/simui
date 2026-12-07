@@ -6,7 +6,7 @@ export type RegistryChangelogEntryType = 'feature' | 'improvement' | 'fix' | 'br
 export interface RegistryChangelogEntry {
 	id: string;
 	date: string;
-	spartanVersion: string;
+	registryVersion: string;
 	type: RegistryChangelogEntryType;
 	title: string;
 	description: string;
@@ -169,8 +169,8 @@ function validateChangelog(value: unknown, publishedVersions: Set<string>): Regi
 			!CHANGELOG_ID_PATTERN.test(entry['id']) ||
 			!isNormalizedUtcDate(entry['date']) ||
 			!entry['id'].startsWith(`${entry['date']}-`) ||
-			!isExactRegistryVersion(entry['spartanVersion']) ||
-			!publishedVersions.has(entry['spartanVersion']) ||
+			!isExactRegistryVersion(entry['registryVersion']) ||
+			!publishedVersions.has(entry['registryVersion']) ||
 			typeof entry['type'] !== 'string' ||
 			!CHANGELOG_ENTRY_TYPES.has(entry['type'] as RegistryChangelogEntryType) ||
 			typeof entry['title'] !== 'string' ||
@@ -186,11 +186,11 @@ function validateChangelog(value: unknown, publishedVersions: Set<string>): Regi
 			throw new Error(`Registry changelog contains duplicate entry ID "${entry['id']}".`);
 		}
 		ids.add(entry['id']);
-		versionsWithEntries.add(entry['spartanVersion']);
+		versionsWithEntries.add(entry['registryVersion']);
 		return {
 			id: entry['id'],
 			date: entry['date'],
-			spartanVersion: entry['spartanVersion'],
+			registryVersion: entry['registryVersion'],
 			type: entry['type'] as RegistryChangelogEntryType,
 			title: entry['title'],
 			description: entry['description'],
@@ -202,7 +202,7 @@ function validateChangelog(value: unknown, publishedVersions: Set<string>): Regi
 	}
 	for (const version of publishedVersions) {
 		if (!versionsWithEntries.has(version)) {
-			throw new Error(`Registry changelog must contain at least one entry for published SpartanUI ${version}.`);
+			throw new Error(`Registry changelog must contain at least one entry for published Radix UI ${version}.`);
 		}
 	}
 	return entries;

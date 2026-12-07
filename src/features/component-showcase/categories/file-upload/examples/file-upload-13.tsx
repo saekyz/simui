@@ -72,7 +72,7 @@ const simulateUpload = (totalBytes: number, onProgress: (progress: number) => vo
 	};
 };
 
-function FileUpload13() {
+export function FileUpload13() {
 	const [uploadProgress, setUploadProgress] = useState<UploadProgress[]>([]);
 	const [filesState, setFilesState] = useState<FileUploadState | null>(null);
 	const [initialFiles, setInitialFiles] = useState<FileMetadata[]>([
@@ -294,7 +294,7 @@ function FileUpload13() {
 	);
 }
 
-export function ProgressBar({ fileId, uploadProgress = [] }: { fileId?: string; uploadProgress?: UploadProgress[] }) {
+function ProgressBar({ fileId, uploadProgress = [] }: { fileId?: string; uploadProgress?: UploadProgress[] }) {
 	const fileProgress = (() => {
 		return uploadProgress.find((item) => item.fileId === fileId);
 	})();
@@ -305,7 +305,7 @@ export function ProgressBar({ fileId, uploadProgress = [] }: { fileId?: string; 
 		return fileProgress ? fileProgress?.completed : false;
 	})();
 	return (
-		<div>
+		<>
 			{fileProgress && !completed ? (
 				<div className="mt-2 flex items-center gap-2">
 					<div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
@@ -317,6 +317,6 @@ export function ProgressBar({ fileId, uploadProgress = [] }: { fileId?: string; 
 					<span className="text-muted-foreground w-10 text-xs tabular-nums">{progress}%</span>
 				</div>
 			) : null}
-		</div>
+		</>
 	);
 }

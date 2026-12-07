@@ -18,7 +18,7 @@ interface FileIconConfig {
 	readonly pageClass: string;
 }
 
-function Attachment08() {
+export function Attachment08() {
 	const [attachments, setAttachments] = useState<SquareAttachment[]>([
 		{ id: 1, name: 'coast.jpg', preview: 'assets/backgrounds/bg-03.jpg' },
 		{ id: 2, name: 'timetable.docx' },
@@ -81,7 +81,7 @@ function Attachment08() {
 	);
 }
 
-export function FileIcon({ fileName }: { fileName: string }) {
+function FileIcon({ fileName }: { fileName: string }) {
 	const config: FileIconConfig = (() => {
 		const extension = fileName.split('.').pop()?.toLowerCase() ?? '';
 		const label = extension.slice(0, 4).toUpperCase() || 'FILE';

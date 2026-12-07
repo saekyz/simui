@@ -16,7 +16,7 @@ const options: Option[] = [
 	{ value: 'failed', label: 'Failed', dotColor: 'fill-red-500' },
 ];
 
-function Select27() {
+export function Select27() {
 	return (
 		<div className="w-full max-w-[350px]">
 			<FieldGroup>
@@ -49,7 +49,7 @@ function Select27() {
 	);
 }
 
-export function StatusDot({ userClass = '' }: { userClass?: ClassValue }) {
+function StatusDot({ userClass = '' }: { userClass?: ClassValue }) {
 	return (
 		<div className="flex items-center gap-2">
 			<svg
