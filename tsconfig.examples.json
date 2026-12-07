@@ -1,0 +1,5 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": { "noEmit": true },
+	"include": ["src/components/**/*", "src/lib/**/*", "src/features/component-showcase/categories/**/examples/*.tsx", "src/vite-env.d.ts"]
+}

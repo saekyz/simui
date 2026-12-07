@@ -1,0 +1,1 @@
+{ "extends": "/home/user/simui/tsconfig.json", "compilerOptions": {"noEmit": true}, "include": ["/home/user/simui/src/components/**/*", "/home/user/simui/src/lib/**/*"] }

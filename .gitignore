@@ -49,3 +49,7 @@ src/environments/environment.development.ts
 # Playwright
 playwright-report/
 test-results/
+
+# React Router / Vite
+/build
+/.react-router
