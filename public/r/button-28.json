@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-28",
+	"type": "registry:component",
+	"title": "Button 28",
+	"description": "SimUI Button 28 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button-group.json",
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-28.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-28.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { ButtonGroup } from '@/components/ui/button-group';\nimport { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Button28() {\n\tconst [votes, setVotes] = useState<number>(235);\n\tfunction upvote(): void {\n\t\tsetVotes(votes + 1);\n\t}\n\tfunction downvote(): void {\n\t\tsetVotes(votes - 1);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<ButtonGroup>\n\t\t\t\t<Button size=\"icon\" onClick={() => downvote()}>\n\t\t\t\t\t<ChevronDownIcon />\n\t\t\t\t</Button>\n\t\t\t\t<Button className=\"px-2\">{votes}</Button>\n\t\t\t\t<Button size=\"icon\" onClick={() => upvote()}>\n\t\t\t\t\t<ChevronUpIcon />\n\t\t\t\t</Button>\n\t\t\t</ButtonGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "radio-16",
+	"type": "registry:component",
+	"title": "Radio 16",
+	"description": "SimUI Radio 16 example.",
+	"dependencies": [
+		"@remixicon/react@^4.9.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-radio-group.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/radio-16.tsx",
+			"type": "registry:component",
+			"target": "components/simui/radio-16.tsx",
+			"content": "import { Label, labelClass } from '@/components/ui/label';\nimport { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';\nimport { cn } from '@/lib/utils';\nimport { RiStarFill } from '@remixicon/react';\nimport { useId, useState } from 'react';\n\ninterface RadioItem {\n\tid: number;\n\tvalue: number;\n}\nconst items: RadioItem[] = [\n\t{ id: 1, value: 1 },\n\t{ id: 2, value: 2 },\n\t{ id: 3, value: 3 },\n\t{ id: 4, value: 4 },\n\t{ id: 5, value: 5 },\n];\n\nexport function Radio16() {\n\tconst id = useId();\n\tconst [rating, setRating] = useState(3);\n\tconst [hoverRating, setHoverRating] = useState<number | null>(null);\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `radio-16-${id}-${suffix}`;\n\t}\n\tfunction computedStarClass(value: number) {\n\t\tconst colorStyle = (hoverRating || rating) >= value ? 'text-amber-500' : 'text-input';\n\t\treturn cn(colorStyle);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex flex-1 flex-col gap-2\">\n\t\t\t\t<span className={cn(labelClass, 'flex-1')}>Rate your experience</span>\n\t\t\t\t<div className=\"flex-1\">\n\t\t\t\t\t<RadioGroup\n\t\t\t\t\t\tclassName=\"group mt-2 flex gap-0 rounded-md\"\n\t\t\t\t\t\tvalue={String(rating)}\n\t\t\t\t\t\tonValueChange={(event) => {\n\t\t\t\t\t\t\tsetRating(Number(event));\n\t\t\t\t\t\t}}>\n\t\t\t\t\t\t{items.map((item, index) => (\n\t\t\t\t\t\t\t<Label\n\t\t\t\t\t\t\t\tkey={index}\n\t\t\t\t\t\t\t\tclassName=\"group has-focus-visible:border-ring has-focus-visible:ring-ring/50 relative cursor-pointer rounded p-1 transition-all outline-none hover:scale-110 has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none\"\n\t\t\t\t\t\t\t\thtmlFor={uniqueId('radio-16-' + item.value)}\n\t\t\t\t\t\t\t\tonMouseEnter={() => setHoverRating(item.value)}\n\t\t\t\t\t\t\t\tonMouseLeave={() => setHoverRating(null)}>\n\t\t\t\t\t\t\t\t<span className={cn(computedStarClass(item.value))}>\n\t\t\t\t\t\t\t\t\t<RiStarFill className=\"size-6\" />\n\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t<RadioGroupItem\n\t\t\t\t\t\t\t\t\tclassName=\"space-x-0\"\n\t\t\t\t\t\t\t\t\tvalue={String(item.value)}\n\t\t\t\t\t\t\t\t\tid={uniqueId('radio-16-' + item.value)}\n\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t</Label>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</RadioGroup>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

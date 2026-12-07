@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-06",
+	"type": "registry:component",
+	"title": "Input 06",
+	"description": "SimUI Input 06 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-input.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-06.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-06.tsx",
+			"content": "import { Field, FieldError, FieldLabel } from '@/components/ui/field';\nimport { Input } from '@/components/ui/input';\n\nexport function Input06() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Field data-invalid>\n\t\t\t\t<FieldLabel htmlFor=\"input-06\">Input with helper text</FieldLabel>\n\t\t\t\t<Input aria-invalid id=\"input-06\" type=\"email\" placeholder=\"Email\" defaultValue=\"invalid@mail.com\" />\n\t\t\t\t<FieldError>Email is invalid</FieldError>\n\t\t\t</Field>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

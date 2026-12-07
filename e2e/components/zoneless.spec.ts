@@ -16,7 +16,7 @@ test.describe('Zoneless change detection', () => {
 
 	test('renders timer-driven loading updates without Zone.js', async ({ page }) => {
 		await page.goto('/components/button?full=preview#button-14');
-		const button = page.locator('sim-button-14 button');
+		const button = page.locator('[data-component-id="button-14"] button');
 		await expect(button).toHaveText('Submit');
 		expect(await page.evaluate(() => 'Zone' in globalThis)).toBe(false);
 		// The server-rendered button already shows "Submit"; a click before hydration depends on event replay.

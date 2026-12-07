@@ -1,0 +1,23 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "calendar-10",
+	"type": "registry:component",
+	"title": "Calendar 10",
+	"description": "SimUI Calendar 10 example.",
+	"dependencies": [
+		"date-fns@^4.4.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-calendar.json",
+		"https://simui.dev/r/ui-card.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/calendar-10.tsx",
+			"type": "registry:component",
+			"target": "components/simui/calendar-10.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Calendar } from '@/components/ui/calendar';\nimport { CardContent } from '@/components/ui/card';\nimport { addDays } from 'date-fns';\nimport { useState } from 'react';\n\nexport function Calendar10() {\n\tconst [selectedDate, setSelectedDate] = useState<Date | undefined>(addDays(new Date(), -28));\n\tconst [month, setMonth] = useState(selectedDate);\n\tfunction setCurrentMonth(): void {\n\t\tconst newDate = new Date();\n\t\tsetMonth(newDate);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<CardContent className=\"relative rounded-2xl border p-3\">\n\t\t\t\t<Calendar\n\t\t\t\t\tclassName=\"border-none p-0 pb-3\"\n\t\t\t\t\tdate={selectedDate}\n\t\t\t\t\tonDateChange={setSelectedDate}\n\t\t\t\t\tdefaultFocusedDate={month}\n\t\t\t\t/>\n\t\t\t\t<Button variant=\"outline\" size=\"sm\" onClick={() => setCurrentMonth()}>\n\t\t\t\t\tCurrent Month\n\t\t\t\t</Button>\n\t\t\t</CardContent>\n\t\t\t<p className=\"text-muted-foreground mt-4 text-center text-xs\">With button</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

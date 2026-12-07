@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-14",
+	"type": "registry:component",
+	"title": "Button 14",
+	"description": "SimUI Button 14 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-spinner.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-14.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-14.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Spinner } from '@/components/ui/spinner';\nimport { useState } from 'react';\n\nexport function Button14() {\n\tconst [isLoading, setIsLoading] = useState<boolean>(false);\n\tfunction submit(): void {\n\t\tsetIsLoading(true);\n\t\tsetTimeout(() => setIsLoading(false), 1500);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button size=\"sm\" disabled={isLoading} onClick={() => submit()}>\n\t\t\t\t{isLoading ? (\n\t\t\t\t\t<>\n\t\t\t\t\t\t<Spinner className=\"size-4\" /> Submitting...\n\t\t\t\t\t</>\n\t\t\t\t) : (\n\t\t\t\t\t<>Submit</>\n\t\t\t\t)}\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-11",
+	"type": "registry:component",
+	"title": "Button 11",
+	"description": "SimUI Button 11 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-11.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-11.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { ChevronDownIcon } from 'lucide-react';\n\nexport function Button11() {\n\treturn (\n\t\t<div>\n\t\t\t<Button size=\"sm\">\n\t\t\t\tOptions <ChevronDownIcon className=\"opacity-80\" />\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

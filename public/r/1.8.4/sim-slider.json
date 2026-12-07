@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "sim-slider",
+	"type": "registry:component",
+	"title": "Slider",
+	"description": "SimUI Slider component.",
+	"dependencies": [
+		"radix-ui@1.8.4"
+	],
+	"files": [
+		{
+			"path": "components/sim/slider/index.ts",
+			"type": "registry:component",
+			"target": "components/sim/slider/index.ts",
+			"content": "export * from './sim-slider';\n"
+		},
+		{
+			"path": "components/sim/slider/sim-slider.tsx",
+			"type": "registry:component",
+			"target": "components/sim/slider/sim-slider.tsx",
+			"content": "import { cn } from '@/lib/utils';\nimport { Slider as SliderPrimitive } from 'radix-ui';\nimport * as React from 'react';\n\ntype SimSliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {\n\t/** Text shown on the left side of the track. */\n\tlabel?: string;\n};\n\n/**\n * Tall slider with its label and value drawn inside the track. The range \"thumb\" bar fades\n * when it would overlap the label or the value.\n */\nexport function SimSlider({ className, label, value, defaultValue, onValueChange, min = 0, max = 100, ...props }: SimSliderProps) {\n\tconst [internal, setInternal] = React.useState<number[]>(defaultValue ?? [min]);\n\tconst values = value ?? internal;\n\tconst trackRef = React.useRef<HTMLSpanElement>(null);\n\tconst labelRef = React.useRef<HTMLDivElement>(null);\n\tconst valueRef = React.useRef<HTMLDivElement>(null);\n\tconst [widths, setWidths] = React.useState({ track: 0, label: 0, value: 0 });\n\n\tReact.useLayoutEffect(() => {\n\t\tconst measure = () =>\n\t\t\tsetWidths({\n\t\t\t\ttrack: trackRef.current?.offsetWidth ?? 0,\n\t\t\t\tlabel: labelRef.current?.offsetWidth ?? 0,\n\t\t\t\tvalue: valueRef.current?.offsetWidth ?? 0,\n\t\t\t});\n\t\tmeasure();\n\t\tif (typeof ResizeObserver === 'undefined' || !trackRef.current) return;\n\t\tconst observer = new ResizeObserver(measure);\n\t\tobserver.observe(trackRef.current);\n\t\treturn () => observer.disconnect();\n\t}, [values]);\n\n\tconst current = values[0] ?? 0;\n\tconst percentage = max > min ? ((current - min) / (max - min)) * 100 : 0;\n\tconst rangeSize = (percentage * widths.track) / 100;\n\tconst isLabelOverlap = !!label && rangeSize >= 24 && rangeSize <= widths.label + 30;\n\tconst isValueOverlap = rangeSize >= widths.track - widths.value - 4 && rangeSize < widths.track - 5;\n\n\treturn (\n\t\t<SliderPrimitive.Root\n\t\t\tdata-slot=\"sim-slider\"\n\t\t\tvalue={values}\n\t\t\tmin={min}\n\t\t\tmax={max}\n\t\t\tonValueChange={(next) => {\n\t\t\t\tsetInternal(next);\n\t\t\t\tonValueChange?.(next);\n\t\t\t}}\n\t\t\tclassName={cn(\n\t\t\t\t'group relative flex w-full touch-none flex-col justify-center select-none data-disabled:pointer-events-none data-disabled:opacity-40',\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}>\n\t\t\t<div className=\"relative flex w-full items-center group-data-vertical:w-auto group-data-vertical:flex-col\">\n\t\t\t\t<SliderPrimitive.Track ref={trackRef} className=\"bg-muted relative h-9 w-full grow overflow-hidden rounded-[8px]\">\n\t\t\t\t\t<div className=\"absolute top-1/2 z-2 flex w-full -translate-y-1/2 justify-between px-4\">\n\t\t\t\t\t\t<div ref={labelRef} className=\"text-muted-foreground font-medium\">\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div ref={valueRef}>{values.join(',')}</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<SliderPrimitive.Range\n\t\t\t\t\t\tclassName={cn(\n\t\t\t\t\t\t\t'bg-ring/30 after:bg-muted-foreground absolute h-full rounded-[8px] after:absolute after:top-1/2 after:right-2 after:h-[60%] after:w-1 after:-translate-y-1/2 after:rounded-full after:transition-all after:duration-200',\n\t\t\t\t\t\t\trangeSize < 20 && 'after:left-2',\n\t\t\t\t\t\t\t(isLabelOverlap || isValueOverlap) && 'after:h-4 after:opacity-50',\n\t\t\t\t\t\t)}\n\t\t\t\t\t/>\n\t\t\t\t</SliderPrimitive.Track>\n\t\t\t\t{values.map((_, i) => (\n\t\t\t\t\t<SliderPrimitive.Thumb key={i} className=\"block outline-none\" />\n\t\t\t\t))}\n\t\t\t</div>\n\t\t</SliderPrimitive.Root>\n\t);\n}\n"
+		}
+	]
+}

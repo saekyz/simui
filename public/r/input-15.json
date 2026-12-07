@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-15",
+	"type": "registry:component",
+	"title": "Input 15",
+	"description": "SimUI Input 15 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button-group.json",
+		"https://simui.dev/r/ui-input-group.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-15.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-15.tsx",
+			"content": "import { ButtonGroup, ButtonGroupText } from '@/components/ui/button-group';\nimport { InputGroup, InputGroupInput } from '@/components/ui/input-group';\nimport { Label } from '@/components/ui/label';\n\nexport function Input15() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-15\">\n\t\t\t\tInput with end inline add-on\n\t\t\t</Label>\n\t\t\t<ButtonGroup className=\"w-full\">\n\t\t\t\t<InputGroup>\n\t\t\t\t\t<InputGroupInput id=\"input-15\" type=\"text\" placeholder=\"google.com\" />\n\t\t\t\t</InputGroup>\n\t\t\t\t<ButtonGroupText className=\"text-muted-foreground/80 dark:bg-input/30 bg-transparent text-sm font-normal\">\n\t\t\t\t\t<Label htmlFor=\"input-15\">.com</Label>\n\t\t\t\t</ButtonGroupText>\n\t\t\t</ButtonGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

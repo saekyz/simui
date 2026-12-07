@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "empty-state-08",
+	"type": "registry:component",
+	"title": "Empty State 08",
+	"description": "SimUI Empty State 08 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-empty.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/empty-state-08.tsx",
+			"type": "registry:component",
+			"target": "components/simui/empty-state-08.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';\nimport { cn } from '@/lib/utils';\nimport { PlusIcon } from 'lucide-react';\n\nexport function EmptyState08({ addAgent }: { addAgent?: (value: void) => void }) {\n\treturn (\n\t\t<div className=\"block w-full max-w-lg\">\n\t\t\t<Empty className=\"gap-5 px-4 py-8 sm:px-6\">\n\t\t\t\t<EmptyHeader className=\"w-full max-w-none gap-3\">\n\t\t\t\t\t<EmptyMedia\n\t\t\t\t\t\tclassName=\"mb-3 w-full overflow-hidden mask-[linear-gradient(to_right,transparent,black_30%,black_70%,transparent)] py-2\"\n\t\t\t\t\t\taria-hidden=\"true\">\n\t\t\t\t\t\t<div className=\"flex shrink-0 items-center gap-4\">\n\t\t\t\t\t\t\t{[0, 1, 2].map((card, index) => (\n\t\t\t\t\t\t\t\t<div\n\t\t\t\t\t\t\t\t\tkey={card}\n\t\t\t\t\t\t\t\t\tclassName={cn(\n\t\t\t\t\t\t\t\t\t\t'bg-card flex w-60 shrink-0 flex-col gap-3 rounded-xl border p-3 shadow-sm',\n\t\t\t\t\t\t\t\t\t\tcard === 1 && 'opacity-60',\n\t\t\t\t\t\t\t\t\t\tcard !== 1 && 'opacity-30',\n\t\t\t\t\t\t\t\t\t)}>\n\t\t\t\t\t\t\t\t\t<div className=\"flex items-center gap-2\">\n\t\t\t\t\t\t\t\t\t\t<span className=\"bg-muted-foreground/15 size-8 shrink-0 rounded-full\" />\n\t\t\t\t\t\t\t\t\t\t<div className=\"flex flex-col gap-1.5\">\n\t\t\t\t\t\t\t\t\t\t\t<span className=\"bg-muted-foreground/15 h-2 w-12 rounded-sm\" />\n\t\t\t\t\t\t\t\t\t\t\t<span className=\"bg-muted-foreground/10 h-1.5 w-20 rounded-sm\" />\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div className=\"flex flex-col gap-1.5\">\n\t\t\t\t\t\t\t\t\t\t<span className=\"bg-muted-foreground/15 h-2 w-full rounded-full\" />\n\t\t\t\t\t\t\t\t\t\t<span className=\"bg-muted-foreground/10 h-2 w-5/6 rounded-full\" />\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div className=\"flex items-center justify-between border-t pt-2\">\n\t\t\t\t\t\t\t\t\t\t<span className=\"bg-muted-foreground/10 h-1.5 w-24 rounded-full\" />\n\t\t\t\t\t\t\t\t\t\t<div className=\"flex gap-1\">\n\t\t\t\t\t\t\t\t\t\t\t<span className=\"bg-muted-foreground/15 size-4 rounded-sm\" />\n\t\t\t\t\t\t\t\t\t\t\t<span className=\"bg-muted-foreground/15 size-4 rounded-sm\" />\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</EmptyMedia>\n\t\t\t\t\t<EmptyTitle>Build your AI Workforce</EmptyTitle>\n\t\t\t\t\t<EmptyDescription className=\"max-w-88\">\n\t\t\t\t\t\tDeploy specialized agents that work around the clock — from recruiting to compliance, each one built for a\n\t\t\t\t\t\tspecific role.\n\t\t\t\t\t</EmptyDescription>\n\t\t\t\t</EmptyHeader>\n\t\t\t\t<EmptyContent>\n\t\t\t\t\t<Button type=\"button\" size=\"sm\" onClick={() => addAgent?.()}>\n\t\t\t\t\t\t<PlusIcon className=\"size-4\" aria-hidden=\"true\" /> Add Agent\n\t\t\t\t\t</Button>\n\t\t\t\t</EmptyContent>\n\t\t\t</Empty>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

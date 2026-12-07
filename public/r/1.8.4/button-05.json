@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-05",
+	"type": "registry:component",
+	"title": "Button 05",
+	"description": "SimUI Button 05 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-05.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-05.tsx",
+			"content": "import { Button } from '@/components/ui/button';\n\nexport function Button05() {\n\treturn (\n\t\t<div>\n\t\t\t<Button disabled size=\"sm\">\n\t\t\t\tDisabled\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

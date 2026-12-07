@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\nimport { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';\nimport { createElement, useState } from 'react';\n\nexport function Button49() {\n\tconst [isShow, setIsShow] = useState<boolean>(false);\n\tconst buttonLabel = isShow ? 'Show less' : 'Show more';\n\tconst buttonIcon = isShow ? ChevronUpIcon : ChevronDownIcon;\n\tfunction toggle(): void {\n\t\tsetIsShow(!isShow);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button variant=\"ghost\" onClick={() => toggle()}>\n\t\t\t\t{buttonLabel} {createElement(buttonIcon, {})}\n\t\t\t</Button>\n\t\t</div>\n\t);\n}"
+}

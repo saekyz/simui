@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "radio-02",
+	"type": "registry:component",
+	"title": "Radio 02",
+	"description": "SimUI Radio 02 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-radio-group.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/radio-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/radio-02.tsx",
+			"content": "import { Label } from '@/components/ui/label';\nimport { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';\nimport { useId } from 'react';\n\nexport function Radio02() {\n\tconst id = useId();\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `radio-02-${id}-${suffix}`;\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<RadioGroup className=\"flex flex-col gap-3 text-sm font-medium\" defaultValue=\"1\">\n\t\t\t\t<Label className=\"flex items-center gap-2\" htmlFor={uniqueId('radio-02-1')}>\n\t\t\t\t\t<RadioGroupItem className=\"gap-x-0\" value=\"1\" id={uniqueId('radio-02-1')}>\n\t\t\t\t\t\t<div className=\"relative inline-flex size-4 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50\">\n\t\t\t\t\t\t\t<div className=\"border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-data-[state=checked]:scale-[0.375] motion-reduce:transition-none\" />\n\t\t\t\t\t\t\t<div className=\"border-input ring-offset-background group-focus-visible:ring-ring aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-focus-visible:ring-2 group-focus-visible:ring-offset-2 group-data-[state=checked]:border-cyan-600 group-data-[state=checked]:bg-cyan-600 hover:border-cyan-600/60 motion-reduce:transition-none\" />\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</RadioGroupItem>{' '}\n\t\t\t\t\tOption 1\n\t\t\t\t</Label>\n\t\t\t\t<Label className=\"flex items-center gap-2\" htmlFor={uniqueId('radio-02-2')}>\n\t\t\t\t\t<RadioGroupItem className=\"gap-x-0\" value=\"2\" id={uniqueId('radio-02-2')}>\n\t\t\t\t\t\t<div className=\"relative inline-flex size-4 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50\">\n\t\t\t\t\t\t\t<div className=\"border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-data-[state=checked]:scale-[0.375] motion-reduce:transition-none\" />\n\t\t\t\t\t\t\t<div className=\"border-input ring-offset-background group-focus-visible:ring-ring aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-focus-visible:ring-2 group-focus-visible:ring-offset-2 group-data-[state=checked]:border-cyan-600 group-data-[state=checked]:bg-cyan-600 hover:border-cyan-600/60 motion-reduce:transition-none\" />\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</RadioGroupItem>{' '}\n\t\t\t\t\tOption 2\n\t\t\t\t</Label>\n\t\t\t\t<Label className=\"flex items-center gap-2\" htmlFor={uniqueId('radio-02-3')}>\n\t\t\t\t\t<RadioGroupItem className=\"gap-x-0\" value=\"3\" id={uniqueId('radio-02-3')}>\n\t\t\t\t\t\t<div className=\"relative inline-flex size-4 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50\">\n\t\t\t\t\t\t\t<div className=\"border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-data-[state=checked]:scale-[0.375] motion-reduce:transition-none\" />\n\t\t\t\t\t\t\t<div className=\"border-input ring-offset-background group-focus-visible:ring-ring aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-focus-visible:ring-2 group-focus-visible:ring-offset-2 group-data-[state=checked]:border-cyan-600 group-data-[state=checked]:bg-cyan-600 hover:border-cyan-600/60 motion-reduce:transition-none\" />\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</RadioGroupItem>{' '}\n\t\t\t\t\tOption 3\n\t\t\t\t</Label>\n\t\t\t</RadioGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "lib-use-media-query",
+	"type": "registry:lib",
+	"title": "Use Media Query",
+	"description": "SimUI use-media-query helper.",
+	"files": [
+		{
+			"path": "lib/use-media-query.ts",
+			"type": "registry:lib",
+			"target": "lib/use-media-query.ts",
+			"content": "import { useSyncExternalStore } from 'react';\n\n/** Subscribes to a CSS media query (returns `serverValue` during prerender). */\nexport function useMediaQuery(query: string, serverValue = true): boolean {\n\treturn useSyncExternalStore(\n\t\t(onChange) => {\n\t\t\tconst mql = window.matchMedia(query);\n\t\t\tmql.addEventListener('change', onChange);\n\t\t\treturn () => mql.removeEventListener('change', onChange);\n\t\t},\n\t\t() => window.matchMedia(query).matches,\n\t\t() => serverValue,\n\t);\n}\n"
+		}
+	]
+}

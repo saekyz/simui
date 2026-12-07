@@ -31,7 +31,7 @@ test.describe('versioned SpartanUI registry', () => {
 		await page.goBack();
 		await expect(page).toHaveURL(/\/components\/button\?theme=dark#button-01$/);
 
-		const firstCard = page.locator('sim-component-card').first();
+		const firstCard = page.locator('[data-slot="component-card"]').first();
 		await firstCard.getByRole('button', { name: 'View code' }).click();
 		await expect(page.getByText(`for SpartanUI ${initialVersion}`).first()).toBeVisible();
 		await expect(page.getByText(`--spartan-version ${initialVersion}`)).toBeVisible();

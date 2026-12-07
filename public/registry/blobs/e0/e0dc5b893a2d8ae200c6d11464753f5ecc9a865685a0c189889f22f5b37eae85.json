@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\nimport { ButtonGroup } from '@/components/ui/button-group';\nimport { ChevronRightIcon } from 'lucide-react';\n\nexport function Button39() {\n\treturn (\n\t\t<div>\n\t\t\t<ButtonGroup>\n\t\t\t\t<Button size=\"sm\">Next</Button>\n\t\t\t\t<Button className=\"bg-primary/85\" size=\"icon-sm\">\n\t\t\t\t\t<ChevronRightIcon />\n\t\t\t\t</Button>\n\t\t\t</ButtonGroup>\n\t\t</div>\n\t);\n}"
+}

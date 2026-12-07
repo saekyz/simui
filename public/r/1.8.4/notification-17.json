@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-17",
+	"type": "registry:component",
+	"title": "Notification 17",
+	"description": "SimUI Notification 17 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-17.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-17.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { RadioIcon, XIcon } from 'lucide-react';\n\nexport function Notification17() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"bg-background max-w-[400px] rounded-md border p-4 shadow-lg\">\n\t\t\t\t<div className=\"flex items-center gap-2\">\n\t\t\t\t\t<div className=\"flex size-9 shrink-0 items-center justify-center rounded-full border\">\n\t\t\t\t\t\t<RadioIcon className=\"size-4 opacity-60\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex grow items-center gap-12\">\n\t\t\t\t\t\t<div className=\"space-y-1\">\n\t\t\t\t\t\t\t<p className=\"text-sm font-medium\">Live in 27 hours</p>\n\t\t\t\t\t\t\t<p className=\"text-muted-foreground text-xs\">November 20 at 8:00 PM.</p>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<Button className=\"h-8 text-xs\" size=\"sm\">\n\t\t\t\t\t\t\tNotify me\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Button className=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent\" variant=\"ghost\">\n\t\t\t\t\t\t<XIcon className=\"size-4 opacity-60 transition-opacity group-hover:opacity-100 motion-reduce:transition-none\" />\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

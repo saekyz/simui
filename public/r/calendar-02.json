@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "calendar-02",
+	"type": "registry:component",
+	"title": "Calendar 02",
+	"description": "SimUI Calendar 02 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-calendar.json",
+		"https://simui.dev/r/ui-card.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/calendar-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/calendar-02.tsx",
+			"content": "import { CalendarRange } from '@/components/ui/calendar';\nimport { CardContent } from '@/components/ui/card';\nimport { useState } from 'react';\n\nconst minDate = new Date(2023, 0, 1);\nconst maxDate = new Date(2030, 11, 31);\n\nexport function Calendar02() {\n\tconst [start, setStart] = useState<Date | undefined>(new Date());\n\tconst [end, setEnd] = useState<Date | undefined>(new Date(Date.now() + 5 * 24 * 60 * 60 * 1000));\n\treturn (\n\t\t<div>\n\t\t\t<CardContent className=\"rounded-2xl border p-0\">\n\t\t\t\t<CalendarRange\n\t\t\t\t\tstartDate={start}\n\t\t\t\t\tonStartDateChange={setStart}\n\t\t\t\t\tendDate={end}\n\t\t\t\t\tonEndDateChange={setEnd}\n\t\t\t\t\tmin={minDate}\n\t\t\t\t\tmax={maxDate}\n\t\t\t\t/>\n\t\t\t</CardContent>\n\t\t\t<p className=\"text-muted-foreground mt-4 text-center text-xs\">Range calendar</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

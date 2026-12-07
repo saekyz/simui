@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-24",
+	"type": "registry:component",
+	"title": "Button 24",
+	"description": "SimUI Button 24 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-toggle.json",
+		"https://simui.dev/r/ui-tooltip.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-24.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-24.tsx",
+			"content": "import { Toggle } from '@/components/ui/toggle';\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';\nimport { BookmarkIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Button24() {\n\tconst [state, setState] = useState<'on' | 'off'>('off');\n\tconst tooltipLabel = state === 'on' ? 'Remove bookmark' : 'Add bookmark';\n\tfunction onSelect(): void {\n\t\tsetState(state === 'on' ? 'off' : 'on');\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Tooltip>\n\t\t\t\t<TooltipTrigger asChild>\n\t\t\t\t\t<Toggle\n\t\t\t\t\t\tclassName=\"size-8.5 px-2 hover:bg-sky-200 hover:text-sky-600 data-[state=on]:bg-sky-200 data-[state=on]:text-sky-600\"\n\t\t\t\t\t\tonClick={() => onSelect()}>\n\t\t\t\t\t\t<BookmarkIcon />\n\t\t\t\t\t</Toggle>\n\t\t\t\t</TooltipTrigger>\n\t\t\t\t<TooltipContent>{tooltipLabel}</TooltipContent>\n\t\t\t</Tooltip>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

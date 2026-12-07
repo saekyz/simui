@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-04",
+	"type": "registry:component",
+	"title": "Button 04",
+	"description": "SimUI Button 04 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-04.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-04.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { ArchiveIcon } from 'lucide-react';\n\nexport function Button04() {\n\treturn (\n\t\t<div>\n\t\t\t<Button size=\"sm\">\n\t\t\t\t<ArchiveIcon /> Archive\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "calendar-18",
+	"type": "registry:component",
+	"title": "Calendar 18",
+	"description": "SimUI Calendar 18 example.",
+	"dependencies": [
+		"date-fns@^4.4.0",
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-calendar.json",
+		"https://simui.dev/r/1.8.4/ui-separator.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/calendar-18.tsx",
+			"type": "registry:component",
+			"target": "components/simui/calendar-18.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { CalendarRange } from '@/components/ui/calendar';\nimport { Separator } from '@/components/ui/separator';\nimport { cn } from '@/lib/utils';\nimport { addDays } from 'date-fns';\nimport { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nconst baseCalendarClass =\n\t'[&_[data-calendar-nav=next]]:opacity-0! [&_[data-calendar-nav=previous]]:opacity-0! border-none [&_[data-outside]]:hidden bg-transparent';\n\nexport function Calendar18() {\n\tconst [start, setStart] = useState<Date | undefined>(new Date());\n\tconst [end, setEnd] = useState<Date | undefined>(addDays(new Date(), 5));\n\tconst [focusedDate, setFocusedDate] = useState(new Date());\n\tconst firstMonthDate = focusedDate;\n\tconst secondMonthDate = (() => {\n\t\tconst date = new Date(focusedDate);\n\t\tdate.setMonth(date.getMonth() + 1);\n\t\treturn date;\n\t})();\n\tconst thirdMonthDate = (() => {\n\t\tconst date = new Date(focusedDate);\n\t\tdate.setMonth(date.getMonth() + 2);\n\t\treturn date;\n\t})();\n\tconst firstMonthClass = getMonthClass(firstMonthDate);\n\tconst secondMonthClass = getMonthClass(secondMonthDate);\n\tconst thirdMonthClass = getMonthClass(thirdMonthDate);\n\tfunction getMonthClass(monthDate: Date): string {\n\t\tconst hideRangeEnd =\n\t\t\tmonthDate?.getMonth() !== end?.getMonth()\n\t\t\t\t? '[&_button[data-range-end]]:hidden! [&_td:has([data-range-end])]:after:hidden!'\n\t\t\t\t: '';\n\t\tconst hideRangeStart =\n\t\t\tmonthDate?.getMonth() !== start?.getMonth()\n\t\t\t\t? '[&_button[data-range-start]]:hidden! [&_td:has([data-range-start])]:after:hidden!'\n\t\t\t\t: '';\n\t\treturn cn(baseCalendarClass, hideRangeEnd, hideRangeStart);\n\t}\n\tfunction jumpToPreviousMonth(): void {\n\t\tconst newDate = new Date(focusedDate);\n\t\tnewDate.setMonth(newDate.getMonth() - 3);\n\t\tsetFocusedDate(newDate);\n\t}\n\tfunction jumpToNextMonth(): void {\n\t\tconst newDate = new Date(focusedDate);\n\t\tnewDate.setMonth(newDate.getMonth() + 3);\n\t\tsetFocusedDate(newDate);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"relative flex flex-col overflow-hidden rounded-2xl border sm:flex-row\">\n\t\t\t\t<div className=\"absolute top-0 z-10 flex w-full items-center justify-between px-3.5 pt-4\">\n\t\t\t\t\t<Button variant=\"outline\" size=\"icon-xs\" onClick={() => jumpToPreviousMonth()}>\n\t\t\t\t\t\t<ChevronLeftIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t\t<Button variant=\"outline\" size=\"icon-xs\" onClick={() => jumpToNextMonth()}>\n\t\t\t\t\t\t<ChevronRightIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t\t<CalendarRange\n\t\t\t\t\tclassName={cn(firstMonthClass)}\n\t\t\t\t\tstartDate={start}\n\t\t\t\t\tonStartDateChange={setStart}\n\t\t\t\t\tendDate={end}\n\t\t\t\t\tonEndDateChange={setEnd}\n\t\t\t\t\tdefaultFocusedDate={firstMonthDate}\n\t\t\t\t/>\n\t\t\t\t<Separator className=\"hidden sm:block\" orientation=\"vertical\" />\n\t\t\t\t<Separator className=\"sm:hidden\" />\n\t\t\t\t<CalendarRange\n\t\t\t\t\tclassName={cn(secondMonthClass)}\n\t\t\t\t\tstartDate={start}\n\t\t\t\t\tonStartDateChange={setStart}\n\t\t\t\t\tendDate={end}\n\t\t\t\t\tonEndDateChange={setEnd}\n\t\t\t\t\tdefaultFocusedDate={secondMonthDate}\n\t\t\t\t/>\n\t\t\t\t<Separator className=\"hidden sm:block\" orientation=\"vertical\" />\n\t\t\t\t<Separator className=\"sm:hidden\" />\n\t\t\t\t<CalendarRange\n\t\t\t\t\tclassName={cn(thirdMonthClass)}\n\t\t\t\t\tstartDate={start}\n\t\t\t\t\tonStartDateChange={setStart}\n\t\t\t\t\tendDate={end}\n\t\t\t\t\tonEndDateChange={setEnd}\n\t\t\t\t\tdefaultFocusedDate={thirdMonthDate}\n\t\t\t\t/>\n\t\t\t</div>\n\t\t\t<p className=\"text-muted-foreground mt-4 text-center text-xs\">Three months calendar</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

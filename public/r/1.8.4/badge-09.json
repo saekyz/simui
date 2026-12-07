@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "badge-09",
+	"type": "registry:component",
+	"title": "Badge 09",
+	"description": "SimUI Badge 09 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-badge.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/badge-09.tsx",
+			"type": "registry:component",
+			"target": "components/simui/badge-09.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\n\nexport function Badge09() {\n\treturn (\n\t\t<div>\n\t\t\t<Badge className=\"gap-1.5\" variant=\"outline\">\n\t\t\t\t<div className=\"size-1.5 rounded-full bg-amber-500\" />\n\t\t\t\t<span>Warning</span>\n\t\t\t</Badge>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "popover-04",
+	"type": "registry:component",
+	"title": "Popover 04",
+	"description": "SimUI Popover 04 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/icons-brand-icons.json",
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-input.json",
+		"https://simui.dev/r/ui-popover.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/popover-04.tsx",
+			"type": "registry:component",
+			"target": "components/simui/popover-04.tsx",
+			"content": "import { FacebookIcon, LinkedinIcon } from '@/components/icons/brand-icons';\nimport { Button } from '@/components/ui/button';\nimport { Input } from '@/components/ui/input';\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';\nimport { cn } from '@/lib/utils';\nimport { CheckIcon, CodeIcon, CopyIcon, MailIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nconst shareUrl = 'https://simui.dev/JGGH0N';\n\nexport function Popover04() {\n\tconst [copied, setCopied] = useState<boolean>(false);\n\tfunction onCopy(): void {\n\t\tsetCopied(true);\n\t\tnavigator.clipboard.writeText(shareUrl);\n\t\tsetTimeout(() => {\n\t\t\tsetCopied(false);\n\t\t}, 1500);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Popover>\n\t\t\t\t<PopoverTrigger asChild>\n\t\t\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\t\t\tShare\n\t\t\t\t\t</Button>\n\t\t\t\t</PopoverTrigger>\n\t\t\t\t<PopoverContent className=\"grid gap-3\" sideOffset={5}>\n\t\t\t\t\t<div className=\"text-center text-sm font-medium\">Share code</div>\n\t\t\t\t\t<div className=\"flex items-center justify-center gap-2\">\n\t\t\t\t\t\t<Button className=\"relative size-9\" variant=\"outline\" size=\"icon\">\n\t\t\t\t\t\t\t<CodeIcon className=\"size-4\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button className=\"relative size-9\" variant=\"outline\" size=\"icon\">\n\t\t\t\t\t\t\t<FacebookIcon className=\"size-4\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button className=\"relative size-9\" variant=\"outline\" size=\"icon\">\n\t\t\t\t\t\t\t<MailIcon className=\"size-4\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button className=\"relative size-9\" variant=\"outline\" size=\"icon\">\n\t\t\t\t\t\t\t<LinkedinIcon className=\"size-4\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"relative\">\n\t\t\t\t\t\t<div className=\"w-full\">\n\t\t\t\t\t\t\t<div className=\"relative\">\n\t\t\t\t\t\t\t\t<Input className=\"peer w-full pe-9 text-sm\" type=\"email\" readOnly value={shareUrl} />\n\t\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\t\tclassName=\"text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 ease absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-md transition-[color,box-shadow] duration-150 outline-none focus:z-10 focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed motion-reduce:transition-none\"\n\t\t\t\t\t\t\t\t\tvariant=\"link\"\n\t\t\t\t\t\t\t\t\tsize=\"icon\"\n\t\t\t\t\t\t\t\t\tdisabled={copied}\n\t\t\t\t\t\t\t\t\tonClick={() => onCopy()}>\n\t\t\t\t\t\t\t\t\t<CopyIcon\n\t\t\t\t\t\t\t\t\t\tclassName={cn('size-4 transition-all motion-reduce:transition-none', {\n\t\t\t\t\t\t\t\t\t\t\t'scale-95 opacity-0': copied,\n\t\t\t\t\t\t\t\t\t\t\t'scale-100 opacity-100': !copied,\n\t\t\t\t\t\t\t\t\t\t})}\n\t\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t\t<CheckIcon\n\t\t\t\t\t\t\t\t\t\tclassName={cn('absolute size-4 text-emerald-500 transition-all motion-reduce:transition-none', {\n\t\t\t\t\t\t\t\t\t\t\t'scale-95 opacity-0': !copied,\n\t\t\t\t\t\t\t\t\t\t\t'scale-100 opacity-100': copied,\n\t\t\t\t\t\t\t\t\t\t})}\n\t\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</PopoverContent>\n\t\t\t</Popover>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "pagination-11",
+	"type": "registry:component",
+	"title": "Pagination 11",
+	"description": "SimUI Pagination 11 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/hook-use-page-query.json",
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-pagination.json",
+		"https://simui.dev/r/ui-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/pagination-11.tsx",
+			"type": "registry:component",
+			"target": "components/simui/pagination-11.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport {\n\tPagination,\n\tPaginationContent,\n\tPaginationItem,\n\tPaginationLink,\n\tPaginationNext,\n\tPaginationPrevious,\n} from '@/components/ui/pagination';\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';\nimport { usePageQuery } from '@/hooks/use-page-query';\nimport { cn } from '@/lib/utils';\nimport { ChevronFirstIcon, ChevronLastIcon } from 'lucide-react';\n\nconst pages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n\nexport function Pagination11() {\n\tconst { page: _pageQuery, pageLink, setPage } = usePageQuery();\n\tconst currentPage = _pageQuery ?? 1;\n\tconst totalPages = pages.length;\n\tconst computedPreviousClass = navButtonClass(currentPage <= 1);\n\tconst computedNextClass = navButtonClass(currentPage >= pages.length);\n\tfunction navButtonClass(isDisabled: boolean): string {\n\t\treturn isDisabled ? 'opacity-50 select-none pointer-events-none' : '';\n\t}\n\treturn (\n\t\t<div className=\"block w-full\">\n\t\t\t<div className=\"flex items-center justify-between gap-3\">\n\t\t\t\t<Pagination>\n\t\t\t\t\t<PaginationContent>\n\t\t\t\t\t\t<PaginationItem>\n\t\t\t\t\t\t\t<PaginationLink className={cn(computedPreviousClass)} {...pageLink(1)}>\n\t\t\t\t\t\t\t\t<Button size=\"icon\" variant=\"ghost\">\n\t\t\t\t\t\t\t\t\t<ChevronFirstIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t</PaginationLink>\n\t\t\t\t\t\t</PaginationItem>\n\t\t\t\t\t\t<PaginationItem>\n\t\t\t\t\t\t\t<PaginationPrevious\n\t\t\t\t\t\t\t\tclassName={cn(computedPreviousClass)}\n\t\t\t\t\t\t\t\t{...pageLink(currentPage - 1)}\n\t\t\t\t\t\t\t\ticonOnly={true}\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t</PaginationItem>\n\t\t\t\t\t\t<div className=\"flex items-center\">\n\t\t\t\t\t\t\t<Select value={String(currentPage)} onValueChange={(value) => setPage(Number(value))}>\n\t\t\t\t\t\t\t\t<SelectTrigger className=\"w-fit\">\n\t\t\t\t\t\t\t\t\t<SelectValue />\n\t\t\t\t\t\t\t\t</SelectTrigger>\n\t\t\t\t\t\t\t\t<SelectContent>\n\t\t\t\t\t\t\t\t\t<SelectGroup>\n\t\t\t\t\t\t\t\t\t\t{pages.map((pageSize, index) => (\n\t\t\t\t\t\t\t\t\t\t\t<SelectItem key={pageSize} value={String(pageSize)}>\n\t\t\t\t\t\t\t\t\t\t\t\tPage {pageSize}\n\t\t\t\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t\t\t\t</SelectGroup>\n\t\t\t\t\t\t\t\t</SelectContent>\n\t\t\t\t\t\t\t</Select>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<PaginationItem>\n\t\t\t\t\t\t\t<PaginationNext className={cn(computedNextClass)} iconOnly {...pageLink(currentPage + 1)} />\n\t\t\t\t\t\t</PaginationItem>\n\t\t\t\t\t\t<PaginationItem>\n\t\t\t\t\t\t\t<PaginationLink className={cn(computedNextClass)} {...pageLink(10)}>\n\t\t\t\t\t\t\t\t<Button size=\"icon\" variant=\"ghost\">\n\t\t\t\t\t\t\t\t\t<ChevronLastIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t</PaginationLink>\n\t\t\t\t\t\t</PaginationItem>\n\t\t\t\t\t</PaginationContent>\n\t\t\t\t</Pagination>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

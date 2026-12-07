@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "checkbox-05",
+	"type": "registry:component",
+	"title": "Checkbox 05",
+	"description": "SimUI Checkbox 05 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-checkbox.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/checkbox-05.tsx",
+			"type": "registry:component",
+			"target": "components/simui/checkbox-05.tsx",
+			"content": "import { Checkbox } from '@/components/ui/checkbox';\nimport { Label } from '@/components/ui/label';\nimport { useId } from 'react';\n\nexport function Checkbox05() {\n\tconst id = useId();\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `checkbox-05-${id}-${suffix}`;\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex items-center gap-3\">\n\t\t\t\t<Checkbox disabled id={uniqueId('checkbox05')} />\n\t\t\t\t<Label className=\"flex items-center\" htmlFor={uniqueId('checkbox05')}>\n\t\t\t\t\tDisabled checkbox\n\t\t\t\t</Label>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

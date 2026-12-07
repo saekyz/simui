@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "tabs-14",
+	"type": "registry:component",
+	"title": "Tabs 14",
+	"description": "SimUI Tabs 14 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-tabs.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/tabs-14.tsx",
+			"type": "registry:component",
+			"target": "components/simui/tabs-14.tsx",
+			"content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';\n\nexport function Tabs14() {\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<Tabs className=\"w-full\" defaultValue=\"tab01\">\n\t\t\t\t<TabsList\n\t\t\t\t\tclassName=\"[&>button]:data-[state=active]:bg-muted text-muted-foreground/70 mx-auto flex h-fit w-full max-w-xs items-center justify-center rounded-md bg-transparent p-0.5 group-data-horizontal/tabs:h-fit [&>button]:mr-0 [&>button]:data-[state=active]:shadow-none\"\n\t\t\t\t\taria-label=\"tabs example\">\n\t\t\t\t\t<TabsTrigger className=\"flex-1 flex-col gap-1.5 p-3\" value=\"tab01\">\n\t\t\t\t\t\t<span className=\"bg-primary text-primary-foreground flex size-5 items-center justify-center rounded-full text-xs transition-opacity group-data-[state=inactive]:opacity-50 motion-reduce:transition-none\">\n\t\t\t\t\t\t\t3\n\t\t\t\t\t\t</span>{' '}\n\t\t\t\t\t\tOverview\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger className=\"flex-1 flex-col gap-1.5 p-3\" value=\"tab02\">\n\t\t\t\t\t\t<span className=\"bg-primary text-primary-foreground flex size-5 items-center justify-center rounded-full text-xs transition-opacity group-data-[state=inactive]:opacity-50 motion-reduce:transition-none\">\n\t\t\t\t\t\t\t0\n\t\t\t\t\t\t</span>{' '}\n\t\t\t\t\t\tProjects\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger className=\"flex-1 flex-col gap-1.5 p-3\" value=\"tab03\">\n\t\t\t\t\t\t<span className=\"bg-primary text-primary-foreground flex size-5 items-center justify-center rounded-full text-xs transition-opacity group-data-[state=inactive]:opacity-50 motion-reduce:transition-none\">\n\t\t\t\t\t\t\t8\n\t\t\t\t\t\t</span>{' '}\n\t\t\t\t\t\tPackages\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t</TabsList>\n\t\t\t\t<TabsContent value=\"tab01\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Overview</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab02\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Projects</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab03\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Packages</p>\n\t\t\t\t</TabsContent>\n\t\t\t</Tabs>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "image-cropper-03",
+	"type": "registry:component",
+	"title": "Image Cropper 03",
+	"description": "SimUI Image Cropper 03 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/sim-image-cropper.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/image-cropper-03.tsx",
+			"type": "registry:component",
+			"target": "components/simui/image-cropper-03.tsx",
+			"content": "import { Cropper, CropperCropArea, CropperDescription, CropperImage, type Area } from '@/components/sim/image-cropper';\n\nexport function ImageCropper03() {\n\tfunction onCropChange(area: Area | null): void {\n\t\tconsole.log('Crop changed:', area);\n\t}\n\tfunction onZoomChange(zoom: number): void {\n\t\tconsole.log('Zoom changed:', zoom);\n\t}\n\treturn (\n\t\t<div className=\"flex size-full flex-col items-center gap-2\">\n\t\t\t<Cropper\n\t\t\t\tclassName=\"h-80 w-full max-w-[600px] cursor-move\"\n\t\t\t\timage=\"/assets/backgrounds/bg-05.jpg\"\n\t\t\t\tonCropChange={(event) => onCropChange(event)}\n\t\t\t\tonZoomChange={(event) => onZoomChange(event)}>\n\t\t\t\t<CropperDescription className=\"sr-only\" />\n\t\t\t\t<CropperImage />\n\t\t\t\t<CropperCropArea className=\"pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-2 border-blue-500 shadow-[0_0_0_9999px_rgba(0,0,0,0.5)]\" />\n\t\t\t</Cropper>\n\t\t\t<p className=\"text-muted-foreground mt-2 w-full text-center text-xs\">\n\t\t\t\tCropper with custom crop area color ·{' '}\n\t\t\t\t<a className=\"underline\" href=\"https://github.com/dofu-lab/image-cropper\" rel=\"noreferrer\" target=\"_blank\">\n\t\t\t\t\tAPI\n\t\t\t\t</a>\n\t\t\t</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

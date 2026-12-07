@@ -1,0 +1,23 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "empty-state-05",
+	"type": "registry:component",
+	"title": "Empty State 05",
+	"description": "SimUI Empty State 05 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-avatar.json",
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-empty.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/empty-state-05.tsx",
+			"type": "registry:component",
+			"target": "components/simui/empty-state-05.tsx",
+			"content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';\nimport { Button } from '@/components/ui/button';\nimport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';\nimport { LinkIcon, PlusIcon, UsersRoundIcon } from 'lucide-react';\n\nexport function EmptyState05({\n\tcreateLink,\n\taddUser,\n}: {\n\tcreateLink?: (value: void) => void;\n\taddUser?: (value: void) => void;\n}) {\n\treturn (\n\t\t<div className=\"block w-full max-w-lg\">\n\t\t\t<Empty className=\"gap-5 px-4 py-8 sm:px-6\">\n\t\t\t\t<EmptyHeader className=\"w-full max-w-none gap-3\">\n\t\t\t\t\t<EmptyMedia\n\t\t\t\t\t\tclassName=\"w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)] py-2\"\n\t\t\t\t\t\taria-hidden=\"true\">\n\t\t\t\t\t\t<div className=\"flex items-center justify-center gap-3\">\n\t\t\t\t\t\t\t<div className=\"flex items-center gap-3\">\n\t\t\t\t\t\t\t\t<Avatar className=\"ring-background ring-4\" aria-hidden=\"true\">\n\t\t\t\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/olivia-rhye.jpg\" alt=\"\" />\n\t\t\t\t\t\t\t\t\t<AvatarFallback>OR</AvatarFallback>\n\t\t\t\t\t\t\t\t</Avatar>\n\t\t\t\t\t\t\t\t<Avatar className=\"ring-background ring-4\" aria-hidden=\"true\">\n\t\t\t\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/phoenix-baker.jpg\" alt=\"\" />\n\t\t\t\t\t\t\t\t\t<AvatarFallback>PB</AvatarFallback>\n\t\t\t\t\t\t\t\t</Avatar>\n\t\t\t\t\t\t\t\t<Avatar className=\"ring-background ring-4\" aria-hidden=\"true\">\n\t\t\t\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/candice-wu.jpg\" alt=\"\" />\n\t\t\t\t\t\t\t\t\t<AvatarFallback>CW</AvatarFallback>\n\t\t\t\t\t\t\t\t</Avatar>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<span className=\"bg-background flex size-12 shrink-0 items-center justify-center rounded-xl border shadow-xs\">\n\t\t\t\t\t\t\t\t<UsersRoundIcon className=\"size-6\" aria-hidden=\"true\" />\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<div className=\"flex items-center gap-3\">\n\t\t\t\t\t\t\t\t<Avatar className=\"ring-background ring-4\" aria-hidden=\"true\">\n\t\t\t\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/julia-philips.png\" alt=\"\" />\n\t\t\t\t\t\t\t\t\t<AvatarFallback>JP</AvatarFallback>\n\t\t\t\t\t\t\t\t</Avatar>\n\t\t\t\t\t\t\t\t<Avatar className=\"ring-background ring-4\" aria-hidden=\"true\">\n\t\t\t\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/james-gouse.jpg\" alt=\"\" />\n\t\t\t\t\t\t\t\t\t<AvatarFallback>JG</AvatarFallback>\n\t\t\t\t\t\t\t\t</Avatar>\n\t\t\t\t\t\t\t\t<Avatar className=\"ring-background ring-4\" aria-hidden=\"true\">\n\t\t\t\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/jessica-lambert.png\" alt=\"\" />\n\t\t\t\t\t\t\t\t\t<AvatarFallback>JL</AvatarFallback>\n\t\t\t\t\t\t\t\t</Avatar>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</EmptyMedia>\n\t\t\t\t\t<EmptyTitle className=\"text-base\">Invite your first user</EmptyTitle>\n\t\t\t\t\t<EmptyDescription className=\"max-w-88\">Add your team members and external users.</EmptyDescription>\n\t\t\t\t</EmptyHeader>\n\t\t\t\t<EmptyContent className=\"flex-row flex-wrap justify-center gap-3\">\n\t\t\t\t\t<Button type=\"button\" variant=\"outline\" size=\"sm\" onClick={() => createLink?.()}>\n\t\t\t\t\t\t<LinkIcon className=\"size-4\" aria-hidden=\"true\" /> Create link\n\t\t\t\t\t</Button>\n\t\t\t\t\t<Button type=\"button\" size=\"sm\" onClick={() => addUser?.()}>\n\t\t\t\t\t\t<PlusIcon className=\"size-4\" aria-hidden=\"true\" /> Add user\n\t\t\t\t\t</Button>\n\t\t\t\t</EmptyContent>\n\t\t\t</Empty>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

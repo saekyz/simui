@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "attachment-10",
+	"type": "registry:component",
+	"title": "Attachment 10",
+	"description": "SimUI Attachment 10 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-attachment.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/attachment-10.tsx",
+			"type": "registry:component",
+			"target": "components/simui/attachment-10.tsx",
+			"content": "import { Attachment, AttachmentAction, AttachmentActions } from '@/components/ui/attachment';\nimport { XIcon } from 'lucide-react';\nimport { useState } from 'react';\n\ninterface ImageAttachment {\n\treadonly id: number;\n\treadonly name: string;\n\treadonly preview: string;\n}\n\nexport function Attachment10() {\n\tconst [attachments, setAttachments] = useState<ImageAttachment[]>([\n\t\t{ id: 1, name: 'bg-03.jpg', preview: '/assets/backgrounds/bg-03.jpg' },\n\t\t{ id: 2, name: 'bg-04.jpg', preview: '/assets/backgrounds/bg-04.jpg' },\n\t\t{ id: 3, name: 'bg-05.jpg', preview: '/assets/backgrounds/bg-05.jpg' },\n\t]);\n\tfunction remove(id: number): void {\n\t\tsetAttachments((attachments) => attachments.filter((attachment) => attachment.id !== id));\n\t}\n\treturn (\n\t\t<div className=\"block w-full max-w-[600px]\">\n\t\t\t<div className=\"grid grid-cols-2 gap-4 md:grid-cols-3\" role=\"list\" aria-label=\"Image attachments\">\n\t\t\t\t{attachments.length ? (\n\t\t\t\t\tattachments.map((attachment, index) => (\n\t\t\t\t\t\t<Attachment\n\t\t\t\t\t\t\tkey={attachment.id}\n\t\t\t\t\t\t\tclassName=\"relative aspect-square min-w-0 overflow-visible rounded-3xl border-0 bg-transparent p-0 shadow-none\"\n\t\t\t\t\t\t\trole=\"listitem\">\n\t\t\t\t\t\t\t<img\n\t\t\t\t\t\t\t\tclassName=\"size-full rounded-[inherit] object-cover\"\n\t\t\t\t\t\t\t\tsrc={attachment.preview}\n\t\t\t\t\t\t\t\talt={attachment.name + ' preview'}\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t<AttachmentActions className=\"absolute -end-2 -top-2\">\n\t\t\t\t\t\t\t\t<AttachmentAction\n\t\t\t\t\t\t\t\t\tclassName=\"border-background rounded-full border-2\"\n\t\t\t\t\t\t\t\t\tvariant=\"default\"\n\t\t\t\t\t\t\t\t\taria-label={'Remove ' + attachment.name}\n\t\t\t\t\t\t\t\t\tonClick={() => remove(attachment.id)}>\n\t\t\t\t\t\t\t\t\t<XIcon className=\"size-3\" />\n\t\t\t\t\t\t\t\t</AttachmentAction>\n\t\t\t\t\t\t\t</AttachmentActions>\n\t\t\t\t\t\t</Attachment>\n\t\t\t\t\t))\n\t\t\t\t) : (\n\t\t\t\t\t<p className=\"text-muted-foreground col-span-full py-12 text-center text-sm\" role=\"status\">\n\t\t\t\t\t\tAll attachments removed\n\t\t\t\t\t</p>\n\t\t\t\t)}\n\t\t\t</div>\n\t\t\t<p className=\"text-muted-foreground mt-4 truncate text-center text-xs\">Removable image attachment grid</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

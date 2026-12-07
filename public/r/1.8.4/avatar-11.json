@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "avatar-11",
+	"type": "registry:component",
+	"title": "Avatar 11",
+	"description": "SimUI Avatar 11 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-avatar.json",
+		"https://simui.dev/r/1.8.4/ui-badge.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/avatar-11.tsx",
+			"type": "registry:component",
+			"target": "components/simui/avatar-11.tsx",
+			"content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';\nimport { Badge } from '@/components/ui/badge';\n\nexport function Avatar11() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"relative\">\n\t\t\t\t<Avatar className=\"border-border/50 size-10 rounded-lg border\">\n\t\t\t\t\t<AvatarImage src=\"/assets/avatars/mathilde-lewis.png\" alt=\"Mathilde Lewis\" />\n\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t\t</Avatar>\n\t\t\t\t<Badge className=\"border-background absolute -top-1 -right-1 flex size-4 items-center justify-center p-0\">\n\t\t\t\t\t9\n\t\t\t\t</Badge>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-32",
+	"type": "registry:component",
+	"title": "Notification 32",
+	"description": "SimUI Notification 32 example.",
+	"dependencies": [
+		"sonner@^2.0.7"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-32.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-32.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { toast } from 'sonner';\n\nexport function Notification32() {\n\tfunction showNotification(): void {\n\t\ttoast.success('Saved your changes', {\n\t\t\tcloseButton: true,\n\t\t});\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button className=\"h-8\" variant=\"outline\" size=\"sm\" onClick={() => showNotification()}>\n\t\t\t\tWith close button\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

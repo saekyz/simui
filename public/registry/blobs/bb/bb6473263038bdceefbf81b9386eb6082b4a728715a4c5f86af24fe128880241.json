@@ -1,0 +1,3 @@
+{
+	"content": "import { Badge } from '@/components/ui/badge';\nimport { XIcon } from 'lucide-react';\n\nexport function Badge06() {\n\treturn (\n\t\t<div>\n\t\t\t<Badge>\n\t\t\t\t<XIcon /> Icon Badge\n\t\t\t</Badge>\n\t\t</div>\n\t);\n}"
+}

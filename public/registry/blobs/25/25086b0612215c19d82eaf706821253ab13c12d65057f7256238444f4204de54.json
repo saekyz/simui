@@ -1,0 +1,3 @@
+{
+	"content": "import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';\nimport { Button } from '@/components/ui/button';\nimport { InfoIcon } from 'lucide-react';\n\nexport function Alert21() {\n\treturn (\n\t\t<div className=\"w-full max-w-[550px]\">\n\t\t\t<Alert>\n\t\t\t\t<InfoIcon className=\"size-4\" />\n\t\t\t\t<AlertTitle>Heads up!</AlertTitle>\n\t\t\t\t<AlertDescription>Describe what can be done about it here.</AlertDescription>\n\t\t\t\t<AlertAction>\n\t\t\t\t\t<Button size=\"xs\" variant=\"ghost\">\n\t\t\t\t\t\tDismiss\n\t\t\t\t\t</Button>\n\t\t\t\t\t<Button size=\"xs\">Ok</Button>\n\t\t\t\t</AlertAction>\n\t\t\t</Alert>\n\t\t</div>\n\t);\n}"
+}

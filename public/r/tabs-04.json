@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "tabs-04",
+	"type": "registry:component",
+	"title": "Tabs 04",
+	"description": "SimUI Tabs 04 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-tabs.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/tabs-04.tsx",
+			"type": "registry:component",
+			"target": "components/simui/tabs-04.tsx",
+			"content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';\n\nexport function Tabs04() {\n\treturn (\n\t\t<div>\n\t\t\t<Tabs className=\"w-full\" defaultValue=\"tab01\">\n\t\t\t\t<TabsList className=\"h-auto w-full rounded-none border-b bg-transparent p-0\" aria-label=\"tabs example\">\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"data-[state=active]:after:bg-primary! relative mr-0 rounded-none border-none px-3 py-2 after:absolute after:inset-x-0 after:-bottom-0.5! after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none! data-[state=active]:after:opacity-100 dark:data-[state=active]:bg-transparent\"\n\t\t\t\t\t\tvalue=\"tab01\">\n\t\t\t\t\t\tTab 1\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"data-[state=active]:after:bg-primary! relative mr-0 rounded-none border-none px-3 py-2 after:absolute after:inset-x-0 after:-bottom-0.5! after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none! data-[state=active]:after:opacity-100 dark:data-[state=active]:bg-transparent\"\n\t\t\t\t\t\tvalue=\"tab02\">\n\t\t\t\t\t\tTab 2\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"data-[state=active]:after:bg-primary! relative mr-0 rounded-none border-none px-3 py-2 after:absolute after:inset-x-0 after:-bottom-0.5! after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none! data-[state=active]:after:opacity-100 dark:data-[state=active]:bg-transparent\"\n\t\t\t\t\t\tvalue=\"tab03\">\n\t\t\t\t\t\tTab 3\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t</TabsList>\n\t\t\t\t<TabsContent value=\"tab01\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Tab 1</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab02\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Tab 2</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab03\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Tab 3</p>\n\t\t\t\t</TabsContent>\n\t\t\t</Tabs>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

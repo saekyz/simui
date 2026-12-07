@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "attachment-11",
+	"type": "registry:component",
+	"title": "Attachment 11",
+	"description": "SimUI Attachment 11 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-attachment.json",
+		"https://simui.dev/r/ui-progress.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/attachment-11.tsx",
+			"type": "registry:component",
+			"target": "components/simui/attachment-11.tsx",
+			"content": "import {\n\tAttachment,\n\tAttachmentAction,\n\tAttachmentActions,\n\tAttachmentContent,\n\tAttachmentDescription,\n\tAttachmentMedia,\n\tAttachmentTitle,\n} from '@/components/ui/attachment';\nimport { Progress } from '@/components/ui/progress';\nimport { FileTextIcon, Trash2Icon } from 'lucide-react';\n\nconst progressValue = 100;\n\nexport function Attachment11() {\n\treturn (\n\t\t<div className=\"w-full max-w-sm\">\n\t\t\t<Attachment className=\"w-full items-start\" state=\"done\">\n\t\t\t\t<AttachmentMedia>\n\t\t\t\t\t<FileTextIcon className=\"size-4\" />\n\t\t\t\t</AttachmentMedia>\n\t\t\t\t<AttachmentContent>\n\t\t\t\t\t<AttachmentTitle>Project brief.pdf</AttachmentTitle>\n\t\t\t\t\t<AttachmentDescription>Upload complete · 2.4 MB</AttachmentDescription>\n\t\t\t\t\t<Progress className=\"w-full\" value={progressValue} />\n\t\t\t\t</AttachmentContent>\n\t\t\t\t<AttachmentActions className=\"flex-col justify-between self-stretch\">\n\t\t\t\t\t<AttachmentAction aria-label=\"Remove Project brief.pdf\">\n\t\t\t\t\t\t<Trash2Icon className=\"size-3\" />\n\t\t\t\t\t</AttachmentAction>\n\t\t\t\t\t<span>{progressValue}%</span>\n\t\t\t\t</AttachmentActions>\n\t\t\t</Attachment>\n\t\t\t<p className=\"text-muted-foreground mt-2 truncate text-center text-xs\">Attachment with completed progress</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

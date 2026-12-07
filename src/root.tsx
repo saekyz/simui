@@ -97,6 +97,7 @@ export default function App() {
 
 	useEffect(() => {
 		analytics.init();
+		document.documentElement.dataset.hydrated = 'true';
 		useAppearanceStore.getState().hydrate();
 		useAuthStore.getState().init();
 		observeWebVitals();

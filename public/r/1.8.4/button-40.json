@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-40",
+	"type": "registry:component",
+	"title": "Button 40",
+	"description": "SimUI Button 40 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-40.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-40.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { cn } from '@/lib/utils';\nimport { ThumbsUpIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Button40() {\n\tconst [liked, setLiked] = useState<boolean>(false);\n\tconst [animate, setAnimate] = useState<boolean>(false);\n\tconst likeCount: number = liked ? 86 : 85;\n\tconst likeLabel: string = liked ? 'Liked' : 'Like';\n\tfunction onPressLike(): void {\n\t\tsetLiked(!liked);\n\t\tsetAnimate(true);\n\t\tsetTimeout(() => {\n\t\t\tsetAnimate(false);\n\t\t}, 300);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button\n\t\t\t\tclassName={cn('relative pe-12', { 'border-sky-600! dark:border-sky-400': liked })}\n\t\t\t\tsize=\"sm\"\n\t\t\t\tvariant=\"outline\"\n\t\t\t\tonClick={() => onPressLike()}>\n\t\t\t\t<div className=\"flex items-center\">\n\t\t\t\t\t<ThumbsUpIcon\n\t\t\t\t\t\tclassName={cn('mr-2 transition-transform duration-150 motion-reduce:transition-none', {\n\t\t\t\t\t\t\t'text-sky-800 dark:text-sky-600': liked,\n\t\t\t\t\t\t\t'scale-115': animate,\n\t\t\t\t\t\t})}\n\t\t\t\t\t/>\n\t\t\t\t\t<span className={cn({ 'text-sky-800 dark:text-sky-600': liked })}>{likeLabel}</span>\n\t\t\t\t\t<span\n\t\t\t\t\t\tclassName={cn(\n\t\t\t\t\t\t\t'text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex w-9 items-center justify-center border-l text-xs',\n\t\t\t\t\t\t\t{ 'border-sky-600 text-sky-800 dark:text-sky-600': liked },\n\t\t\t\t\t\t)}>\n\t\t\t\t\t\t{likeCount}\n\t\t\t\t\t</span>\n\t\t\t\t</div>\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

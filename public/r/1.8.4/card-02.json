@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "card-02",
+	"type": "registry:component",
+	"title": "Card 02",
+	"description": "SimUI Card 02 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-card.json",
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-input.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/card-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/card-02.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';\nimport { Field, FieldGroup, FieldLabel, FieldSet } from '@/components/ui/field';\nimport { Input } from '@/components/ui/input';\n\nexport function Card02() {\n\treturn (\n\t\t<div>\n\t\t\t<Card className=\"w-80 gap-4\">\n\t\t\t\t<CardHeader>\n\t\t\t\t\t<div className=\"flex items-center justify-between gap-2\">\n\t\t\t\t\t\t<CardTitle>Login to your account</CardTitle>\n\t\t\t\t\t\t<Button className=\"text-muted-foreground\" size=\"sm\" variant=\"link\">\n\t\t\t\t\t\t\tSign up\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t</CardHeader>\n\t\t\t\t<CardContent>\n\t\t\t\t\t<FieldSet>\n\t\t\t\t\t\t<FieldGroup className=\"gap-4\">\n\t\t\t\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t\t\t\t<FieldLabel htmlFor=\"field-input-email\">Email</FieldLabel>\n\t\t\t\t\t\t\t\t<Input id=\"field-input-email\" type=\"email\" placeholder=\"Enter your email\" />\n\t\t\t\t\t\t\t</Field>\n\t\t\t\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t\t\t\t<FieldLabel htmlFor=\"field-input-password\">Password</FieldLabel>\n\t\t\t\t\t\t\t\t<Input id=\"field-input-password\" type=\"password\" placeholder=\"Enter your password\" />\n\t\t\t\t\t\t\t</Field>\n\t\t\t\t\t\t</FieldGroup>\n\t\t\t\t\t</FieldSet>\n\t\t\t\t</CardContent>\n\t\t\t\t<CardFooter className=\"flex-col items-start gap-4\">\n\t\t\t\t\t<Button className=\"w-full\" type=\"submit\">\n\t\t\t\t\t\tLogin\n\t\t\t\t\t</Button>\n\t\t\t\t</CardFooter>\n\t\t\t</Card>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

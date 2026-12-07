@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "badge-04",
+	"type": "registry:component",
+	"title": "Badge 04",
+	"description": "SimUI Badge 04 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-badge.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/badge-04.tsx",
+			"type": "registry:component",
+			"target": "components/simui/badge-04.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\n\nexport function Badge04() {\n\treturn (\n\t\t<div>\n\t\t\t<Badge variant=\"destructive\">Badge</Badge>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

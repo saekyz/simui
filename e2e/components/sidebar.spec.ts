@@ -44,7 +44,7 @@ test.describe('Sidebar', () => {
 		}
 
 		const renderedIds = await page
-			.locator('sim-component-card[id^="sidebar-"]')
+			.locator('[data-slot="component-card"][id^="sidebar-"]')
 			.evaluateAll((cards) => cards.map((card) => card.id));
 		expect(renderedIds).toEqual([...sidebarVariants]);
 	});

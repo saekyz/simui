@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-18",
+	"type": "registry:component",
+	"title": "Notification 18",
+	"description": "SimUI Notification 18 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-avatar.json",
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-18.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-18.tsx",
+			"content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';\nimport { Button } from '@/components/ui/button';\nimport { XIcon } from 'lucide-react';\n\nexport function Notification18() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"bg-background max-w-[400px] rounded-md border p-4 shadow-lg\">\n\t\t\t\t<div className=\"flex gap-3\">\n\t\t\t\t\t<div className=\"relative items-start\">\n\t\t\t\t\t\t<Avatar className=\"border-border/50 size-10 border\">\n\t\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/alan-cooper.png\" alt=\"Alan Cooper\" />\n\t\t\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">AC</AvatarFallback>\n\t\t\t\t\t\t</Avatar>\n\t\t\t\t\t\t<div className=\"border-background absolute top-7.5 right-0 size-3 rounded-full border-2 bg-emerald-500\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex grow flex-col gap-3\">\n\t\t\t\t\t\t<div className=\"space-y-1\">\n\t\t\t\t\t\t\t<div className=\"flex gap-1 text-sm font-medium\">\n\t\t\t\t\t\t\t\t<span>Alan Cooper</span>\n\t\t\t\t\t\t\t\t<span className=\"text-muted-foreground font-normal\">• 2 mins ago</span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<p className=\"text-muted-foreground text-sm\">\n\t\t\t\t\t\t\t\tI’ve finished adding my notes. Happy for us to review whenever you’re ready!\n\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"flex gap-3\">\n\t\t\t\t\t\t\t<button className=\"text-secondary-foreground h-5 text-xs hover:underline\">Dismiss</button>\n\t\t\t\t\t\t\t<button className=\"text-primary h-5 text-xs font-bold hover:underline\">Reply</button>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Button className=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent\" variant=\"ghost\">\n\t\t\t\t\t\t<XIcon className=\"size-4 opacity-60 transition-opacity group-hover:opacity-100 motion-reduce:transition-none\" />\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

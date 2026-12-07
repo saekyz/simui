@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-31",
+	"type": "registry:component",
+	"title": "Select 31",
+	"description": "SimUI Select 31 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-31.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-31.tsx",
+			"content": "import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport {\n\tSelect,\n\tSelectContent,\n\tSelectGroup,\n\tSelectItem,\n\tSelectLabel,\n\tSelectTrigger,\n\tSelectValue,\n} from '@/components/ui/select';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\ninterface Option {\n\tvalue: string;\n\tlabel: string;\n\tstyle: string;\n}\nconst options: Option[] = [\n\t{ value: 'user1', label: 'Alan Cooper', style: 'bg-indigo-400/20 text-indigo-500' },\n\t{ value: 'user2', label: 'Phoenix Baker', style: 'bg-yellow-400/20 text-yellow-500' },\n\t{ value: 'user3', label: 'Candice Wu', style: 'bg-blue-400/20 text-blue-500' },\n\t{ value: 'user4', label: 'Olivia Rhye', style: 'bg-gray-400/20 text-gray-500' },\n\t{ value: 'user5', label: 'Jane Smith', style: 'bg-red-400/20 text-red-500' },\n];\n\nexport function Select31() {\n\tconst [value, setValue] = useState<Option>(options[0]);\n\tconst findOption = (next: string) => options.find((item) => item.value === next) ?? value;\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t<FieldLabel htmlFor=\"select-31\">Select with placeholder avatar</FieldLabel>\n\t\t\t\t\t<Select value={value.value} onValueChange={(next) => setValue(findOption(next))}>\n\t\t\t\t\t\t<SelectTrigger className=\"w-full\" id=\"select-31\">\n\t\t\t\t\t\t\t<SelectValue>\n\t\t\t\t\t\t\t\t<span className=\"flex items-center gap-2\">\n\t\t\t\t\t\t\t\t\t<PlaceholderAvatar option={value} />\n\t\t\t\t\t\t\t\t\t<span className=\"truncate\">{value.label}</span>\n\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t</SelectValue>\n\t\t\t\t\t\t</SelectTrigger>\n\t\t\t\t\t\t<SelectContent>\n\t\t\t\t\t\t\t<SelectGroup>\n\t\t\t\t\t\t\t\t<SelectLabel>Engineering team</SelectLabel>\n\t\t\t\t\t\t\t\t{options.map((option, index) => (\n\t\t\t\t\t\t\t\t\t<SelectItem key={option.label} value={option.value!}>\n\t\t\t\t\t\t\t\t\t\t<span className=\"flex items-center gap-2\">\n\t\t\t\t\t\t\t\t\t\t\t<PlaceholderAvatar option={option} />\n\t\t\t\t\t\t\t\t\t\t\t<span className=\"truncate\">{option.label}</span>\n\t\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t\t</SelectGroup>\n\t\t\t\t\t\t</SelectContent>\n\t\t\t\t\t</Select>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n\nfunction PlaceholderAvatar({ option }: { option: Option }) {\n\tconst computedAvatarClass = (() => {\n\t\treturn cn(\n\t\t\t'flex size-5 items-center justify-center rounded bg-muted font-medium text-muted-foreground text-xs',\n\t\t\toption.style,\n\t\t);\n\t})();\n\tconst avatarText = (() => {\n\t\treturn option.label[0].toUpperCase();\n\t})();\n\treturn (\n\t\t<span className={cn(computedAvatarClass)} aria-hidden=\"true\">\n\t\t\t{avatarText}\n\t\t</span>\n\t);\n}\n"
+		}
+	]
+}

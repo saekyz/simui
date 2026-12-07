@@ -1,13 +1,15 @@
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { publishShadcnRegistry } from './shadcn-registry.ts';
 
 export type RegistryChangelogEntryType = 'feature' | 'improvement' | 'fix' | 'breaking';
 
 export interface RegistryChangelogEntry {
 	id: string;
 	date: string;
-	spartanVersion: string;
+	registryVersion: string;
 	type: RegistryChangelogEntryType;
 	title: string;
 	description: string;
@@ -87,36 +89,29 @@ export function validateManifest(value: unknown): RegistryManifest {
 	return validateCurrentManifest(value);
 }
 
-export function resolveSpartanVersion(packageJson: unknown): string {
+/** The registry is versioned by the exact `radix-ui` release the components are built and tested with. */
+export function resolveRegistryVersion(packageJson: unknown): string {
 	if (!isRecord(packageJson)) {
 		throw new Error('package.json must contain a JSON object.');
 	}
-
 	const dependencies = packageJson['dependencies'];
-	const devDependencies = packageJson['devDependencies'];
-	const brainVersion = isRecord(dependencies) ? dependencies['@spartan-ng/brain'] : undefined;
-	const cliVersion = isRecord(devDependencies) ? devDependencies['@spartan-ng/cli'] : undefined;
-
-	if (!isExactRegistryVersion(brainVersion) || !isExactRegistryVersion(cliVersion)) {
-		throw new Error(
-			'Registry publication requires exact @spartan-ng/brain and @spartan-ng/cli versions in dependencies and devDependencies.',
-		);
+	const radixVersion = isRecord(dependencies) ? dependencies['radix-ui'] : undefined;
+	if (!isExactRegistryVersion(radixVersion)) {
+		throw new Error('Registry publication requires an exact radix-ui version in dependencies.');
 	}
-	if (brainVersion !== cliVersion) {
-		throw new Error(`SpartanUI dependency versions must match exactly (brain: ${brainVersion}, cli: ${cliVersion}).`);
-	}
-	return brainVersion;
+	return radixVersion;
 }
 
 export function publishRegistry(options: PublishRegistryOptions = {}): RegistryManifest {
 	const rootDir = path.resolve(options.rootDir ?? process.cwd());
-	const componentsDir = path.join(rootDir, 'src/app/features/component-showcase/categories');
-	const simDir = path.join(rootDir, 'src/libs/sim');
+	const componentsDir = path.join(rootDir, 'src/features/component-showcase/categories');
+	const simDir = path.join(rootDir, 'src/components/sim');
 	const publicDir = path.join(rootDir, 'public');
 	const registryDir = path.join(publicDir, 'registry');
 	const manifestPath = path.join(registryDir, 'manifest.json');
 	const changelogPath = path.join(rootDir, 'src/tools/registry-changelog.json');
-	const version = resolveSpartanVersion(readJson(path.join(rootDir, 'package.json')));
+	const packageJson = readJson(path.join(rootDir, 'package.json'));
+	const version = resolveRegistryVersion(packageJson);
 	const changelog = validateChangelogSource(readJson(changelogPath));
 	const existing = fs.existsSync(manifestPath) ? validateExistingManifest(readJson(manifestPath)) : null;
 	const token = `${version}-${process.pid}-${Date.now()}`;
@@ -186,7 +181,7 @@ export function publishRegistry(options: PublishRegistryOptions = {}): RegistryM
 
 		const uniqueBlobs = countFiles(path.join(registryDir, 'blobs'));
 		log(
-			`Published SpartanUI registry ${version} with ${currentRelease.components.length} components and ${uniqueBlobs} unique blobs.`,
+			`Published registry ${version} with ${currentRelease.components.length} components and ${uniqueBlobs} unique blobs.`,
 		);
 		return manifest;
 	} finally {
@@ -206,8 +201,8 @@ function generateReleaseIndex(
 ): RegistryReleaseIndex {
 	const sources = new Map<string, string>();
 	for (const filePath of walkFiles(componentsDir)) {
-		if (!filePath.endsWith('.component.ts')) continue;
-		const componentId = path.basename(filePath, '.component.ts');
+		if (!filePath.endsWith('.tsx') || path.basename(path.dirname(filePath)) !== 'examples') continue;
+		const componentId = path.basename(filePath, '.tsx');
 		if (!isRegistryComponentId(componentId)) {
 			throw new Error(`Invalid component registry ID derived from ${filePath}.`);
 		}
@@ -219,8 +214,8 @@ function generateReleaseIndex(
 
 	let simCount = 0;
 	for (const filePath of walkFiles(simDir)) {
-		if (!filePath.endsWith('.ts')) continue;
-		const relativePath = path.relative(simDir, filePath).replace(/\.ts$/, '').split(path.sep).join('/');
+		if (!/\.tsx?$/.test(filePath) || /\.(spec|test)\.tsx?$/.test(filePath)) continue;
+		const relativePath = path.relative(simDir, filePath).replace(/\.tsx?$/, '').split(path.sep).join('/');
 		addSource(sources, `sim/${relativePath}`, filePath);
 		simCount++;
 	}
@@ -457,7 +452,7 @@ function validateChangelog(value: unknown, publishedVersions?: Set<string>): Reg
 			!CHANGELOG_ID_PATTERN.test(entry['id']) ||
 			!isNormalizedUtcDate(entry['date']) ||
 			!entry['id'].startsWith(`${entry['date']}-`) ||
-			!isExactRegistryVersion(entry['spartanVersion']) ||
+			!isExactRegistryVersion(entry['registryVersion']) ||
 			typeof entry['type'] !== 'string' ||
 			!CHANGELOG_ENTRY_TYPES.has(entry['type'] as RegistryChangelogEntryType) ||
 			typeof entry['title'] !== 'string' ||
@@ -467,16 +462,16 @@ function validateChangelog(value: unknown, publishedVersions?: Set<string>): Reg
 			entry['description'] !== entry['description'].trim() ||
 			!entry['description'] ||
 			ids.has(entry['id']) ||
-			(publishedVersions && !publishedVersions.has(entry['spartanVersion']))
+			(publishedVersions && !publishedVersions.has(entry['registryVersion']))
 		) {
 			throw new Error(`Registry changelog has an invalid entry at index ${index}.`);
 		}
 		ids.add(entry['id']);
-		versionsWithEntries.add(entry['spartanVersion']);
+		versionsWithEntries.add(entry['registryVersion']);
 		return {
 			id: entry['id'],
 			date: entry['date'],
-			spartanVersion: entry['spartanVersion'],
+			registryVersion: entry['registryVersion'],
 			type: entry['type'] as RegistryChangelogEntryType,
 			title: entry['title'],
 			description: entry['description'],
@@ -487,7 +482,7 @@ function validateChangelog(value: unknown, publishedVersions?: Set<string>): Reg
 	}
 	for (const version of publishedVersions ?? []) {
 		if (!versionsWithEntries.has(version)) {
-			throw new Error(`Registry changelog must contain at least one entry for published SpartanUI ${version}.`);
+			throw new Error(`Registry changelog must contain at least one entry for published registry version ${version}.`);
 		}
 	}
 	return entries;
@@ -650,9 +645,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-if (require.main === module) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	try {
-		publishRegistry();
+		const manifest = publishRegistry();
+		publishShadcnRegistry({ rootDir: process.cwd(), version: manifest.latest });
 	} catch (error) {
 		console.error(error instanceof Error ? error.message : error);
 		process.exitCode = 1;

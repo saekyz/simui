@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "slider-16",
+	"type": "registry:component",
+	"title": "Slider 16",
+	"description": "SimUI Slider 16 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-input.json",
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-slider.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/slider-16.tsx",
+			"type": "registry:component",
+			"target": "components/simui/slider-16.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Input } from '@/components/ui/input';\nimport { labelClass } from '@/components/ui/label';\nimport { Slider } from '@/components/ui/slider';\nimport { cn } from '@/lib/utils';\nimport { RotateCcwIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nconst initialObjectX = -2;\nconst initialObjectY = 4;\nconst initialObjectZ = 2;\nconst defaultObjectX = 0;\nconst defaultObjectY = 0;\nconst defaultObjectZ = 0;\n\nexport function Slider16() {\n\tconst [objectX, setObjectX] = useState([initialObjectX]);\n\tconst [objectY, setObjectY] = useState([initialObjectY]);\n\tconst [objectZ, setObjectZ] = useState([initialObjectZ]);\n\tfunction onReset(): void {\n\t\tsetObjectX([defaultObjectX]);\n\t\tsetObjectY([defaultObjectY]);\n\t\tsetObjectZ([defaultObjectZ]);\n\t}\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<span className={cn(labelClass, 'mb-4')}>Object position</span>\n\t\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t\t<div className=\"flex items-center justify-between gap-2\">\n\t\t\t\t\t<span className=\"text-muted-foreground text-xs\">X</span>\n\t\t\t\t\t<Slider className=\"[&>div>span]:rounded\" min={-10} max={10} value={objectX} onValueChange={setObjectX} />\n\t\t\t\t\t<Input\n\t\t\t\t\t\tclassName=\"h-8 w-12 shrink-0 px-2 py-1\"\n\t\t\t\t\t\tvalue={objectX[0]}\n\t\t\t\t\t\tonChange={(e) => {\n\t\t\t\t\t\t\tconst event = e.target.value;\n\t\t\t\t\t\t\tsetObjectX([Number(event)]);\n\t\t\t\t\t\t}}\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t\t<div className=\"flex items-center justify-between gap-2\">\n\t\t\t\t\t<span className=\"text-muted-foreground text-xs\">Y</span>\n\t\t\t\t\t<Slider className=\"[&>div>span]:rounded\" min={-10} max={10} value={objectY} onValueChange={setObjectY} />\n\t\t\t\t\t<Input\n\t\t\t\t\t\tclassName=\"h-8 w-12 shrink-0 px-2 py-1\"\n\t\t\t\t\t\tvalue={objectY[0]}\n\t\t\t\t\t\tonChange={(e) => {\n\t\t\t\t\t\t\tconst event = e.target.value;\n\t\t\t\t\t\t\tsetObjectY([Number(event)]);\n\t\t\t\t\t\t}}\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t\t<div className=\"flex items-center justify-between gap-2\">\n\t\t\t\t\t<span className=\"text-muted-foreground text-xs\">Z</span>\n\t\t\t\t\t<Slider className=\"[&>div>span]:rounded\" min={-10} max={10} value={objectZ} onValueChange={setObjectZ} />\n\t\t\t\t\t<Input\n\t\t\t\t\t\tclassName=\"h-8 w-12 shrink-0 px-2 py-1\"\n\t\t\t\t\t\tvalue={objectZ[0]}\n\t\t\t\t\t\tonChange={(e) => {\n\t\t\t\t\t\t\tconst event = e.target.value;\n\t\t\t\t\t\t\tsetObjectZ([Number(event)]);\n\t\t\t\t\t\t}}\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<Button className=\"mt-4 w-full\" variant=\"outline\" onClick={() => onReset()}>\n\t\t\t\t<RotateCcwIcon className=\"size-4 opacity-60\" /> Reset\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

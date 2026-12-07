@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-54",
+	"type": "registry:component",
+	"title": "Button 54",
+	"description": "SimUI Button 54 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-54.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-54.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { ChevronRightIcon } from 'lucide-react';\n\nexport function Button54() {\n\treturn (\n\t\t<div>\n\t\t\t<Button className=\"group/btn54 h-auto gap-4 py-3 text-left\" variant=\"outline\">\n\t\t\t\t<div className=\"space-y-1\">\n\t\t\t\t\t<h3>Talent Agency</h3>\n\t\t\t\t\t<p className=\"text-muted-foreground font-normal whitespace-break-spaces\">Matches for your roster</p>\n\t\t\t\t</div>\n\t\t\t\t<ChevronRightIcon className=\"opacity-60 transition-transform motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover/btn54:translate-x-0.5\" />\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

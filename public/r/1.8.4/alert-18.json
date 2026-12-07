@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "alert-18",
+	"type": "registry:component",
+	"title": "Alert 18",
+	"description": "SimUI Alert 18 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-alert.json",
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/alert-18.tsx",
+			"type": "registry:component",
+			"target": "components/simui/alert-18.tsx",
+			"content": "import { Alert, AlertTitle } from '@/components/ui/alert';\nimport { Button } from '@/components/ui/button';\nimport { CircleAlertIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Alert18() {\n\tconst [isDismissed, setIsDismissed] = useState<boolean>(false);\n\treturn (\n\t\t<div className=\"w-full max-w-[550px]\">\n\t\t\t{!isDismissed ? (\n\t\t\t\t<Alert className=\"flex flex-col gap-3 md:flex-row\">\n\t\t\t\t\t<span className=\"flex size-10 shrink-0 items-center justify-center rounded-md border border-red-500/50 text-red-600\">\n\t\t\t\t\t\t<CircleAlertIcon className=\"size-4\" />\n\t\t\t\t\t</span>\n\t\t\t\t\t<div>\n\t\t\t\t\t\t<AlertTitle className=\"text-sm font-medium\">There was a problem with that action</AlertTitle>\n\t\t\t\t\t\t<span className=\"text-xs\">Please try again later. If the problem persists, contact support.</span>\n\t\t\t\t\t\t<div className=\"mt-2 flex flex-col gap-2 md:flex-row\">\n\t\t\t\t\t\t\t<Button variant=\"outline\" size=\"xs\" onClick={() => setIsDismissed(true)}>\n\t\t\t\t\t\t\t\tDismiss\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t<Button size=\"xs\">Learn more</Button>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</Alert>\n\t\t\t) : null}\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

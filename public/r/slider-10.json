@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "slider-10",
+	"type": "registry:component",
+	"title": "Slider 10",
+	"description": "SimUI Slider 10 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-slider.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/slider-10.tsx",
+			"type": "registry:component",
+			"target": "components/simui/slider-10.tsx",
+			"content": "import { labelClass } from '@/components/ui/label';\nimport { Slider } from '@/components/ui/slider';\nimport { cn } from '@/lib/utils';\nimport { Volume2Icon, VolumeXIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Slider10() {\n\tconst [value, setValue] = useState([45]);\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<div className=\"mb-4 flex items-center justify-between\">\n\t\t\t\t<span className={cn(labelClass)}>Volume</span>\n\t\t\t\t<span className={cn(labelClass)}>{value}</span>\n\t\t\t</div>\n\t\t\t<div className=\"flex items-center gap-3\">\n\t\t\t\t<VolumeXIcon className=\"size-4 shrink-0 opacity-60\" />\n\t\t\t\t<Slider value={value} onValueChange={setValue} />\n\t\t\t\t<Volume2Icon className=\"size-4 shrink-0 opacity-60\" />\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

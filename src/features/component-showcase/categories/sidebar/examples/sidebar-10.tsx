@@ -161,40 +161,40 @@ export function Sidebar10({ showFullscreenButton = true }: { showFullscreenButto
 	const [activeItem, setActiveItem] = useState<(typeof SIDEBAR_ITEMS)[number]['id']>('job-post');
 	return (
 		<div className="relative">
-			<header className="absolute z-11 flex w-full items-center gap-2 px-6 py-4">
-				<img className="size-10 rounded-md" src="/assets/logos/logo-square.svg" alt="SimUI" />
-				<SidebarTrigger className="bg-sidebar md:hidden" type="button" variant="secondary" size="icon">
-					<span className="sr-only">Toggle sidebar</span>
-				</SidebarTrigger>
-				<Button className="bg-sidebar" type="button" variant="secondary" size="lg" aria-label="Search">
-					<SearchIcon />
-					<span className="max-md:hidden">Search</span>
-				</Button>
-				<Button className="bg-sidebar" type="button" variant="secondary" size="lg" aria-label="Create job">
-					<PlusIcon />
-					<span className="max-md:hidden">Create Job</span>
-				</Button>
-				<div className="flex h-10 w-4 items-center justify-center py-2">
-					<Separator orientation="vertical" />
-				</div>
-				<Button className="bg-sidebar max-md:hidden" type="button" variant="secondary" size="lg">
-					<BrushCleaningIcon /> Job Postings <XIcon className="ml-2" />
-				</Button>
-				<Button className="bg-sidebar max-md:hidden" type="button" variant="secondary" size="lg">
-					<BrushCleaningIcon /> Product Designer <XIcon className="ml-2" />
-				</Button>
-				<Button className="bg-sidebar" type="button" variant="secondary" size="lg" aria-label="Open more filters">
-					<EllipsisIcon />
-				</Button>
-				{showFullscreenButton ? (
-					<Button className="ml-auto gap-2" variant="outline" size="sm" asChild>
-						<Link target="_blank" rel="noopener noreferrer" to="/components/sidebar/view/sidebar-10">
-							View fullscreen <ExternalLinkIcon />
-						</Link>
+			<SidebarProvider className="relative bg-(--custom-background)">
+				<header className="absolute z-11 flex w-full items-center gap-2 px-6 py-4">
+					<img className="size-10 rounded-md" src="/assets/logos/logo-square.svg" alt="SimUI" />
+					<SidebarTrigger className="bg-sidebar md:hidden" type="button" variant="secondary" size="icon">
+						<span className="sr-only">Toggle sidebar</span>
+					</SidebarTrigger>
+					<Button className="bg-sidebar" type="button" variant="secondary" size="lg" aria-label="Search">
+						<SearchIcon />
+						<span className="max-md:hidden">Search</span>
 					</Button>
-				) : null}
-			</header>
-			<SidebarProvider className="bg-(--custom-background)">
+					<Button className="bg-sidebar" type="button" variant="secondary" size="lg" aria-label="Create job">
+						<PlusIcon />
+						<span className="max-md:hidden">Create Job</span>
+					</Button>
+					<div className="flex h-10 w-4 items-center justify-center py-2">
+						<Separator orientation="vertical" />
+					</div>
+					<Button className="bg-sidebar max-md:hidden" type="button" variant="secondary" size="lg">
+						<BrushCleaningIcon /> Job Postings <XIcon className="ml-2" />
+					</Button>
+					<Button className="bg-sidebar max-md:hidden" type="button" variant="secondary" size="lg">
+						<BrushCleaningIcon /> Product Designer <XIcon className="ml-2" />
+					</Button>
+					<Button className="bg-sidebar" type="button" variant="secondary" size="lg" aria-label="Open more filters">
+						<EllipsisIcon />
+					</Button>
+					{showFullscreenButton ? (
+						<Button className="ml-auto gap-2" variant="outline" size="sm" asChild>
+							<Link target="_blank" rel="noopener noreferrer" to="/components/sidebar/view/sidebar-10">
+								View fullscreen <ExternalLinkIcon />
+							</Link>
+						</Button>
+					) : null}
+				</header>
 				<Sidebar
 					className="*:data-[slot='sidebar-container']:border-none *:data-[slot='sidebar-container']:pt-18 *:data-[slot='sidebar-container']:pb-4 *:data-[slot='sidebar-container']:pl-4 **:data-[slot='sidebar-inner']:rounded-s-4xl"
 					collapsible="icon">

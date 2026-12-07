@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "switch-18",
+	"type": "registry:component",
+	"title": "Switch 18",
+	"description": "SimUI Switch 18 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-switch.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/switch-18.tsx",
+			"type": "registry:component",
+			"target": "components/simui/switch-18.tsx",
+			"content": "import { Switch } from '@/components/ui/switch';\nimport { MoonIcon, SunIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Switch18() {\n\tconst [value, setValue] = useState(false);\n\treturn (\n\t\t<div>\n\t\t\t<div\n\t\t\t\tclassName=\"group relative inline-grid h-9 grid-cols-[1fr_1fr] items-center text-sm font-medium\"\n\t\t\t\tdata-state={value ? 'checked' : 'unchecked'}>\n\t\t\t\t<Switch\n\t\t\t\t\tclassName=\"absolute inset-0 h-[inherit]! w-auto! rounded-xl border-2 data-[state=checked]:bg-blue-950 data-[state=unchecked]:bg-amber-300 dark:data-[state=unchecked]:bg-amber-500 [&_span]:h-full [&_span]:w-1/2 [&_span]:transition-transform [&_span]:duration-300 [&_span]:ease-[cubic-bezier(0.16,1,0.3,1)] [&_span]:data-[state=checked]:translate-x-full [&_span]:motion-reduce:transition-none [&_span]:data-[state=checked]:rtl:-translate-x-full [&>[data-slot=switch-thumb]]:size-8! [&>[data-slot=switch-thumb]]:rounded-[12px]! [&>[data-slot=switch-thumb][data-state=checked]]:translate-x-[calc(100%)]!\"\n\t\t\t\t\tid=\"switch-12\"\n\t\t\t\t\tchecked={value}\n\t\t\t\t\tonCheckedChange={setValue}\n\t\t\t\t/>\n\t\t\t\t<span\n\t\t\t\t\tclassName=\"pointer-events-none relative ms-0.5 flex min-w-8 rotate-45 items-center justify-center text-center transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-data-[state=checked]:rotate-0 group-data-[state=checked]:text-white group-data-[state=unchecked]:invisible group-data-[state=unchecked]:translate-y-full motion-reduce:transition-none\"\n\t\t\t\t\tonClick={() => setValue(false)}>\n\t\t\t\t\t<MoonIcon className=\"size-4\" />\n\t\t\t\t</span>\n\t\t\t\t<span\n\t\t\t\t\tclassName=\"pointer-events-none relative me-0.5 flex min-w-8 rotate-45 items-center justify-center text-center transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-data-[state=checked]:invisible group-data-[state=checked]:translate-y-full group-data-[state=unchecked]:rotate-0 group-data-[state=unchecked]:text-white motion-reduce:transition-none\"\n\t\t\t\t\tonClick={() => setValue(true)}>\n\t\t\t\t\t<SunIcon className=\"size-4\" />\n\t\t\t\t</span>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

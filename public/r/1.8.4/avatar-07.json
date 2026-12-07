@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "avatar-07",
+	"type": "registry:component",
+	"title": "Avatar 07",
+	"description": "SimUI Avatar 07 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-avatar.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/avatar-07.tsx",
+			"type": "registry:component",
+			"target": "components/simui/avatar-07.tsx",
+			"content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';\nimport { MinusIcon } from 'lucide-react';\n\nexport function Avatar07() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"relative\">\n\t\t\t\t<Avatar className=\"border-border/50 size-10 border\">\n\t\t\t\t\t<AvatarImage src=\"/assets/avatars/mathilde-lewis.png\" alt=\"Mathilde Lewis\" />\n\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t\t</Avatar>\n\t\t\t\t<div className=\"border-background absolute top-7 right-0 flex size-3 items-center justify-center rounded-full border bg-red-500\">\n\t\t\t\t\t<MinusIcon className=\"text-[10px] text-white\" />\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

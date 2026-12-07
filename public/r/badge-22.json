@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "badge-22",
+	"type": "registry:component",
+	"title": "Badge 22",
+	"description": "SimUI Badge 22 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-badge.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/badge-22.tsx",
+			"type": "registry:component",
+			"target": "components/simui/badge-22.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\nimport { ArrowRightIcon } from 'lucide-react';\n\nexport function Badge22() {\n\treturn (\n\t\t<div>\n\t\t\t<Badge\n\t\t\t\tclassName=\"h-fit gap-2 border-red-200 bg-red-50 py-[3px] pl-[3px] hover:bg-red-100 dark:border-red-800 dark:bg-red-950 dark:hover:bg-red-900\"\n\t\t\t\tvariant=\"outline\">\n\t\t\t\t<Badge\n\t\t\t\t\tclassName=\"bg-background truncate border-red-200 text-red-600 select-none dark:border-red-800\"\n\t\t\t\t\tvariant=\"outline\">\n\t\t\t\t\tError\n\t\t\t\t</Badge>\n\t\t\t\t<span className=\"truncate text-red-600 select-none\">Something went wrong</span>\n\t\t\t\t<ArrowRightIcon className=\"text-red-600\" />\n\t\t\t</Badge>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

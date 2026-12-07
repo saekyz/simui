@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "calendar-07",
+	"type": "registry:component",
+	"title": "Calendar 07",
+	"description": "SimUI Calendar 07 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-calendar.json",
+		"https://simui.dev/r/ui-card.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/calendar-07.tsx",
+			"type": "registry:component",
+			"target": "components/simui/calendar-07.tsx",
+			"content": "import { Calendar } from '@/components/ui/calendar';\nimport { CardContent } from '@/components/ui/card';\nimport { useState } from 'react';\n\nconst minDate = new Date(2023, 0, 1);\nconst maxDate = new Date(2030, 11, 31);\n\nexport function Calendar07() {\n\tconst [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());\n\treturn (\n\t\t<div>\n\t\t\t<CardContent className=\"rounded-2xl border p-0\">\n\t\t\t\t<Calendar\n\t\t\t\t\tclassName=\"[&_[data-calendar-header]]:order-1 [&_[data-calendar-header]]:mr-auto [&_[data-calendar-nav=previous]]:order-2 [&_div:has(>[data-calendar-header])]:justify-start [&_div:has(>[data-calendar-header])]:pl-2!\"\n\t\t\t\t\tdate={selectedDate}\n\t\t\t\t\tonDateChange={setSelectedDate}\n\t\t\t\t\tmin={minDate}\n\t\t\t\t\tmax={maxDate}\n\t\t\t\t/>\n\t\t\t</CardContent>\n\t\t\t<p className=\"text-muted-foreground mt-4 text-center text-xs\">Right navigation</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

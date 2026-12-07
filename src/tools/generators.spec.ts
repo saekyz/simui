@@ -6,10 +6,10 @@ import { afterEach, describe, it } from 'node:test';
 import {
 	isExactRegistryVersion,
 	publishRegistry,
-	resolveSpartanVersion,
+	resolveRegistryVersion,
 	validateManifest,
 	type PublicationFileSystem,
-} from './generators';
+} from './generators.ts';
 
 const fixtureRoots: string[] = [];
 
@@ -22,10 +22,7 @@ afterEach(() => {
 describe('registry publication configuration', () => {
 	it('accepts matching exact versions and rejects unsafe version declarations', () => {
 		assert.equal(
-			resolveSpartanVersion({
-				dependencies: { '@spartan-ng/brain': '1.0.2' },
-				devDependencies: { '@spartan-ng/cli': '1.0.2' },
-			}),
+			resolveRegistryVersion({ dependencies: { 'radix-ui': '1.0.2' } }),
 			'1.0.2',
 		);
 		for (const value of ['^1.0.2', '~1.0.2', 'latest', 'workspace:*', 'file:../brain', ' 1.0.2', '1.0.2/next']) {
@@ -33,24 +30,9 @@ describe('registry publication configuration', () => {
 		}
 	});
 
-	it('rejects missing, ranged, and mismatched dependency versions', () => {
-		assert.throws(() => resolveSpartanVersion({ dependencies: {}, devDependencies: {} }), /requires exact/);
-		assert.throws(
-			() =>
-				resolveSpartanVersion({
-					dependencies: { '@spartan-ng/brain': '^1.0.2' },
-					devDependencies: { '@spartan-ng/cli': '1.0.2' },
-				}),
-			/requires exact/,
-		);
-		assert.throws(
-			() =>
-				resolveSpartanVersion({
-					dependencies: { '@spartan-ng/brain': '1.0.2' },
-					devDependencies: { '@spartan-ng/cli': '1.0.3' },
-				}),
-			/brain: 1\.0\.2, cli: 1\.0\.3/,
-		);
+	it('rejects missing and ranged dependency versions', () => {
+		assert.throws(() => resolveRegistryVersion({ dependencies: {} }), /requires an exact/);
+		assert.throws(() => resolveRegistryVersion({ dependencies: { 'radix-ui': '^1.0.2' } }), /requires an exact/);
 	});
 
 	it('rejects invalid manifest paths, duplicates, and latest references', () => {
@@ -64,10 +46,10 @@ describe('registry publication configuration', () => {
 			{
 				id: '2026-07-26-versioned-registry',
 				date: '2026-07-26',
-				spartanVersion: '1.0.2',
+				registryVersion: '1.0.2',
 				type: 'feature',
 				title: 'Versioned registry',
-				description: 'Choose component source for a supported SpartanUI version.',
+				description: 'Choose component source for a supported Radix UI version.',
 			},
 		];
 		assert.throws(
@@ -155,10 +137,10 @@ describe('transactional registry publication', () => {
 				{
 					id: '2026-07-26-versioned-registry',
 					date: '2026-07-26',
-					spartanVersion: '1.0.2',
+					registryVersion: '1.0.2',
 					type: 'feature',
 					title: 'Versioned registry',
-					description: 'Choose component source for a supported SpartanUI version.',
+					description: 'Choose component source for a supported Radix UI version.',
 				},
 			],
 		});
@@ -206,7 +188,7 @@ describe('transactional registry publication', () => {
 		const rootDir = createFixture();
 		publishRegistry({ rootDir, now: new Date('2026-07-26T00:00:00.000Z'), log: () => undefined });
 		write(
-			'src/app/features/component-showcase/categories/button/examples/button-01.component.ts',
+			'src/features/component-showcase/categories/button/examples/button-01.tsx',
 			'export class UpdatedButton01Component {}',
 			rootDir,
 		);
@@ -236,7 +218,7 @@ describe('transactional registry publication', () => {
 		publishRegistry({ rootDir, now: new Date('2026-07-26T00:00:00.000Z'), log: () => undefined });
 		const before = snapshotRegistry(rootDir);
 		write(
-			'src/app/features/component-showcase/categories/button/examples/button-01.component.ts',
+			'src/features/component-showcase/categories/button/examples/button-01.tsx',
 			'export class UpdatedButton01Component {}',
 			rootDir,
 		);
@@ -286,22 +268,21 @@ function createFixture(): string {
 	write(
 		'package.json',
 		JSON.stringify({
-			dependencies: { '@spartan-ng/brain': '1.0.2' },
-			devDependencies: { '@spartan-ng/cli': '1.0.2' },
+			dependencies: { 'radix-ui': '1.0.2' },
 		}),
 		rootDir,
 	);
 	write(
-		'src/app/features/component-showcase/categories/button/examples/button-01.component.ts',
+		'src/features/component-showcase/categories/button/examples/button-01.tsx',
 		'export class Button01Component {}',
 		rootDir,
 	);
 	write(
-		'src/app/features/component-showcase/categories/card/examples/card-01.component.ts',
+		'src/features/component-showcase/categories/card/examples/card-01.tsx',
 		'export class Card01Component {}',
 		rootDir,
 	);
-	write('src/libs/sim/demo/index.ts', 'export const demo = true;', rootDir);
+	write('src/components/sim/demo/index.ts', 'export const demo = true;', rootDir);
 	write(
 		'src/tools/registry-changelog.json',
 		JSON.stringify({
@@ -309,10 +290,10 @@ function createFixture(): string {
 				{
 					id: '2026-07-26-versioned-registry',
 					date: '2026-07-26',
-					spartanVersion: '1.0.2',
+					registryVersion: '1.0.2',
 					type: 'feature',
 					title: 'Versioned registry',
-					description: 'Choose component source for a supported SpartanUI version.',
+					description: 'Choose component source for a supported Radix UI version.',
 				},
 			],
 		}),
@@ -345,15 +326,15 @@ function seedHistoricalRelease(rootDir: string, components = ['alert-01', 'butto
 				{
 					id: '2026-07-26-versioned-registry',
 					date: '2026-07-26',
-					spartanVersion: '1.0.2',
+					registryVersion: '1.0.2',
 					type: 'feature',
 					title: 'Versioned registry',
-					description: 'Choose component source for a supported SpartanUI version.',
+					description: 'Choose component source for a supported Radix UI version.',
 				},
 				{
 					id: '2026-06-01-initial-registry',
 					date: '2026-06-01',
-					spartanVersion: '0.9.0',
+					registryVersion: '0.9.0',
 					type: 'improvement',
 					title: 'Initial registry',
 					description: 'Established the first preserved registry snapshot.',

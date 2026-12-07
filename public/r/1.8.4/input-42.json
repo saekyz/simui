@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-42",
+	"type": "registry:component",
+	"title": "Input 42",
+	"description": "SimUI Input 42 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-input-otp.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-42.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-42.tsx",
+			"content": "import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';\nimport { Label } from '@/components/ui/label';\nimport { MinusIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Input42() {\n\tconst [otpValue, setOtpValue] = useState<string>('');\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-42\">\n\t\t\t\tOTP input double group\n\t\t\t</Label>\n\t\t\t<InputOTP\n\t\t\t\tcontainerClassName=\"mt-2\"\n\t\t\t\tid=\"input-42\"\n\t\t\t\tmaxLength={6}\n\t\t\t\tclassName=\"disabled:cursor-not-allowed\"\n\t\t\t\tvalue={otpValue}>\n\t\t\t\t<InputOTPGroup className=\"flex items-center justify-center -space-x-px [&>[data-slot=input-otp-slot]]:first:rounded-l-md [&>[data-slot=input-otp-slot]]:last:rounded-r-md\">\n\t\t\t\t\t<InputOTPSlot className=\"size-9 border\" index={0} />\n\t\t\t\t\t<InputOTPSlot className=\"size-9 border\" index={1} />\n\t\t\t\t\t<InputOTPSlot className=\"size-9 border\" index={2} />\n\t\t\t\t</InputOTPGroup>\n\t\t\t\t<div className=\"text-muted-foreground/80\">\n\t\t\t\t\t<MinusIcon className=\"size-4\" aria-hidden=\"true\" />\n\t\t\t\t</div>\n\t\t\t\t<InputOTPGroup className=\"flex items-center justify-center -space-x-px [&>[data-slot=input-otp-slot]]:first:rounded-l-md [&>[data-slot=input-otp-slot]]:last:rounded-r-md\">\n\t\t\t\t\t<InputOTPSlot className=\"size-9 border\" index={3} />\n\t\t\t\t\t<InputOTPSlot className=\"size-9 border\" index={4} />\n\t\t\t\t\t<InputOTPSlot className=\"size-9 border\" index={5} />\n\t\t\t\t</InputOTPGroup>\n\t\t\t</InputOTP>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

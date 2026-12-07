@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-04",
+	"type": "registry:component",
+	"title": "Notification 04",
+	"description": "SimUI Notification 04 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-alert.json",
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-04.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-04.tsx",
+			"content": "import { Alert, AlertDescription } from '@/components/ui/alert';\nimport { Button } from '@/components/ui/button';\nimport { CircleAlertIcon, XIcon } from 'lucide-react';\n\nexport function Notification04() {\n\treturn (\n\t\t<div>\n\t\t\t<Alert className=\"bg-background flex gap-3 py-3 shadow-lg\">\n\t\t\t\t<span className=\"flex items-center\">\n\t\t\t\t\t<CircleAlertIcon className=\"size-4 text-blue-500\" />\n\t\t\t\t</span>\n\t\t\t\t<AlertDescription className=\"grow\">Just a quick note!</AlertDescription>\n\t\t\t\t<Button className=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent\" variant=\"ghost\">\n\t\t\t\t\t<XIcon className=\"size-4 opacity-60 transition-opacity group-hover:opacity-100 motion-reduce:transition-none\" />\n\t\t\t\t</Button>\n\t\t\t</Alert>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-breadcrumb",
+	"type": "registry:ui",
+	"title": "Breadcrumb",
+	"description": "SimUI Breadcrumb primitive.",
+	"dependencies": [
+		"lucide-react@^1.88.0",
+		"radix-ui@1.8.4"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/breadcrumb.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport { ChevronRight, Ellipsis } from 'lucide-react';\nimport { Slot } from 'radix-ui';\nimport * as React from 'react';\n\nexport function Breadcrumb({ 'aria-label': ariaLabel = 'breadcrumb', ...props }: React.ComponentProps<'nav'>) {\n\treturn <nav aria-label={ariaLabel} data-slot=\"breadcrumb\" {...props} />;\n}\n\nexport function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol'>) {\n\treturn (\n\t\t<ol\n\t\t\tdata-slot=\"breadcrumb-list\"\n\t\t\tclassName={cn(\n\t\t\t\t'text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm wrap-break-word sm:gap-2.5',\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nexport function BreadcrumbItem({ className, ...props }: React.ComponentProps<'li'>) {\n\treturn <li data-slot=\"breadcrumb-item\" className={cn('inline-flex items-center gap-1.5', className)} {...props} />;\n}\n\nexport function BreadcrumbLink({ asChild, className, ...props }: React.ComponentProps<'a'> & { asChild?: boolean }) {\n\tconst Comp = asChild ? Slot.Root : 'a';\n\treturn (\n\t\t<Comp data-slot=\"breadcrumb-link\" className={cn('hover:text-foreground transition-colors', className)} {...props} />\n\t);\n}\n\nexport function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>) {\n\treturn (\n\t\t<span\n\t\t\tdata-slot=\"breadcrumb-page\"\n\t\t\trole=\"link\"\n\t\t\taria-disabled=\"true\"\n\t\t\taria-current=\"page\"\n\t\t\tclassName={cn('text-foreground font-normal', className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nexport function BreadcrumbSeparator({ children, className, ...props }: React.ComponentProps<'li'>) {\n\treturn (\n\t\t<li\n\t\t\tdata-slot=\"breadcrumb-separator\"\n\t\t\trole=\"presentation\"\n\t\t\taria-hidden=\"true\"\n\t\t\tclassName={cn('[&>svg]:flex [&>svg]:text-[length:--spacing(3.5)]', className)}\n\t\t\t{...props}>\n\t\t\t{children ?? <ChevronRight />}\n\t\t</li>\n\t);\n}\n\nexport function BreadcrumbEllipsis({\n\tclassName,\n\tsrOnlyText = 'More',\n\t...props\n}: React.ComponentProps<'span'> & { srOnlyText?: string }) {\n\treturn (\n\t\t<span\n\t\t\tdata-slot=\"breadcrumb-ellipsis\"\n\t\t\trole=\"presentation\"\n\t\t\tclassName={cn('flex size-5 items-center justify-center [&>svg]:text-[length:--spacing(4)]', className)}\n\t\t\t{...props}>\n\t\t\t<Ellipsis />\n\t\t\t<span className=\"sr-only\">{srOnlyText}</span>\n\t\t</span>\n\t);\n}\n"
+		}
+	]
+}

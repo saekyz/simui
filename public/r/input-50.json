@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-50",
+	"type": "registry:component",
+	"title": "Input 50",
+	"description": "SimUI Input 50 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-input-group.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-50.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-50.tsx",
+			"content": "import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';\nimport { Label } from '@/components/ui/label';\nimport { cn } from '@/lib/utils';\nimport { CheckIcon, CopyIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nconst shareUrl = 'https://simui.dev/JGGH0N';\n\nexport function Input50() {\n\tconst [copied, setCopied] = useState<boolean>(false);\n\tfunction onCopy(): void {\n\t\tsetCopied(true);\n\t\tnavigator.clipboard.writeText(shareUrl);\n\t\tsetTimeout(() => {\n\t\t\tsetCopied(false);\n\t\t}, 1500);\n\t}\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-50\">\n\t\t\t\tCopy to clipboard\n\t\t\t</Label>\n\t\t\t<InputGroup>\n\t\t\t\t<InputGroupInput className=\"peer w-full pe-9 text-sm\" readOnly id=\"input-50\" type=\"email\" value={shareUrl} />\n\t\t\t\t<InputGroupAddon align=\"inline-end\">\n\t\t\t\t\t<InputGroupButton\n\t\t\t\t\t\tclassName=\"text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 ease absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-md transition-[color,box-shadow] duration-150 outline-none focus:z-10 focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed motion-reduce:transition-none\"\n\t\t\t\t\t\tvariant=\"link\"\n\t\t\t\t\t\tsize=\"icon-xs\"\n\t\t\t\t\t\tdisabled={copied}\n\t\t\t\t\t\tonClick={() => onCopy()}>\n\t\t\t\t\t\t<CopyIcon\n\t\t\t\t\t\t\tclassName={cn('transition-all motion-reduce:transition-none', {\n\t\t\t\t\t\t\t\t'scale-95 opacity-0': copied,\n\t\t\t\t\t\t\t\t'scale-100 opacity-100': !copied,\n\t\t\t\t\t\t\t})}\n\t\t\t\t\t\t/>\n\t\t\t\t\t\t<CheckIcon\n\t\t\t\t\t\t\tclassName={cn('absolute text-emerald-500 transition-all motion-reduce:transition-none', {\n\t\t\t\t\t\t\t\t'scale-95 opacity-0': !copied,\n\t\t\t\t\t\t\t\t'scale-100 opacity-100': copied,\n\t\t\t\t\t\t\t})}\n\t\t\t\t\t\t/>\n\t\t\t\t\t</InputGroupButton>\n\t\t\t\t</InputGroupAddon>\n\t\t\t</InputGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

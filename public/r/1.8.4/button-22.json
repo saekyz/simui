@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-22",
+	"type": "registry:component",
+	"title": "Button 22",
+	"description": "SimUI Button 22 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-tooltip.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-22.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-22.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';\nimport { PlusIcon } from 'lucide-react';\n\nexport function Button22() {\n\treturn (\n\t\t<div>\n\t\t\t<Tooltip>\n\t\t\t\t<TooltipTrigger asChild>\n\t\t\t\t\t<Button variant=\"outline\" size=\"icon\">\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t</TooltipTrigger>\n\t\t\t\t<TooltipContent>\n\t\t\t\t\t<span className=\"flex items-center\">Tooltip</span>\n\t\t\t\t</TooltipContent>\n\t\t\t</Tooltip>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

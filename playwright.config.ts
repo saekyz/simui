@@ -15,6 +15,8 @@ export default defineConfig({
 		trace: 'on-first-retry',
 		screenshot: 'only-on-failure',
 		viewport: { width: 1280, height: 800 },
+		// Use a locally installed Chromium when the Playwright-managed one is unavailable.
+		launchOptions: process.env['PW_CHROMIUM_PATH'] ? { executablePath: process.env['PW_CHROMIUM_PATH'] } : {},
 	},
 	projects: [
 		{
@@ -23,7 +25,7 @@ export default defineConfig({
 		},
 	],
 	webServer: {
-		command: 'node scripts/set-env.js && ng serve',
+		command: 'pnpm start',
 		url: 'http://localhost:4200',
 		reuseExistingServer: !process.env['CI'],
 		timeout: 120_000,

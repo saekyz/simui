@@ -1,0 +1,3 @@
+{
+	"content": "import { ColorAdjustmentControls, ColorPicker, ColorValueEditor } from '@/components/sim/color-picker';\nimport { useState } from 'react';\n\nexport function ColorPicker05() {\n\tconst [value, setValue] = useState('#404040');\n\treturn (\n\t\t<div>\n\t\t\t<ColorPicker className=\"w-78 gap-3 rounded-xl p-[15px]\" value={value} onValueChange={setValue} format={'hex'}>\n\t\t\t\t<ColorAdjustmentControls\n\t\t\t\t\tclassName=\"items-start **:data-[slot=slider-thumb]:size-5\"\n\t\t\t\t\teyeDropperVariant=\"outline\"\n\t\t\t\t/>\n\t\t\t\t<ColorValueEditor className=\"gap-0 [&>label]:sr-only\" showFormat={false} />\n\t\t\t</ColorPicker>\n\t\t</div>\n\t);\n}"
+}

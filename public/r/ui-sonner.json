@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-sonner",
+	"type": "registry:ui",
+	"title": "Sonner",
+	"description": "SimUI Sonner primitive.",
+	"dependencies": [
+		"lucide-react@^1.88.0",
+		"sonner@^2.0.7"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/sonner.tsx",
+			"type": "registry:ui",
+			"content": "import { CircleCheck, Info, Loader2, OctagonX, TriangleAlert } from 'lucide-react';\nimport * as React from 'react';\nimport { Toaster as Sonner, type ToasterProps } from 'sonner';\n\nexport function Toaster(props: ToasterProps) {\n\treturn (\n\t\t<Sonner\n\t\t\tclassName=\"toaster group\"\n\t\t\ticons={{\n\t\t\t\tsuccess: <CircleCheck className=\"size-4\" />,\n\t\t\t\tinfo: <Info className=\"size-4\" />,\n\t\t\t\twarning: <TriangleAlert className=\"size-4\" />,\n\t\t\t\terror: <OctagonX className=\"size-4\" />,\n\t\t\t\tloading: <Loader2 className=\"size-4 animate-spin\" />,\n\t\t\t}}\n\t\t\tstyle={\n\t\t\t\t{\n\t\t\t\t\t'--normal-bg': 'var(--popover)',\n\t\t\t\t\t'--normal-text': 'var(--popover-foreground)',\n\t\t\t\t\t'--normal-border': 'var(--border)',\n\t\t\t\t\t'--border-radius': 'var(--radius)',\n\t\t\t\t} as React.CSSProperties\n\t\t\t}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-27",
+	"type": "registry:component",
+	"title": "Input 27",
+	"description": "SimUI Input 27 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-input.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-27.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-27.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\n\nexport function Input27() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-27\">\n\t\t\t\tFile input\n\t\t\t</Label>\n\t\t\t<Input\n\t\t\t\tclassName=\"file:border-input p-0 pe-3 file:me-3 file:h-full file:border-0 file:border-e file:px-2\"\n\t\t\t\tid=\"input-27\"\n\t\t\t\ttype=\"file\"\n\t\t\t/>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

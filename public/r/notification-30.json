@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-30",
+	"type": "registry:component",
+	"title": "Notification 30",
+	"description": "SimUI Notification 30 example.",
+	"dependencies": [
+		"sonner@^2.0.7"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-30.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-30.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { toast } from 'sonner';\n\nexport function Notification30() {\n\tfunction showNotification() {\n\t\tconst promise = new Promise<{\n\t\t\tname: string;\n\t\t}>((resolve, reject) =>\n\t\t\tsetTimeout(() => {\n\t\t\t\tif (Math.random() > 0.5) {\n\t\t\t\t\tresolve({ name: '20 images' });\n\t\t\t\t} else {\n\t\t\t\t\treject();\n\t\t\t\t}\n\t\t\t}, 1500),\n\t\t);\n\t\ttoast.promise(promise, {\n\t\t\tloading: 'Uploading...',\n\t\t\tsuccess: (data) => {\n\t\t\t\treturn 'Successfully uploaded ' + data.name;\n\t\t\t},\n\t\t\terror: 'Error... :( Try again!',\n\t\t});\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button className=\"h-8\" variant=\"outline\" size=\"sm\" onClick={() => showNotification()}>\n\t\t\t\tUpload images\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "alert-19",
+	"type": "registry:component",
+	"title": "Alert 19",
+	"description": "SimUI Alert 19 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-alert.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/alert-19.tsx",
+			"type": "registry:component",
+			"target": "components/simui/alert-19.tsx",
+			"content": "import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';\n\nexport function Alert19() {\n\treturn (\n\t\t<div className=\"w-full max-w-[550px]\">\n\t\t\t<Alert>\n\t\t\t\t<AlertTitle>Heads up!</AlertTitle>\n\t\t\t\t<AlertDescription>Describe what can be done about it here.</AlertDescription>\n\t\t\t</Alert>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

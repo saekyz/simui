@@ -44,7 +44,7 @@ export function Popover04() {
 					<div className="relative">
 						<div className="w-full">
 							<div className="relative">
-								<Input className="peer w-full pe-9 text-sm" type="email" value={shareUrl} />
+								<Input className="peer w-full pe-9 text-sm" type="email" readOnly value={shareUrl} />
 								<Button
 									className="text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 ease absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-md transition-[color,box-shadow] duration-150 outline-none focus:z-10 focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed motion-reduce:transition-none"
 									variant="link"

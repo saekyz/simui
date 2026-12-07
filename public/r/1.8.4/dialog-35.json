@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dialog-35",
+	"type": "registry:component",
+	"title": "Dialog 35",
+	"description": "SimUI Dialog 35 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-dialog.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dialog-35.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dialog-35.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';\nimport { MinusIcon, PlusIcon, UserRoundCheckIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Dialog35() {\n\tconst [purchaseSeats, setPurchaseSeats] = useState(28);\n\tconst [pricePerSeat, setPricePerSeat] = useState(10);\n\tconst [open, setOpen] = useState(false);\n\tconst totalPrice = purchaseSeats * pricePerSeat;\n\tfunction increaseSeats(): void {\n\t\tsetPurchaseSeats(purchaseSeats + 1);\n\t}\n\tfunction decreaseSeats(): void {\n\t\tif (purchaseSeats > 1) {\n\t\t\tsetPurchaseSeats(purchaseSeats - 1);\n\t\t}\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Dialog open={open} onOpenChange={setOpen}>\n\t\t\t\t<DialogTrigger asChild>\n\t\t\t\t\t<Button variant=\"outline\">Purchase seats</Button>\n\t\t\t\t</DialogTrigger>\n\t\t\t\t<DialogContent className=\"w-[calc(100vw-2rem)] gap-0 p-0 sm:max-w-[400px]\">\n\t\t\t\t\t<div className=\"border-input flex gap-4 border-b p-6\">\n\t\t\t\t\t\t<div className=\"flex size-11 items-center justify-center rounded-lg border shadow-xs\">\n\t\t\t\t\t\t\t<UserRoundCheckIcon className=\"text-muted-foreground size-6\" />\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"flex flex-col gap-0.5\">\n\t\t\t\t\t\t\t<p className=\"text-md font-semibold\">Purchase seats</p>\n\t\t\t\t\t\t\t<p className=\"text-muted-foreground text-sm\">Select how many seats you need.</p>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex flex-col gap-3 px-6 pt-4 pb-8\">\n\t\t\t\t\t\t<div className=\"flex h-22.5 items-center justify-center\">\n\t\t\t\t\t\t\t<div className=\"flex items-center gap-6\">\n\t\t\t\t\t\t\t\t<Button size=\"icon\" variant=\"outline\" disabled={purchaseSeats === 1} onClick={() => decreaseSeats()}>\n\t\t\t\t\t\t\t\t\t<MinusIcon className=\"text-muted-foreground text-xl\" />\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t\t<span className=\"flex size-22.5 items-center justify-center text-center text-7xl font-semibold select-none\">\n\t\t\t\t\t\t\t\t\t{purchaseSeats}\n\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t<Button size=\"icon\" variant=\"outline\" onClick={() => increaseSeats()}>\n\t\t\t\t\t\t\t\t\t<PlusIcon className=\"text-muted-foreground text-xl\" />\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"border-input border-t\" />\n\t\t\t\t\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t\t\t\t\t<div className=\"flex\">\n\t\t\t\t\t\t\t\t<span className=\"flex-1 text-base font-semibold\">Price per seat</span>\n\t\t\t\t\t\t\t\t<span className=\"text-muted-foreground text-base\">$ {pricePerSeat}</span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<div className=\"flex\">\n\t\t\t\t\t\t\t\t<span className=\"flex-1 text-base font-semibold\">Total</span>\n\t\t\t\t\t\t\t\t<span className=\"text-muted-foreground text-base\">$ {totalPrice}</span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"border-input flex gap-2 border-t p-6\">\n\t\t\t\t\t\t<Button className=\"flex-1\" variant=\"outline\" size=\"sm\" onClick={() => setOpen(false)}>\n\t\t\t\t\t\t\tCancel\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button className=\"flex-1\" size=\"sm\" onClick={() => setOpen(false)}>\n\t\t\t\t\t\t\tPurchase seats\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t</DialogContent>\n\t\t\t</Dialog>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

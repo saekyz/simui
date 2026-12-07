@@ -1,0 +1,29 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-38",
+	"type": "registry:component",
+	"title": "Input 38",
+	"description": "SimUI Input 38 example.",
+	"dependencies": [
+		"@maskito/core@^5.6.0",
+		"@maskito/kit@^5.6.0",
+		"@maskito/react@^5.6.1",
+		"date-fns@^4.4.0",
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-calendar.json",
+		"https://simui.dev/r/ui-card.json",
+		"https://simui.dev/r/ui-input-group.json",
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-popover.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-38.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-38.tsx",
+			"content": "import { Calendar } from '@/components/ui/calendar';\nimport { CardContent } from '@/components/ui/card';\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';\nimport { Label } from '@/components/ui/label';\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';\nimport { type MaskitoOptions } from '@maskito/core';\nimport { maskitoDate } from '@maskito/kit';\nimport { useMaskito } from '@maskito/react';\nimport { format, isValid, parse } from 'date-fns';\nimport { CalendarIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nconst mask: MaskitoOptions = maskitoDate({ mode: 'mm/dd/yyyy', separator: '/' });\n\nexport function Input38() {\n\tconst [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());\n\tconst [inputValue, setInputValue] = useState(formatDate(selectedDate));\n\tconst maskitoRef = useMaskito({ options: mask });\n\tconst [open, setOpen] = useState(false);\n\tfunction onInputChange(value: string): void {\n\t\tconst date = parseDate(value);\n\t\tif (date && isValid(date)) {\n\t\t\tsetSelectedDate(date);\n\t\t}\n\t}\n\tfunction onDateChange(date: Date | undefined, ctx: { close: () => void }): void {\n\t\tsetSelectedDate(date);\n\t\tsetInputValue(formatDate(date));\n\t\tctx.close();\n\t}\n\tfunction formatDate(date: Date | null | undefined): string {\n\t\tif (!date || !isValid(date)) {\n\t\t\treturn '';\n\t\t}\n\t\treturn format(date, 'MM/dd/yyyy');\n\t}\n\tfunction parseDate(value: string): Date | null {\n\t\tif (!value || value.length < 10) {\n\t\t\treturn null;\n\t\t}\n\t\ttry {\n\t\t\treturn parse(value, 'MM/dd/yyyy', new Date());\n\t\t} catch {\n\t\t\treturn null;\n\t\t}\n\t}\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Popover open={open} onOpenChange={setOpen}>\n\t\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-38\">\n\t\t\t\t\tDate picker\n\t\t\t\t</Label>\n\t\t\t\t<InputGroup>\n\t\t\t\t\t<InputGroupInput\n\t\t\t\t\t\tid=\"input-38\"\n\t\t\t\t\t\ttype=\"text\"\n\t\t\t\t\t\tplaceholder=\"mm / dd / yyyy\"\n\t\t\t\t\t\tref={maskitoRef}\n\t\t\t\t\t\tvalue={inputValue}\n\t\t\t\t\t\tonChange={(e) => {\n\t\t\t\t\t\t\tsetInputValue(e.target.value);\n\t\t\t\t\t\t\tconst event = e.target.value;\n\t\t\t\t\t\t\tonInputChange(event);\n\t\t\t\t\t\t}}\n\t\t\t\t\t/>\n\t\t\t\t\t<InputGroupAddon align=\"inline-end\">\n\t\t\t\t\t\t<PopoverTrigger asChild>\n\t\t\t\t\t\t\t<InputGroupButton variant=\"ghost\" size=\"icon-xs\">\n\t\t\t\t\t\t\t\t<CalendarIcon />\n\t\t\t\t\t\t\t</InputGroupButton>\n\t\t\t\t\t\t</PopoverTrigger>\n\t\t\t\t\t</InputGroupAddon>\n\t\t\t\t</InputGroup>\n\t\t\t\t<PopoverContent unstyled sideOffset={10} align=\"end\" asChild>\n\t\t\t\t\t<CardContent className=\"bg-background rounded-2xl border p-0\">\n\t\t\t\t\t\t<Calendar\n\t\t\t\t\t\t\tdate={selectedDate}\n\t\t\t\t\t\t\tonDateChange={(event) => {\n\t\t\t\t\t\t\t\tsetSelectedDate(event);\n\t\t\t\t\t\t\t\tonDateChange(event, { close: () => setOpen(false) });\n\t\t\t\t\t\t\t}}\n\t\t\t\t\t\t/>\n\t\t\t\t\t</CardContent>\n\t\t\t\t</PopoverContent>\n\t\t\t</Popover>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-popover",
+	"type": "registry:ui",
+	"title": "Popover",
+	"description": "SimUI Popover primitive.",
+	"dependencies": [
+		"radix-ui@1.8.4"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/popover.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport { Popover as PopoverPrimitive } from 'radix-ui';\nimport * as React from 'react';\n\nexport function Popover(props: React.ComponentProps<typeof PopoverPrimitive.Root>) {\n\treturn <PopoverPrimitive.Root data-slot=\"popover\" {...props} />;\n}\n\nexport function PopoverTrigger(props: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {\n\treturn <PopoverPrimitive.Trigger data-slot=\"popover-trigger\" {...props} />;\n}\n\nexport function PopoverAnchor(props: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {\n\treturn <PopoverPrimitive.Anchor data-slot=\"popover-anchor\" {...props} />;\n}\n\nexport const popoverContentClass =\n\t'bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 relative z-50 flex w-72 origin-(--radix-popover-content-transform-origin) flex-col gap-4 rounded-md p-4 text-sm shadow-md ring-1 outline-none duration-100';\n\nexport function PopoverContent({\n\tclassName,\n\talign = 'center',\n\tsideOffset = 0,\n\tunstyled = false,\n\t...props\n}: React.ComponentProps<typeof PopoverPrimitive.Content> & {\n\t/** Render only the positioned layer, without the popover surface styles (Helm `*hlmPopoverPortal` on a plain element). */\n\tunstyled?: boolean;\n}) {\n\treturn (\n\t\t<PopoverPrimitive.Portal>\n\t\t\t<PopoverPrimitive.Content\n\t\t\t\tdata-slot=\"popover-content\"\n\t\t\t\talign={align}\n\t\t\t\tsideOffset={sideOffset}\n\t\t\t\tclassName={cn(unstyled ? 'z-50 outline-none' : popoverContentClass, className)}\n\t\t\t\t{...props}\n\t\t\t/>\n\t\t</PopoverPrimitive.Portal>\n\t);\n}\n\nexport function PopoverClose(props: React.ComponentProps<typeof PopoverPrimitive.Close>) {\n\treturn <PopoverPrimitive.Close data-slot=\"popover-close\" {...props} />;\n}\n\nexport function PopoverHeader({ className, ...props }: React.ComponentProps<'div'>) {\n\treturn <div data-slot=\"popover-header\" className={cn('flex flex-col gap-1 text-sm', className)} {...props} />;\n}\n\nexport function PopoverTitle({ className, ...props }: React.ComponentProps<'div'>) {\n\treturn <div data-slot=\"popover-title\" className={cn('font-medium', className)} {...props} />;\n}\n\nexport function PopoverDescription({ className, ...props }: React.ComponentProps<'p'>) {\n\treturn <p data-slot=\"popover-description\" className={cn('text-muted-foreground', className)} {...props} />;\n}\n"
+		}
+	]
+}

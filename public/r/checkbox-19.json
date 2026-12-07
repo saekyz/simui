@@ -1,0 +1,23 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "checkbox-19",
+	"type": "registry:component",
+	"title": "Checkbox 19",
+	"description": "SimUI Checkbox 19 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-badge.json",
+		"https://simui.dev/r/ui-checkbox.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/checkbox-19.tsx",
+			"type": "registry:component",
+			"target": "components/simui/checkbox-19.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\nimport { Checkbox } from '@/components/ui/checkbox';\nimport { Label } from '@/components/ui/label';\nimport { RocketIcon } from 'lucide-react';\nimport { useId, useState } from 'react';\n\nexport function Checkbox19() {\n\tconst id = useId();\n\tconst [checked, setChecked] = useState<boolean>(false);\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `checkbox-19-${id}-${suffix}`;\n\t}\n\treturn (\n\t\t<div className=\"w-full max-w-[400px]\">\n\t\t\t<Label\n\t\t\t\tclassName=\"border-input has-data-[state=checked]:border-ring relative flex w-full flex-col gap-0 rounded-md border shadow-xs\"\n\t\t\t\thtmlFor={uniqueId('checkbox19')}>\n\t\t\t\t<div className=\"peer flex w-full flex-1 items-start gap-2 p-3\">\n\t\t\t\t\t<div className=\"flex size-8 shrink-0 items-center justify-center rounded-md border\">\n\t\t\t\t\t\t<RocketIcon className=\"text-primary size-4\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<span className=\"grid h-8 grow items-center gap-2 select-none\">Basic plan</span>\n\t\t\t\t\t<Checkbox id={uniqueId('checkbox19')} checked={checked} onCheckedChange={(v) => setChecked(v === true)} />\n\t\t\t\t</div>\n\t\t\t\t<div className=\"peer-has-data-[state=checked]:border-ring text-primary flex w-full flex-col gap-2 border-t p-3 text-sm\">\n\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t<div className=\"space-x-1\">\n\t\t\t\t\t\t\t<span className=\"text-lg\">$10</span>\n\t\t\t\t\t\t\t<span>per month</span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<Badge className=\"h-5.5 rounded-sm\" variant=\"outline\">\n\t\t\t\t\t\t\t<div className=\"flex items-center justify-center gap-1.5\">\n\t\t\t\t\t\t\t\t<div className=\"size-3 rounded-full border-[3px] border-emerald-100 bg-emerald-500\" />\n\t\t\t\t\t\t\t\t<span>Limited</span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t</div>\n\t\t\t\t\t<span className=\"text-muted-foreground\">\n\t\t\t\t\t\tIncludes up to 10 users, 20GB individual data and access to all features.\n\t\t\t\t\t</span>\n\t\t\t\t</div>\n\t\t\t</Label>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

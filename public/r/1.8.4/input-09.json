@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-09",
+	"type": "registry:component",
+	"title": "Input 09",
+	"description": "SimUI Input 09 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-input-group.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-09.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-09.tsx",
+			"content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';\nimport { Label } from '@/components/ui/label';\nimport { AtSignIcon } from 'lucide-react';\n\nexport function Input09() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-09\">\n\t\t\t\tInput with start icon\n\t\t\t</Label>\n\t\t\t<InputGroup>\n\t\t\t\t<InputGroupInput id=\"input-09\" type=\"text\" placeholder=\"Email\" />\n\t\t\t\t<InputGroupAddon>\n\t\t\t\t\t<AtSignIcon />\n\t\t\t\t</InputGroupAddon>\n\t\t\t</InputGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

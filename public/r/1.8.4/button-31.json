@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-31",
+	"type": "registry:component",
+	"title": "Button 31",
+	"description": "SimUI Button 31 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button-group.json",
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-31.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-31.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { ButtonGroup } from '@/components/ui/button-group';\nimport { FlipHorizontalIcon, FlipVerticalIcon } from 'lucide-react';\n\nexport function Button31() {\n\treturn (\n\t\t<div>\n\t\t\t<ButtonGroup>\n\t\t\t\t<Button variant=\"outline\" size=\"icon\">\n\t\t\t\t\t<FlipHorizontalIcon />\n\t\t\t\t</Button>\n\t\t\t\t<Button variant=\"outline\" size=\"icon\">\n\t\t\t\t\t<FlipVerticalIcon />\n\t\t\t\t</Button>\n\t\t\t</ButtonGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

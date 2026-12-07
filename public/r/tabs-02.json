@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "tabs-02",
+	"type": "registry:component",
+	"title": "Tabs 02",
+	"description": "SimUI Tabs 02 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-tabs.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/tabs-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/tabs-02.tsx",
+			"content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';\n\nexport function Tabs02() {\n\treturn (\n\t\t<div>\n\t\t\t<Tabs className=\"w-full\" defaultValue=\"tab01\">\n\t\t\t\t<TabsList\n\t\t\t\t\tclassName=\"[&>button]:data-[state=active]:bg-muted grid w-full grid-cols-3 bg-transparent [&>button]:data-[state=active]:shadow-none\"\n\t\t\t\t\taria-label=\"tabs example\">\n\t\t\t\t\t<TabsTrigger value=\"tab01\">Tab 1</TabsTrigger>\n\t\t\t\t\t<TabsTrigger value=\"tab02\">Tab 2</TabsTrigger>\n\t\t\t\t\t<TabsTrigger value=\"tab03\">Tab 3</TabsTrigger>\n\t\t\t\t</TabsList>\n\t\t\t\t<TabsContent value=\"tab01\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Tab 1</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab02\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Tab 2</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab03\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Tab 3</p>\n\t\t\t\t</TabsContent>\n\t\t\t</Tabs>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-11",
+	"type": "registry:component",
+	"title": "Notification 11",
+	"description": "SimUI Notification 11 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-11.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-11.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { TriangleAlertIcon, XIcon } from 'lucide-react';\n\nexport function Notification11() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"bg-background max-w-[400px] rounded-md border p-4 shadow-lg\">\n\t\t\t\t<div className=\"flex gap-2\">\n\t\t\t\t\t<div className=\"flex grow gap-3\">\n\t\t\t\t\t\t<TriangleAlertIcon className=\"mt-0.5 size-4 shrink-0 text-amber-500\" />\n\t\t\t\t\t\t<div className=\"flex grow flex-col gap-3\">\n\t\t\t\t\t\t\t<div className=\"space-y-1\">\n\t\t\t\t\t\t\t\t<p className=\"text-sm font-medium\">Something requires your action!</p>\n\t\t\t\t\t\t\t\t<p className=\"text-muted-foreground text-sm\">\n\t\t\t\t\t\t\t\t\tIt conveys that a specific action is needed to resolve or address a situation.\n\t\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t\t<Button className=\"h-8 text-xs\" size=\"sm\">\n\t\t\t\t\t\t\t\t\tLearn more\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Button className=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent\" variant=\"ghost\">\n\t\t\t\t\t\t<XIcon className=\"size-4 opacity-60 transition-opacity group-hover:opacity-100 motion-reduce:transition-none\" />\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

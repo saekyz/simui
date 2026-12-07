@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-24",
+	"type": "registry:component",
+	"title": "Notification 24",
+	"description": "SimUI Notification 24 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-24.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-24.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { XIcon } from 'lucide-react';\n\nexport function Notification24() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"bg-background max-w-[400px] rounded-md border p-4 shadow-lg\">\n\t\t\t\t<div className=\"flex gap-3\">\n\t\t\t\t\t<div className=\"flex grow flex-col gap-3\">\n\t\t\t\t\t\t<div className=\"space-y-1\">\n\t\t\t\t\t\t\t<p className=\"text-sm font-semibold\">Updates have been made to your profile</p>\n\t\t\t\t\t\t\t<p className=\"text-muted-foreground text-sm\">\n\t\t\t\t\t\t\t\tYour team has made changes to your company profile since you last logged in.\n\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"flex gap-3\">\n\t\t\t\t\t\t\t<button className=\"text-secondary-foreground h-5 text-xs hover:underline\">Dismiss</button>\n\t\t\t\t\t\t\t<button className=\"text-primary h-5 text-xs font-bold hover:underline\">View changes</button>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Button className=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent\" variant=\"ghost\">\n\t\t\t\t\t\t<XIcon className=\"size-4 opacity-60 transition-opacity group-hover:opacity-100 motion-reduce:transition-none\" />\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,3 @@
+{
+	"content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';\nimport { Button } from '@/components/ui/button';\n\nexport function Button17() {\n\treturn (\n\t\t<div>\n\t\t\t<Button className=\"rounded-full pl-1\" size=\"sm\">\n\t\t\t\t<Avatar className=\"size-6\">\n\t\t\t\t\t<AvatarImage src=\"/assets/avatars/alan-cooper.png\" alt=\"Alan Cooper\" />\n\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">AC</AvatarFallback>\n\t\t\t\t</Avatar>{' '}\n\t\t\t\t@alancooper\n\t\t\t</Button>\n\t\t</div>\n\t);\n}"
+}

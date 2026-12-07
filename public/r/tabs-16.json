@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "tabs-16",
+	"type": "registry:component",
+	"title": "Tabs 16",
+	"description": "SimUI Tabs 16 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-tabs.json",
+		"https://simui.dev/r/ui-tooltip.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/tabs-16.tsx",
+			"type": "registry:component",
+			"target": "components/simui/tabs-16.tsx",
+			"content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';\nimport { HouseIcon, PackageIcon, PanelsTopLeftIcon } from 'lucide-react';\n\nexport function Tabs16() {\n\treturn (\n\t\t<div className=\"w-full max-w-[600px]\">\n\t\t\t<Tabs className=\"flex w-full flex-row gap-2\" defaultValue=\"tab01\" orientation=\"vertical\">\n\t\t\t\t<TabsList className=\"mt-0 w-fit p-0.5\" aria-label=\"tabs example\">\n\t\t\t\t\t<div className=\"flex size-10 justify-center\">\n\t\t\t\t\t\t<Tooltip>\n\t\t\t\t\t\t\t<TooltipTrigger asChild>\n\t\t\t\t\t\t\t\t<TabsTrigger value=\"tab01\">\n\t\t\t\t\t\t\t\t\t<HouseIcon className=\"mx-auto size-4\" />\n\t\t\t\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t\t\t</TooltipTrigger>\n\t\t\t\t\t\t\t<TooltipContent>\n\t\t\t\t\t\t\t\t<span className=\"flex items-center text-xs\">Overview</span>\n\t\t\t\t\t\t\t</TooltipContent>\n\t\t\t\t\t\t</Tooltip>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"relative size-10\">\n\t\t\t\t\t\t<Tooltip>\n\t\t\t\t\t\t\t<TooltipTrigger asChild>\n\t\t\t\t\t\t\t\t<TabsTrigger value=\"tab02\">\n\t\t\t\t\t\t\t\t\t<PanelsTopLeftIcon className=\"mx-auto size-4\" />\n\t\t\t\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t\t\t</TooltipTrigger>\n\t\t\t\t\t\t\t<TooltipContent side=\"right\">\n\t\t\t\t\t\t\t\t<span className=\"flex items-center text-xs\">Project</span>\n\t\t\t\t\t\t\t</TooltipContent>\n\t\t\t\t\t\t</Tooltip>\n\t\t\t\t\t\t<span className=\"bg-primary text-primary-foreground absolute top-1 right-0.5 flex size-4 items-center justify-center rounded-full text-xs transition-opacity group-data-[state=inactive]:opacity-50 motion-reduce:transition-none\">\n\t\t\t\t\t\t\t3\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"relative size-10\">\n\t\t\t\t\t\t<Tooltip>\n\t\t\t\t\t\t\t<TooltipTrigger asChild>\n\t\t\t\t\t\t\t\t<TabsTrigger value=\"tab03\">\n\t\t\t\t\t\t\t\t\t<PackageIcon className=\"mx-auto size-4\" />\n\t\t\t\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t\t\t</TooltipTrigger>\n\t\t\t\t\t\t\t<TooltipContent side=\"right\">\n\t\t\t\t\t\t\t\t<span className=\"flex items-center text-xs\">Packages</span>\n\t\t\t\t\t\t\t</TooltipContent>\n\t\t\t\t\t\t</Tooltip>\n\t\t\t\t\t</div>\n\t\t\t\t</TabsList>\n\t\t\t\t<div className=\"grow rounded-md border text-start\">\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab01\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Overview</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab02\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Project</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab03\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Packages</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t</div>\n\t\t\t</Tabs>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

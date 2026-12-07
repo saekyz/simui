@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "slider-03",
+	"type": "registry:component",
+	"title": "Slider 03",
+	"description": "SimUI Slider 03 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-slider.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/slider-03.tsx",
+			"type": "registry:component",
+			"target": "components/simui/slider-03.tsx",
+			"content": "import { labelClass } from '@/components/ui/label';\nimport { Slider } from '@/components/ui/slider';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\nexport function Slider03() {\n\tconst [value, setValue] = useState([25]);\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<span className={cn(labelClass, 'mb-4')}>Slider with square thumb</span>\n\t\t\t<Slider className=\"[&>div>span]:rounded\" value={value} onValueChange={setValue} />\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

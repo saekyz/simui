@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-native-select",
+	"type": "registry:ui",
+	"title": "Native Select",
+	"description": "SimUI Native Select primitive.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/native-select.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport { ChevronDown } from 'lucide-react';\nimport * as React from 'react';\n\nexport function NativeSelect({\n\tclassName,\n\tselectClassName,\n\ticonClassName,\n\tsize = 'default',\n\t...props\n}: Omit<React.ComponentProps<'select'>, 'size'> & {\n\tsize?: 'sm' | 'default';\n\tselectClassName?: string;\n\ticonClassName?: string;\n}) {\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"native-select-wrapper\"\n\t\t\tdata-size={size}\n\t\t\tclassName={cn('group/native-select relative w-fit has-[select:disabled]:opacity-50', className)}>\n\t\t\t<select\n\t\t\t\tdata-slot=\"native-select\"\n\t\t\t\tdata-size={size}\n\t\t\t\tclassName={cn(\n\t\t\t\t\t'border-input placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 w-full min-w-0 appearance-none rounded-md border bg-transparent py-1 ps-2.5 pe-8 text-sm shadow-xs transition-[color,box-shadow] outline-none select-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:ring-3 data-[size=sm]:h-8',\n\t\t\t\t\tselectClassName,\n\t\t\t\t)}\n\t\t\t\t{...props}\n\t\t\t/>\n\t\t\t<ChevronDown\n\t\t\t\taria-hidden=\"true\"\n\t\t\t\tdata-slot=\"native-select-icon\"\n\t\t\t\tclassName={cn(\n\t\t\t\t\t'text-muted-foreground pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-[length:--spacing(4)] select-none',\n\t\t\t\t\ticonClassName,\n\t\t\t\t)}\n\t\t\t/>\n\t\t</div>\n\t);\n}\n\nexport function NativeSelectOption({ className, ...props }: React.ComponentProps<'option'>) {\n\treturn (\n\t\t<option data-slot=\"native-select-option\" className={cn('bg-[Canvas] text-[CanvasText]', className)} {...props} />\n\t);\n}\n\nexport function NativeSelectOptGroup({ className, ...props }: React.ComponentProps<'optgroup'>) {\n\treturn (\n\t\t<optgroup\n\t\t\tdata-slot=\"native-select-optgroup\"\n\t\t\tclassName={cn('bg-[Canvas] text-[CanvasText]', className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+		}
+	]
+}

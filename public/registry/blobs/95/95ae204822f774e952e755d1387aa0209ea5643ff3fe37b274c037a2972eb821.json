@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\nimport { ButtonGroup } from '@/components/ui/button-group';\nimport { SquareArrowOutUpRightIcon } from 'lucide-react';\n\nexport function Button37() {\n\treturn (\n\t\t<div>\n\t\t\t<ButtonGroup>\n\t\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\t\tButton\n\t\t\t\t</Button>\n\t\t\t\t<Button variant=\"outline\" size=\"icon-sm\">\n\t\t\t\t\t<SquareArrowOutUpRightIcon />\n\t\t\t\t</Button>\n\t\t\t</ButtonGroup>\n\t\t</div>\n\t);\n}"
+}

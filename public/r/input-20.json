@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-20",
+	"type": "registry:component",
+	"title": "Input 20",
+	"description": "SimUI Input 20 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-input-group.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-20.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-20.tsx",
+			"content": "import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';\nimport { Label } from '@/components/ui/label';\nimport { EyeIcon, EyeOffIcon, type LucideIcon } from 'lucide-react';\nimport { createElement, useState } from 'react';\n\nexport function Input20() {\n\tconst [visibility, setVisibility] = useState(false);\n\tconst computedIcon: LucideIcon = visibility ? EyeOffIcon : EyeIcon;\n\tconst inputType: string = visibility ? 'text' : 'password';\n\tfunction handleUpdateVisibility(): void {\n\t\tsetVisibility((v) => !v);\n\t}\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-20\">\n\t\t\t\tInput with end inline button\n\t\t\t</Label>\n\t\t\t<InputGroup>\n\t\t\t\t<InputGroupInput\n\t\t\t\t\tclassName=\"[&::-ms-clear]:hidden [&::-ms-reveal]:hidden [&::-webkit-credentials-auto-fill-button]:hidden [&::-webkit-strong-password-auto-fill-button]:hidden\"\n\t\t\t\t\tid=\"input-20\"\n\t\t\t\t\tplaceholder=\"Enter your password\"\n\t\t\t\t\ttype={inputType}\n\t\t\t\t/>\n\t\t\t\t<InputGroupAddon align=\"inline-end\">\n\t\t\t\t\t<InputGroupButton\n\t\t\t\t\t\taria-label=\"Send\"\n\t\t\t\t\t\ttitle=\"Send\"\n\t\t\t\t\t\tsize=\"icon-xs\"\n\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\tonClick={() => handleUpdateVisibility()}>\n\t\t\t\t\t\t{createElement(computedIcon, {})}\n\t\t\t\t\t</InputGroupButton>\n\t\t\t\t</InputGroupAddon>\n\t\t\t</InputGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

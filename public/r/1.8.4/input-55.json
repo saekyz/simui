@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-55",
+	"type": "registry:component",
+	"title": "Input 55",
+	"description": "SimUI Input 55 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-55.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-55.tsx",
+			"content": "import { Label } from '@/components/ui/label';\nimport { XIcon } from 'lucide-react';\nimport { useState } from 'react';\n\ninterface TagItem {\n\tid: number;\n\tvalue: string;\n}\n\nexport function Input55() {\n\tconst [value, setValue] = useState('');\n\tconst [tags, setTags] = useState<TagItem[]>([{ id: 1, value: 'Angular' }]);\n\tfunction addTag(): void {\n\t\tconst currentTags = tags;\n\t\tconst isValueExist = currentTags.some((tag) => tag.value.toLowerCase() === value.toLowerCase());\n\t\tif (!isValueExist) {\n\t\t\tconst newTag: TagItem = { id: currentTags.length + 1, value: value };\n\t\t\tsetTags([...currentTags, newTag]);\n\t\t}\n\t\tsetValue('');\n\t}\n\tfunction removeTag(id: number): void {\n\t\tsetTags(tags.filter((tag) => tag.id !== id));\n\t}\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-55\">\n\t\t\t\tInput with inner tags\n\t\t\t</Label>\n\t\t\t<div className=\"border-input bg-background focus-within:border-ring focus-within:ring-ring/50 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive ease relative rounded-md border shadow-xs transition-[color,box-shadow] duration-150 outline-none focus-within:ring-[3px] has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-[input:is(:disabled)]:*:pointer-events-none motion-reduce:transition-none\">\n\t\t\t\t<div className=\"flex flex-row flex-wrap gap-1 p-1\">\n\t\t\t\t\t{tags.map((tag, index) => (\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\tkey={tag.id}\n\t\t\t\t\t\t\tclassName=\"text-secondary-foreground animate-fadeIn bg-background border-input hover:bg-background relative inline-flex h-7 cursor-default items-center rounded-md border border-solid ps-2 pe-7 pl-2 text-xs font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:animate-none motion-reduce:transition-none\">\n\t\t\t\t\t\t\t{tag.value}{' '}\n\t\t\t\t\t\t\t<button\n\t\t\t\t\t\t\t\tclassName=\"focus-visible:border-ring focus-visible:ring-ring/50 text-muted-foreground/80 hover:text-foreground ease absolute -inset-y-px -end-px flex size-7 items-center justify-center rounded-md rounded-s-none rounded-e-md p-0 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] duration-150 outline-none hover:bg-transparent focus-visible:ring-[3px] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none\"\n\t\t\t\t\t\t\t\tonClick={() => removeTag(tag.id)}>\n\t\t\t\t\t\t\t\t<XIcon className=\"size-4\" />\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t))}\n\t\t\t\t\t<input\n\t\t\t\t\t\tclassName=\"border-input placeholder:text-muted-foreground flex h-7 w-full min-w-20 flex-1 rounded-md border-0 bg-transparent px-2 py-1 text-sm shadow-none transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:ring-0 focus-visible:ring-transparent focus-visible:ring-offset-0 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none\"\n\t\t\t\t\t\tid=\"input-55\"\n\t\t\t\t\t\ttype=\"text\"\n\t\t\t\t\t\tplaceholder=\"Add a tag\"\n\t\t\t\t\t\tvalue={value}\n\t\t\t\t\t\tonKeyDown={(event) => {\n\t\t\t\t\t\t\tif (event.key === 'Enter') {\n\t\t\t\t\t\t\t\taddTag();\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}}\n\t\t\t\t\t\tonChange={(e) => {\n\t\t\t\t\t\t\tconst event = e.target.value;\n\t\t\t\t\t\t\tsetValue(event);\n\t\t\t\t\t\t}}\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

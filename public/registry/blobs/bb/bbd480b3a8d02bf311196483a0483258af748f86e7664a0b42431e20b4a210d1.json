@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\nimport { ButtonGroup } from '@/components/ui/button-group';\nimport { FlipHorizontalIcon, FlipVerticalIcon } from 'lucide-react';\n\nexport function Button31() {\n\treturn (\n\t\t<div>\n\t\t\t<ButtonGroup>\n\t\t\t\t<Button variant=\"outline\" size=\"icon\">\n\t\t\t\t\t<FlipHorizontalIcon />\n\t\t\t\t</Button>\n\t\t\t\t<Button variant=\"outline\" size=\"icon\">\n\t\t\t\t\t<FlipVerticalIcon />\n\t\t\t\t</Button>\n\t\t\t</ButtonGroup>\n\t\t</div>\n\t);\n}"
+}

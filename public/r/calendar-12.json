@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "calendar-12",
+	"type": "registry:component",
+	"title": "Calendar 12",
+	"description": "SimUI Calendar 12 example.",
+	"dependencies": [
+		"date-fns@^4.4.0",
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-calendar.json",
+		"https://simui.dev/r/ui-input-group.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/calendar-12.tsx",
+			"type": "registry:component",
+			"target": "components/simui/calendar-12.tsx",
+			"content": "import { Calendar } from '@/components/ui/calendar';\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';\nimport { Label } from '@/components/ui/label';\nimport { format, isValid, parse } from 'date-fns';\nimport { CalendarIcon } from 'lucide-react';\nimport * as React from 'react';\nimport { useState } from 'react';\n\nexport function Calendar12() {\n\tconst [dateValue, setDateValue] = useState(() => format(new Date(), 'yyyy-MM-dd'));\n\tconst [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());\n\n\tfunction onDateInput(event: React.ChangeEvent<HTMLInputElement>): void {\n\t\tconst raw = event.target.value;\n\t\tsetDateValue(raw);\n\t\tif (!raw) return;\n\t\tconst parsed = parse(raw, 'yyyy-MM-dd', new Date());\n\t\tif (isValid(parsed)) setSelectedDate(parsed);\n\t}\n\n\tfunction onCalendarChange(date: Date | undefined): void {\n\t\tsetSelectedDate(date);\n\t\tif (date) setDateValue(format(date, 'yyyy-MM-dd'));\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"relative flex flex-col items-center overflow-hidden rounded-2xl border\">\n\t\t\t\t<Calendar className=\"border-none\" date={selectedDate} onDateChange={onCalendarChange} />\n\t\t\t\t<div className=\"flex w-full items-center gap-2 border-t p-3\">\n\t\t\t\t\t<Label className=\"shrink-0 text-xs\" htmlFor=\"date-input-12\">\n\t\t\t\t\t\tEnter date\n\t\t\t\t\t</Label>\n\t\t\t\t\t<InputGroup>\n\t\t\t\t\t\t<InputGroupInput\n\t\t\t\t\t\t\tclassName=\"appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none\"\n\t\t\t\t\t\t\tid=\"date-input-12\"\n\t\t\t\t\t\t\ttype=\"date\"\n\t\t\t\t\t\t\tvalue={dateValue}\n\t\t\t\t\t\t\tonChange={onDateInput}\n\t\t\t\t\t\t/>\n\t\t\t\t\t\t<InputGroupAddon>\n\t\t\t\t\t\t\t<CalendarIcon />\n\t\t\t\t\t\t</InputGroupAddon>\n\t\t\t\t\t</InputGroup>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<p className=\"text-muted-foreground mt-4 text-center text-xs\">Date input</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

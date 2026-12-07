@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "alert-10",
+	"type": "registry:component",
+	"title": "Alert 10",
+	"description": "SimUI Alert 10 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-alert.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/alert-10.tsx",
+			"type": "registry:component",
+			"target": "components/simui/alert-10.tsx",
+			"content": "import { Alert, AlertDescription } from '@/components/ui/alert';\nimport { ArrowRightIcon, TriangleAlertIcon } from 'lucide-react';\n\nexport function Alert10() {\n\treturn (\n\t\t<div className=\"w-full max-w-[550px]\">\n\t\t\t<Alert className=\"flex gap-3 border-amber-500/50 py-3 text-amber-600\">\n\t\t\t\t<span className=\"flex items-center\">\n\t\t\t\t\t<TriangleAlertIcon className=\"size-4 text-amber-500\" />\n\t\t\t\t</span>\n\t\t\t\t<div className=\"flex flex-1 justify-between\">\n\t\t\t\t\t<AlertDescription>Some information is missing</AlertDescription>\n\t\t\t\t\t<div className=\"group flex cursor-pointer items-center gap-1\">\n\t\t\t\t\t\t<span className=\"text-sm font-medium\">Check now</span>\n\t\t\t\t\t\t<ArrowRightIcon className=\"ms-1 size-4 transition-transform duration-150 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5\" />\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</Alert>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

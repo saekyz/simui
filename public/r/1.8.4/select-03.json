@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-03",
+	"type": "registry:component",
+	"title": "Select 03",
+	"description": "SimUI Select 03 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-native-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-03.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-03.tsx",
+			"content": "import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';\nimport { ClockIcon } from 'lucide-react';\n\nexport function Select03() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t<FieldLabel htmlFor=\"native-select-03\">Select with icon (native)</FieldLabel>\n\t\t\t\t\t<div className=\"group relative\">\n\t\t\t\t\t\t<NativeSelect className=\"[&>select]:ps-9\" id=\"native-select-03\">\n\t\t\t\t\t\t\t<NativeSelectOption value=\"\">00:00 AM - 11:59 PM</NativeSelectOption>\n\t\t\t\t\t\t\t<NativeSelectOption value=\"01:00 AM - 12:59 PM\">01:00 AM - 12:59 PM</NativeSelectOption>\n\t\t\t\t\t\t\t<NativeSelectOption value=\"02:00 AM - 01:59 PM\">02:00 AM - 01:59 PM</NativeSelectOption>\n\t\t\t\t\t\t\t<NativeSelectOption value=\"03:00 AM - 02:59 PM\">03:00 AM - 02:59 PM</NativeSelectOption>\n\t\t\t\t\t\t</NativeSelect>\n\t\t\t\t\t\t<div className=\"text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 group-has-[select[disabled]]:opacity-50\">\n\t\t\t\t\t\t\t<ClockIcon className=\"size-4\" />\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

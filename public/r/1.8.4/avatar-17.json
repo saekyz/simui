@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "avatar-17",
+	"type": "registry:component",
+	"title": "Avatar 17",
+	"description": "SimUI Avatar 17 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-avatar.json",
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/avatar-17.tsx",
+			"type": "registry:component",
+			"target": "components/simui/avatar-17.tsx",
+			"content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';\nimport { Button } from '@/components/ui/button';\n\nexport function Avatar17() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"bg-background flex items-center rounded-full border p-1 shadow-sm\">\n\t\t\t\t<div className=\"flex -space-x-3.5\">\n\t\t\t\t\t<Avatar className=\"border-background size-10 border-2\">\n\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/mathilde-lewis.png\" alt=\"Mathilde Lewis\" />\n\t\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t\t\t</Avatar>\n\t\t\t\t\t<Avatar className=\"border-background size-10 border-2\">\n\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/alan-cooper.png\" alt=\"Alan Cooper\" />\n\t\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t\t\t</Avatar>\n\t\t\t\t\t<Avatar className=\"border-background size-10 border-2\">\n\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/skylar-dias.png\" alt=\"Skylar Dias\" />\n\t\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t\t\t</Avatar>\n\t\t\t\t\t<Avatar className=\"border-background size-10 border-2\">\n\t\t\t\t\t\t<AvatarImage src=\"/assets/avatars/alexis-sears.png\" alt=\"Alexis Sears\" />\n\t\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t\t\t</Avatar>\n\t\t\t\t</div>\n\t\t\t\t<Button\n\t\t\t\t\tclassName=\"text-muted-foreground hover:text-foreground flex items-center justify-center rounded-full bg-transparent px-3 text-xs shadow-none hover:bg-transparent\"\n\t\t\t\t\tvariant=\"ghost\">\n\t\t\t\t\t+3\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

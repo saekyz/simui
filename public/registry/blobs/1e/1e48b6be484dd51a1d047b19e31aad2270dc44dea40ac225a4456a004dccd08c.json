@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\nimport { Spinner } from '@/components/ui/spinner';\nimport { useState } from 'react';\n\nexport function Button14() {\n\tconst [isLoading, setIsLoading] = useState<boolean>(false);\n\tfunction submit(): void {\n\t\tsetIsLoading(true);\n\t\tsetTimeout(() => setIsLoading(false), 1500);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button size=\"sm\" disabled={isLoading} onClick={() => submit()}>\n\t\t\t\t{isLoading ? (\n\t\t\t\t\t<>\n\t\t\t\t\t\t<Spinner className=\"size-4\" /> Submitting...\n\t\t\t\t\t</>\n\t\t\t\t) : (\n\t\t\t\t\t<>Submit</>\n\t\t\t\t)}\n\t\t\t</Button>\n\t\t</div>\n\t);\n}"
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "banner-09",
+	"type": "registry:component",
+	"title": "Banner 09",
+	"description": "SimUI Banner 09 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/banner-09.tsx",
+			"type": "registry:component",
+			"target": "components/simui/banner-09.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { SparklesIcon, XIcon } from 'lucide-react';\n\nexport function Banner09() {\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<div className=\"bg-secondary-foreground px-4 py-3\">\n\t\t\t\t<div className=\"relative flex gap-2 md:items-center\">\n\t\t\t\t\t<div className=\"flex grow flex-col justify-between gap-0.5 md:flex-row md:items-center md:gap-3\">\n\t\t\t\t\t\t<div className=\"flex items-start gap-2 md:items-center\">\n\t\t\t\t\t\t\t<div className=\"flex size-8 shrink-0 items-center justify-center rounded-lg border shadow-xs\">\n\t\t\t\t\t\t\t\t<SparklesIcon className=\"text-primary-foreground size-4\" />\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<span className=\"text-primary-foreground max-md:pr-4\">\n\t\t\t\t\t\t\t\tWe use third-party cookies in order to personalize your experience. Read our{' '}\n\t\t\t\t\t\t\t\t<a className=\"text-muted underline hover:no-underline\" href=\"#\">\n\t\t\t\t\t\t\t\t\tCookie Policy\n\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"relative flex flex-col gap-3 max-md:flex-wrap md:flex-row\">\n\t\t\t\t\t\t\t<Button className=\"h-8\" variant=\"default\" size=\"sm\">\n\t\t\t\t\t\t\t\tDecline\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t<Button className=\"h-8\" variant=\"secondary\" size=\"sm\">\n\t\t\t\t\t\t\t\tAllow\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Button\n\t\t\t\t\t\tclassName=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent max-md:absolute max-md:right-0\"\n\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\tsize=\"icon\">\n\t\t\t\t\t\t<XIcon className=\"text-primary-foreground size-4 opacity-60 transition-opacity group-hover:opacity-100 motion-reduce:transition-none\" />\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

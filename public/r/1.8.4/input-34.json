@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-34",
+	"type": "registry:component",
+	"title": "Input 34",
+	"description": "SimUI Input 34 example.",
+	"dependencies": [
+		"@maskito/core@^5.6.0",
+		"@maskito/kit@^5.6.0",
+		"@maskito/react@^5.6.1"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-input.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-34.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-34.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\nimport { type MaskitoOptions } from '@maskito/core';\nimport { maskitoTime } from '@maskito/kit';\nimport { useMaskito } from '@maskito/react';\n\nconst mask: MaskitoOptions = maskitoTime({ mode: 'HH:MM AA' });\n\nexport function Input34() {\n\tconst maskitoRef = useMaskito({ options: mask });\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-34\">\n\t\t\t\tTime input\n\t\t\t</Label>\n\t\t\t<Input id=\"input-34\" type=\"text\" placeholder=\"--:-- AM\" ref={maskitoRef} />\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

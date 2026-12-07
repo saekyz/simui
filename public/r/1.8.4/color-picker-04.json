@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "color-picker-04",
+	"type": "registry:component",
+	"title": "Color Picker 04",
+	"description": "SimUI Color Picker 04 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/sim-color-picker.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/color-picker-04.tsx",
+			"type": "registry:component",
+			"target": "components/simui/color-picker-04.tsx",
+			"content": "import { ColorPicker, ColorPresets, ColorValueEditor } from '@/components/sim/color-picker';\nimport { useState } from 'react';\n\nconst SAVED_COLORS = [\n\t'#0A0A0A',\n\t'#171717',\n\t'#262626',\n\t'#404040',\n\t'#525252',\n\t'#737373',\n\t'#A3A3A3',\n\t'#D4D4D4',\n\t'#E5E5E5',\n\t'#F5F5F5',\n\t'#FAFAFA',\n\t'#FFFFFF',\n] as const;\n\nexport function ColorPicker04() {\n\tconst [value, setValue] = useState('#171717');\n\tconst [savedColors, setSavedColors] = useState<readonly string[]>(SAVED_COLORS);\n\treturn (\n\t\t<div>\n\t\t\t<ColorPicker\n\t\t\t\tclassName=\"w-[248px] gap-0 rounded-xl p-[15px]\"\n\t\t\t\tvalue={value}\n\t\t\t\tonValueChange={setValue}\n\t\t\t\tformat={'hex'}\n\t\t\t\tpresets={savedColors}\n\t\t\t\tonPresetsChange={setSavedColors}>\n\t\t\t\t<ColorPresets className=\"gap-3 **:data-[slot=color-preset]:rounded-full\" label=\"Saved\" showLabelChevron />\n\t\t\t\t<ColorValueEditor className=\"mt-4 gap-0 [&>label]:sr-only\" showFormat={false} />\n\t\t\t</ColorPicker>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

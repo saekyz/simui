@@ -114,7 +114,7 @@ export function Pagination12() {
 				</div>
 				<div className="flex items-center gap-3">
 					<Label htmlFor="page-input">Go to page:</Label>
-					<Input className="w-14" id="page-input" type="number" min={1} max={totalPages} value={currentPage} />
+					<Input className="w-14" id="page-input" type="number" min={1} max={totalPages} key={currentPage} defaultValue={currentPage} />
 				</div>
 			</div>
 		</div>

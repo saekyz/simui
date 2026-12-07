@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "empty-state-02",
+	"type": "registry:component",
+	"title": "Empty State 02",
+	"description": "SimUI Empty State 02 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-empty.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/empty-state-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/empty-state-02.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';\nimport { PlusIcon, SearchIcon } from 'lucide-react';\n\nexport function EmptyState02({\n\tclearSearch,\n\tcreateProject,\n}: {\n\tclearSearch?: (value: void) => void;\n\tcreateProject?: (value: void) => void;\n}) {\n\treturn (\n\t\t<div className=\"block w-full max-w-lg\">\n\t\t\t<Empty className=\"gap-5 px-4 py-8 sm:px-6\">\n\t\t\t\t<EmptyHeader className=\"w-full max-w-none gap-3\">\n\t\t\t\t\t<EmptyMedia className=\"relative h-28 w-36\" aria-hidden=\"true\">\n\t\t\t\t\t\t<svg\n\t\t\t\t\t\t\tclassName=\"text-muted-foreground size-full\"\n\t\t\t\t\t\t\tviewBox=\"0 0 180 140\"\n\t\t\t\t\t\t\tfill=\"none\"\n\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\tfocusable=\"false\">\n\t\t\t\t\t\t\t<circle className=\"fill-muted/70\" cx=\"90\" cy=\"65\" r=\"58\" />\n\t\t\t\t\t\t\t<circle className=\"fill-muted\" cx=\"17\" cy=\"36\" r=\"4\" />\n\t\t\t\t\t\t\t<circle className=\"fill-muted\" cx=\"160\" cy=\"91\" r=\"5\" />\n\t\t\t\t\t\t\t<path className=\"fill-muted stroke-border\" d=\"M28 52a6 6 0 0 1 6-6h41l12 12h57a6 6 0 0 1 6 6v51H28V52Z\" />\n\t\t\t\t\t\t\t<rect\n\t\t\t\t\t\t\t\tclassName=\"fill-background stroke-border\"\n\t\t\t\t\t\t\t\tx=\"46\"\n\t\t\t\t\t\t\t\ty=\"32\"\n\t\t\t\t\t\t\t\twidth=\"76\"\n\t\t\t\t\t\t\t\theight=\"72\"\n\t\t\t\t\t\t\t\trx=\"5\"\n\t\t\t\t\t\t\t\ttransform=\"rotate(-12 46 32)\"\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t<rect\n\t\t\t\t\t\t\t\tclassName=\"fill-background stroke-border\"\n\t\t\t\t\t\t\t\tx=\"64\"\n\t\t\t\t\t\t\t\ty=\"26\"\n\t\t\t\t\t\t\t\twidth=\"68\"\n\t\t\t\t\t\t\t\theight=\"82\"\n\t\t\t\t\t\t\t\trx=\"5\"\n\t\t\t\t\t\t\t\ttransform=\"rotate(8 64 26)\"\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t<path\n\t\t\t\t\t\t\t\tclassName=\"stroke-border\"\n\t\t\t\t\t\t\t\td=\"m77 47 34 5m-36 7 34 5m-36 7 25 4\"\n\t\t\t\t\t\t\t\tstrokeWidth=\"3\"\n\t\t\t\t\t\t\t\tstrokeLinecap=\"round\"\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t<path\n\t\t\t\t\t\t\t\tclassName=\"fill-muted stroke-border\"\n\t\t\t\t\t\t\t\td=\"M23 76a6 6 0 0 1 6-6h49l10-10h66a6 6 0 0 1 6 7l-9 53a6 6 0 0 1-6 5H37a6 6 0 0 1-6-5l-8-44Z\"\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t</svg>\n\t\t\t\t\t\t<span className=\"bg-background absolute bottom-0 left-1/2 flex size-12 -translate-x-1/2 items-center justify-center rounded-xl border shadow-sm\">\n\t\t\t\t\t\t\t<SearchIcon className=\"size-6\" aria-hidden=\"true\" />\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</EmptyMedia>\n\t\t\t\t\t<EmptyTitle className=\"text-base\">No projects found</EmptyTitle>\n\t\t\t\t\t<EmptyDescription className=\"max-w-88\">\n\t\t\t\t\t\tYour search “Landing page design” did not match any projects. Please try again.\n\t\t\t\t\t</EmptyDescription>\n\t\t\t\t</EmptyHeader>\n\t\t\t\t<EmptyContent className=\"flex-row flex-wrap justify-center gap-3\">\n\t\t\t\t\t<Button type=\"button\" variant=\"outline\" size=\"sm\" onClick={() => clearSearch?.()}>\n\t\t\t\t\t\tClear search\n\t\t\t\t\t</Button>\n\t\t\t\t\t<Button type=\"button\" size=\"sm\" onClick={() => createProject?.()}>\n\t\t\t\t\t\t<PlusIcon className=\"size-4\" aria-hidden=\"true\" /> New project\n\t\t\t\t\t</Button>\n\t\t\t\t</EmptyContent>\n\t\t\t</Empty>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

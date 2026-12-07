@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-43",
+	"type": "registry:component",
+	"title": "Button 43",
+	"description": "SimUI Button 43 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button-group.json",
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-43.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-43.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { ButtonGroup, ButtonGroupSeparator } from '@/components/ui/button-group';\nimport { ChevronDownIcon } from 'lucide-react';\n\nexport function Button43() {\n\treturn (\n\t\t<div>\n\t\t\t<ButtonGroup>\n\t\t\t\t<Button className=\"rounded-none rounded-s-md shadow-none focus-visible:z-10\" size=\"sm\">\n\t\t\t\t\tMerge pull request\n\t\t\t\t</Button>\n\t\t\t\t<ButtonGroupSeparator className=\"bg-primary/70\" />\n\t\t\t\t<Button size=\"sm\">\n\t\t\t\t\t<ChevronDownIcon />\n\t\t\t\t</Button>\n\t\t\t</ButtonGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

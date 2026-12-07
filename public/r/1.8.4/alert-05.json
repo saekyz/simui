@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "alert-05",
+	"type": "registry:component",
+	"title": "Alert 05",
+	"description": "SimUI Alert 05 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-alert.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/alert-05.tsx",
+			"type": "registry:component",
+			"target": "components/simui/alert-05.tsx",
+			"content": "import { Alert, AlertDescription } from '@/components/ui/alert';\nimport { CircleCheckIcon } from 'lucide-react';\n\nexport function Alert05() {\n\treturn (\n\t\t<div className=\"w-full max-w-[550px]\">\n\t\t\t<Alert className=\"flex gap-3 py-3\">\n\t\t\t\t<span className=\"flex h-5 items-center\">\n\t\t\t\t\t<CircleCheckIcon className=\"size-4 text-emerald-500\" />\n\t\t\t\t</span>\n\t\t\t\t<AlertDescription>Completed successfully!</AlertDescription>\n\t\t\t</Alert>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

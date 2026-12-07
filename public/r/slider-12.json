@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "slider-12",
+	"type": "registry:component",
+	"title": "Slider 12",
+	"description": "SimUI Slider 12 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-input.json",
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-slider.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/slider-12.tsx",
+			"type": "registry:component",
+			"target": "components/simui/slider-12.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { labelClass } from '@/components/ui/label';\nimport { Slider } from '@/components/ui/slider';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\nexport function Slider12() {\n\tconst [value, setValue] = useState([45]);\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<span className={cn(labelClass, 'mb-4')}>Slider with input</span>\n\t\t\t<div className=\"flex items-center justify-between gap-2\">\n\t\t\t\t<Slider value={value} onValueChange={setValue} />\n\t\t\t\t<Input\n\t\t\t\t\tclassName=\"h-7 w-12 shrink-0 px-2 py-0\"\n\t\t\t\t\tvalue={value[0]}\n\t\t\t\t\tonChange={(e) => {\n\t\t\t\t\t\tconst event = e.target.value;\n\t\t\t\t\t\tsetValue([Number(event)]);\n\t\t\t\t\t}}\n\t\t\t\t/>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

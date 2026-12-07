@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "empty-state-10",
+	"type": "registry:component",
+	"title": "Empty State 10",
+	"description": "SimUI Empty State 10 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-empty.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/empty-state-10.tsx",
+			"type": "registry:component",
+			"target": "components/simui/empty-state-10.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';\n\nexport function EmptyState10({ createOrder }: { createOrder?: (value: void) => void }) {\n\treturn (\n\t\t<div className=\"block w-full max-w-lg\">\n\t\t\t<Empty className=\"gap-6 px-4 py-8 sm:px-6\">\n\t\t\t\t<EmptyHeader className=\"w-full max-w-none gap-3\">\n\t\t\t\t\t<EmptyMedia className=\"mb-4 h-60 w-56\" aria-hidden=\"true\">\n\t\t\t\t\t\t<div className=\"relative h-48 w-40 drop-shadow-2xl\">\n\t\t\t\t\t\t\t<div className=\"absolute top-2 right-0 h-44 w-28 rounded-2xl border border-neutral-600 bg-linear-to-br from-neutral-800 to-neutral-950 shadow-sm\" />\n\t\t\t\t\t\t\t<div className=\"absolute top-6 right-6 h-36 w-24 -rotate-6 rounded-2xl border border-neutral-200 bg-linear-to-br from-neutral-100 to-neutral-300\" />\n\t\t\t\t\t\t\t<div className=\"absolute top-9 right-2 flex h-34 w-24 rotate-6 flex-col gap-3 rounded-2xl border border-neutral-200 bg-linear-to-r from-neutral-300 to-neutral-100 px-4 py-6 shadow-sm\">\n\t\t\t\t\t\t\t\t<span className=\"h-3 w-full rounded-full bg-neutral-400/40\" />\n\t\t\t\t\t\t\t\t<span className=\"h-3 w-full rounded-full bg-neutral-400/40\" />\n\t\t\t\t\t\t\t\t<span className=\"h-3 w-3/4 rounded-full bg-neutral-400/40\" />\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<div className=\"absolute inset-y-0 left-0 w-32 bg-linear-to-r from-neutral-900 via-neutral-600 to-neutral-400 [clip-path:path('M18_0H110Q128_0_128_18V116Q128_124_120_129L110_136Q102_141_102_150V176Q102_192_86_192H18Q0_192_0_174V18Q0_0_18_0Z')]\">\n\t\t\t\t\t\t\t\t<div className=\"absolute inset-0 rounded-2xl border border-neutral-400/60 shadow-[inset_8px_0_16px_#0008,inset_0_8px_12px_#fff2,inset_0_-12px_16px_#0009]\" />\n\t\t\t\t\t\t\t\t<div className=\"absolute inset-4 rounded-xl bg-linear-to-br from-neutral-900/60 via-transparent to-neutral-200/30 blur-sm\" />\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</EmptyMedia>\n\t\t\t\t\t<EmptyTitle>Expect to see your orders appear here soon!</EmptyTitle>\n\t\t\t\t\t<EmptyDescription className=\"max-w-96\">\n\t\t\t\t\t\tHere is where you’ll manage order fulfillment, payment collection, and order progress tracking.\n\t\t\t\t\t</EmptyDescription>\n\t\t\t\t</EmptyHeader>\n\t\t\t\t<EmptyContent>\n\t\t\t\t\t<Button size=\"sm\" type=\"button\" onClick={() => createOrder?.()}>\n\t\t\t\t\t\tCreate New\n\t\t\t\t\t</Button>\n\t\t\t\t</EmptyContent>\n\t\t\t</Empty>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

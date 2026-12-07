@@ -8,7 +8,7 @@ test.describe('Banner', () => {
 	test.describe('Behavior', () => {
 		test('banner renders visible content', async ({ page }) => {
 			const banner = await componentPreview(page, 'banner-01');
-			await expect(banner.locator('sim-banner-01')).toBeVisible();
+			await expect(banner.locator('[data-component-id="banner-01"]')).toBeVisible();
 		});
 	});
 });

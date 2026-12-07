@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-25",
+	"type": "registry:component",
+	"title": "Button 25",
+	"description": "SimUI Button 25 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-badge.json",
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-25.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-25.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\nimport { Button } from '@/components/ui/button';\nimport { BellIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Button25() {\n\tconst [unreadMessageCount, setUnreadMessageCount] = useState<number>(8);\n\tfunction markAsRead(): void {\n\t\tsetUnreadMessageCount(0);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button className=\"relative\" variant=\"outline\" size=\"icon\" onClick={() => markAsRead()}>\n\t\t\t\t<BellIcon />\n\t\t\t\t{unreadMessageCount > 0 ? (\n\t\t\t\t\t<Badge\n\t\t\t\t\t\tclassName=\"absolute -top-2 left-full flex min-w-5 -translate-x-1/2 items-center justify-center px-1 py-px\"\n\t\t\t\t\t\tvariant=\"destructive\">\n\t\t\t\t\t\t{unreadMessageCount}\n\t\t\t\t\t</Badge>\n\t\t\t\t) : null}\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

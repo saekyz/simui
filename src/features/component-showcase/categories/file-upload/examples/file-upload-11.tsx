@@ -1,6 +1,6 @@
 import { formatBytes, useFileDragDrop, type FileMetadata, type FileUploadState } from '@/components/sim/file';
 import { Button } from '@/components/ui/button';
-import { Table, TableCell, TableHead, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 import {
 	CircleAlertIcon,
@@ -136,43 +136,47 @@ export function FileUpload11() {
 							<div className="w-full overflow-hidden rounded-lg border">
 								<div className="overflow-x-auto">
 									<Table className="w-full min-w-[400px]">
-										<TableRow className="bg-muted/50 text-muted-foreground font-regular">
-											<TableHead className="h-9 w-[40%] px-3 py-2 text-xs">Name</TableHead>
-											<TableHead className="h-9 w-[15%] px-3 py-2 text-xs">Type</TableHead>
-											<TableHead className="h-9 w-[25%] px-3 py-2 text-xs">Size</TableHead>
-											<TableHead className="h-9 w-[20%] justify-end px-3 py-2 text-xs">Action</TableHead>
-										</TableRow>
-										{files.map((file, index) => (
-											<TableRow key={file.id}>
-												<TableCell className="h-12.5 w-[40%] px-3 py-2">
-													<div className="flex items-center gap-2 truncate">
-														{createElement(getFileIcon(file), { className: 'size-4 shrink-0 opacity-60' })}
-														<span className="truncate text-[13px] font-medium">{file.file.name}</span>
-													</div>
-												</TableCell>
-												<TableCell className="text-muted-foreground h-12.5 w-[15%] px-3 py-2 text-[13px]">
-													{file.file.type.split('/')[1].toUpperCase() || 'UNKNOWN'}
-												</TableCell>
-												<TableCell className="text-muted-foreground h-12.5 w-[25%] px-3 py-2 text-[13px]">
-													{formatBytes(file.file.size)}
-												</TableCell>
-												<TableCell className="text-muted-foreground h-12.5 w-[20%] justify-end px-3 py-2 text-[13px]">
-													<Button
-														className="text-muted-foreground/80 hover:text-foreground size-8 hover:bg-transparent"
-														size="icon"
-														variant="ghost">
-														<DownloadIcon className="size-4 shrink-0 opacity-60" />
-													</Button>
-													<Button
-														className="text-muted-foreground/80 hover:text-foreground size-8 hover:bg-transparent"
-														size="icon"
-														variant="ghost"
-														onClick={() => onRemoveImage(file.id)}>
-														<Trash2Icon className="size-4 shrink-0 opacity-60" />
-													</Button>
-												</TableCell>
+										<TableHeader>
+											<TableRow className="bg-muted/50 text-muted-foreground font-regular">
+												<TableHead className="h-9 w-[40%] px-3 py-2 text-xs">Name</TableHead>
+												<TableHead className="h-9 w-[15%] px-3 py-2 text-xs">Type</TableHead>
+												<TableHead className="h-9 w-[25%] px-3 py-2 text-xs">Size</TableHead>
+												<TableHead className="h-9 w-[20%] justify-end px-3 py-2 text-xs">Action</TableHead>
 											</TableRow>
-										))}
+										</TableHeader>
+										<TableBody>
+											{files.map((file, index) => (
+												<TableRow key={file.id}>
+													<TableCell className="h-12.5 w-[40%] px-3 py-2">
+														<div className="flex items-center gap-2 truncate">
+															{createElement(getFileIcon(file), { className: 'size-4 shrink-0 opacity-60' })}
+															<span className="truncate text-[13px] font-medium">{file.file.name}</span>
+														</div>
+													</TableCell>
+													<TableCell className="text-muted-foreground h-12.5 w-[15%] px-3 py-2 text-[13px]">
+														{file.file.type.split('/')[1].toUpperCase() || 'UNKNOWN'}
+													</TableCell>
+													<TableCell className="text-muted-foreground h-12.5 w-[25%] px-3 py-2 text-[13px]">
+														{formatBytes(file.file.size)}
+													</TableCell>
+													<TableCell className="text-muted-foreground h-12.5 w-[20%] justify-end px-3 py-2 text-[13px]">
+														<Button
+															className="text-muted-foreground/80 hover:text-foreground size-8 hover:bg-transparent"
+															size="icon"
+															variant="ghost">
+															<DownloadIcon className="size-4 shrink-0 opacity-60" />
+														</Button>
+														<Button
+															className="text-muted-foreground/80 hover:text-foreground size-8 hover:bg-transparent"
+															size="icon"
+															variant="ghost"
+															onClick={() => onRemoveImage(file.id)}>
+															<Trash2Icon className="size-4 shrink-0 opacity-60" />
+														</Button>
+													</TableCell>
+												</TableRow>
+											))}
+										</TableBody>
 									</Table>
 								</div>
 							</div>

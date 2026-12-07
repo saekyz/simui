@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "color-picker-08",
+	"type": "registry:component",
+	"title": "Color Picker 08",
+	"description": "SimUI Color Picker 08 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/sim-color-picker.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/color-picker-08.tsx",
+			"type": "registry:component",
+			"target": "components/simui/color-picker-08.tsx",
+			"content": "import {\n\tColorAdjustmentControls,\n\tColorArea,\n\tColorPicker,\n\tColorPresets,\n\tColorValueEditor,\n\ttype ColorPickerFormat,\n} from '@/components/sim/color-picker';\nimport { useState } from 'react';\n\nconst PRESETS = [\n\t'#0A0A0A',\n\t'#171717',\n\t'#262626',\n\t'#404040',\n\t'#525252',\n\t'#737373',\n\t'#A3A3A3',\n\t'#D4D4D4',\n\t'#E5E5E5',\n\t'#F5F5F5',\n\t'#FAFAFA',\n\t'#FFFFFF',\n] as const;\nconst presets = PRESETS;\n\nexport function ColorPicker08() {\n\tconst [value, setValue] = useState('#404040');\n\tconst [format, setFormat] = useState<ColorPickerFormat>('hex');\n\treturn (\n\t\t<div>\n\t\t\t<ColorPicker\n\t\t\t\tclassName=\"w-[380px] max-w-[calc(100vw-2rem)] gap-3 rounded-2xl p-3\"\n\t\t\t\tvalue={value}\n\t\t\t\tonValueChange={setValue}\n\t\t\t\tformat={'hex'}\n\t\t\t\tpresets={presets}>\n\t\t\t\t<ColorArea />\n\t\t\t\t<div className=\"grid gap-2\">\n\t\t\t\t\t<span className=\"text-sm font-medium\">Opacity</span>\n\t\t\t\t\t<ColorAdjustmentControls />\n\t\t\t\t</div>\n\t\t\t\t<ColorValueEditor className=\"gap-0 [&>label]:sr-only\" />\n\t\t\t\t<ColorPresets\n\t\t\t\t\tclassName=\"**:data-[slot=color-preset]:size-5 **:data-[slot=color-preset]:rounded-full\"\n\t\t\t\t\tlabel=\"Saved\"\n\t\t\t\t/>\n\t\t\t</ColorPicker>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

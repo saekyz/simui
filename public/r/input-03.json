@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-03",
+	"type": "registry:component",
+	"title": "Input 03",
+	"description": "SimUI Input 03 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-input.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-03.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-03.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\n\nexport function Input03() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-03\">\n\t\t\t\tInput with helper text\n\t\t\t</Label>\n\t\t\t<Input id=\"input-03\" type=\"text\" placeholder=\"Email\" />\n\t\t\t<p className=\"text-muted-foreground mt-2 text-xs\" role=\"region\" aria-live=\"polite\">\n\t\t\t\tWe won‘t share your email with anyone\n\t\t\t</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

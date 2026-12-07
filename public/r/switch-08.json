@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "switch-08",
+	"type": "registry:component",
+	"title": "Switch 08",
+	"description": "SimUI Switch 08 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-switch.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/switch-08.tsx",
+			"type": "registry:component",
+			"target": "components/simui/switch-08.tsx",
+			"content": "import { labelClass } from '@/components/ui/label';\nimport { Switch } from '@/components/ui/switch';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\nexport function Switch08() {\n\tconst [value, setValue] = useState(true);\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex items-center gap-2\">\n\t\t\t\t<Switch\n\t\t\t\t\tclassName=\"h-6! w-10! border-2 [&>[data-slot=switch-thumb]]:size-5! [&>[data-slot=switch-thumb][data-state=checked]]:translate-x-[calc(100%-4px)]!\"\n\t\t\t\t\tid=\"switch-08\"\n\t\t\t\t\tchecked={value}\n\t\t\t\t\tonCheckedChange={setValue}\n\t\t\t\t/>\n\t\t\t\t<span className={cn(labelClass)}>{value ? <>On</> : <>Off</>}</span>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-29",
+	"type": "registry:component",
+	"title": "Notification 29",
+	"description": "SimUI Notification 29 example.",
+	"dependencies": [
+		"sonner@^2.0.7"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-29.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-29.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { toast } from 'sonner';\n\nexport function Notification29() {\n\tfunction showNotification(): void {\n\t\ttoast('Event has been created', {\n\t\t\taction: {\n\t\t\t\tlabel: 'Undo',\n\t\t\t\tonClick: () => console.log('Undo'),\n\t\t\t},\n\t\t});\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button className=\"h-8\" variant=\"outline\" size=\"sm\" onClick={() => showNotification()}>\n\t\t\t\tAction\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

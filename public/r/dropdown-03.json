@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dropdown-03",
+	"type": "registry:component",
+	"title": "Dropdown 03",
+	"description": "SimUI Dropdown 03 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-dropdown-menu.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dropdown-03.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dropdown-03.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport {\n\tDropdownMenu,\n\tDropdownMenuContent,\n\tDropdownMenuGroup,\n\tDropdownMenuItem,\n\tDropdownMenuTrigger,\n} from '@/components/ui/dropdown-menu';\nimport { BoltIcon, ChevronDownIcon, CopyPlusIcon, FileIcon, Layers2Icon } from 'lucide-react';\n\nexport function Dropdown03() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex w-40 items-center justify-center\">\n\t\t\t\t<DropdownMenu>\n\t\t\t\t\t<DropdownMenuTrigger asChild>\n\t\t\t\t\t\t<Button className=\"h-9 w-full\" variant=\"outline\" size=\"sm\">\n\t\t\t\t\t\t\t<span>Menu with icons</span>\n\t\t\t\t\t\t\t<ChevronDownIcon className=\"size-4\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</DropdownMenuTrigger>\n\t\t\t\t\t<DropdownMenuContent className=\"w-40\" align=\"center\">\n\t\t\t\t\t\t<DropdownMenuGroup>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<CopyPlusIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t<span>Copy</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<BoltIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t<span>Edit</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<Layers2Icon className=\"size-4\" />\n\t\t\t\t\t\t\t\t<span>Group</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<FileIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t<span>Clone</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t</DropdownMenuGroup>\n\t\t\t\t\t</DropdownMenuContent>\n\t\t\t\t</DropdownMenu>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

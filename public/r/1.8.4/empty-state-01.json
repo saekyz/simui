@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "empty-state-01",
+	"type": "registry:component",
+	"title": "Empty State 01",
+	"description": "SimUI Empty State 01 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-empty.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/empty-state-01.tsx",
+			"type": "registry:component",
+			"target": "components/simui/empty-state-01.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';\nimport { PlusIcon, SearchIcon } from 'lucide-react';\n\nexport function EmptyState01({\n\tclearSearch,\n\tcreateProject,\n}: {\n\tclearSearch?: (value: void) => void;\n\tcreateProject?: (value: void) => void;\n}) {\n\treturn (\n\t\t<div className=\"block w-full max-w-lg\">\n\t\t\t<Empty className=\"gap-5 px-4 py-8 sm:px-6\">\n\t\t\t\t<EmptyHeader className=\"w-full max-w-none gap-3\">\n\t\t\t\t\t<EmptyMedia className=\"border shadow-xs\" variant=\"icon\" aria-hidden=\"true\">\n\t\t\t\t\t\t<SearchIcon className=\"size-6\" aria-hidden=\"true\" />\n\t\t\t\t\t</EmptyMedia>\n\t\t\t\t\t<EmptyTitle className=\"text-base\">No projects found</EmptyTitle>\n\t\t\t\t\t<EmptyDescription className=\"max-w-88\">\n\t\t\t\t\t\tYour search “Landing page design” did not match any projects. Please try again.\n\t\t\t\t\t</EmptyDescription>\n\t\t\t\t</EmptyHeader>\n\t\t\t\t<EmptyContent className=\"flex-row flex-wrap justify-center gap-3\">\n\t\t\t\t\t<Button type=\"button\" variant=\"outline\" size=\"sm\" onClick={() => clearSearch?.()}>\n\t\t\t\t\t\tClear search\n\t\t\t\t\t</Button>\n\t\t\t\t\t<Button type=\"button\" size=\"sm\" onClick={() => createProject?.()}>\n\t\t\t\t\t\t<PlusIcon className=\"size-4\" aria-hidden=\"true\" /> New project\n\t\t\t\t\t</Button>\n\t\t\t\t</EmptyContent>\n\t\t\t</Empty>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

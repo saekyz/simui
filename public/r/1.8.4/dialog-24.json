@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dialog-24",
+	"type": "registry:component",
+	"title": "Dialog 24",
+	"description": "SimUI Dialog 24 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-dialog.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dialog-24.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dialog-24.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';\nimport { cn } from '@/lib/utils';\nimport { ArrowRightIcon } from 'lucide-react';\nimport { useState } from 'react';\n\ninterface DialogStep {\n\tid: number;\n\ttitle: string;\n\tdescription: string;\n}\nconst steps: DialogStep[] = [\n\t{\n\t\tid: 1,\n\t\ttitle: 'Welcome to SimUI',\n\t\tdescription: 'Discover a powerful collection of components designed to enhance your development workflow.',\n\t},\n\t{\n\t\tid: 2,\n\t\ttitle: 'Explore the Components',\n\t\tdescription: 'Browse through a wide range of components that can be easily integrated into your projects.',\n\t},\n\t{\n\t\tid: 3,\n\t\ttitle: 'Join the Community',\n\t\tdescription: 'Connect with other developers, share your projects, and get inspired by the SimUI community.',\n\t},\n\t{\n\t\tid: 4,\n\t\ttitle: 'Get Started',\n\t\tdescription: 'Start building amazing applications with SimUI and take your development to the next level.',\n\t},\n];\n\nexport function Dialog24() {\n\tconst [dialogOpen, setDialogOpen] = useState(false);\n\tconst [currentStepIndex, setCurrentStepIndex] = useState(1);\n\tconst currentStep = steps.find((step) => step.id === currentStepIndex);\n\tfunction onNextStep(): void {\n\t\tif (currentStepIndex < steps.length) {\n\t\t\tsetCurrentStepIndex((index) => index + 1);\n\t\t} else {\n\t\t\tcloseDialog();\n\t\t}\n\t}\n\tfunction closeDialog(): void {\n\t\tsetDialogOpen(false);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Dialog open={dialogOpen} onOpenChange={setDialogOpen}>\n\t\t\t\t<DialogTrigger asChild>\n\t\t\t\t\t<Button variant=\"outline\">Onboarding</Button>\n\t\t\t\t</DialogTrigger>\n\t\t\t\t<DialogContent className=\"w-[calc(100vw-2rem)] gap-0 p-0 sm:max-w-[400px]\">\n\t\t\t\t\t<div className=\"p-2\">\n\t\t\t\t\t\t<img\n\t\t\t\t\t\t\tclassName=\"w-full rounded-md\"\n\t\t\t\t\t\t\tsrc=\"/assets/logos/logo-with-bg.png\"\n\t\t\t\t\t\t\talt=\"Logo\"\n\t\t\t\t\t\t\twidth=\"382\"\n\t\t\t\t\t\t\theight=\"216\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"px-6 pt-3 pb-6\">\n\t\t\t\t\t\t<div className=\"flex flex-col gap-1 pb-4\">\n\t\t\t\t\t\t\t<h3 className=\"text-lg font-semibold\">{currentStep?.title}</h3>\n\t\t\t\t\t\t\t<p className=\"text-muted-foreground text-sm\">{currentStep?.description}</p>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"flex justify-between\">\n\t\t\t\t\t\t\t<div className=\"flex items-center justify-center gap-2\">\n\t\t\t\t\t\t\t\t{steps.map((step, index) => (\n\t\t\t\t\t\t\t\t\t<div key={step.id} className={cn(step.id === currentStep?.id ? 'opacity-100' : 'opacity-20')} />\n\t\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<div className=\"flex gap-2\">\n\t\t\t\t\t\t\t\t<Button size=\"sm\" variant=\"outline\" onClick={() => closeDialog()}>\n\t\t\t\t\t\t\t\t\tSkip\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t\t<Button className=\"group\" size=\"sm\" onClick={() => onNextStep()}>\n\t\t\t\t\t\t\t\t\t{currentStepIndex === steps.length ? (\n\t\t\t\t\t\t\t\t\t\t<>Okay</>\n\t\t\t\t\t\t\t\t\t) : (\n\t\t\t\t\t\t\t\t\t\t<>\n\t\t\t\t\t\t\t\t\t\t\tNext{' '}\n\t\t\t\t\t\t\t\t\t\t\t<ArrowRightIcon className=\"ms-1 size-4 transition-transform duration-150 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5\" />\n\t\t\t\t\t\t\t\t\t\t</>\n\t\t\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</DialogContent>\n\t\t\t</Dialog>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

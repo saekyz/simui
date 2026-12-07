@@ -19,7 +19,7 @@ export function Calendar13() {
 							className="appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
 							id="time-input-13"
 							type="time"
-							value="13:00:00"
+							defaultValue="13:00:00"
 						/>
 						<InputGroupAddon>
 							<ClockIcon />

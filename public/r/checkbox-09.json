@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "checkbox-09",
+	"type": "registry:component",
+	"title": "Checkbox 09",
+	"description": "SimUI Checkbox 09 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-checkbox.json",
+		"https://simui.dev/r/ui-input.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/checkbox-09.tsx",
+			"type": "registry:component",
+			"target": "components/simui/checkbox-09.tsx",
+			"content": "import { Checkbox } from '@/components/ui/checkbox';\nimport { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\nimport { useId, useState } from 'react';\n\nexport function Checkbox09() {\n\tconst id = useId();\n\tconst [checked, setChecked] = useState<boolean>(false);\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `checkbox-09-${id}-${suffix}`;\n\t}\n\treturn (\n\t\t<div className=\"w-full max-w-[230px]\">\n\t\t\t<div className=\"flex items-start gap-3\">\n\t\t\t\t<Checkbox id={uniqueId('checkbox09')} checked={checked} onCheckedChange={(v) => setChecked(v === true)} />\n\t\t\t\t<Label className=\"flex items-start gap-2\" htmlFor={uniqueId('checkbox09')}>\n\t\t\t\t\t<div className=\"grid grow gap-2 pt-0.5\">\n\t\t\t\t\t\t<span>Subscribe to newsletter</span>\n\t\t\t\t\t\t<span className=\"text-muted-foreground text-xs\">Get the latest news and updates from us.</span>\n\t\t\t\t\t</div>\n\t\t\t\t</Label>\n\t\t\t</div>\n\t\t\t<div\n\t\t\t\tclassName=\"grid transition-all duration-200 ease-in-out data-[state=collapsed]:grid-rows-[0fr] data-[state=collapsed]:opacity-0 data-[state=expanded]:grid-rows-[1fr] data-[state=expanded]:opacity-100 motion-reduce:transition-none\"\n\t\t\t\tdata-state={checked ? 'expanded' : 'collapsed'}>\n\t\t\t\t<div className=\"pointer-events-none -m-2 overflow-hidden p-2\">\n\t\t\t\t\t<div className=\"pointer-events-auto mt-3\">\n\t\t\t\t\t\t<Input className=\"h-9 w-full\" type=\"text\" placeholder=\"Enter your email address\" />\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "attachment-05",
+	"type": "registry:component",
+	"title": "Attachment 05",
+	"description": "SimUI Attachment 05 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-attachment.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/attachment-05.tsx",
+			"type": "registry:component",
+			"target": "components/simui/attachment-05.tsx",
+			"content": "import {\n\tAttachment,\n\tAttachmentAction,\n\tAttachmentActions,\n\tAttachmentContent,\n\tAttachmentDescription,\n\tAttachmentGroup,\n\tAttachmentMedia,\n\tAttachmentTitle,\n} from '@/components/ui/attachment';\nimport { DownloadIcon, XIcon } from 'lucide-react';\n\nexport function Attachment05() {\n\treturn (\n\t\t<div className=\"w-full max-w-sm\">\n\t\t\t<AttachmentGroup className=\"mx-auto max-w-fit\" role=\"list\" aria-label=\"Image attachments\">\n\t\t\t\t<Attachment orientation=\"vertical\" role=\"listitem\">\n\t\t\t\t\t<AttachmentMedia variant=\"image\">\n\t\t\t\t\t\t<img src=\"/assets/backgrounds/bg-03.jpg\" alt=\"Coastal landscape preview\" width=\"120\" height=\"120\" />\n\t\t\t\t\t</AttachmentMedia>\n\t\t\t\t\t<AttachmentContent>\n\t\t\t\t\t\t<AttachmentTitle>coast.jpg</AttachmentTitle>\n\t\t\t\t\t\t<AttachmentDescription>2.1 MB</AttachmentDescription>\n\t\t\t\t\t</AttachmentContent>\n\t\t\t\t\t<AttachmentActions>\n\t\t\t\t\t\t<AttachmentAction aria-label=\"Download coast.jpg\">\n\t\t\t\t\t\t\t<DownloadIcon className=\"size-3\" />\n\t\t\t\t\t\t</AttachmentAction>\n\t\t\t\t\t</AttachmentActions>\n\t\t\t\t</Attachment>\n\t\t\t\t<Attachment orientation=\"vertical\" role=\"listitem\">\n\t\t\t\t\t<AttachmentMedia variant=\"image\">\n\t\t\t\t\t\t<img src=\"/assets/backgrounds/bg-05.jpg\" alt=\"Abstract landscape preview\" width=\"120\" height=\"120\" />\n\t\t\t\t\t</AttachmentMedia>\n\t\t\t\t\t<AttachmentContent>\n\t\t\t\t\t\t<AttachmentTitle>cover-art.jpg</AttachmentTitle>\n\t\t\t\t\t\t<AttachmentDescription>3.7 MB</AttachmentDescription>\n\t\t\t\t\t</AttachmentContent>\n\t\t\t\t\t<AttachmentActions>\n\t\t\t\t\t\t<AttachmentAction aria-label=\"Remove cover-art.jpg\">\n\t\t\t\t\t\t\t<XIcon className=\"size-3\" />\n\t\t\t\t\t\t</AttachmentAction>\n\t\t\t\t\t</AttachmentActions>\n\t\t\t\t</Attachment>\n\t\t\t</AttachmentGroup>\n\t\t\t<p className=\"text-muted-foreground mt-2 truncate text-center text-xs\">Vertical image attachment group</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

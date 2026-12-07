@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "badge-20",
+	"type": "registry:component",
+	"title": "Badge 20",
+	"description": "SimUI Badge 20 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-badge.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/badge-20.tsx",
+			"type": "registry:component",
+			"target": "components/simui/badge-20.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\nimport { ArrowRightIcon } from 'lucide-react';\n\nexport function Badge20() {\n\treturn (\n\t\t<div>\n\t\t\t<Badge\n\t\t\t\tclassName=\"h-fit gap-2 border-emerald-200 bg-emerald-50 py-[3px] pl-[3px] hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950 dark:hover:bg-emerald-900\"\n\t\t\t\tvariant=\"outline\">\n\t\t\t\t<Badge\n\t\t\t\t\tclassName=\"bg-background truncate border-emerald-200 text-emerald-600 select-none dark:border-emerald-800\"\n\t\t\t\t\tvariant=\"outline\">\n\t\t\t\t\tSuccess\n\t\t\t\t</Badge>\n\t\t\t\t<span className=\"truncate text-emerald-600 select-none\">Profile is updated</span>\n\t\t\t\t<ArrowRightIcon className=\"text-emerald-600\" />\n\t\t\t</Badge>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

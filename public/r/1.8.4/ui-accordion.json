@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-accordion",
+	"type": "registry:ui",
+	"title": "Accordion",
+	"description": "SimUI Accordion primitive.",
+	"dependencies": [
+		"lucide-react@^1.88.0",
+		"radix-ui@1.8.4"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/accordion.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport { ChevronDown, ChevronUp } from 'lucide-react';\nimport { Accordion as AccordionPrimitive } from 'radix-ui';\nimport * as React from 'react';\n\ntype AccordionProps =\n\t| (Omit<AccordionPrimitive.AccordionSingleProps, 'collapsible'> & { collapsible?: boolean })\n\t| AccordionPrimitive.AccordionMultipleProps;\n\nexport function Accordion({ className, ...props }: AccordionProps) {\n\tconst rootProps = (props.type === 'single' ? { collapsible: true, ...props } : props) as React.ComponentProps<\n\t\ttypeof AccordionPrimitive.Root\n\t>;\n\treturn (\n\t\t<AccordionPrimitive.Root data-slot=\"accordion\" className={cn('flex w-full flex-col', className)} {...rootProps} />\n\t);\n}\n\n/** `value` is optional: a stable generated id is used when it is omitted. */\nexport function AccordionItem({\n\tclassName,\n\tvalue,\n\t...props\n}: Omit<React.ComponentProps<typeof AccordionPrimitive.Item>, 'value'> & { value?: string }) {\n\tconst generated = React.useId();\n\treturn (\n\t\t<AccordionPrimitive.Item\n\t\t\tdata-slot=\"accordion-item\"\n\t\t\tvalue={value ?? generated}\n\t\t\tclassName={cn('flex flex-col not-last:border-b', className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nexport function AccordionTrigger({\n\tclassName,\n\tchildren,\n\thideIcon = false,\n\theaderClassName,\n\t...props\n}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & { hideIcon?: boolean; headerClassName?: string }) {\n\treturn (\n\t\t<AccordionPrimitive.Header className={cn('flex', headerClassName)}>\n\t\t\t<AccordionPrimitive.Trigger\n\t\t\t\tdata-slot=\"accordion-trigger\"\n\t\t\t\tclassName={cn(\n\t\t\t\t\t'focus-visible:ring-ring/50 focus-visible:border-ring focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:text-muted-foreground! group/accordion-trigger relative flex flex-1 items-start justify-between rounded-md border border-transparent py-4 text-start text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-3 disabled:pointer-events-none disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:text-[length:--spacing(4)]',\n\t\t\t\t\tclassName,\n\t\t\t\t)}\n\t\t\t\t{...props}>\n\t\t\t\t{children}\n\t\t\t\t{!hideIcon && (\n\t\t\t\t\t<>\n\t\t\t\t\t\t<ChevronDown\n\t\t\t\t\t\t\tdata-slot=\"accordion-trigger-icon\"\n\t\t\t\t\t\t\tclassName=\"pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t\t<ChevronUp\n\t\t\t\t\t\t\tdata-slot=\"accordion-trigger-icon\"\n\t\t\t\t\t\t\tclassName=\"pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t</>\n\t\t\t\t)}\n\t\t\t</AccordionPrimitive.Trigger>\n\t\t</AccordionPrimitive.Header>\n\t);\n}\n\nexport function AccordionContent({\n\tclassName,\n\tinnerClassName,\n\tchildren,\n\t...props\n}: React.ComponentProps<typeof AccordionPrimitive.Content> & { innerClassName?: string }) {\n\treturn (\n\t\t<AccordionPrimitive.Content\n\t\t\tdata-slot=\"accordion-content\"\n\t\t\tclassName={cn(\n\t\t\t\t'data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm',\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}>\n\t\t\t<div\n\t\t\t\tclassName={cn(\n\t\t\t\t\t'[&_a]:hover:text-foreground pt-0 pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4',\n\t\t\t\t\tinnerClassName,\n\t\t\t\t)}>\n\t\t\t\t{children}\n\t\t\t</div>\n\t\t</AccordionPrimitive.Content>\n\t);\n}\n"
+		}
+	]
+}

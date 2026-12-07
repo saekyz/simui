@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-10",
+	"type": "registry:component",
+	"title": "Select 10",
+	"description": "SimUI Select 10 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-native-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-10.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-10.tsx",
+			"content": "import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@/components/ui/native-select';\n\nexport function Select10() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t<FieldLabel htmlFor=\"native-select-10\">Select with option groups (native)</FieldLabel>\n\t\t\t\t\t<NativeSelect id=\"native-select-10\">\n\t\t\t\t\t\t<NativeSelectOption value=\"\">Select department</NativeSelectOption>\n\t\t\t\t\t\t<NativeSelectOptGroup label=\"Engineering\">\n\t\t\t\t\t\t\t<NativeSelectOption value=\"frontend\">Frontend</NativeSelectOption>\n\t\t\t\t\t\t\t<NativeSelectOption value=\"backend\">Backend</NativeSelectOption>\n\t\t\t\t\t\t\t<NativeSelectOption value=\"devops\">DevOps</NativeSelectOption>\n\t\t\t\t\t\t</NativeSelectOptGroup>\n\t\t\t\t\t\t<NativeSelectOptGroup label=\"Sales\">\n\t\t\t\t\t\t\t<NativeSelectOption value=\"sales-rep\">Sales Rep</NativeSelectOption>\n\t\t\t\t\t\t\t<NativeSelectOption value=\"account-manager\">Account Manager</NativeSelectOption>\n\t\t\t\t\t\t\t<NativeSelectOption value=\"sales-director\">Sales Director</NativeSelectOption>\n\t\t\t\t\t\t</NativeSelectOptGroup>\n\t\t\t\t\t</NativeSelect>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

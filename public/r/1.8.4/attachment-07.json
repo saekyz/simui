@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "attachment-07",
+	"type": "registry:component",
+	"title": "Attachment 07",
+	"description": "SimUI Attachment 07 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-attachment.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/attachment-07.tsx",
+			"type": "registry:component",
+			"target": "components/simui/attachment-07.tsx",
+			"content": "import {\n\tAttachment,\n\tAttachmentAction,\n\tAttachmentActions,\n\tAttachmentContent,\n\tAttachmentDescription,\n\tAttachmentMedia,\n\tAttachmentTitle,\n\ttype AttachmentState,\n} from '@/components/ui/attachment';\nimport { CircleCheckIcon, RefreshCwIcon, TriangleAlertIcon } from 'lucide-react';\nimport { createElement, useState } from 'react';\n\nexport function Attachment07() {\n\tconst [state, setState] = useState<AttachmentState>('error');\n\tfunction retry(): void {\n\t\tsetState('done');\n\t}\n\treturn (\n\t\t<div className=\"w-full max-w-sm\">\n\t\t\t<Attachment className=\"w-full\" state={state}>\n\t\t\t\t<AttachmentMedia>\n\t\t\t\t\t{createElement(state === 'error' ? TriangleAlertIcon : CircleCheckIcon, { className: 'size-4' })}\n\t\t\t\t</AttachmentMedia>\n\t\t\t\t<AttachmentContent>\n\t\t\t\t\t<AttachmentTitle>customer-data.csv</AttachmentTitle>\n\t\t\t\t\t<AttachmentDescription aria-live=\"polite\">\n\t\t\t\t\t\t{state === 'error' ? 'Upload interrupted · Try again' : 'Upload complete · 936 KB'}\n\t\t\t\t\t</AttachmentDescription>\n\t\t\t\t</AttachmentContent>\n\t\t\t\t{state === 'error' ? (\n\t\t\t\t\t<AttachmentActions>\n\t\t\t\t\t\t<AttachmentAction aria-label=\"Retry customer-data.csv upload\" onClick={() => retry()}>\n\t\t\t\t\t\t\t<RefreshCwIcon className=\"size-3\" />\n\t\t\t\t\t\t</AttachmentAction>\n\t\t\t\t\t</AttachmentActions>\n\t\t\t\t) : null}\n\t\t\t</Attachment>\n\t\t\t<p className=\"text-muted-foreground mt-2 truncate text-center text-xs\">Failed attachment with retry action</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "slider-07",
+	"type": "registry:component",
+	"title": "Slider 07",
+	"description": "SimUI Slider 07 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-label.json",
+		"https://simui.dev/r/1.8.4/ui-slider.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/slider-07.tsx",
+			"type": "registry:component",
+			"target": "components/simui/slider-07.tsx",
+			"content": "import { labelClass } from '@/components/ui/label';\nimport { Slider } from '@/components/ui/slider';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\nconst max = 12;\nconst skipInterval = 2;\n\nexport function Slider07() {\n\tconst ticks = [...Array(max + 1)].map((_, i) => i);\n\tconst [value, setValue] = useState([4]);\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<span className={cn(labelClass, 'mb-4')}>Slider with ticks</span>\n\t\t\t<Slider value={value} onValueChange={setValue} max={max} />\n\t\t\t<div className=\"text-muted-foreground mt-3 flex w-full items-center justify-between gap-1 px-2 text-xs font-medium\">\n\t\t\t\t{ticks.map((tick, index) => (\n\t\t\t\t\t<span key={tick} className=\"flex w-0 flex-col items-center justify-center gap-2\">\n\t\t\t\t\t\t<span className={cn('bg-muted-foreground/70 h-1 w-px', { 'h-0.5!': tick % skipInterval !== 0 })} />\n\t\t\t\t\t\t<span className={cn({ 'opacity-0': tick % skipInterval !== 0 })}>{tick}</span>\n\t\t\t\t\t</span>\n\t\t\t\t))}\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

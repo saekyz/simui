@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "avatar-12",
+	"type": "registry:component",
+	"title": "Avatar 12",
+	"description": "SimUI Avatar 12 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-avatar.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/avatar-12.tsx",
+			"type": "registry:component",
+			"target": "components/simui/avatar-12.tsx",
+			"content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';\n\nexport function Avatar12() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex -space-x-2\">\n\t\t\t\t<Avatar className=\"border-background size-6 border\">\n\t\t\t\t\t<AvatarImage src=\"/assets/avatars/mathilde-lewis.png\" alt=\"Mathilde Lewis\" />\n\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t\t</Avatar>\n\t\t\t\t<Avatar className=\"border-background size-6 border\">\n\t\t\t\t\t<AvatarImage src=\"/assets/avatars/alan-cooper.png\" alt=\"Alan Cooper\" />\n\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t\t</Avatar>\n\t\t\t\t<Avatar className=\"border-background size-6 border\">\n\t\t\t\t\t<AvatarImage src=\"/assets/avatars/skylar-dias.png\" alt=\"Skylar Dias\" />\n\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t\t</Avatar>\n\t\t\t\t<Avatar className=\"border-background size-6 border\">\n\t\t\t\t\t<AvatarImage src=\"/assets/avatars/alexis-sears.png\" alt=\"Alexis Sears\" />\n\t\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t\t</Avatar>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

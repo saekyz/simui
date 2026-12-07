@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "slider-13",
+	"type": "registry:component",
+	"title": "Slider 13",
+	"description": "SimUI Slider 13 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-label.json",
+		"https://simui.dev/r/1.8.4/ui-slider.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/slider-13.tsx",
+			"type": "registry:component",
+			"target": "components/simui/slider-13.tsx",
+			"content": "import { labelClass } from '@/components/ui/label';\nimport { Slider } from '@/components/ui/slider';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\nconst ratingLabels = ['Awful', 'Poor', 'Okay', 'Good', 'Amazing'];\n\nexport function Slider13() {\n\tconst [value, setValue] = useState([3]);\n\tconst computedLabel = ratingLabels[value[0] - 1];\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<div className=\"mb-4 flex items-center justify-between\">\n\t\t\t\t<span className={cn(labelClass)}>Rate your experience</span>\n\t\t\t\t<span className={cn(labelClass)}>{computedLabel}</span>\n\t\t\t</div>\n\t\t\t<div className=\"flex items-center gap-2\">\n\t\t\t\t<span className=\"text-2xl\">😡</span>\n\t\t\t\t<Slider min={1} max={5} value={value} onValueChange={setValue} />\n\t\t\t\t<span className=\"text-2xl\">😍</span>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

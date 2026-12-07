@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-53",
+	"type": "registry:component",
+	"title": "Input 53",
+	"description": "SimUI Input 53 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-input.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-53.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-53.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { labelClass } from '@/components/ui/label';\nimport { cn } from '@/lib/utils';\n\nexport function Input53() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<span className={cn(labelClass, 'mb-2 text-sm')} id=\"input-53-label\">\n\t\t\t\tSimple input\n\t\t\t</span>\n\t\t\t<div className=\"flex -space-x-px\" role=\"group\" aria-labelledby=\"input-53-label\">\n\t\t\t\t<Input className=\"rounded-r-none focus-visible:z-20\" type=\"text\" placeholder=\"From\" aria-label=\"From\" />\n\t\t\t\t<Input className=\"rounded-l-none focus-visible:z-20\" type=\"text\" placeholder=\"To\" aria-label=\"To\" />\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

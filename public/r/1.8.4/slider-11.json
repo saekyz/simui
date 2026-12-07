@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "slider-11",
+	"type": "registry:component",
+	"title": "Slider 11",
+	"description": "SimUI Slider 11 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-input.json",
+		"https://simui.dev/r/1.8.4/ui-label.json",
+		"https://simui.dev/r/1.8.4/ui-slider.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/slider-11.tsx",
+			"type": "registry:component",
+			"target": "components/simui/slider-11.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Input } from '@/components/ui/input';\nimport { labelClass } from '@/components/ui/label';\nimport { Slider } from '@/components/ui/slider';\nimport { cn } from '@/lib/utils';\nimport { RotateCcwIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nconst defaultTemperature = 1;\nconst initialTemperature = 1.25;\nconst min = 0;\nconst max = 2;\n\nexport function Slider11() {\n\tconst [value, setValue] = useState([initialTemperature]);\n\tfunction onReset(): void {\n\t\tsetValue([defaultTemperature]);\n\t}\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<div className=\"mb-4 flex items-center justify-between\">\n\t\t\t\t<span className={cn(labelClass)}>Temperature</span>\n\t\t\t\t<div className=\"flex gap-1\">\n\t\t\t\t\t{value[0] !== defaultTemperature ? (\n\t\t\t\t\t\t<Button className=\"size-7\" size=\"icon\" variant=\"ghost\" onClick={() => onReset()}>\n\t\t\t\t\t\t\t<RotateCcwIcon className=\"size-4\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t) : null}\n\t\t\t\t\t<Input\n\t\t\t\t\t\tclassName=\"h-7 w-12 px-2 py-0\"\n\t\t\t\t\t\tmin={min}\n\t\t\t\t\t\tmax={max}\n\t\t\t\t\t\tvalue={value[0]}\n\t\t\t\t\t\tonChange={(e) => {\n\t\t\t\t\t\t\tconst event = e.target.value;\n\t\t\t\t\t\t\tsetValue([Number(event)]);\n\t\t\t\t\t\t}}\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<Slider min={min} max={max} step={0.01} value={value} onValueChange={setValue} />\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

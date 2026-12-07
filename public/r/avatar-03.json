@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "avatar-03",
+	"type": "registry:component",
+	"title": "Avatar 03",
+	"description": "SimUI Avatar 03 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-avatar.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/avatar-03.tsx",
+			"type": "registry:component",
+			"target": "components/simui/avatar-03.tsx",
+			"content": "import { Avatar, AvatarFallback } from '@/components/ui/avatar';\nimport { UserIcon } from 'lucide-react';\n\nexport function Avatar03() {\n\treturn (\n\t\t<div>\n\t\t\t<Avatar className=\"border-border/50 size-10 border\">\n\t\t\t\t<AvatarFallback className=\"bg-muted text-muted-foreground\">\n\t\t\t\t\t<UserIcon className=\"size-6\" />\n\t\t\t\t</AvatarFallback>\n\t\t\t</Avatar>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { ClientOnly } from '@/shared/components/client-only';
 import { analytics, type ComponentInteractionType } from '@core/services/analytics.service';
 import { REGISTRY_VERSION_QUERY_PARAM } from '@core/services/registry-version.store';
 import { REGISTRY_LIBRARY_NAME } from '@core/shell/registry-version-menu';
@@ -135,7 +136,11 @@ export function ComponentCard({
 				onInput={() => trackDemoInteraction('input')}
 				onChange={() => trackDemoInteraction('change')}
 				onKeyDown={() => trackDemoInteraction('keyboard')}>
-				{Component && <Component />}
+				{Component && (
+					<ClientOnly>
+						<Component />
+					</ClientOnly>
+				)}
 			</div>
 			<Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
 				<div className="absolute -top-2 right-0 flex w-full items-center justify-between px-2 pt-2">

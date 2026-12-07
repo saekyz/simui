@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-52",
+	"type": "registry:component",
+	"title": "Button 52",
+	"description": "SimUI Button 52 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-52.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-52.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { cn } from '@/lib/utils';\nimport { CircleDotIcon, CircleIcon, SquareIcon, TriangleIcon, XIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Button52() {\n\tconst [direction, setDirection] = useState<'up' | 'down' | 'right' | 'left' | 'center'>('center');\n\tfunction onMoveCircle(newDirection: 'up' | 'down' | 'right' | 'left' | 'center'): void {\n\t\tsetDirection(newDirection);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"inline-grid w-fit grid-cols-3 gap-1\">\n\t\t\t\t<Button\n\t\t\t\t\tclassName=\"col-start-2\"\n\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\tsize=\"icon\"\n\t\t\t\t\tonMouseDown={() => onMoveCircle('up')}\n\t\t\t\t\tonMouseUp={() => onMoveCircle('center')}>\n\t\t\t\t\t<TriangleIcon className=\"size-4\" />\n\t\t\t\t</Button>\n\t\t\t\t<Button\n\t\t\t\t\tclassName=\"col-start-1\"\n\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\tsize=\"icon\"\n\t\t\t\t\tonMouseDown={() => onMoveCircle('left')}\n\t\t\t\t\tonMouseUp={() => onMoveCircle('center')}>\n\t\t\t\t\t<SquareIcon className=\"size-4\" />\n\t\t\t\t</Button>\n\t\t\t\t<div className=\"flex items-center justify-center\" aria-hidden=\"true\">\n\t\t\t\t\t<CircleDotIcon\n\t\t\t\t\t\tclassName={cn('size-4 opacity-100 transition-all duration-200 motion-reduce:transition-none', {\n\t\t\t\t\t\t\t'translate-x-3': direction === 'right',\n\t\t\t\t\t\t\t'-translate-x-3': direction === 'left',\n\t\t\t\t\t\t\t'translate-y-3': direction === 'down',\n\t\t\t\t\t\t\t'-translate-y-3': direction === 'up',\n\t\t\t\t\t\t\t'translate-x-0 translate-y-0 opacity-60': direction === 'center',\n\t\t\t\t\t\t})}\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t\t<Button\n\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\tsize=\"icon\"\n\t\t\t\t\tonMouseDown={() => onMoveCircle('right')}\n\t\t\t\t\tonMouseUp={() => onMoveCircle('center')}>\n\t\t\t\t\t<CircleIcon className=\"size-4\" />\n\t\t\t\t</Button>\n\t\t\t\t<Button\n\t\t\t\t\tclassName=\"col-start-2\"\n\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\tsize=\"icon\"\n\t\t\t\t\tonMouseDown={() => onMoveCircle('down')}\n\t\t\t\t\tonMouseUp={() => onMoveCircle('center')}>\n\t\t\t\t\t<XIcon className=\"size-4\" />\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

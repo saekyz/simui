@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-radio-group",
+	"type": "registry:ui",
+	"title": "Radio Group",
+	"description": "SimUI Radio Group primitive.",
+	"dependencies": [
+		"radix-ui@1.8.4"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/radio-group.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport { RadioGroup as RadioGroupPrimitive } from 'radix-ui';\nimport * as React from 'react';\n\nexport function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {\n\treturn (\n\t\t<RadioGroupPrimitive.Root\n\t\t\tdata-slot=\"radio-group\"\n\t\t\tclassName={cn('aria-invalid:text-destructive grid gap-3', className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\n/**\n * Radio item. Renders the default indicator unless `children` are provided.\n * The item is the `group`, so custom indicators can use `group-data-[state=checked]:`,\n * `group-data-disabled:` and `group-focus-visible:`.\n */\nexport function RadioGroupItem({\n\tclassName,\n\tchildren,\n\t...props\n}: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {\n\treturn (\n\t\t<RadioGroupPrimitive.Item\n\t\t\tdata-slot=\"radio-group-item\"\n\t\t\tclassName={cn(\n\t\t\t\t'group relative flex items-center gap-x-3 outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50',\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}>\n\t\t\t{children ?? <RadioIndicator />}\n\t\t</RadioGroupPrimitive.Item>\n\t);\n}\n\nexport function RadioIndicator({ className, ...props }: React.ComponentProps<'span'>) {\n\treturn (\n\t\t<span\n\t\t\tdata-slot=\"radio-group-indicator\"\n\t\t\tclassName={cn(\n\t\t\t\t'border-input text-primary group-focus-visible:border-ring group-focus-visible:ring-ring/50 dark:bg-input/30 group-data-[state=checked]:border-primary relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border shadow-xs transition-[color,box-shadow] outline-none group-focus-visible:ring-[3px]',\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}>\n\t\t\t<span className=\"group-data-[state=checked]:bg-primary size-2 rounded-full bg-transparent\" />\n\t\t</span>\n\t);\n}\n"
+		}
+	]
+}

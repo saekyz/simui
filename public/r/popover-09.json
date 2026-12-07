@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "popover-09",
+	"type": "registry:component",
+	"title": "Popover 09",
+	"description": "SimUI Popover 09 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-popover.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/popover-09.tsx",
+			"type": "registry:component",
+			"target": "components/simui/popover-09.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';\nimport { useState } from 'react';\n\nconst emojis = ['😀', '😂', '😍', '😎', '🤔', '👍', '🎉', '😢', '🔥', '🙏', '🙌', '🚀'];\n\nexport function Popover09() {\n\tconst [currentEmoji, setCurrentEmoji] = useState(emojis[0]);\n\tconst [open, setOpen] = useState(false);\n\tfunction selectEmoji(emoji: string, ctx: { close: () => void }): void {\n\t\tsetCurrentEmoji(emoji);\n\t\tctx.close();\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Popover open={open} onOpenChange={setOpen}>\n\t\t\t\t<PopoverTrigger asChild>\n\t\t\t\t\t<Button className=\"size-9 text-xl\" variant=\"outline\" size=\"icon\" aria-label=\"Open emoji picker\">\n\t\t\t\t\t\t{currentEmoji}\n\t\t\t\t\t</Button>\n\t\t\t\t</PopoverTrigger>\n\t\t\t\t<PopoverContent className=\"grid w-64 gap-2 p-4 text-center text-xl\" sideOffset={5}>\n\t\t\t\t\t<div className=\"text-left text-sm font-semibold\">Pick an emoji</div>\n\t\t\t\t\t<div className=\"grid grid-cols-6 gap-2\">\n\t\t\t\t\t\t{emojis.map((emoji, index) => (\n\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\tkey={index}\n\t\t\t\t\t\t\t\tclassName=\"size-8 text-xl\"\n\t\t\t\t\t\t\t\tsize=\"icon\"\n\t\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\t\taria-label={emoji}\n\t\t\t\t\t\t\t\tonClick={() => selectEmoji(emoji, { close: () => setOpen(false) })}>\n\t\t\t\t\t\t\t\t{emoji}\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</div>\n\t\t\t\t</PopoverContent>\n\t\t\t</Popover>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

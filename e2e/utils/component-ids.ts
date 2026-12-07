@@ -1,16 +1,16 @@
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 
-const CATEGORIES_DIR = join(process.cwd(), 'src/app/features/component-showcase/categories');
+const CATEGORIES_DIR = join(process.cwd(), 'src/features/component-showcase/categories');
 
 /** IDs the category page renders. Commented-out registry entries are excluded. */
 function renderedIds(category: string): Set<string> {
-	const source = [`${category}.registry.ts`, `${category}.page.ts`]
+	const source = [`${category}.registry.ts`, `${category}.page.tsx`]
 		.map((file) => join(CATEGORIES_DIR, category, file))
 		.filter((file) => existsSync(file))
 		.map((file) => readFileSync(file, 'utf8'))
 		.join('\n');
-	return new Set(Array.from(source.matchAll(/^\s*id:\s*['"]([^'"]+)['"]/gm), (match) => match[1]));
+	return new Set(Array.from(source.matchAll(/\bid:\s*['"]([^'"]+)['"]/g), (match) => match[1]));
 }
 
 const manifest = JSON.parse(readFileSync(join(process.cwd(), 'public/registry/manifest.json'), 'utf8')) as {

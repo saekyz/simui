@@ -108,9 +108,9 @@ export function Card13() {
 							</div>
 						) : (
 							<div className="px-2">
-								<Accordion type="single" defaultValue="item-1">
+								<Accordion type="single" key={currentStep} defaultValue={currentStep}>
 									{steps.map((item, index) => (
-										<AccordionItem key={item.id} className="border-dashed" value="item-1">
+										<AccordionItem key={item.id} className="border-dashed" value={item.id}>
 											<AccordionPrimitive.Header className="flex">
 												<AccordionPrimitive.Trigger
 													className="focus-visible:ring-ring/50 focus-visible:border-ring focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:text-muted-foreground! **:data-[slot=accordion-support-icon]:text-muted-foreground! group/accordion-trigger relative flex flex-1 items-start justify-between rounded-md border border-transparent py-4 text-start text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-3 aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-support-icon]:text-[calc(var(--spacing)*4)] **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:text-[calc(var(--spacing)*4)] motion-reduce:transition-none"
