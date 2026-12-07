@@ -3,6 +3,7 @@ import { ButtonGroup } from '@/components/ui/button-group';
 import { InputGroup, InputGroupInput } from '@/components/ui/input-group';
 import { Label } from '@/components/ui/label';
 import { maskitoNumber, maskitoParseNumber } from '@maskito/kit';
+import { useMaskito } from '@maskito/react';
 import { MinusIcon, PlusIcon } from 'lucide-react';
 
 const form = new FormGroup({
@@ -16,6 +17,7 @@ const numberMaskedInput = maskitoNumber({
 
 export function Input25() {
 	// TODO toSignal: private readonly formValueChange = toSignal(this.form.valueChanges);
+	const maskitoRef = useMaskito({ options: numberMaskedInput });
 	const isDecreaseDisabled = formValueChange?.control === '0';
 	function descreaseValue(): void {
 		const currentValue = form.get('control')?.value ?? '';
@@ -50,7 +52,7 @@ export function Input25() {
 						id="input-25"
 						type="text"
 						formControlName="control"
-						maskito={numberMaskedInput}
+						ref={maskitoRef}
 					/>
 				</InputGroup>
 				<Button variant="outline" size="icon" onClick={() => increaseValue()}>

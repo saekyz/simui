@@ -1,6 +1,7 @@
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { maskitoNumber, maskitoParseNumber } from '@maskito/kit';
+import { useMaskito } from '@maskito/react';
 import { ChevronDownIcon, ChevronUpIcon, EuroIcon } from 'lucide-react';
 
 const form = new FormGroup({
@@ -14,6 +15,7 @@ const numberMaskedInput = maskitoNumber({
 
 export function Input26() {
 	// TODO toSignal: protected readonly formValueChange = toSignal(this.form.valueChanges);
+	const maskitoRef = useMaskito({ options: numberMaskedInput });
 	const isDecreaseDisabled = formValueChange?.control === '0';
 	function descreaseValue(): void {
 		const currentValue = form.get('control')?.value ?? '';
@@ -47,7 +49,7 @@ export function Input26() {
 					id="input-26"
 					type="text"
 					formControlName="control"
-					maskito={numberMaskedInput}
+					ref={maskitoRef}
 				/>
 				<div className="absolute inset-y-0 end-0 mr-px flex flex-col items-center justify-between overflow-hidden rounded-md py-px pr-px pl-1.5">
 					<button

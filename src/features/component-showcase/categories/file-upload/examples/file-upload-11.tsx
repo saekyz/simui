@@ -121,7 +121,7 @@ export function FileUpload11() {
 										className="flex h-8 shrink-0 gap-2 text-xs"
 										size="sm"
 										variant="outline"
-										onClick={() => fileInputRef.current.click()}>
+										onClick={() => fileInputRef.current?.click()}>
 										<CloudUploadIcon className="text-muted-foreground shrink-0 text-xs" /> Add files
 									</Button>
 									<Button
@@ -198,7 +198,7 @@ export function FileUpload11() {
 								<span>∙</span>
 								<span>Up to 200MB</span>
 							</div>
-							<Button className="mt-4" variant="outline" size="sm" onClick={() => fileInputRef.current.click()}>
+							<Button className="mt-4" variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
 								<CloudUploadIcon className="mr-2 size-3" /> Select files
 							</Button>
 						</div>

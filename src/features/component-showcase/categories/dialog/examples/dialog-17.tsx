@@ -10,7 +10,6 @@ export function Dialog17() {
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const [copied, setCopied] = useState<boolean>(false);
 	// TODO inject: protected readonly clipboard = inject(Clipboard);
-	const form: FormGroup = undefined;
 	// TODO inject: private readonly _formBuilder = inject(FormBuilder);
 	const [form, setForm] = useState<FormGroup>(undefined);
 	const members = (() => {

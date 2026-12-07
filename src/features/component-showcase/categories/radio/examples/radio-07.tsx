@@ -68,7 +68,7 @@ export function Radio07() {
 					<RadioGroup
 						className="mt-2 flex gap-2 rounded-md"
 						id={uniqueId('radio-07-1')}
-						ngModel={color}
+						value={color}
 						onValueChange={(event) => {
 							setColor(event);
 						}}>

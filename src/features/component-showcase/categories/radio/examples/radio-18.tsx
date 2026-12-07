@@ -30,7 +30,7 @@ export function Radio18() {
 				<RadioGroup
 					className="mt-2 flex w-full gap-0 -space-x-px"
 					id={uniqueId('radio18')}
-					ngModel={rating}
+					value={rating}
 					onValueChange={(event) => {
 						setRating(event);
 					}}>

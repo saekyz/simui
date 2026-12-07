@@ -14,7 +14,7 @@ export function Radio20() {
 				<RadioGroup
 					className="group after:bg-background relative grid w-full grid-cols-[1fr_1fr] gap-0 text-sm font-medium after:absolute after:inset-y-0 after:w-1/2 after:rounded-sm after:transition-[translate,box-shadow] after:duration-300 after:ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=month]:after:translate-x-0 data-[state=year]:after:translate-x-full after:motion-reduce:transition-none"
 					data-state={value}
-					ngModel={value}
+					value={value}
 					onValueChange={(event) => {
 						setValue(event);
 					}}>

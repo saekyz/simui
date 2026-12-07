@@ -32,7 +32,7 @@ export function Button51() {
 					<Button
 						className="relative size-16 overflow-hidden"
 						variant="outline"
-						onClick={() => fileInputRef.current.click()}>
+						onClick={() => fileInputRef.current?.click()}>
 						{previewUrl ? (
 							<img
 								className="h-full w-full object-cover"

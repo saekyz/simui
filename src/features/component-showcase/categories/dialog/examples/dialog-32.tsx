@@ -2,13 +2,12 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 import { LockKeyholeIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function Dialog32() {
 	const [otpValue, setOtpValue] = useState<string>('');
 	const [countdown, setCountdown] = useState(60);
-	const _intervalId: NodeJS.Timeout = undefined;
-	const [_intervalId, setIntervalId] = useState<NodeJS.Timeout>(undefined);
+	const _intervalId = useRef<NodeJS.Timeout | undefined>(undefined);
 	const [open, setOpen] = useState(false);
 	const isResendDisabled = countdown > 0;
 	function resendCode(): void {
@@ -20,19 +19,17 @@ export function Dialog32() {
 	}
 	function startCountdown(): void {
 		stopCountdown();
-		setIntervalId(
-			setInterval(() => {
-				setCountdown((countdown) => Math.max(0, countdown - 1));
-				if (countdown === 0) {
-					stopCountdown();
-				}
-			}, 1000),
-		);
+		_intervalId.current = setInterval(() => {
+			setCountdown((countdown) => Math.max(0, countdown - 1));
+			if (countdown === 0) {
+				stopCountdown();
+			}
+		}, 1000);
 	}
 	function stopCountdown(): void {
-		if (_intervalId) {
-			clearInterval(_intervalId);
-			setIntervalId(undefined);
+		if (_intervalId.current) {
+			clearInterval(_intervalId.current);
+			_intervalId.current = undefined;
 		}
 	}
 	useEffect(() => {
@@ -82,7 +79,7 @@ export function Dialog32() {
 								className="mt-2"
 								length="6"
 								inputClass="disabled:cursor-not-allowed flex w-100"
-								ngModel={otpValue}>
+								value={otpValue}>
 								<InputOTPGroup className="flex flex-1 items-center justify-center gap-2 text-lg">
 									<InputOTPSlot className="size-12 rounded-md border text-4xl sm:size-16 sm:text-5xl" index={0} />
 									<InputOTPSlot className="size-12 rounded-md border text-4xl sm:size-16 sm:text-5xl" index={1} />

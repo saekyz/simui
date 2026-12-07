@@ -31,7 +31,7 @@ export function Slider16() {
 					<Slider className="[&>div>span]:rounded" min={-10} max={10} value={objectX} onValueChange={setObjectX} />
 					<Input
 						className="h-8 w-12 shrink-0 px-2 py-1"
-						ngModel={objectX[0]}
+						value={objectX[0]}
 						onChange={(e) => {
 							const event = e.target.value;
 							setObjectX([event]);
@@ -43,7 +43,7 @@ export function Slider16() {
 					<Slider className="[&>div>span]:rounded" min={-10} max={10} value={objectY} onValueChange={setObjectY} />
 					<Input
 						className="h-8 w-12 shrink-0 px-2 py-1"
-						ngModel={objectY[0]}
+						value={objectY[0]}
 						onChange={(e) => {
 							const event = e.target.value;
 							setObjectY([event]);
@@ -55,7 +55,7 @@ export function Slider16() {
 					<Slider className="[&>div>span]:rounded" min={-10} max={10} value={objectZ} onValueChange={setObjectZ} />
 					<Input
 						className="h-8 w-12 shrink-0 px-2 py-1"
-						ngModel={objectZ[0]}
+						value={objectZ[0]}
 						onChange={(e) => {
 							const event = e.target.value;
 							setObjectZ([event]);

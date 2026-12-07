@@ -51,6 +51,7 @@ import {
 	UsersIcon,
 } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router';
 
 const SIDEBAR_ITEMS = [
 	{
@@ -222,7 +223,7 @@ export function Sidebar08({ showFullscreenButton = true }: { showFullscreenButto
 										className="group after:bg-background relative grid h-full w-full grid-rows-2 gap-0 after:absolute after:inset-x-0 after:h-1/2 after:rounded-full after:shadow-sm after:transition-[translate,box-shadow] after:duration-300 after:ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=dark]:after:translate-y-0 data-[state=light]:after:translate-y-full after:motion-reduce:transition-none"
 										aria-label="Theme"
 										data-state={theme}
-										ngModel={theme}
+										value={theme}
 										onValueChange={(event) => {
 											setTheme(event);
 										}}>
@@ -278,9 +279,9 @@ export function Sidebar08({ showFullscreenButton = true }: { showFullscreenButto
 								<div className="flex gap-2">
 									{showFullscreenButton ? (
 										<Button className="gap-2 rounded-full" variant="outline" asChild>
-											<a rel="noopener noreferrer" to={['/components/sidebar/view/sidebar-08']}>
+											<Link target="_blank" rel="noopener noreferrer" to="/components/sidebar/view/sidebar-08">
 												View fullscreen <ExternalLinkIcon />
-											</a>
+											</Link>
 										</Button>
 									) : null}
 									<Button className="rounded-full" type="button">

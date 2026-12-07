@@ -4,6 +4,7 @@ import { Label } from '@/components/ui/label';
 import { Popover, PopoverTrigger } from '@/components/ui/popover';
 import { type MaskitoOptions } from '@maskito/core';
 import { maskitoDateRange } from '@maskito/kit';
+import { useMaskito } from '@maskito/react';
 import { addDays, format, isValid, parse } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -24,6 +25,8 @@ export function Input40() {
 	const [selectedStartDate, setSelectedStartDate] = useState<Date | undefined>(null);
 	const [selectedEndDate, setSelectedEndDate] = useState<Date | undefined>(null);
 	const [inputValue, setInputValue] = useState<string>(formatDateRange(selectedStartDate, selectedEndDate));
+	const maskitoRef = useMaskito({ options: mask });
+	const [open, setOpen] = useState(false);
 	function onInputChange(value: string): void {
 		const { startDate, endDate } = parseDateRange(value);
 		if (startDate && isValid(startDate)) {
@@ -83,7 +86,7 @@ export function Input40() {
 	}
 	return (
 		<div className="w-full max-w-[350px]">
-			<Popover>
+			<Popover open={open} onOpenChange={setOpen}>
 				<Label className="mb-2 text-sm" htmlFor="input-40">
 					Date range picker (unavailable dates)
 				</Label>
@@ -92,7 +95,7 @@ export function Input40() {
 						id="input-40"
 						type="text"
 						placeholder="mm/dd/yyyy - mm/dd/yyyy"
-						maskito={mask}
+						ref={maskitoRef}
 						value={inputValue}
 						onChange={(e) => setInputValue(e.target.value)}
 						onChange={(e) => {
@@ -116,7 +119,7 @@ export function Input40() {
 						onStartDateChange={setSelectedStartDate}
 						endDate={selectedEndDate}
 						onEndDateChange={setSelectedEndDate}
-						onEndDateChange={() => onDateRangeChange(ctx)}
+						onEndDateChange={() => onDateRangeChange({ close: () => setOpen(false) })}
 					/>
 				</div>
 			</Popover>

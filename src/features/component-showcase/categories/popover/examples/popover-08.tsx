@@ -16,13 +16,14 @@ const users: User[] = [
 
 export function Popover08() {
 	const [currentAccount, setCurrentAccount] = useState(users[0]);
+	const [open, setOpen] = useState(false);
 	function switchUser(user: User, ctx: { close: () => void }): void {
 		setCurrentAccount(user);
 		ctx.close();
 	}
 	return (
 		<div>
-			<Popover>
+			<Popover open={open} onOpenChange={setOpen}>
 				<PopoverTrigger asChild>
 					<Button className="pl-3" variant="outline" size="sm">
 						<div className="flex items-center gap-2">
@@ -42,7 +43,7 @@ export function Popover08() {
 								<li
 									key={index}
 									className="hover:bg-muted flex cursor-pointer items-center gap-2 rounded-md p-2 transition-colors motion-reduce:transition-none"
-									onClick={() => switchUser(user, ctx)}>
+									onClick={() => switchUser(user, { close: () => setOpen(false) })}>
 									<Avatar className="size-6 border">
 										<AvatarImage src={user.avatar} alt={user.name} />
 										<AvatarFallback>{user.initials}</AvatarFallback>

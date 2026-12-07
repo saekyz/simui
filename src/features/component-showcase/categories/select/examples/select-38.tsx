@@ -123,7 +123,7 @@ export function Select38() {
 											id="input-55"
 											type="text"
 											placeholder="Add framework"
-											ngModel={filterValue}
+											value={filterValue}
 											onChange={(e) => {
 												const event = e.target.value;
 												setFilterValue(event);

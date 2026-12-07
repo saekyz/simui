@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { type MaskitoOptions } from '@maskito/core';
+import { useMaskito } from '@maskito/react';
 import { CreditCardIcon, WalletIcon } from 'lucide-react';
 import { useState } from 'react';
 
@@ -91,6 +92,10 @@ export function Dialog18() {
 		},
 		{ updateOn: 'submit' },
 	);
+	const maskitoRef = useMaskito({ options: nameMask });
+	const maskitoRef2 = useMaskito({ options: creditCardMask });
+	const maskitoRef3 = useMaskito({ options: expiryDateMask });
+	const maskitoRef4 = useMaskito({ options: cvcMask });
 	function onSubmit(): void {
 		if (form.valid) {
 			setIsProcessing(true);
@@ -127,7 +132,7 @@ export function Dialog18() {
 									formControlName="fullName"
 									type="text"
 									placeholder="Name on your card"
-									maskito={nameMask}
+									ref={maskitoRef}
 								/>
 							</Label>
 							<div className="w-full text-sm">
@@ -140,7 +145,7 @@ export function Dialog18() {
 											formControlName="cardNumber"
 											type="text"
 											placeholder="Your card number"
-											maskito={creditCardMask}
+											ref={maskitoRef2}
 										/>
 										<div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 end-0 flex items-end justify-center pe-3 pb-2.5 peer-disabled:opacity-50">
 											<CreditCardIcon className="size-4" />
@@ -156,7 +161,7 @@ export function Dialog18() {
 										formControlName="expiryDate"
 										type="text"
 										placeholder="MM/YY"
-										maskito={expiryDateMask}
+										ref={maskitoRef3}
 									/>
 								</Label>
 								<Label className="flex flex-col items-start gap-2 text-sm">
@@ -166,7 +171,7 @@ export function Dialog18() {
 										formControlName="cvc"
 										type="text"
 										placeholder="000"
-										maskito={cvcMask}
+										ref={maskitoRef4}
 									/>
 								</Label>
 							</div>

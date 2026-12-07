@@ -178,7 +178,7 @@ export function Slider17() {
 								type="number"
 								disabled
 								placeholder="Min price"
-								ngModel={minPrice}
+								value={minPrice}
 								onChange={(e) => {
 									const event = e.target.value;
 									setMinPrice(event);
@@ -196,7 +196,7 @@ export function Slider17() {
 								className="ps-6"
 								type="number"
 								placeholder="Max price"
-								ngModel={maxPrice}
+								value={maxPrice}
 								onChange={(e) => {
 									const event = e.target.value;
 									setMaxPrice(event);

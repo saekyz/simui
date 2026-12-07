@@ -18,7 +18,7 @@ export function Input32() {
 				type="text"
 				placeholder="Type somethings..."
 				maxLength={maxLength}
-				ngModel={value}
+				value={value}
 				onChange={(e) => {
 					const event = e.target.value;
 					setValue(event);

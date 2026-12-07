@@ -17,13 +17,14 @@ const colors: string[] = [
 
 export function Popover07() {
 	const [selectedColor, setSelectedColor] = useState('#60A5FA');
+	const [open, setOpen] = useState(false);
 	function selectColor(color: string, ctx: { close: () => void }): void {
 		setSelectedColor(color);
 		ctx.close();
 	}
 	return (
 		<div>
-			<Popover>
+			<Popover open={open} onOpenChange={setOpen}>
 				<PopoverTrigger asChild>
 					<Button variant="outline" size="sm">
 						<div className="flex items-center gap-2">
@@ -39,7 +40,7 @@ export function Popover07() {
 								key={index}
 								className="border-muted hover:ring-ring size-8 rounded-full border transition-colors hover:ring-2 focus:outline-none motion-reduce:transition-none"
 								aria-label={color}
-								onClick={() => selectColor(color, ctx)}
+								onClick={() => selectColor(color, { close: () => setOpen(false) })}
 								style={{ background: color }}
 							/>
 						))}

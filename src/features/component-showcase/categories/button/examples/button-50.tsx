@@ -42,7 +42,7 @@ export function Button50() {
 							<CircleUserRoundIcon className="size-4 opacity-60" />
 						)}
 					</div>
-					<Button onClick={() => fileInputRef.current.click()}>{buttonLabel}</Button>
+					<Button onClick={() => fileInputRef.current?.click()}>{buttonLabel}</Button>
 					<input
 						className="hidden"
 						type="file"

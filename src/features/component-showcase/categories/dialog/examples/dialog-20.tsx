@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Spinner } from '@/components/ui/spinner';
 import { type MaskitoOptions } from '@maskito/core';
+import { useMaskito } from '@maskito/react';
 import { WalletCardsIcon } from 'lucide-react';
 import { useState } from 'react';
 
@@ -68,6 +69,10 @@ export function Dialog20() {
 		},
 		{ updateOn: 'submit' },
 	);
+	const maskitoRef = useMaskito({ options: nameMask });
+	const maskitoRef2 = useMaskito({ options: creditCardMask });
+	const maskitoRef3 = useMaskito({ options: expiryDateMask });
+	const maskitoRef4 = useMaskito({ options: cvcMask });
 	function onSubmit(): void {
 		if (form.valid) {
 			setIsProcessing(true);
@@ -129,7 +134,7 @@ export function Dialog20() {
 										type="text"
 										placeholder="Name on your card"
 										size="sm"
-										maskito={nameMask}
+										ref={maskitoRef}
 									/>
 								</Label>
 								<div className="flex flex-col -space-y-px">
@@ -144,7 +149,7 @@ export function Dialog20() {
 													type="text"
 													placeholder="Your card number"
 													size="sm"
-													maskito={creditCardMask}
+													ref={maskitoRef2}
 												/>
 												<div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-end justify-center ps-3 pb-2 peer-disabled:opacity-50">
 													<div className="border-input flex h-4.5 w-6.5 items-center justify-center rounded-[3px] border">
@@ -179,7 +184,7 @@ export function Dialog20() {
 											type="text"
 											placeholder="MM/YY"
 											size="sm"
-											maskito={expiryDateMask}
+											ref={maskitoRef3}
 										/>
 										<Input
 											className="w-full flex-1 rounded-none rounded-br-md text-sm focus-visible:z-10"
@@ -187,7 +192,7 @@ export function Dialog20() {
 											type="text"
 											placeholder="000"
 											size="sm"
-											maskito={cvcMask}
+											ref={maskitoRef4}
 										/>
 									</div>
 								</div>

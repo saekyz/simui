@@ -159,7 +159,7 @@ export function FileUpload10() {
 										className="mt-2 flex w-full gap-2 text-xs"
 										size="sm"
 										variant="outline"
-										onClick={() => fileInputRef.current.click()}>
+										onClick={() => fileInputRef.current?.click()}>
 										<UploadIcon className="text-muted-foreground size-4 shrink-0" /> Add more
 									</Button>
 								</div>
@@ -177,7 +177,7 @@ export function FileUpload10() {
 									<span>∙</span>
 									<span>Up to 200MB</span>
 								</div>
-								<Button className="mt-4" variant="outline" size="sm" onClick={() => fileInputRef.current.click()}>
+								<Button className="mt-4" variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
 									<UploadIcon className="mr-2 size-3" /> Select files
 								</Button>
 							</div>

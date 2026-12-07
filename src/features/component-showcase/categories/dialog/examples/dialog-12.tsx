@@ -8,7 +8,7 @@ import {
 	DialogTrigger,
 } from '@/components/ui/dialog';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const defaultOtpValue = '1234';
 
@@ -18,8 +18,7 @@ export function Dialog12() {
 	const [countdown, setCountdown] = useState(60);
 	const [isVerified, setIsVerified] = useState(false);
 	const [isInvalidCode, setIsInvalidCode] = useState(false);
-	const _intervalId: NodeJS.Timeout = undefined;
-	const [_intervalId, setIntervalId] = useState<NodeJS.Timeout>(undefined);
+	const _intervalId = useRef<NodeJS.Timeout | undefined>(undefined);
 	const isResendDisabled = countdown > 0;
 	function otpChanged(event: string): void {
 		setOtpValue(event);
@@ -58,19 +57,17 @@ export function Dialog12() {
 	}
 	function startCountdown(): void {
 		stopCountdown();
-		setIntervalId(
-			setInterval(() => {
-				setCountdown((countdown) => Math.max(0, countdown - 1));
-				if (countdown === 0) {
-					stopCountdown();
-				}
-			}, 1000),
-		);
+		_intervalId.current = setInterval(() => {
+			setCountdown((countdown) => Math.max(0, countdown - 1));
+			if (countdown === 0) {
+				stopCountdown();
+			}
+		}, 1000);
 	}
 	function stopCountdown(): void {
-		if (_intervalId) {
-			clearInterval(_intervalId);
-			setIntervalId(undefined);
+		if (_intervalId.current) {
+			clearInterval(_intervalId.current);
+			_intervalId.current = undefined;
 		}
 	}
 	useEffect(() => {
@@ -133,7 +130,7 @@ export function Dialog12() {
 								className="mt-2"
 								length="4"
 								inputClass="disabled:cursor-not-allowed"
-								ngModel={otpValue}
+								value={otpValue}
 								onChange={(event) => {
 									otpChanged(event);
 								}}>

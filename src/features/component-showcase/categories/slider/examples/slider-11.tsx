@@ -30,7 +30,7 @@ export function Slider11() {
 						className="h-7 w-12 px-2 py-0"
 						min={min}
 						max={max}
-						ngModel={value[0]}
+						value={value[0]}
 						onChange={(e) => {
 							const event = e.target.value;
 							setValue([event]);

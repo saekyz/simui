@@ -32,7 +32,7 @@ export function FileUpload02() {
 					<Button
 						className="relative size-16 overflow-hidden p-0"
 						variant="outline"
-						onClick={() => fileInputRef.current.click()}>
+						onClick={() => fileInputRef.current?.click()}>
 						{previewUrl ? (
 							<img
 								className="h-full w-full object-cover"

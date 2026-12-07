@@ -46,7 +46,7 @@ export function Calendar19({
 	const _computedCalenderClass = cn('rounded-2xl border p-3', calendarClass);
 	const _heading = (() => {
 		const config = _i18n.config();
-		const date = _calendarRef.current.focusedDate();
+		const date = _calendarRef.current?.focusedDate();
 		return {
 			header: config.formatHeader(_dateAdapter.getMonth(date), _dateAdapter.getYear(date)),
 			month: config.formatMonth(_dateAdapter.getMonth(date)),

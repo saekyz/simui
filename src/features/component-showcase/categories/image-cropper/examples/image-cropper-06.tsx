@@ -20,7 +20,7 @@ export function ImageCropper06() {
 			</Cropper>
 			<p className="text-muted-foreground mt-2 w-full text-center text-xs">
 				Cropper with full-rounded mask ·{' '}
-				<a className="underline" href="https://github.com/dofu-lab/image-cropper" rel="noreferrer">
+				<a className="underline" href="https://github.com/dofu-lab/image-cropper" rel="noreferrer" target="_blank">
 					API
 				</a>
 			</p>

@@ -140,7 +140,7 @@ export function FileUpload12() {
 											className="flex h-8 shrink-0 gap-2 text-xs"
 											size="sm"
 											variant="outline"
-											onClick={() => fileInputRef.current.click()}>
+											onClick={() => fileInputRef.current?.click()}>
 											<UploadIcon className="text-muted-foreground shrink-0 text-xs" /> Add more
 										</Button>
 										<Button
@@ -192,7 +192,7 @@ export function FileUpload12() {
 									<span>∙</span>
 									<span>Max 6 files</span>
 								</div>
-								<Button className="mt-4" variant="outline" size="sm" onClick={() => fileInputRef.current.click()}>
+								<Button className="mt-4" variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
 									<UploadIcon className="mr-2 size-3" /> Select image
 								</Button>
 							</div>

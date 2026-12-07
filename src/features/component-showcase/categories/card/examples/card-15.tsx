@@ -9,6 +9,7 @@ import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { type MaskitoOptions } from '@maskito/core';
 import { maskitoTime } from '@maskito/kit';
+import { useMaskito } from '@maskito/react';
 import { ChevronLeftIcon, ChevronRightIcon, PlusIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
 
@@ -173,6 +174,7 @@ export function Card15() {
 		required(schema.time);
 		required(schema.category);
 	});
+	const maskitoRef = useMaskito({ options: timeMask });
 	const selectedDateEvents = (() => {
 		const selected = selectedDate;
 		return events.filter((event) => event.date.toDateString() === selected.toDateString());
@@ -309,7 +311,7 @@ export function Card15() {
 												type="text"
 												placeholder="--:--"
 												size="sm"
-												maskito={timeMask}
+												ref={maskitoRef}
 											/>
 										</div>
 										<div className="bg-muted flex w-full justify-between rounded-b-md p-2">

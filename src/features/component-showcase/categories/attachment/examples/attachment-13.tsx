@@ -7,7 +7,7 @@ import {
 	AttachmentTitle,
 } from '@/components/ui/attachment';
 import { PauseIcon, PlayIcon, RotateCcwIcon, XIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const FILE_SIZE_MB = 2.3;
 
@@ -19,13 +19,11 @@ const COMPLETION_HOLD_MS = 250;
 
 export function Attachment13() {
 	// TODO inject: private readonly destroyRef = inject(DestroyRef);
-	const intervalId: ReturnType<typeof setInterval> = undefined;
-	const completionTimeoutId: ReturnType<typeof setTimeout> = undefined;
+	const intervalId = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+	const completionTimeoutId = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 	const [progressValue, setProgressValue] = useState(INITIAL_PROGRESS);
 	const [isPaused, setIsPaused] = useState(true);
 	const [isBackgroundWiped, setIsBackgroundWiped] = useState(false);
-	const [intervalId, setIntervalId] = useState<ReturnType<typeof setInterval>>(undefined);
-	const [completionTimeoutId, setCompletionTimeoutId] = useState<ReturnType<typeof setTimeout>>(undefined);
 	const isComplete = progressValue === 100;
 	const attachmentState: AttachmentState = (() => {
 		if (isComplete) return 'done';
@@ -74,33 +72,29 @@ export function Attachment13() {
 		setIsBackgroundWiped(false);
 	}
 	function startUpload(): void {
-		if (intervalId !== undefined || isComplete) return;
-		setIntervalId(
-			setInterval(() => {
-				const nextProgress = Math.min(100, progressValue + 1);
-				setProgressValue(nextProgress);
-				if (nextProgress === 100) {
-					stopInterval();
-					setCompletionTimeoutId(
-						setTimeout(() => {
-							setIsBackgroundWiped(true);
-							setCompletionTimeoutId(undefined);
-						}, COMPLETION_HOLD_MS),
-					);
-				}
-			}, PROGRESS_INTERVAL_MS),
-		);
+		if (intervalId.current !== undefined || isComplete) return;
+		intervalId.current = setInterval(() => {
+			const nextProgress = Math.min(100, progressValue + 1);
+			setProgressValue(nextProgress);
+			if (nextProgress === 100) {
+				stopInterval();
+				completionTimeoutId.current = setTimeout(() => {
+					setIsBackgroundWiped(true);
+					completionTimeoutId.current = undefined;
+				}, COMPLETION_HOLD_MS);
+			}
+		}, PROGRESS_INTERVAL_MS);
 	}
 	function stopInterval(): void {
-		if (intervalId === undefined) return;
-		clearInterval(intervalId);
-		setIntervalId(undefined);
+		if (intervalId.current === undefined) return;
+		clearInterval(intervalId.current);
+		intervalId.current = undefined;
 	}
 	function stopTimers(): void {
 		stopInterval();
-		if (completionTimeoutId === undefined) return;
-		clearTimeout(completionTimeoutId);
-		setCompletionTimeoutId(undefined);
+		if (completionTimeoutId.current === undefined) return;
+		clearTimeout(completionTimeoutId.current);
+		completionTimeoutId.current = undefined;
 	}
 	useEffect(() => {
 		// TODO constructor

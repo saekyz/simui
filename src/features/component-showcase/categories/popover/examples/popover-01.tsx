@@ -21,6 +21,7 @@ export function Popover01() {
 		lastOrders: false,
 		totalSpent: false,
 	});
+	const [open, setOpen] = useState(false);
 	function updateFilter(key: FilterKey, checked: boolean): void {
 		setFilters((filters) => ({ ...filters, [key]: checked }));
 	}
@@ -38,7 +39,7 @@ export function Popover01() {
 	}
 	return (
 		<div>
-			<Popover>
+			<Popover open={open} onOpenChange={setOpen}>
 				<PopoverTrigger asChild>
 					<Button className="relative size-9" variant="outline" size="icon">
 						<ListFilterIcon className="size-4" />
@@ -50,9 +51,8 @@ export function Popover01() {
 						<Label className="text-foreground flex items-center font-normal" htmlFor="real-time">
 							<Checkbox
 								id="real-time"
-								ngModel={filters.realTime}
-								onChange={(e) => {
-									const event = e.target.value;
+								checked={filters.realTime}
+								onCheckedChange={(event) => {
 									updateFilter('realTime', event);
 								}}
 							/>{' '}
@@ -61,9 +61,8 @@ export function Popover01() {
 						<Label className="text-foreground flex items-center font-normal" htmlFor="top-channels">
 							<Checkbox
 								id="top-channels"
-								ngModel={filters.topChannels}
-								onChange={(e) => {
-									const event = e.target.value;
+								checked={filters.topChannels}
+								onCheckedChange={(event) => {
 									updateFilter('topChannels', event);
 								}}
 							/>{' '}
@@ -72,9 +71,8 @@ export function Popover01() {
 						<Label className="text-foreground flex items-center font-normal" htmlFor="last-orders">
 							<Checkbox
 								id="last-orders"
-								ngModel={filters.lastOrders}
-								onChange={(e) => {
-									const event = e.target.value;
+								checked={filters.lastOrders}
+								onCheckedChange={(event) => {
 									updateFilter('lastOrders', event);
 								}}
 							/>{' '}
@@ -83,9 +81,8 @@ export function Popover01() {
 						<Label className="text-foreground flex items-center font-normal" htmlFor="total-spent">
 							<Checkbox
 								id="total-spent"
-								ngModel={filters.totalSpent}
-								onChange={(e) => {
-									const event = e.target.value;
+								checked={filters.totalSpent}
+								onCheckedChange={(event) => {
 									updateFilter('totalSpent', event);
 								}}
 							/>{' '}
@@ -94,10 +91,18 @@ export function Popover01() {
 					</div>
 					<hr className="border-muted -mx-4" />
 					<div className="flex justify-between gap-3">
-						<Button className="h-7 w-fit px-2 text-xs" variant="outline" size="sm" onClick={() => clearFilters(ctx)}>
+						<Button
+							className="h-7 w-fit px-2 text-xs"
+							variant="outline"
+							size="sm"
+							onClick={() => clearFilters({ close: () => setOpen(false) })}>
 							Clear
 						</Button>
-						<Button className="h-7 w-fit px-2 text-xs" variant="default" size="sm" onClick={() => applyFilters(ctx)}>
+						<Button
+							className="h-7 w-fit px-2 text-xs"
+							variant="default"
+							size="sm"
+							onClick={() => applyFilters({ close: () => setOpen(false) })}>
 							Apply
 						</Button>
 					</div>

@@ -13,9 +13,8 @@ export function Slider20() {
 				min={min}
 				max={max}
 				step={1}
-				ngModel={value}
-				onChange={(e) => {
-					const event = e.target.value;
+				value={value}
+				onValueChange={(event) => {
 					setValue(event);
 				}}
 			/>

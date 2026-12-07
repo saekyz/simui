@@ -29,7 +29,7 @@ export function Radio19() {
 				<RadioGroup
 					className="grid grid-cols-3 justify-between gap-2 text-sm font-medium"
 					defaultValue="light"
-					ngModel={theme}
+					value={theme}
 					onValueChange={(event) => {
 						setTheme(event);
 					}}>

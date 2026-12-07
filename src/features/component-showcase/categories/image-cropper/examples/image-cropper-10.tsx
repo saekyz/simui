@@ -1,13 +1,13 @@
 import { Cropper, CropperCropArea, CropperDescription, CropperImage, type Area } from '@/components/sim/image-cropper';
 import { Button } from '@/components/ui/button';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const imageUrl = 'assets/backgrounds/bg-12.webp';
 
 export function ImageCropper10() {
 	const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
 	const [croppedImageUrl, setCroppedImageUrl] = useState<string | null>(null);
-	const [cachedImage, setCachedImage] = useState<HTMLImageElement | null>(null);
+	const cachedImage = useRef<HTMLImageElement | null>(null);
 	function onCropChange(pixels: Area | null): void {
 		setCroppedAreaPixels(pixels);
 	}
@@ -40,8 +40,8 @@ export function ImageCropper10() {
 		outputHeight: number = pixelCrop.height,
 	): Promise<Blob | null> {
 		try {
-			cachedImage ??= await createImage(imageSrc);
-			const image = cachedImage;
+			cachedImage.current ??= await createImage(imageSrc);
+			const image = cachedImage.current;
 			const canvas = document.createElement('canvas');
 			const ctx = canvas.getContext('2d');
 			if (!ctx) {
@@ -85,7 +85,7 @@ export function ImageCropper10() {
 			if (url?.startsWith('blob:')) {
 				URL.revokeObjectURL(url);
 			}
-			setCachedImage(null);
+			cachedImage.current = null;
 		};
 	}, []);
 	return (
@@ -119,7 +119,8 @@ export function ImageCropper10() {
 				<a
 					className="hover:text-foreground underline"
 					href="https://github.com/origin-space/image-cropper"
-					rel="noopener noreferrer">
+					rel="noopener noreferrer"
+					target="_blank">
 					API
 				</a>
 			</p>

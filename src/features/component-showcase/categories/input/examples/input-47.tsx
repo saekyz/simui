@@ -3,6 +3,7 @@ import { labelClass } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { type MaskitoOptions } from '@maskito/core';
 import { maskitoDate } from '@maskito/kit';
+import { useMaskito } from '@maskito/react';
 
 const cvcMask: MaskitoOptions = {
 	mask: [/\d/, /\d/, /\d/],
@@ -51,6 +52,9 @@ export function Input47() {
 		},
 		{ updateOn: 'submit' },
 	);
+	const maskitoRef = useMaskito({ options: creditCardMask });
+	const maskitoRef2 = useMaskito({ options: expiryDateMask });
+	const maskitoRef3 = useMaskito({ options: cvcMask });
 	return (
 		<div className="w-full max-w-[350px]">
 			<span className={cn(labelClass, 'mb-2 text-sm')} id="card-47-label">
@@ -67,7 +71,7 @@ export function Input47() {
 							type="text"
 							placeholder="Your card number"
 							size="sm"
-							maskito={creditCardMask}
+							ref={maskitoRef}
 						/>
 						<div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 end-0 flex items-end justify-center pe-3 pb-2 peer-disabled:opacity-50">
 							<div className="border-input flex h-4.5 w-6.5 items-center justify-center rounded-[3px] border">
@@ -97,7 +101,7 @@ export function Input47() {
 						type="text"
 						placeholder="MM / YY"
 						size="sm"
-						maskito={expiryDateMask}
+						ref={maskitoRef2}
 					/>
 					<Input
 						className="w-full flex-1 rounded-none rounded-br-md text-sm shadow-none focus-visible:z-10"
@@ -106,7 +110,7 @@ export function Input47() {
 						type="text"
 						placeholder="000"
 						size="sm"
-						maskito={cvcMask}
+						ref={maskitoRef3}
 					/>
 				</div>
 			</div>

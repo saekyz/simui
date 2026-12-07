@@ -94,7 +94,7 @@ export function FileUpload07() {
 							</div>
 							<span className="mb-1.5 text-sm font-medium">Drop your image here</span>
 							<span className="text-muted-foreground text-xs">SVG, PNG, JPG or GIF (max. 5MB)</span>
-							<Button className="mt-4" variant="outline" size="sm" onClick={() => fileInputRef.current.click()}>
+							<Button className="mt-4" variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
 								<UploadIcon className="mr-2 size-3" /> Select image
 							</Button>
 						</div>

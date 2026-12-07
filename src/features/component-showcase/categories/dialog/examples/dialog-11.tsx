@@ -30,7 +30,7 @@ export function Dialog11() {
 							<RadioGroup
 								className="mt-2 flex gap-0 -space-x-px rounded-md shadow-xs"
 								id="rating-group-11"
-								ngModel={ratingNumber}
+								value={ratingNumber}
 								onValueChange={(event) => {
 									setRatingNumber(event);
 								}}>

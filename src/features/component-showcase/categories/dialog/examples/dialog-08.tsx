@@ -50,7 +50,7 @@ export function Dialog08() {
 							type="text"
 							placeholder="Type Sim UI to confirm"
 							id="dialog08Input"
-							ngModel={inputValue}
+							value={inputValue}
 							onChange={(e) => {
 								const event = e.target.value;
 								setInputValue(event);

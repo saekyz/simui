@@ -46,7 +46,7 @@ export function Input55() {
 						id="input-55"
 						type="text"
 						placeholder="Add a tag"
-						ngModel={value}
+						value={value}
 						onKeyDown={(event) => {
 							if (event.key === 'Enter') {
 								addTag();

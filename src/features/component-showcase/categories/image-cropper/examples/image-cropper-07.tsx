@@ -31,7 +31,7 @@ export function ImageCropper07() {
 			</div>
 			<p className="text-muted-foreground mt-2 w-full text-center text-xs">
 				Cropper with zoom slider ·{' '}
-				<a className="underline" href="https://github.com/dofu-lab/image-cropper" rel="noreferrer">
+				<a className="underline" href="https://github.com/dofu-lab/image-cropper" rel="noreferrer" target="_blank">
 					API
 				</a>
 			</p>

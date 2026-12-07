@@ -20,7 +20,7 @@ export function ImageCropper03() {
 			</Cropper>
 			<p className="text-muted-foreground mt-2 w-full text-center text-xs">
 				Cropper with custom crop area color ·{' '}
-				<a className="underline" href="https://github.com/dofu-lab/image-cropper" rel="noreferrer">
+				<a className="underline" href="https://github.com/dofu-lab/image-cropper" rel="noreferrer" target="_blank">
 					API
 				</a>
 			</p>

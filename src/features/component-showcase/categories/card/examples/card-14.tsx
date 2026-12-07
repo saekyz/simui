@@ -5,7 +5,7 @@ import { Progress } from '@/components/ui/progress';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/lib/utils';
 import { CheckIcon, DotIcon, EllipsisIcon, RefreshCwIcon, SquircleIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface Task {
 	id: string;
@@ -28,9 +28,8 @@ export function Card14() {
 	const [taskItems, setTaskItems] = useState<Task[]>(INITIAL_TASKS.map((t) => ({ ...t })));
 	const [elapsedMs, setElapsedMs] = useState(0);
 	const [pipelineCompleted, setPipelineCompleted] = useState(false);
-	const timerInterval: ReturnType<typeof setInterval> = undefined;
-	const [timerInterval, setTimerInterval] = useState<ReturnType<typeof setInterval>>(undefined);
-	const [startTime, setStartTime] = useState(0);
+	const timerInterval = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+	const startTime = useRef(0);
 	const currentRunningTask = taskItems.find((t) => t.status === 'running');
 	const currentState = currentRunningTask?.state ?? 'Booting';
 	const progress = (() => {
@@ -53,8 +52,8 @@ export function Card14() {
 		setTaskItems(INITIAL_TASKS.map((t) => ({ ...t })));
 		setElapsedMs(0);
 		setPipelineCompleted(false);
-		setStartTime(Date.now());
-		setTimerInterval(setInterval(() => setElapsedMs(Date.now() - startTime), 100));
+		startTime.current = Date.now();
+		timerInterval.current = setInterval(() => setElapsedMs(Date.now() - startTime.current), 100);
 		const items = taskItems;
 		for (let i = 0; i < items.length; i++) {
 			setTaskItems((list) => list.map((t, idx) => (idx === i ? { ...t, status: 'running' } : t)));
@@ -68,9 +67,9 @@ export function Card14() {
 		setPipelineCompleted(true);
 	}
 	function clearTimer(): void {
-		if (timerInterval) {
-			clearInterval(timerInterval);
-			setTimerInterval(undefined);
+		if (timerInterval.current) {
+			clearInterval(timerInterval.current);
+			timerInterval.current = undefined;
 		}
 	}
 	function sleep(ms: number): Promise<void> {

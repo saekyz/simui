@@ -34,7 +34,7 @@ export function Radio16() {
 				<div className="flex-1">
 					<RadioGroup
 						className="group mt-2 flex gap-0 rounded-md"
-						ngModel={rating}
+						value={rating}
 						onValueChange={(event) => {
 							setRating(event);
 						}}>

@@ -175,7 +175,7 @@ function ProfileAvatar() {
 			<Button
 				className="focus-visible:border-ring focus-visible:ring-ring/50 ease absolute top-6 left-6 flex size-8 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-[color,box-shadow] duration-150 outline-none group-hover:opacity-100 hover:bg-black/80 focus-visible:ring-[3px] motion-reduce:transition-none"
 				size="icon"
-				onClick={() => fileInputRef.current.click()}>
+				onClick={() => fileInputRef.current?.click()}>
 				<ImagePlusIcon className="size-4" />
 			</Button>
 			<input
@@ -213,7 +213,7 @@ function ProfileBackground() {
 					<Button
 						className="focus-visible:border-ring focus-visible:ring-ring/50 ease z-5 flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-[color,box-shadow] duration-150 outline-none hover:bg-black/80 focus-visible:ring-[3px] motion-reduce:transition-none"
 						size="icon"
-						onClick={() => fileInputRef.current.click()}>
+						onClick={() => fileInputRef.current?.click()}>
 						<ImagePlusIcon className="size-4" />
 					</Button>
 					<Button

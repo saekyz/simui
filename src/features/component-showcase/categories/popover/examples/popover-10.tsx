@@ -17,6 +17,7 @@ const actions: CommandAction[] = [
 
 export function Popover10() {
 	const [query, setQuery] = useState('');
+	const [open, setOpen] = useState(false);
 	const filteredActions = (() => {
 		const q = query.toLowerCase();
 		return actions.filter((a) => a.label.toLowerCase().includes(q));
@@ -26,7 +27,7 @@ export function Popover10() {
 	}
 	return (
 		<div>
-			<Popover>
+			<Popover open={open} onOpenChange={setOpen}>
 				<PopoverTrigger asChild>
 					<Button variant="outline" size="sm">
 						Command Palette
@@ -45,7 +46,7 @@ export function Popover10() {
 							<li
 								key={index}
 								className="hover:bg-muted flex cursor-pointer items-center justify-between rounded-md p-2 transition-colors motion-reduce:transition-none"
-								onClick={() => execute(action, ctx)}>
+								onClick={() => execute(action, { close: () => setOpen(false) })}>
 								<span>{action.label}</span>
 								<kbd className="bg-muted rounded px-1 py-0.5 text-xs">{action.shortcut}</kbd>
 							</li>
