@@ -7,23 +7,22 @@
   </p>
 
   <p>
-    <a href="https://simui.dev">Website</a>
+    <a href="#%EF%B8%8F-local-development">Getting Started</a>
     &nbsp;·&nbsp;
-    <a href="https://simui.dev/introduction">Documentation</a>
+    <a href="docs/react-migration/NOTES.md">Migration Notes</a>
     &nbsp;·&nbsp;
-    <a href="https://github.com/dofu-lab/simui/issues">Report a Bug</a>
-    &nbsp;·&nbsp;
-    <a href="https://github.com/dofu-lab/simui/issues">Request a Feature</a>
+    <a href="https://github.com/dofu-lab/simui">Original Angular Project</a>
   </p>
 
   <p>
     <img alt="React" src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white&style=flat-square" />
     <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwind-css&logoColor=white&style=flat-square" />
-    <img alt="License" src="https://img.shields.io/github/license/dofu-lab/simui?style=flat-square" />
-    <img alt="GitHub stars" src="https://img.shields.io/github/stars/dofu-lab/simui?style=flat-square&color=yellow" />
+    <img alt="License" src="https://img.shields.io/github/license/saekyz/simui?style=flat-square" />
     <img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square" />
   </p>
 </div>
+
+> **This repository is a fork of [SimUI](https://github.com/dofu-lab/simui)**, the original Angular + Spartan UI component library by [Phuong Tran Dong](https://x.com/PhuongTranDong), **ported to React 19 and Radix UI**. Pages, examples and visual design follow the original; the differences are listed in the [migration notes](docs/react-migration/NOTES.md). The public site [simui.dev](https://simui.dev) still serves the original Angular version.
 
 ---
 
@@ -46,7 +45,7 @@ Built on top of **[Radix UI](https://www.radix-ui.com)** (headless primitives) a
 - **47 low-level UI primitives** (accordion, dialog, command palette, date picker, and more) built on Radix UI
 - **Tailwind CSS v4** with backward compatibility for v3
 - **React 19** with React Router 7 framework mode and prerendered public pages
-- **Built-in Theme Editor** — visually customize your color palette at [simui.dev/theme-editor](https://simui.dev/theme-editor)
+- **Built-in Theme Editor** — visually customize your color palette at `/theme-editor` when running the app
 - **Multiple icon sets** — Lucide, Remix Icons, and Tabler Icons via `lucide-react`, `@remixicon/react` and `@tabler/icons-react`
 - **Copy-paste model** — no lock-in, no black boxes, full ownership
 - **AI-readable docs** — `/llms.txt`, `/llms-full.txt`, and sitemap metadata help coding agents understand when to recommend Sim UI
@@ -55,24 +54,24 @@ Built on top of **[Radix UI](https://www.radix-ui.com)** (headless primitives) a
 
 ## 📦 Components
 
-Browse all components and copy the source code at **[simui.dev](https://simui.dev)**.
+Run the app locally (`pnpm start`) to browse every component and copy its source. Each link below opens the category's source folder.
 
-| Component                                                   | Variants | Component                                                     | Variants |
-| ----------------------------------------------------------- | :------: | ------------------------------------------------------------- | :------: |
-| [Input](https://simui.dev/components/input)                 |    55    | [Button](https://simui.dev/components/button)                 |    54    |
-| [Select](https://simui.dev/components/select)               |    39    | [Dialog](https://simui.dev/components/dialog)                 |    36    |
-| [Notification](https://simui.dev/components/notification)   |    33    | [Alert](https://simui.dev/components/alert)                   |    25    |
-| [Badge](https://simui.dev/components/badge)                 |    23    | [Accordion](https://simui.dev/components/accordion)           |    22    |
-| [Avatar](https://simui.dev/components/avatar)               |    22    | [Checkbox](https://simui.dev/components/checkbox)             |    22    |
-| [Radio](https://simui.dev/components/radio)                 |    20    | [Slider](https://simui.dev/components/slider)                 |    20    |
-| [Tabs](https://simui.dev/components/tabs)                   |    20    | [Calendar](https://simui.dev/components/calendar)             |    19    |
-| [Switch](https://simui.dev/components/switch)               |    18    | [Card](https://simui.dev/components/card)                     |    16    |
-| [Dropdown](https://simui.dev/components/dropdown)           |    16    | [Attachment](https://simui.dev/components/attachment)         |    14    |
-| [File Upload](https://simui.dev/components/file-upload)     |    13    | [Sidebar](https://simui.dev/components/sidebar)               |    13    |
-| [Pagination](https://simui.dev/components/pagination)       |    12    | [Banner](https://simui.dev/components/banner)                 |    11    |
-| [Popover](https://simui.dev/components/popover)             |    11    | [Empty State](https://simui.dev/components/empty-state)       |    10    |
-| [Image Cropper](https://simui.dev/components/image-cropper) |    10    | [Breadcrumb](https://simui.dev/components/breadcrumb)         |    9     |
-| [Color Picker](https://simui.dev/components/color-picker)   |    8     | [Event Calendar](https://simui.dev/components/event-calendar) |    1     |
+| Component                                                                 | Variants | Component                                                                   | Variants |
+| ------------------------------------------------------------------------- | :------: | --------------------------------------------------------------------------- | :------: |
+| [Input](src/features/component-showcase/categories/input)                 |    55    | [Button](src/features/component-showcase/categories/button)                 |    54    |
+| [Select](src/features/component-showcase/categories/select)               |    39    | [Dialog](src/features/component-showcase/categories/dialog)                 |    36    |
+| [Notification](src/features/component-showcase/categories/notification)   |    33    | [Alert](src/features/component-showcase/categories/alert)                   |    25    |
+| [Badge](src/features/component-showcase/categories/badge)                 |    23    | [Accordion](src/features/component-showcase/categories/accordion)           |    22    |
+| [Avatar](src/features/component-showcase/categories/avatar)               |    22    | [Checkbox](src/features/component-showcase/categories/checkbox)             |    22    |
+| [Radio](src/features/component-showcase/categories/radio)                 |    20    | [Slider](src/features/component-showcase/categories/slider)                 |    20    |
+| [Tabs](src/features/component-showcase/categories/tabs)                   |    20    | [Calendar](src/features/component-showcase/categories/calendar)             |    19    |
+| [Switch](src/features/component-showcase/categories/switch)               |    18    | [Card](src/features/component-showcase/categories/card)                     |    16    |
+| [Dropdown](src/features/component-showcase/categories/dropdown)           |    16    | [Attachment](src/features/component-showcase/categories/attachment)         |    14    |
+| [File Upload](src/features/component-showcase/categories/file-upload)     |    13    | [Sidebar](src/features/component-showcase/categories/sidebar)               |    13    |
+| [Pagination](src/features/component-showcase/categories/pagination)       |    12    | [Banner](src/features/component-showcase/categories/banner)                 |    11    |
+| [Popover](src/features/component-showcase/categories/popover)             |    11    | [Empty State](src/features/component-showcase/categories/empty-state)       |    10    |
+| [Image Cropper](src/features/component-showcase/categories/image-cropper) |    10    | [Breadcrumb](src/features/component-showcase/categories/breadcrumb)         |    9     |
+| [Color Picker](src/features/component-showcase/categories/color-picker)   |    8     | [Event Calendar](src/features/component-showcase/categories/event-calendar) |    1     |
 
 ---
 
@@ -95,13 +94,15 @@ npx shadcn@latest init
 
 ### 2. Add a component
 
-Every variant is published as a shadcn registry item. Install one (and the primitives it depends on) with:
+Every variant is published as a shadcn registry item in `public/r`. Once you deploy this site, install one (and the primitives it depends on) with:
 
 ```bash
-npx shadcn@latest add https://simui.dev/r/button-01.json
+npx shadcn@latest add https://<your-domain>/r/button-01.json
 ```
 
-Or visit **[simui.dev](https://simui.dev)**, pick a variant, and click **"Copy"** to paste its source into your project.
+Or run the app, pick a variant, and click **"Copy"** to paste its source into your project.
+
+> **Registry domain:** the generated items reference their dependencies through `SEO_SITE_ORIGIN` in `src/core/services/seo.constants.ts`, which still points to `https://simui.dev` (the original Angular site). Set it to your own domain and run `pnpm codes` before publishing the registry.
 
 ### 3. Use it
 
@@ -132,7 +133,7 @@ Want to run the docs site locally or contribute new components?
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/dofu-lab/simui.git
+git clone https://github.com/saekyz/simui.git
 cd simui
 
 # 2. Install dependencies
@@ -215,7 +216,7 @@ To add a component category, follow an existing one in `src/features/component-s
 
 `pnpm codes` reads the showcase registries and publishes two formats:
 
-- **shadcn registry items** in `public/r/{id}.json` (latest) and `public/r/{version}/{id}.json`. They cover every example, every primitive (`ui-*`), the SimUI components (`sim-*`), hooks (`hook-*`), helpers (`lib-*`), the icon sets (`icons-*`) and the shared `simui-preset` CSS. Examples declare their dependencies, so `npx shadcn@latest add https://simui.dev/r/{id}.json` installs everything they need.
+- **shadcn registry items** in `public/r/{id}.json` (latest) and `public/r/{version}/{id}.json`. They cover every example, every primitive (`ui-*`), the SimUI components (`sim-*`), hooks (`hook-*`), helpers (`lib-*`), the icon sets (`icons-*`) and the shared `simui-preset` CSS. Examples declare their dependencies, so `npx shadcn@latest add https://<your-domain>/r/{id}.json` installs everything they need.
 - **The site's versioned registry** in `public/registry` (`manifest.json`, releases and content blobs), which feeds the code viewer and the version menu.
 
 The registry version is the exact `radix-ui` version in `package.json` (currently 1.8.4). Generated files are committed; never edit them by hand.
@@ -283,13 +284,13 @@ Sim UI stands on the shoulders of great open-source projects:
 
 ## 📄 License
 
-Licensed under the [MIT License](LICENSE). Copyright © 2025 [Phuong Tran Dong](https://x.com/PhuongTranDong).
+Licensed under the [MIT License](LICENSE). The original SimUI is Copyright © 2025 [Phuong Tran Dong](https://x.com/PhuongTranDong); that notice is kept in [LICENSE](LICENSE) as the MIT License requires.
 
 ---
 
 <div align="center">
   <sub>
-    If you find Sim UI useful, consider ⭐ <strong>starring the repo</strong> — it helps others discover it!<br />
-    Built with ❤️ by <a href="https://x.com/PhuongTranDong">@PhuongTranDong</a>
+    If you find Sim UI useful, consider ⭐ <strong>starring the <a href="https://github.com/dofu-lab/simui">original repo</a></strong>!<br />
+    Originally built with ❤️ by <a href="https://x.com/PhuongTranDong">@PhuongTranDong</a> · React port by <a href="https://github.com/saekyz">@saekyz</a>
   </sub>
 </div>
