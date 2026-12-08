@@ -9,7 +9,8 @@ function renderedIds(category: string): Set<string> {
 		.map((file) => join(CATEGORIES_DIR, category, file))
 		.filter((file) => existsSync(file))
 		.map((file) => readFileSync(file, 'utf8'))
-		.join('\n');
+		.join('\n')
+		.replace(/^\s*\/\/.*$/gm, '');
 	return new Set(Array.from(source.matchAll(/\bid:\s*['"]([^'"]+)['"]/g), (match) => match[1]));
 }
 

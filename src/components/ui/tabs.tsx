@@ -53,8 +53,22 @@ export const tabsTriggerClass = cn(
 	'after:bg-foreground after:absolute after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-5px] group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-1 group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100',
 );
 
-export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
-	return <TabsPrimitive.Trigger data-slot="tabs-trigger" className={cn(tabsTriggerClass, className)} {...props} />;
+export function TabsTrigger({ className, onMouseDown, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+	return (
+		<TabsPrimitive.Trigger
+			data-slot="tabs-trigger"
+			className={cn(tabsTriggerClass, className)}
+			onMouseDown={(event) => {
+				onMouseDown?.(event);
+				// Radix focuses the trigger from script on mousedown, which Chromium treats as
+				// :focus-visible. Focus it first without the ring so a pointer press stays ring-free.
+				if (!event.defaultPrevented && event.button === 0 && !event.ctrlKey) {
+					event.currentTarget.focus({ focusVisible: false } as FocusOptions);
+				}
+			}}
+			{...props}
+		/>
+	);
 }
 
 export function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {

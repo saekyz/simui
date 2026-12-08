@@ -10,7 +10,7 @@ export function Tabs16() {
 					<div className="flex size-10 justify-center">
 						<Tooltip>
 							<TooltipTrigger asChild>
-								<span className="inline-flex">
+								<span className="flex size-full">
 									<TabsTrigger value="tab01">
 										<HouseIcon className="mx-auto size-4" />
 									</TabsTrigger>
@@ -24,7 +24,7 @@ export function Tabs16() {
 					<div className="relative size-10">
 						<Tooltip>
 							<TooltipTrigger asChild>
-								<span className="inline-flex">
+								<span className="flex size-full">
 									<TabsTrigger value="tab02">
 										<PanelsTopLeftIcon className="mx-auto size-4" />
 									</TabsTrigger>
@@ -41,7 +41,7 @@ export function Tabs16() {
 					<div className="relative size-10">
 						<Tooltip>
 							<TooltipTrigger asChild>
-								<span className="inline-flex">
+								<span className="flex size-full">
 									<TabsTrigger value="tab03">
 										<PackageIcon className="mx-auto size-4" />
 									</TabsTrigger>
