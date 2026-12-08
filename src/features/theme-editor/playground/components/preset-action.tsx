@@ -63,7 +63,7 @@ export function PresetActions() {
 					<div className="py-6">
 						<h4 className="text-muted-foreground text-sm">Playground Warnings</h4>
 						<div className="flex items-start justify-between gap-4 pt-3">
-							<Switch name="show" id="show" checked={true} />
+							<Switch name="show" id="show" defaultChecked />
 							<Label className="grid gap-1 font-normal" htmlFor="show">
 								<span className="font-semibold">Show a warning when content is flagged</span>
 								<span className="text-muted-foreground text-sm">

@@ -96,6 +96,7 @@ export function AuthorPage() {
 							<ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
 								<li>
 									<a
+										target="_blank"
 										className="author-profile-link border-border bg-background hover:bg-muted/50 focus-visible:ring-ring focus-visible:ring-offset-background flex min-h-11 items-center gap-3 rounded-lg border px-3 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
 										href="https://github.com/dongphuong0905"
 										rel="noopener noreferrer"
@@ -105,6 +106,7 @@ export function AuthorPage() {
 								</li>
 								<li>
 									<a
+										target="_blank"
 										className="author-profile-link border-border bg-background hover:bg-muted/50 focus-visible:ring-ring focus-visible:ring-offset-background flex min-h-11 items-center gap-3 rounded-lg border px-3 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
 										href="https://www.linkedin.com/in/dongphuongtran/"
 										rel="noopener noreferrer"
@@ -114,6 +116,7 @@ export function AuthorPage() {
 								</li>
 								<li>
 									<a
+										target="_blank"
 										className="author-profile-link border-border bg-background hover:bg-muted/50 focus-visible:ring-ring focus-visible:ring-offset-background flex min-h-11 items-center gap-3 rounded-lg border px-3 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
 										href="https://x.com/PhuongTranDong"
 										rel="noopener noreferrer"

@@ -1,3 +1,4 @@
+import { focusFirstTabbable } from '@/lib/focus';
 import { cn } from '@/lib/utils';
 import { X } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
@@ -35,6 +36,7 @@ export function DialogContent({
 	showCloseButton = true,
 	closeLabel = 'Close',
 	overlayClassName,
+	onOpenAutoFocus,
 	...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
 	showCloseButton?: boolean;
@@ -51,6 +53,10 @@ export function DialogContent({
 					'bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-foreground/10 fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl p-6 text-sm ring-1 duration-100 outline-none sm:max-w-md',
 					className,
 				)}
+				onOpenAutoFocus={(event) => {
+					onOpenAutoFocus?.(event);
+					focusFirstTabbable(event);
+				}}
 				{...props}>
 				{children}
 				{showCloseButton && (

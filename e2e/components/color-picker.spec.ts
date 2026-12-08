@@ -180,7 +180,7 @@ test.describe('Color Picker', () => {
 		await hue.press('ArrowRight');
 		await expect.poll(async () => Number(await hue.getAttribute('aria-valuenow'))).toBeGreaterThan(initialHue);
 
-		const opacityTrack = opacity.locator('xpath=..').locator('[data-slot=slider-track]');
+		const opacityTrack = picker.locator('[data-slot=slider-track]').last();
 		await opacityTrack.scrollIntoViewIfNeeded();
 		const trackBox = await opacityTrack.boundingBox();
 		expect(trackBox).not.toBeNull();

@@ -7,9 +7,9 @@ import { Input } from '@/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { Label, labelClass } from '@/components/ui/label';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { cn } from '@/lib/utils';
 import { Link2Icon, MailIcon, SaveIcon } from 'lucide-react';
 import { useState } from 'react';
+import { twMerge } from 'tailwind-merge';
 
 interface Country {
 	id: number;
@@ -138,7 +138,7 @@ export function Dialog34() {
 						<form onSubmit={(e) => e.preventDefault()}>
 							<div className="mt-6 flex w-full flex-col gap-4 px-6">
 								<div className="flex flex-col gap-2 border-t-2 border-dotted pt-4 sm:flex-row sm:justify-between">
-									<span className={cn(labelClass, 'text-secondary-foreground text-sm')} id="name-label">
+									<span className={twMerge(labelClass, 'text-secondary-foreground text-sm')} id="name-label">
 										Name
 									</span>
 									<div

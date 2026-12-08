@@ -158,7 +158,7 @@ export function PricingPage() {
 				</div>
 				<p className="text-muted-foreground text-center text-sm">
 					Payments are securely processed by{' '}
-					<a className="underline" href="https://polar.sh" rel="noopener noreferrer">
+					<a target="_blank" className="underline" href="https://polar.sh" rel="noopener noreferrer">
 						Polar.sh
 					</a>{' '}
 					. Cancel your subscription anytime from your profile.

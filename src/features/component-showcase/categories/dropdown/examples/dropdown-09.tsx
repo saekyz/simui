@@ -84,10 +84,16 @@ export function Dropdown09() {
 									<ChevronRightIcon className="size-4" />
 								</DropdownMenuSubTrigger>
 								<DropdownMenuSubContent className="w-40" align="start">
-									<DropdownMenuCheckboxItem checked={email} onClick={() => setEmail(!email)}>
+									<DropdownMenuCheckboxItem
+										checked={email}
+										onCheckedChange={setEmail}
+										onSelect={(event) => event.preventDefault()}>
 										<span>Email</span>
 									</DropdownMenuCheckboxItem>
-									<DropdownMenuCheckboxItem checked={push} onClick={() => setPush(!push)}>
+									<DropdownMenuCheckboxItem
+										checked={push}
+										onCheckedChange={setPush}
+										onSelect={(event) => event.preventDefault()}>
 										<span>Push</span>
 									</DropdownMenuCheckboxItem>
 								</DropdownMenuSubContent>

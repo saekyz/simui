@@ -58,7 +58,7 @@ export function FieldHear() {
 												<Checkbox
 													className="-ml-6 -translate-x-1 rounded-full! transition-all duration-100 ease-linear data-[state=checked]:ml-0 data-[state=checked]:translate-x-0 motion-reduce:transition-none"
 													id={uniqueId(option.value)}
-													checked={option.value === 'social-media'}
+													defaultChecked={option.value === 'social-media'}
 												/>
 												<FieldTitle>{option.label}</FieldTitle>
 											</Field>

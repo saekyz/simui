@@ -267,7 +267,7 @@ export function NotionPrompt() {
 										<Switch
 											className="ml-auto"
 											id="web-search"
-											checked={true}
+											defaultChecked
 											onClick={(event) => event.stopPropagation()}
 										/>
 									</label>
@@ -284,7 +284,7 @@ export function NotionPrompt() {
 										<Switch
 											className="ml-auto"
 											id="app-integrations"
-											checked={true}
+											defaultChecked
 											onClick={(event) => event.stopPropagation()}
 										/>
 									</label>

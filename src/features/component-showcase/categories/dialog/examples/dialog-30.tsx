@@ -26,14 +26,14 @@ export function Dialog30() {
 						</div>
 						<div className="flex flex-col gap-3">
 							<Label className="flex items-start" htmlFor="x">
-								<Switch className="mr-2" id="x" checked={true} />
+								<Switch className="mr-2" id="x" defaultChecked />
 								<div className="flex flex-col text-sm">
 									<span className="font-medium">Share on X</span>
 									<span className="text-muted-foreground font-normal">@trandongphuong</span>
 								</div>
 							</Label>
 							<Label className="flex items-start" htmlFor="instagram">
-								<Switch className="mr-2" id="instagram" checked={true} />
+								<Switch className="mr-2" id="instagram" defaultChecked />
 								<div className="flex flex-col text-sm">
 									<span className="font-medium">Share on Instagram</span>
 									<span className="text-muted-foreground font-normal">@phuonginsta</span>

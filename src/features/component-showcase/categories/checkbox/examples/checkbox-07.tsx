@@ -10,7 +10,7 @@ export function Checkbox07() {
 	return (
 		<div>
 			<div className="flex items-start gap-3">
-				<Checkbox id={uniqueId('checkbox-remember-me')} checked={true} />
+				<Checkbox id={uniqueId('checkbox-remember-me')} defaultChecked />
 				<Label className="flex items-start gap-2" htmlFor={uniqueId('checkbox-remember-me')}>
 					<div className="grid grow gap-2 pt-0.5">
 						<span>Remember me</span>

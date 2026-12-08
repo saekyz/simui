@@ -522,7 +522,6 @@ export function EventCalendar({
 						</DropdownMenu>
 						<EventDialog
 							ref={dialogRef}
-							shouldShowButton={false}
 							onEventAdded={(event) => onEventAdded?.(event)}
 							onEventUpdated={handleEventUpdate}
 						/>

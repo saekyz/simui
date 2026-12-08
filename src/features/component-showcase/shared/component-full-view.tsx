@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { focusFirstTabbable } from '@/lib/focus';
 import { useMediaQuery } from '@/lib/use-media-query';
 import { cn } from '@/lib/utils';
 import type { ComponentNavigationDirection, ComponentNavigationPosition } from '@core/services/analytics.service';
@@ -199,15 +200,7 @@ export function ComponentFullView({
 				side="bottom"
 				showCloseButton={false}
 				aria-label="Component full view"
-				onOpenAutoFocus={(event) => {
-					// Radix selects the text of a focused input; Angular's CDK dialog only focused it.
-					event.preventDefault();
-					const content = event.currentTarget as HTMLElement | null;
-					const first = content?.querySelector<HTMLElement>(
-						'a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-					);
-					(first ?? content)?.focus({ preventScroll: true });
-				}}
+				onOpenAutoFocus={focusFirstTabbable}
 				className="bg-background text-foreground flex min-h-0 flex-col gap-0 overflow-hidden p-2 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-dvh data-[side=bottom]:max-h-dvh data-[side=bottom]:w-dvw">
 				<SheetTitle className="sr-only">{item?.id ?? 'Component'} full view</SheetTitle>
 				{previewOnly ? (

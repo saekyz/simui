@@ -12,15 +12,15 @@ export function IntroductionPage() {
 							<div className="h-[58px] text-2xl font-semibold">About This Project</div>
 							<span className="text-primary text-lg">
 								SimUI is a free, open-source collection of copy-paste React components for developers building with{' '}
-								<a className="font-semibold underline" href="https://www.radix-ui.com/">
+								<a target="_blank" className="font-semibold underline" href="https://www.radix-ui.com/">
 									Radix UI
 								</a>
 								,{' '}
-								<a className="font-semibold underline" href="https://ui.shadcn.com/">
+								<a target="_blank" className="font-semibold underline" href="https://ui.shadcn.com/">
 									shadcn/ui
 								</a>{' '}
 								and{' '}
-								<a className="font-semibold underline" href="https://tailwindcss.com/">
+								<a target="_blank" className="font-semibold underline" href="https://tailwindcss.com/">
 									Tailwind CSS
 								</a>{' '}
 								. Browse a component, copy the source, and customize it directly in your own React project.
@@ -45,7 +45,7 @@ export function IntroductionPage() {
 							<div className="h-[58px] text-2xl font-semibold">Inspiration</div>
 							<span className="text-primary text-lg">
 								The design and visual direction of this project were heavily inspired by{' '}
-								<a className="font-semibold underline" href="https://originui.com/">
+								<a target="_blank" className="font-semibold underline" href="https://originui.com/">
 									Origin UI
 								</a>{' '}
 								. Some component designs were directly influenced by their aesthetic and UX patterns, which helped shape

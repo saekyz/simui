@@ -70,7 +70,7 @@ export function Card12() {
 			code: CURRENCIES[next].code,
 			decimals: CURRENCIES[next].decimals,
 		}));
-		triggerAnimation();
+		triggerAnimation(CURRENCIES[next], getSlot.currency, sendAmount);
 	}
 	function cycleGetCurrency(): void {
 		const curIdx = CURRENCIES.indexOf(getSlot.currency);
@@ -78,7 +78,7 @@ export function Card12() {
 		let next = (curIdx + 1) % CURRENCIES.length;
 		if (next === sendIdx) next = (next + 1) % CURRENCIES.length;
 		setGetSlot((s) => ({ key: s.key + 1, currency: CURRENCIES[next] }));
-		triggerAnimation();
+		triggerAnimation(sendSlot.currency, CURRENCIES[next], sendAmount);
 	}
 	function swapCurrencies(): void {
 		const sendCurrency = sendSlot.currency;
@@ -93,21 +93,19 @@ export function Card12() {
 			code: getCurrency.code,
 			decimals: getCurrency.decimals,
 		}));
-		triggerAnimation();
+		triggerAnimation(getCurrency, sendCurrency, prevGetAmount);
 	}
-	function calcGetAmount(): number {
-		return (sendAmount * sendSlot.currency.rateToVND) / getSlot.currency.rateToVND;
-	}
-	function triggerAnimation(): void {
-		const to = calcGetAmount();
+	// Takes the next values explicitly: state setters above have not been applied yet.
+	function triggerAnimation(send: CurrencyDef, get: CurrencyDef, amount: number): void {
+		const to = (amount * send.rateToVND) / get.rateToVND;
 		setAmountSlot((s) => ({ key: s.key + 1, amount: to }));
-		const rate = sendSlot.currency.rateToVND / getSlot.currency.rateToVND;
+		const rate = send.rateToVND / get.rateToVND;
 		const formattedRate = new Intl.NumberFormat('en', { maximumSignificantDigits: 4 }).format(rate);
 		setBadgeSlot((s) => ({
 			key: s.key + 1,
-			sendCode: sendSlot.currency.code,
+			sendCode: send.code,
 			rate: formattedRate,
-			getCode: getSlot.currency.code,
+			getCode: get.code,
 		}));
 	}
 	return (

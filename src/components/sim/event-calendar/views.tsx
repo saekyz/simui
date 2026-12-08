@@ -151,6 +151,7 @@ function TimeGridColumn({
 						return (
 							<DropZone
 								key={quarter}
+								id={`day-${startDate.toString()}`}
 								className={quarterCellClass(quarter, hover)}
 								resolveStart={() => new Date(startDate)}
 								onEventDrop={(event) => onEventUpdated?.(event)}
@@ -240,6 +241,7 @@ export function MonthView({ currentDate, events, onEventSelect, onEventCreate, o
 									{format(dayBucket.date, 'd')}
 								</div>
 								<DropZone
+									id={'day-' + dayBucket.key}
 									className="min-h-[calc((24+4)*2px)] sm:min-h-[calc((24+4)*3px)] lg:min-h-[calc((24+4)*4px)]"
 									resolveStart={(moved) => {
 										const start = new Date(dayBucket.date);

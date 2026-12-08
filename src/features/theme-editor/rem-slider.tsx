@@ -47,7 +47,7 @@ export function RemSlider({
 	}
 
 	return (
-		<>
+		<div data-slot={`${tokenKey}-slider`} className="contents">
 			<div className="flex gap-2">
 				{mode === 'input' ? (
 					<InputGroup className="rounded-[8px]">
@@ -86,6 +86,6 @@ export function RemSlider({
 					</Button>
 				)}
 			</div>
-		</>
+		</div>
 	);
 }

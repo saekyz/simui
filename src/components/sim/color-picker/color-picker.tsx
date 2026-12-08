@@ -611,6 +611,7 @@ export function ColorAdjustmentControls({
 							aria-label="Hue"
 							onValueChange={(values) => picker.commit({ ...picker.state, h: values[0] ?? picker.state.h })}>
 							<SliderPrimitive.Track
+								data-slot="slider-track"
 								className="relative h-3 w-full grow overflow-hidden rounded-full border"
 								style={{ background: 'linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)' }}
 							/>
@@ -633,6 +634,7 @@ export function ColorAdjustmentControls({
 								picker.commit({ ...picker.state, a: (values[0] ?? picker.state.a * 100) / 100 })
 							}>
 							<SliderPrimitive.Track
+								data-slot="slider-track"
 								className="relative h-3 w-full grow overflow-hidden rounded-full border"
 								style={{
 									background: `linear-gradient(to right, transparent, ${opaque}), repeating-conic-gradient(#d4d4d8 0 25%, white 0 50%) 0 / 8px 8px`,

@@ -3,7 +3,7 @@ import { Sidebar04 } from '../examples';
 
 export function Sidebar04PreviewPage() {
 	return (
-		<div className="bg-background fixed inset-0 z-60 block overflow-auto">
+		<div className="bg-background fixed inset-0 z-50 block overflow-auto">
 			<div className="block min-h-svh w-full" data-component-id="sidebar-04">
 				<ClientOnly>
 					<Sidebar04 showFullscreenButton={false} />

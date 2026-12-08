@@ -45,7 +45,7 @@ export function ProfileAccountSettings() {
 							</p>
 							{subscription?.customerPortalUrl ? (
 								<Button className="w-fit gap-2" variant="outline" asChild>
-									<a rel="noopener noreferrer" href={subscription.customerPortalUrl}>
+									<a target="_blank" rel="noopener noreferrer" href={subscription.customerPortalUrl}>
 										<ExternalLinkIcon className="size-4" /> Manage subscription
 									</a>
 								</Button>

@@ -7,7 +7,7 @@ export function FieldCheckbox() {
 			<FieldSet>
 				<FieldLabel htmlFor="exp-checkbox">
 					<Field orientation="horizontal">
-						<Checkbox id="exp-checkbox" checked={true} />
+						<Checkbox id="exp-checkbox" defaultChecked />
 						<FieldLabel htmlFor="exp-checkbox">I agree to the terms and conditions</FieldLabel>
 					</Field>
 				</FieldLabel>

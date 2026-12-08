@@ -4,7 +4,7 @@ import { MinusIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export function Input42() {
-	const [otpValue] = useState<string>('');
+	const [otpValue, setOtpValue] = useState<string>('');
 	return (
 		<div className="w-full max-w-[350px]">
 			<Label className="mb-2 text-sm" htmlFor="input-42">
@@ -15,7 +15,8 @@ export function Input42() {
 				id="input-42"
 				maxLength={6}
 				className="disabled:cursor-not-allowed"
-				value={otpValue}>
+				value={otpValue}
+				onChange={setOtpValue}>
 				<InputOTPGroup className="flex items-center justify-center -space-x-px [&>[data-slot=input-otp-slot]]:first:rounded-l-md [&>[data-slot=input-otp-slot]]:last:rounded-r-md">
 					<InputOTPSlot className="size-9 border" index={0} />
 					<InputOTPSlot className="size-9 border" index={1} />

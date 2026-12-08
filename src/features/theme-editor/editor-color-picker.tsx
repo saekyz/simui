@@ -118,8 +118,9 @@ export const EditorColorPicker = memo(function EditorColorPicker({
 						<PopoverContent
 							unstyled
 							sideOffset={8}
+							collisionPadding={8}
 							align="start"
-							className="max-h-[calc(100dvh-1rem)] w-auto max-w-[calc(100vw-1rem)] overflow-y-auto bg-transparent p-0 shadow-none ring-0">
+							className="max-h-(--radix-popover-content-available-height) w-auto max-w-[calc(100vw-1rem)] overflow-y-auto bg-transparent p-0 shadow-none ring-0">
 							<ColorPicker
 								value={pickerValue}
 								format={pickerFormat}

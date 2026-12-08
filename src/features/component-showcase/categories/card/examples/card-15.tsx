@@ -297,7 +297,10 @@ export function Card15() {
 												placeholder="--:--"
 												ref={maskitoRef}
 												value={_eventModel.time}
-												onInput={(e) => setEventModel((m) => ({ ...m, time: e.currentTarget.value }))}
+												onInput={(e) => {
+													const time = e.currentTarget.value;
+													setEventModel((m) => ({ ...m, time }));
+												}}
 												aria-invalid={(submitted && !_eventModel.time) || undefined}
 											/>
 										</div>

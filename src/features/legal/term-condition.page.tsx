@@ -74,7 +74,7 @@ export function TermsAndConditionsPage() {
 							<h2 className="text-primary mb-4 text-xl font-semibold">4. Subscription &amp; Payment Terms</h2>
 							<p className="mb-3 text-base leading-relaxed">
 								All payments are processed by{' '}
-								<a className="font-semibold underline" href="https://polar.sh/">
+								<a target="_blank" className="font-semibold underline" href="https://polar.sh/">
 									Polar Software, Inc.
 								</a>{' '}
 								acting as our Merchant of Record. Polar handles all payment processing, tax collection (including VAT,
@@ -95,7 +95,7 @@ export function TermsAndConditionsPage() {
 							<p className="mb-3 text-base leading-relaxed">
 								Pricing is displayed at checkout and includes all applicable taxes as calculated by Polar. By completing
 								a purchase, you also agree to Polar's{' '}
-								<a className="font-semibold underline" href="https://polar.sh/legal/terms">
+								<a target="_blank" className="font-semibold underline" href="https://polar.sh/legal/terms">
 									Terms of Service
 								</a>{' '}
 								.
@@ -175,15 +175,15 @@ export function TermsAndConditionsPage() {
 							<p className="text-base leading-relaxed">
 								This project is built with modern UI practices and open-source technologies. All components are crafted
 								using{' '}
-								<a className="font-semibold underline" href="https://www.radix-ui.com/">
+								<a target="_blank" className="font-semibold underline" href="https://www.radix-ui.com/">
 									Radix UI
 								</a>{' '}
 								and{' '}
-								<a className="font-semibold underline" href="https://tailwindcss.com/">
+								<a target="_blank" className="font-semibold underline" href="https://tailwindcss.com/">
 									Tailwind CSS
 								</a>{' '}
 								. The design and visual direction were inspired by{' '}
-								<a className="font-semibold underline" href="https://originui.com/">
+								<a target="_blank" className="font-semibold underline" href="https://originui.com/">
 									Origin UI
 								</a>{' '}
 								.

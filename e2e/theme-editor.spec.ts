@@ -1,11 +1,11 @@
 import { expect, test } from './fixtures/base.fixture';
 
-test.describe('Theme editor OnPush migration', () => {
+test.describe('Theme editor', () => {
 	test('keeps route tabs and editor controls reactive', async ({ page }) => {
 		await page.goto('/theme-editor');
 		await page.waitForLoadState('networkidle');
 
-		const preview = page.locator('app-editor-preview');
+		const preview = page.locator('[data-slot=editor-preview]').filter({ visible: true }).first();
 		await expect(preview).toBeVisible({ timeout: 10_000 });
 
 		await preview.getByText('Tasks', { exact: true }).click();

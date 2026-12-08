@@ -31,7 +31,7 @@ export function EditorPreview() {
 	const selectTab = (value: string) => void navigate({ hash: value }, { preventScrollReset: true });
 	return (
 		<>
-			<Tabs className="size-full px-4 pt-2 pb-4" value={tab} onValueChange={selectTab}>
+			<Tabs data-slot="editor-preview" className="size-full px-4 pt-2 pb-4" value={tab} onValueChange={selectTab}>
 				<TabsList
 					className="bg-background dark:[&>a]:bg-background [&>a]:text-muted-foreground [&>a]:data-[state=active]:text-primary [&>a]:hover:text-primary dark:[&>a]:data-[state=active]:bg-background [&>a]:cursor-pointer [&>a]:pr-0 [&>a]:data-[state=active]:shadow-none dark:[&>a]:data-[state=active]:border-none"
 					aria-label="tabs example">

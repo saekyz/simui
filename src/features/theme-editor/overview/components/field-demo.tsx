@@ -96,7 +96,7 @@ export function FieldDemo() {
 							<FieldDescription>The billing address associated with your payment method</FieldDescription>
 							<FieldGroup>
 								<Field orientation="horizontal">
-									<Checkbox id={uniqueId('billing-address')} checked={true} />
+									<Checkbox id={uniqueId('billing-address')} defaultChecked />
 									<FieldLabel htmlFor={uniqueId('billing-address')}>Same as shipping address.</FieldLabel>
 								</Field>
 							</FieldGroup>
@@ -140,7 +140,7 @@ export function FieldDemo() {
 							<FieldDescription>Save your payment method for faster checkout and easier management.</FieldDescription>
 							<FieldGroup data-slot="checkbox-group">
 								<Field orientation="horizontal">
-									<Checkbox id={uniqueId('save-payment-method')} checked={true} />
+									<Checkbox id={uniqueId('save-payment-method')} defaultChecked />
 									<FieldLabel className="font-normal" htmlFor={uniqueId('save-payment-method')}>
 										Allow website to save my payment method
 									</FieldLabel>

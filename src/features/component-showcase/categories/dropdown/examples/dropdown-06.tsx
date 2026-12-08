@@ -26,16 +26,29 @@ export function Dropdown06() {
 					</DropdownMenuTrigger>
 					<DropdownMenuContent className="w-40" align="center">
 						<DropdownMenuGroup>
-							<DropdownMenuCheckboxItem checked={angular} onClick={() => setAngular(!angular)}>
+							<DropdownMenuCheckboxItem
+								checked={angular}
+								onCheckedChange={setAngular}
+								onSelect={(event) => event.preventDefault()}>
 								<span>Angular</span>
 							</DropdownMenuCheckboxItem>
-							<DropdownMenuCheckboxItem checked={tailwind} onClick={() => setTailwind(!tailwind)}>
+							<DropdownMenuCheckboxItem
+								checked={tailwind}
+								onCheckedChange={setTailwind}
+								onSelect={(event) => event.preventDefault()}>
 								<span>TailwindCSS</span>
 							</DropdownMenuCheckboxItem>
-							<DropdownMenuCheckboxItem disabled checked={rxjs} onClick={() => setRxjs(!rxjs)}>
+							<DropdownMenuCheckboxItem
+								disabled
+								checked={rxjs}
+								onCheckedChange={setRxjs}
+								onSelect={(event) => event.preventDefault()}>
 								<span>RxJS</span>
 							</DropdownMenuCheckboxItem>
-							<DropdownMenuCheckboxItem checked={typescript} onClick={() => setTypescript(!typescript)}>
+							<DropdownMenuCheckboxItem
+								checked={typescript}
+								onCheckedChange={setTypescript}
+								onSelect={(event) => event.preventDefault()}>
 								<span>TypeScript</span>
 							</DropdownMenuCheckboxItem>
 						</DropdownMenuGroup>

@@ -53,7 +53,7 @@ export function Dialog21() {
 												<div className="flex w-full flex-col text-left font-normal select-none">
 													<div className="mb-1 flex flex-row justify-between">
 														<span className="text-lg font-semibold">10$ per month</span>
-														<RadioGroupItem id="basic-plan-21" value="basic">
+														<RadioGroupItem className="self-start" id="basic-plan-21" value="basic">
 															<div className="relative inline-flex size-4 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50">
 																<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-data-[state=checked]:scale-[0.375] motion-reduce:transition-none" />
 																<div className="border-input ring-offset-background group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary group-focus-visible:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-focus-visible:ring-2 group-focus-visible:ring-offset-2 motion-reduce:transition-none" />
@@ -88,7 +88,7 @@ export function Dialog21() {
 												<div className="flex w-full flex-col text-left font-normal select-none">
 													<div className="mb-1 flex flex-row justify-between">
 														<span className="text-lg font-semibold">25$ per month</span>
-														<RadioGroupItem id="business-plan-21" value="business">
+														<RadioGroupItem className="self-start" id="business-plan-21" value="business">
 															<div className="relative inline-flex size-4 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50">
 																<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-data-[state=checked]:scale-[0.375] motion-reduce:transition-none" />
 																<div className="border-input ring-offset-background group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary group-focus-visible:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-focus-visible:ring-2 group-focus-visible:ring-offset-2 motion-reduce:transition-none" />
@@ -130,7 +130,12 @@ export function Dialog21() {
 								<Button className="max-sm:flex-1" variant="outline" size="sm">
 									Cancel
 								</Button>
-								<Button className="w-full" type="submit" size="sm" disabled={isProcessing} onClick={() => onSubmit()}>
+								<Button
+									className="max-sm:flex-1"
+									type="submit"
+									size="sm"
+									disabled={isProcessing}
+									onClick={() => onSubmit()}>
 									{isProcessing ? (
 										<>
 											<Spinner className="mr-2 size-4" /> Processing...

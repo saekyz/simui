@@ -38,7 +38,7 @@ export function Checkbox21() {
 								className="sr-only after:absolute after:inset-0"
 								id={uniqueId('checkbox' + item.label)}
 								disabled={item.disabled}
-								checked={item.defaultChecked}
+								defaultChecked={item.defaultChecked}
 							/>
 							<span
 								className={cn('text-sm font-medium', { 'text-destructive': item.value === '0' })}

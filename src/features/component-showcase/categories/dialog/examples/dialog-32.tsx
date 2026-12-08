@@ -5,7 +5,7 @@ import { LockKeyholeIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 export function Dialog32() {
-	const [otpValue] = useState<string>('');
+	const [otpValue, setOtpValue] = useState<string>('');
 	const [countdown, setCountdown] = useState(60);
 	const _intervalId = useRef<NodeJS.Timeout | undefined>(undefined);
 	const [open, setOpen] = useState(false);
@@ -77,7 +77,8 @@ export function Dialog32() {
 								containerClassName="mt-2"
 								maxLength={6}
 								className="flex w-100 disabled:cursor-not-allowed"
-								value={otpValue}>
+								value={otpValue}
+								onChange={setOtpValue}>
 								<InputOTPGroup className="flex flex-1 items-center justify-center gap-2 text-lg">
 									<InputOTPSlot className="size-12 rounded-md border text-4xl sm:size-16 sm:text-5xl" index={0} />
 									<InputOTPSlot className="size-12 rounded-md border text-4xl sm:size-16 sm:text-5xl" index={1} />

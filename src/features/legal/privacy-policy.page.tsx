@@ -75,7 +75,7 @@ export function PrivacyPolicyPage() {
 								<p className="mb-2 text-base font-semibold">2.4 Subscription and Payment Information</p>
 								<p className="mb-3 text-base leading-relaxed">
 									Payment processing is handled by{' '}
-									<a className="font-semibold underline" href="https://polar.sh/">
+									<a target="_blank" className="font-semibold underline" href="https://polar.sh/">
 										Polar Software, Inc.
 									</a>{' '}
 									as our Merchant of Record. We store:
@@ -88,7 +88,7 @@ export function PrivacyPolicyPage() {
 								<p className="text-base leading-relaxed">
 									<strong>We do not store or have access to your credit card or payment information.</strong> All
 									payment data is securely handled by Polar. Please refer to{' '}
-									<a className="font-semibold underline" href="https://polar.sh/legal/privacy">
+									<a target="_blank" className="font-semibold underline" href="https://polar.sh/legal/privacy">
 										Polar's Privacy Policy
 									</a>{' '}
 									for information on how they handle your payment data.
@@ -98,7 +98,7 @@ export function PrivacyPolicyPage() {
 								<p className="mb-2 text-base font-semibold">2.5 Usage Data and Analytics</p>
 								<p className="mb-3 text-base leading-relaxed">
 									We collect anonymous usage data to improve SimUI. This analytics data is collected via{' '}
-									<a className="font-semibold underline" href="https://posthog.com/">
+									<a target="_blank" className="font-semibold underline" href="https://posthog.com/">
 										PostHog
 									</a>{' '}
 									, a privacy-focused analytics platform. We store a random anonymous analytics ID in your browser's
@@ -165,21 +165,21 @@ export function PrivacyPolicyPage() {
 								<ul className="mb-4 ml-6 list-disc text-base leading-relaxed">
 									<li>
 										<strong>Google:</strong> For authentication via Google OAuth. See{' '}
-										<a className="font-semibold underline" href="https://policies.google.com/privacy">
+										<a target="_blank" className="font-semibold underline" href="https://policies.google.com/privacy">
 											Google's Privacy Policy
 										</a>{' '}
 										.
 									</li>
 									<li>
 										<strong>Polar:</strong> For payment processing and subscription management. See{' '}
-										<a className="font-semibold underline" href="https://polar.sh/legal/privacy">
+										<a target="_blank" className="font-semibold underline" href="https://polar.sh/legal/privacy">
 											Polar's Privacy Policy
 										</a>{' '}
 										.
 									</li>
 									<li>
 										<strong>Netlify:</strong> For hosting and content delivery. See{' '}
-										<a className="font-semibold underline" href="https://www.netlify.com/privacy/">
+										<a target="_blank" className="font-semibold underline" href="https://www.netlify.com/privacy/">
 											Netlify's Privacy Policy
 										</a>{' '}
 										.
