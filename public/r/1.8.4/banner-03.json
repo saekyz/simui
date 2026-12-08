@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "banner-03",
+	"type": "registry:component",
+	"title": "Banner 03",
+	"description": "SimUI Banner 03 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-input.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/banner-03.tsx",
+			"type": "registry:component",
+			"target": "components/simui/banner-03.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Input } from '@/components/ui/input';\nimport { MailIcon, XIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Banner03() {\n\tconst [isVisible, setIsVisible] = useState<boolean>(true);\n\tfunction onHideBanner(): void {\n\t\tsetIsVisible(false);\n\t}\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t{isVisible ? (\n\t\t\t\t<div className=\"bg-background rounded-md border px-4 py-3 shadow-lg\">\n\t\t\t\t\t<div className=\"relative flex gap-2 md:items-center\">\n\t\t\t\t\t\t<div className=\"flex grow flex-col justify-between gap-3 md:flex-row md:items-center\">\n\t\t\t\t\t\t\t<div className=\"flex items-start gap-3 md:items-center\">\n\t\t\t\t\t\t\t\t<div className=\"flex size-10 shrink-0 items-center justify-center rounded-lg border shadow-xs md:size-12\">\n\t\t\t\t\t\t\t\t\t<MailIcon className=\"size-6\" />\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t<div className=\"flex flex-col\">\n\t\t\t\t\t\t\t\t\t<p className=\"text-primary font-semibold\">Stay up to date with the latest news and updates</p>\n\t\t\t\t\t\t\t\t\t<p className=\"text-muted-foreground\">\n\t\t\t\t\t\t\t\t\t\tSubscribe to our newsletter and get the latest updates and news\n\t\t\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<div className=\"flex gap-3 max-md:flex-col max-md:flex-wrap\">\n\t\t\t\t\t\t\t\t<Input placeholder=\"Enter your email\" />\n\t\t\t\t\t\t\t\t<Button>Subscribe</Button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\tclassName=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent max-md:absolute max-md:right-0\"\n\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\tsize=\"icon\"\n\t\t\t\t\t\t\tonClick={() => onHideBanner()}>\n\t\t\t\t\t\t\t<XIcon className=\"text-primary size-4 opacity-60 transition-opacity group-hover:opacity-100 motion-reduce:transition-none\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t) : null}\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

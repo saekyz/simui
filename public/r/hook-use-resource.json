@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "hook-use-resource",
+	"type": "registry:hook",
+	"title": "Use Resource",
+	"description": "SimUI use-resource hook.",
+	"files": [
+		{
+			"path": "hooks/use-resource.ts",
+			"type": "registry:hook",
+			"target": "hooks/use-resource.ts",
+			"content": "import { useEffect, useState } from 'react';\n\nexport type ResourceStatus = 'idle' | 'loading' | 'resolved' | 'error';\n\n/**\n * Loads async data whenever `key` changes (Angular `resource()` equivalent).\n * Stale responses from a previous key are ignored.\n */\nexport function useResource<T, K>(key: K, loader: (key: K) => Promise<T>, defaultValue: T) {\n\tconst [state, setState] = useState<{ status: ResourceStatus; value: T; error?: unknown }>({\n\t\tstatus: 'idle',\n\t\tvalue: defaultValue,\n\t});\n\n\tuseEffect(() => {\n\t\tlet cancelled = false;\n\t\tsetState((prev) => ({ ...prev, status: 'loading' }));\n\t\tloader(key).then(\n\t\t\t(value) => !cancelled && setState({ status: 'resolved', value }),\n\t\t\t(error: unknown) => !cancelled && setState({ status: 'error', value: defaultValue, error }),\n\t\t);\n\t\treturn () => {\n\t\t\tcancelled = true;\n\t\t};\n\t\t// eslint-disable-next-line react-hooks/exhaustive-deps\n\t}, [key]);\n\n\treturn state;\n}\n"
+		}
+	]
+}

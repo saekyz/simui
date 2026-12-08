@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "attachment-09",
+	"type": "registry:component",
+	"title": "Attachment 09",
+	"description": "SimUI Attachment 09 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-attachment.json",
+		"https://simui.dev/r/1.8.4/ui-badge.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/attachment-09.tsx",
+			"type": "registry:component",
+			"target": "components/simui/attachment-09.tsx",
+			"content": "import { Attachment, AttachmentContent, AttachmentDescription, AttachmentTitle } from '@/components/ui/attachment';\nimport { Badge } from '@/components/ui/badge';\n\ninterface AttachmentCard {\n\treadonly name: string;\n\treadonly description: string;\n\treadonly type: 'document' | 'image' | 'video' | 'audio' | 'featured';\n\treadonly size?: string;\n}\nconst attachment: AttachmentCard = {\n\tname: 'Product Specs',\n\tdescription: 'Technical documentation',\n\ttype: 'document',\n\tsize: '1.2 MB',\n};\n\nexport function Attachment09() {\n\treturn (\n\t\t<div className=\"block w-full max-w-sm min-w-0\">\n\t\t\t<Attachment className=\"w-full max-w-sm flex-col items-stretch justify-between gap-3 rounded-xl p-4 shadow-none\">\n\t\t\t\t<AttachmentContent className=\"w-full\">\n\t\t\t\t\t<AttachmentTitle>{attachment.name}</AttachmentTitle>\n\t\t\t\t\t<AttachmentDescription>{attachment.description}</AttachmentDescription>\n\t\t\t\t</AttachmentContent>\n\t\t\t\t<div className=\"flex min-w-0 items-center justify-between gap-3\">\n\t\t\t\t\t{attachment.type === 'document' ? (\n\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\tclassName=\"h-6 rounded-md border-emerald-200 bg-emerald-50 px-2 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300\"\n\t\t\t\t\t\t\tvariant=\"outline\">\n\t\t\t\t\t\t\tdocument\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t) : attachment.type === 'image' ? (\n\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\tclassName=\"h-6 rounded-md border-blue-200 bg-blue-50 px-2 text-blue-700 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300\"\n\t\t\t\t\t\t\tvariant=\"outline\">\n\t\t\t\t\t\t\timage\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t) : attachment.type === 'video' ? (\n\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\tclassName=\"h-6 rounded-md border-violet-200 bg-violet-50 px-2 text-violet-700 dark:border-violet-800 dark:bg-violet-950 dark:text-violet-300\"\n\t\t\t\t\t\t\tvariant=\"outline\">\n\t\t\t\t\t\t\tvideo\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t) : attachment.type === 'audio' ? (\n\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\tclassName=\"h-6 rounded-md border-rose-200 bg-rose-50 px-2 text-rose-700 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-300\"\n\t\t\t\t\t\t\tvariant=\"outline\">\n\t\t\t\t\t\t\taudio\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t) : attachment.type === 'featured' ? (\n\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\tclassName=\"h-6 rounded-md border-amber-300 bg-amber-50 px-2 text-amber-700 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-300\"\n\t\t\t\t\t\t\tvariant=\"outline\">\n\t\t\t\t\t\t\tfeatured\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t) : null}\n\t\t\t\t\t{attachment.size ? <span className=\"text-muted-foreground shrink-0 text-sm\">{attachment.size}</span> : null}\n\t\t\t\t</div>\n\t\t\t</Attachment>\n\t\t\t<p className=\"text-muted-foreground mt-2 truncate text-center text-xs\">Attachment card with type badge</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

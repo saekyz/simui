@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "card-03",
+	"type": "registry:component",
+	"title": "Card 03",
+	"description": "SimUI Card 03 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-card.json",
+		"https://simui.dev/r/ui-field.json",
+		"https://simui.dev/r/ui-input.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/card-03.tsx",
+			"type": "registry:component",
+			"target": "components/simui/card-03.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';\nimport { Field, FieldGroup, FieldLabel, FieldSet } from '@/components/ui/field';\nimport { Input } from '@/components/ui/input';\nimport { ShieldAlertIcon } from 'lucide-react';\n\nexport function Card03() {\n\treturn (\n\t\t<div>\n\t\t\t<Card className=\"w-80 gap-4\">\n\t\t\t\t<CardHeader className=\"border-b pb-4!\">\n\t\t\t\t\t<CardTitle>Login to your account</CardTitle>\n\t\t\t\t\t<CardDescription>Enter email and password to login</CardDescription>\n\t\t\t\t</CardHeader>\n\t\t\t\t<CardContent>\n\t\t\t\t\t<FieldSet>\n\t\t\t\t\t\t<FieldGroup className=\"gap-4\">\n\t\t\t\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t\t\t\t<FieldLabel htmlFor=\"field-input-email\">Email</FieldLabel>\n\t\t\t\t\t\t\t\t<Input id=\"field-input-email\" type=\"email\" placeholder=\"Enter your email\" />\n\t\t\t\t\t\t\t</Field>\n\t\t\t\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t\t\t\t<FieldLabel htmlFor=\"field-input-password\">Password</FieldLabel>\n\t\t\t\t\t\t\t\t<Input id=\"field-input-password\" type=\"password\" placeholder=\"Enter your password\" />\n\t\t\t\t\t\t\t</Field>\n\t\t\t\t\t\t\t<Field>\n\t\t\t\t\t\t\t\t<Button className=\"w-full\" type=\"submit\">\n\t\t\t\t\t\t\t\t\tLogin\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t</Field>\n\t\t\t\t\t\t</FieldGroup>\n\t\t\t\t\t</FieldSet>\n\t\t\t\t</CardContent>\n\t\t\t\t<CardFooter className=\"flex-col items-start gap-4 border-t pt-4!\">\n\t\t\t\t\t<div className=\"text-muted-foreground flex gap-1 text-xs\">\n\t\t\t\t\t\t<ShieldAlertIcon className=\"mt-0.5 size-3 shrink-0\" />\n\t\t\t\t\t\t<p>The information you enter is encrypted and stored securely.</p>\n\t\t\t\t\t</div>\n\t\t\t\t</CardFooter>\n\t\t\t</Card>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

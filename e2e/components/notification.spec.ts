@@ -37,7 +37,7 @@ test.describe('Notification', () => {
 		test('static notification renders with expected structure', async ({ page }) => {
 			// notification-01 is a static alert card; verify it renders
 			const card = await componentPreview(page, 'notification-01');
-			await expect(card.locator('sim-notification-01')).toBeVisible();
+			await expect(card.locator(':scope > *').first()).toBeVisible();
 		});
 	});
 });

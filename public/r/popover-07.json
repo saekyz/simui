@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "popover-07",
+	"type": "registry:component",
+	"title": "Popover 07",
+	"description": "SimUI Popover 07 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-popover.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/popover-07.tsx",
+			"type": "registry:component",
+			"target": "components/simui/popover-07.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';\nimport { useState } from 'react';\n\nconst colors: string[] = [\n\t'#F87171',\n\t'#33BF24',\n\t'#60A5FA',\n\t'#A78BFA',\n\t'#F472B6',\n\t'#10B981',\n\t'#FACC15',\n\t'#F97316',\n\t'#ADDCF6',\n\t'#000000',\n];\n\nexport function Popover07() {\n\tconst [selectedColor, setSelectedColor] = useState('#60A5FA');\n\tconst [open, setOpen] = useState(false);\n\tfunction selectColor(color: string, ctx: { close: () => void }): void {\n\t\tsetSelectedColor(color);\n\t\tctx.close();\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Popover open={open} onOpenChange={setOpen}>\n\t\t\t\t<PopoverTrigger asChild>\n\t\t\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\t\t\t<div className=\"flex items-center gap-2\">\n\t\t\t\t\t\t\t<span className=\"inline-block size-4 rounded-full\" style={{ background: selectedColor }} /> Pick a color\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</Button>\n\t\t\t\t</PopoverTrigger>\n\t\t\t\t<PopoverContent className=\"grid w-fit gap-4 p-2\" sideOffset={5}>\n\t\t\t\t\t<div className=\"text-sm font-semibold\">Choose a color</div>\n\t\t\t\t\t<div className=\"grid w-fit grid-cols-5 gap-2\">\n\t\t\t\t\t\t{colors.map((color, index) => (\n\t\t\t\t\t\t\t<button\n\t\t\t\t\t\t\t\tkey={index}\n\t\t\t\t\t\t\t\tclassName=\"border-muted hover:ring-ring size-8 rounded-full border transition-colors hover:ring-2 focus:outline-none motion-reduce:transition-none\"\n\t\t\t\t\t\t\t\taria-label={color}\n\t\t\t\t\t\t\t\tonClick={() => selectColor(color, { close: () => setOpen(false) })}\n\t\t\t\t\t\t\t\tstyle={{ background: color }}\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</div>\n\t\t\t\t\t{selectedColor ? (\n\t\t\t\t\t\t<div className=\"text-muted-foreground text-center text-xs\">Selected: {selectedColor}</div>\n\t\t\t\t\t) : null}\n\t\t\t\t</PopoverContent>\n\t\t\t</Popover>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

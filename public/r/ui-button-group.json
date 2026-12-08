@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-button-group",
+	"type": "registry:ui",
+	"title": "Button Group",
+	"description": "SimUI Button Group primitive.",
+	"dependencies": [
+		"class-variance-authority@^0.7.1",
+		"radix-ui@1.8.4"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/button-group.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { Separator as SeparatorPrimitive, Slot } from 'radix-ui';\nimport * as React from 'react';\n\nexport const buttonGroupVariants = cva(\n\t\"flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md *:focus-visible:relative *:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1\",\n\t{\n\t\tvariants: {\n\t\t\torientation: {\n\t\t\t\thorizontal:\n\t\t\t\t\t'[&>*:not(:first-child)]:rounded-s-none [&>*:not(:first-child)]:border-s-0 [&>*:not(:last-child)]:rounded-e-none [&>[data-slot]:not(:has(~[data-slot]))]:rounded-e-md',\n\t\t\t\tvertical:\n\t\t\t\t\t'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none [&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-md',\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: { orientation: 'horizontal' },\n\t},\n);\n\nexport function ButtonGroup({\n\tclassName,\n\torientation = 'horizontal',\n\t...props\n}: React.ComponentProps<'div'> & VariantProps<typeof buttonGroupVariants>) {\n\treturn (\n\t\t<div\n\t\t\trole=\"group\"\n\t\t\tdata-slot=\"button-group\"\n\t\t\tdata-orientation={orientation}\n\t\t\tclassName={cn(buttonGroupVariants({ orientation }), className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nexport function ButtonGroupText({\n\tclassName,\n\tasChild = false,\n\t...props\n}: React.ComponentProps<'div'> & { asChild?: boolean }) {\n\tconst Comp = asChild ? Slot.Root : 'div';\n\treturn (\n\t\t<Comp\n\t\t\tdata-slot=\"button-group-text\"\n\t\t\tclassName={cn(\n\t\t\t\t\"bg-muted flex items-center gap-2 rounded-md border px-2.5 text-sm font-medium shadow-xs [&_svg]:pointer-events-none [&_svg:not([class*='text-'])]:text-[length:--spacing(4)]\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nexport function ButtonGroupSeparator({\n\tclassName,\n\torientation = 'vertical',\n\t...props\n}: React.ComponentProps<typeof SeparatorPrimitive.Root>) {\n\treturn (\n\t\t<SeparatorPrimitive.Root\n\t\t\tdata-slot=\"button-group-separator\"\n\t\t\torientation={orientation}\n\t\t\tclassName={cn(\n\t\t\t\t'bg-input relative shrink-0 self-stretch data-horizontal:mx-px data-horizontal:h-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto data-vertical:w-px data-vertical:self-stretch',\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+		}
+	]
+}

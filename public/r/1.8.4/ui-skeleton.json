@@ -1,0 +1,17 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-skeleton",
+	"type": "registry:ui",
+	"title": "Skeleton",
+	"description": "SimUI Skeleton primitive.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/skeleton.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport * as React from 'react';\n\nexport function Skeleton({ className, ...props }: React.ComponentProps<'div'>) {\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"skeleton\"\n\t\t\tclassName={cn('bg-muted block rounded-md motion-safe:animate-pulse', className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+		}
+	]
+}

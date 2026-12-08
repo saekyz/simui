@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "alert-22",
+	"type": "registry:component",
+	"title": "Alert 22",
+	"description": "SimUI Alert 22 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-alert.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/alert-22.tsx",
+			"type": "registry:component",
+			"target": "components/simui/alert-22.tsx",
+			"content": "import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';\nimport { InfoIcon } from 'lucide-react';\n\nexport function Alert22() {\n\treturn (\n\t\t<div className=\"w-full max-w-[550px]\">\n\t\t\t<Alert className=\"border-blue-500/32 bg-blue-500/4\">\n\t\t\t\t<InfoIcon className=\"size-4 text-blue-500!\" />\n\t\t\t\t<AlertTitle>Heads up!</AlertTitle>\n\t\t\t\t<AlertDescription>Describe what can be done about it here.</AlertDescription>\n\t\t\t</Alert>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

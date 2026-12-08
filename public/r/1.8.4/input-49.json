@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-49",
+	"type": "registry:component",
+	"title": "Input 49",
+	"description": "SimUI Input 49 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-input.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-49.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-49.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\n\nexport function Input49() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-49\">\n\t\t\t\tReadonly input\n\t\t\t</Label>\n\t\t\t<Input className=\"read-only:bg-muted\" readOnly id=\"input-49\" type=\"text\" value=\"This is a readonly input\" />\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dropdown-13",
+	"type": "registry:component",
+	"title": "Dropdown 13",
+	"description": "SimUI Dropdown 13 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-dropdown-menu.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dropdown-13.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dropdown-13.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport {\n\tDropdownMenu,\n\tDropdownMenuContent,\n\tDropdownMenuGroup,\n\tDropdownMenuItem,\n\tDropdownMenuLabel,\n\tDropdownMenuTrigger,\n} from '@/components/ui/dropdown-menu';\nimport { BookTextIcon, CircleAlertIcon, LifeBuoyIcon, MessageCircleMoreIcon } from 'lucide-react';\n\nexport function Dropdown13() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex w-full items-center justify-center\">\n\t\t\t\t<DropdownMenu>\n\t\t\t\t\t<DropdownMenuTrigger asChild>\n\t\t\t\t\t\t<Button className=\"rounded-full\" variant=\"ghost\" size=\"icon\">\n\t\t\t\t\t\t\t<CircleAlertIcon className=\"size-4\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</DropdownMenuTrigger>\n\t\t\t\t\t<DropdownMenuContent className=\"w-40\" align=\"center\">\n\t\t\t\t\t\t<DropdownMenuGroup>\n\t\t\t\t\t\t\t<DropdownMenuLabel className=\"text-muted-foreground text-xs font-normal\">Need help?</DropdownMenuLabel>\n\t\t\t\t\t\t\t<DropdownMenuItem className=\"cursor-pointer py-1 hover:bg-transparent hover:underline\">\n\t\t\t\t\t\t\t\t<BookTextIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t<span>Documentation</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem className=\"cursor-pointer py-1 hover:bg-transparent hover:underline\">\n\t\t\t\t\t\t\t\t<LifeBuoyIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t<span>Support</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem className=\"cursor-pointer py-1 hover:bg-transparent hover:underline\">\n\t\t\t\t\t\t\t\t<MessageCircleMoreIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t<span>Contact Us</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t</DropdownMenuGroup>\n\t\t\t\t\t</DropdownMenuContent>\n\t\t\t\t</DropdownMenu>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

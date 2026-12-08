@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-39",
+	"type": "registry:component",
+	"title": "Button 39",
+	"description": "SimUI Button 39 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button-group.json",
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-39.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-39.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { ButtonGroup } from '@/components/ui/button-group';\nimport { ChevronRightIcon } from 'lucide-react';\n\nexport function Button39() {\n\treturn (\n\t\t<div>\n\t\t\t<ButtonGroup>\n\t\t\t\t<Button size=\"sm\">Next</Button>\n\t\t\t\t<Button className=\"bg-primary/85\" size=\"icon-sm\">\n\t\t\t\t\t<ChevronRightIcon />\n\t\t\t\t</Button>\n\t\t\t</ButtonGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

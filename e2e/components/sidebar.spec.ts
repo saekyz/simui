@@ -21,7 +21,7 @@ const advancedVariants = ['sidebar-04', 'sidebar-05', 'sidebar-06'] as const;
 
 async function openFullscreen(page: Page, variant: (typeof sidebarVariants)[number]): Promise<Locator> {
 	await page.goto(`/components/sidebar/view/${variant}`);
-	const host = page.locator(`sim-${variant}`);
+	const host = page.locator(`[data-component-id="${variant}"]`);
 	await expect(host).toBeVisible();
 	await expect(host.getByRole('link', { name: 'View fullscreen' })).toHaveCount(0);
 	await waitForRenderedMedia(page, host, variant);
@@ -44,7 +44,7 @@ test.describe('Sidebar', () => {
 		}
 
 		const renderedIds = await page
-			.locator('sim-component-card[id^="sidebar-"]')
+			.locator('[data-slot="component-card"][id^="sidebar-"]')
 			.evaluateAll((cards) => cards.map((card) => card.id));
 		expect(renderedIds).toEqual([...sidebarVariants]);
 	});
@@ -172,7 +172,7 @@ test.describe('Sidebar advanced variants', () => {
 			expect(imageHandle).not.toBeNull();
 
 			await host.getByRole('button', { name: 'Toggle sidebar' }).click();
-			await expect(host.locator('hlm-sidebar')).toHaveAttribute('data-state', 'collapsed');
+			await expect(host.locator('[data-slot=sidebar]')).toHaveAttribute('data-state', 'collapsed');
 			expect(await imageHandle!.evaluate((image) => image.isConnected)).toBe(true);
 			await expect(accountImage).toHaveCount(1);
 			if (variant === 'sidebar-04') {
@@ -184,7 +184,7 @@ test.describe('Sidebar advanced variants', () => {
 			}
 
 			const hasHorizontalOverflow = await host
-				.locator('hlm-sidebar')
+				.locator('[data-slot=sidebar]')
 				.evaluate((sidebar) => sidebar.scrollWidth > sidebar.clientWidth);
 			expect(hasHorizontalOverflow).toBe(false);
 

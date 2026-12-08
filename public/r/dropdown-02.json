@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dropdown-02",
+	"type": "registry:component",
+	"title": "Dropdown 02",
+	"description": "SimUI Dropdown 02 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-dropdown-menu.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dropdown-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dropdown-02.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport {\n\tDropdownMenu,\n\tDropdownMenuContent,\n\tDropdownMenuGroup,\n\tDropdownMenuItem,\n\tDropdownMenuTrigger,\n} from '@/components/ui/dropdown-menu';\nimport { ChevronDownIcon } from 'lucide-react';\n\nexport function Dropdown02() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex w-50 items-center justify-center\">\n\t\t\t\t<DropdownMenu>\n\t\t\t\t\t<DropdownMenuTrigger asChild>\n\t\t\t\t\t\t<Button className=\"h-9 w-full\" variant=\"outline\" size=\"sm\">\n\t\t\t\t\t\t\t<span>Same width of trigger</span>\n\t\t\t\t\t\t\t<ChevronDownIcon className=\"size-4\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</DropdownMenuTrigger>\n\t\t\t\t\t<DropdownMenuContent className=\"w-50\" align=\"center\">\n\t\t\t\t\t\t<DropdownMenuGroup>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<span>Option 1</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<span>Option 2</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<span>Option 3</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<span>Option 4</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t</DropdownMenuGroup>\n\t\t\t\t\t</DropdownMenuContent>\n\t\t\t\t</DropdownMenu>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

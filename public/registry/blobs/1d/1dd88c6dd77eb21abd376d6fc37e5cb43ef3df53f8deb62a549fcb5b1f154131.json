@@ -1,0 +1,3 @@
+{
+	"content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';\nimport { Kbd } from '@/components/ui/kbd';\nimport { Label } from '@/components/ui/label';\nimport { SearchIcon } from 'lucide-react';\n\nexport function Input22() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-22\">\n\t\t\t\tSearch input with shortcut\n\t\t\t</Label>\n\t\t\t<InputGroup>\n\t\t\t\t<InputGroupInput id=\"input-22\" placeholder=\"Search...\" />\n\t\t\t\t<InputGroupAddon>\n\t\t\t\t\t<SearchIcon />\n\t\t\t\t</InputGroupAddon>\n\t\t\t\t<InputGroupAddon align=\"inline-end\">\n\t\t\t\t\t<Kbd>⌘K</Kbd>\n\t\t\t\t</InputGroupAddon>\n\t\t\t</InputGroup>\n\t\t</div>\n\t);\n}"
+}

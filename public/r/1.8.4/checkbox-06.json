@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "checkbox-06",
+	"type": "registry:component",
+	"title": "Checkbox 06",
+	"description": "SimUI Checkbox 06 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-checkbox.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/checkbox-06.tsx",
+			"type": "registry:component",
+			"target": "components/simui/checkbox-06.tsx",
+			"content": "import { Checkbox } from '@/components/ui/checkbox';\nimport { Label } from '@/components/ui/label';\nimport { useId } from 'react';\n\nexport function Checkbox06() {\n\tconst id = useId();\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `checkbox-06-${id}-${suffix}`;\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex items-center gap-3\">\n\t\t\t\t<Checkbox id={uniqueId('checkbox06')} defaultChecked />\n\t\t\t\t<Label className=\"group flex items-center\" htmlFor={uniqueId('checkbox06')}>\n\t\t\t\t\t<span className=\"group-has-data-[state=checked]:text-muted-foreground relative transition-all duration-100 before:absolute before:top-1/2 before:left-0 before:h-[1px] before:w-full before:origin-left before:scale-x-0 before:bg-current before:transition-transform before:duration-300 before:ease-out group-has-data-[state=checked]:before:scale-x-100 motion-reduce:transition-none before:motion-reduce:transition-none\">\n\t\t\t\t\t\tClean your bedroom?\n\t\t\t\t\t</span>\n\t\t\t\t</Label>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

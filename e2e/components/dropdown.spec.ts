@@ -47,7 +47,7 @@ test.describe('Dropdown', () => {
 
 		test('supports submenu and checkbox interactions in rich dropdown content', async ({ page }) => {
 			const trigger = (await componentPreview(page, 'dropdown-09')).locator('button').first();
-			await trigger.dispatchEvent('click');
+			await trigger.click();
 			const rootMenu = await getOpenMenu(page);
 			await rootMenu.getByRole('menuitem', { name: 'Notifications' }).hover();
 			const notificationMenu = page

@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\nimport { TrashIcon } from 'lucide-react';\n\nexport function Button02() {\n\treturn (\n\t\t<div>\n\t\t\t<Button variant=\"destructive\" size=\"sm\">\n\t\t\t\t<TrashIcon /> Delete\n\t\t\t</Button>\n\t\t</div>\n\t);\n}"
+}

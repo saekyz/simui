@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dropdown-08",
+	"type": "registry:component",
+	"title": "Dropdown 08",
+	"description": "SimUI Dropdown 08 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-dropdown-menu.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dropdown-08.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dropdown-08.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport {\n\tDropdownMenu,\n\tDropdownMenuContent,\n\tDropdownMenuGroup,\n\tDropdownMenuItem,\n\tDropdownMenuSeparator,\n\tDropdownMenuShortcut,\n\tDropdownMenuSub,\n\tDropdownMenuSubContent,\n\tDropdownMenuSubTrigger,\n\tDropdownMenuTrigger,\n} from '@/components/ui/dropdown-menu';\nimport { ChevronDownIcon, ChevronRightIcon } from 'lucide-react';\n\nexport function Dropdown08() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex w-30 items-center justify-center\">\n\t\t\t\t<DropdownMenu>\n\t\t\t\t\t<DropdownMenuTrigger asChild>\n\t\t\t\t\t\t<Button className=\"h-9 w-full\" variant=\"outline\" size=\"sm\">\n\t\t\t\t\t\t\t<span>Rich menu</span>\n\t\t\t\t\t\t\t<ChevronDownIcon className=\"size-4\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</DropdownMenuTrigger>\n\t\t\t\t\t<DropdownMenuContent className=\"w-40\" align=\"center\">\n\t\t\t\t\t\t<DropdownMenuGroup>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<span>Edit</span>\n\t\t\t\t\t\t\t\t<DropdownMenuShortcut className=\"border-input bg-background text-muted-foreground/70 ms-auto -me-1 inline-flex h-5 items-center rounded border px-1 text-[10px]\">\n\t\t\t\t\t\t\t\t\t⌘E\n\t\t\t\t\t\t\t\t</DropdownMenuShortcut>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<span>Duplicate</span>\n\t\t\t\t\t\t\t\t<DropdownMenuShortcut className=\"border-input bg-background text-muted-foreground/70 ms-auto -me-1 inline-flex h-5 items-center rounded border px-1 text-[10px]\">\n\t\t\t\t\t\t\t\t\t⌘D\n\t\t\t\t\t\t\t\t</DropdownMenuShortcut>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t</DropdownMenuGroup>\n\t\t\t\t\t\t<DropdownMenuSeparator />\n\t\t\t\t\t\t<DropdownMenuGroup>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<span>Archive</span>\n\t\t\t\t\t\t\t\t<DropdownMenuShortcut className=\"border-input bg-background text-muted-foreground/70 ms-auto -me-1 inline-flex h-5 items-center rounded border px-1 text-[10px]\">\n\t\t\t\t\t\t\t\t\t⌘A\n\t\t\t\t\t\t\t\t</DropdownMenuShortcut>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuSub>\n\t\t\t\t\t\t\t\t<DropdownMenuSubTrigger className=\"flex justify-between\">\n\t\t\t\t\t\t\t\t\t<span>More</span>\n\t\t\t\t\t\t\t\t\t<ChevronRightIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t</DropdownMenuSubTrigger>\n\t\t\t\t\t\t\t\t<DropdownMenuSubContent className=\"w-40\" align=\"start\">\n\t\t\t\t\t\t\t\t\t<DropdownMenuItem>Move to project</DropdownMenuItem>\n\t\t\t\t\t\t\t\t\t<DropdownMenuItem>Move to folder</DropdownMenuItem>\n\t\t\t\t\t\t\t\t\t<DropdownMenuSeparator />\n\t\t\t\t\t\t\t\t\t<DropdownMenuItem>Advance options</DropdownMenuItem>\n\t\t\t\t\t\t\t\t</DropdownMenuSubContent>\n\t\t\t\t\t\t\t</DropdownMenuSub>\n\t\t\t\t\t\t</DropdownMenuGroup>\n\t\t\t\t\t\t<DropdownMenuSeparator />\n\t\t\t\t\t\t<DropdownMenuGroup>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<span>Share</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem>\n\t\t\t\t\t\t\t\t<span>Add to favorites</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t</DropdownMenuGroup>\n\t\t\t\t\t\t<DropdownMenuSeparator />\n\t\t\t\t\t\t<DropdownMenuGroup>\n\t\t\t\t\t\t\t<DropdownMenuItem className=\"hover:bg-destructive/10 dark:hover:bg-destructive/40\" variant=\"destructive\">\n\t\t\t\t\t\t\t\t<span>Delete</span>\n\t\t\t\t\t\t\t\t<DropdownMenuShortcut className=\"border-destructive/40 text-destructive ms-auto -me-1 inline-flex h-5 items-center rounded border bg-transparent px-1 text-[10px]\">\n\t\t\t\t\t\t\t\t\t⌘⌫\n\t\t\t\t\t\t\t\t</DropdownMenuShortcut>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t</DropdownMenuGroup>\n\t\t\t\t\t</DropdownMenuContent>\n\t\t\t\t</DropdownMenu>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

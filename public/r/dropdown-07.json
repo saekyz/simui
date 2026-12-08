@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dropdown-07",
+	"type": "registry:component",
+	"title": "Dropdown 07",
+	"description": "SimUI Dropdown 07 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-dropdown-menu.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dropdown-07.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dropdown-07.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport {\n\tDropdownMenu,\n\tDropdownMenuContent,\n\tDropdownMenuRadioGroup,\n\tDropdownMenuRadioItem,\n\tDropdownMenuTrigger,\n} from '@/components/ui/dropdown-menu';\nimport { ChevronDownIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Dropdown07() {\n\tconst [value, setValue] = useState('angular');\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex w-35 items-center justify-center\">\n\t\t\t\t<DropdownMenu>\n\t\t\t\t\t<DropdownMenuTrigger asChild>\n\t\t\t\t\t\t<Button className=\"h-9 w-full\" variant=\"outline\" size=\"sm\">\n\t\t\t\t\t\t\t<span>Radio items</span>\n\t\t\t\t\t\t\t<ChevronDownIcon className=\"size-4\" />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</DropdownMenuTrigger>\n\t\t\t\t\t<DropdownMenuContent className=\"w-35\" align=\"center\">\n\t\t\t\t\t\t<DropdownMenuRadioGroup value={value} onValueChange={setValue}>\n\t\t\t\t\t\t\t<DropdownMenuRadioItem value=\"angular\">\n\t\t\t\t\t\t\t\t<span>Angular</span>\n\t\t\t\t\t\t\t</DropdownMenuRadioItem>\n\t\t\t\t\t\t\t<DropdownMenuRadioItem value=\"typescript\">\n\t\t\t\t\t\t\t\t<span>TypeScript</span>\n\t\t\t\t\t\t\t</DropdownMenuRadioItem>\n\t\t\t\t\t\t\t<DropdownMenuRadioItem value=\"rxjs\">\n\t\t\t\t\t\t\t\t<span>RxJS</span>\n\t\t\t\t\t\t\t</DropdownMenuRadioItem>\n\t\t\t\t\t\t\t<DropdownMenuRadioItem value=\"tailwindcss\">\n\t\t\t\t\t\t\t\t<span>TailwindCSS</span>\n\t\t\t\t\t\t\t</DropdownMenuRadioItem>\n\t\t\t\t\t\t</DropdownMenuRadioGroup>\n\t\t\t\t\t</DropdownMenuContent>\n\t\t\t\t</DropdownMenu>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

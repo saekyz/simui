@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\nimport { PlusIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Button21() {\n\tconst [open, setOpen] = useState<boolean>(false);\n\tfunction onOpen() {\n\t\tsetOpen(!open);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button\n\t\t\t\tclassName=\"group rounded-full\"\n\t\t\t\tvariant=\"outline\"\n\t\t\t\tsize=\"icon\"\n\t\t\t\taria-expanded={open}\n\t\t\t\tonClick={() => onOpen()}>\n\t\t\t\t<PlusIcon className=\"transition-transform duration-300 ease-[cubic-bezier(0.68,-0.6,0.32,1.6)] group-aria-expanded:rotate-135 motion-reduce:transition-none\" />\n\t\t\t</Button>\n\t\t</div>\n\t);\n}"
+}

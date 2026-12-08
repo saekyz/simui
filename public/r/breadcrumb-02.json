@@ -1,0 +1,23 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "breadcrumb-02",
+	"type": "registry:component",
+	"title": "Breadcrumb 02",
+	"description": "SimUI Breadcrumb 02 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0",
+		"react-router@7.18.7"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-breadcrumb.json",
+		"https://simui.dev/r/ui-dropdown-menu.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/breadcrumb-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/breadcrumb-02.tsx",
+			"content": "import {\n\tBreadcrumb,\n\tBreadcrumbItem,\n\tBreadcrumbLink,\n\tBreadcrumbList,\n\tBreadcrumbPage,\n\tBreadcrumbSeparator,\n} from '@/components/ui/breadcrumb';\nimport {\n\tDropdownMenu,\n\tDropdownMenuContent,\n\tDropdownMenuItem,\n\tDropdownMenuTrigger,\n} from '@/components/ui/dropdown-menu';\nimport { AlignJustifyIcon } from 'lucide-react';\nimport { Link } from 'react-router';\n\nexport function Breadcrumb02() {\n\treturn (\n\t\t<div>\n\t\t\t<Breadcrumb>\n\t\t\t\t<BreadcrumbList>\n\t\t\t\t\t<BreadcrumbItem>\n\t\t\t\t\t\t<BreadcrumbLink asChild>\n\t\t\t\t\t\t\t<Link to=\"/home\">Home</Link>\n\t\t\t\t\t\t</BreadcrumbLink>\n\t\t\t\t\t</BreadcrumbItem>\n\t\t\t\t\t<BreadcrumbSeparator className=\"flex items-center\" />\n\t\t\t\t\t<BreadcrumbItem>\n\t\t\t\t\t\t<DropdownMenu>\n\t\t\t\t\t\t\t<DropdownMenuTrigger asChild>\n\t\t\t\t\t\t\t\t<AlignJustifyIcon className=\"size-4\" />\n\t\t\t\t\t\t\t</DropdownMenuTrigger>\n\t\t\t\t\t\t\t<DropdownMenuContent>\n\t\t\t\t\t\t\t\t<DropdownMenuItem id=\"document\">\n\t\t\t\t\t\t\t\t\t<span>Documentation</span>\n\t\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t\t<DropdownMenuItem id=\"themes\">\n\t\t\t\t\t\t\t\t\t<span>Themes</span>\n\t\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t\t<DropdownMenuItem id=\"github\">\n\t\t\t\t\t\t\t\t\t<span>Github</span>\n\t\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t</DropdownMenuContent>\n\t\t\t\t\t\t</DropdownMenu>\n\t\t\t\t\t</BreadcrumbItem>\n\t\t\t\t\t<BreadcrumbSeparator className=\"flex items-center\" />\n\t\t\t\t\t<BreadcrumbItem>\n\t\t\t\t\t\t<BreadcrumbPage>Breadcrumb</BreadcrumbPage>\n\t\t\t\t\t</BreadcrumbItem>\n\t\t\t\t</BreadcrumbList>\n\t\t\t</Breadcrumb>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

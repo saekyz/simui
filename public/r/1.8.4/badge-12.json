@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "badge-12",
+	"type": "registry:component",
+	"title": "Badge 12",
+	"description": "SimUI Badge 12 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-badge.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/badge-12.tsx",
+			"type": "registry:component",
+			"target": "components/simui/badge-12.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\nimport { ArrowUpIcon } from 'lucide-react';\n\nexport function Badge12() {\n\treturn (\n\t\t<div>\n\t\t\t<Badge variant=\"outline\">\n\t\t\t\t<span>Up trend</span>\n\t\t\t\t<ArrowUpIcon className=\"text-primary\" />\n\t\t\t</Badge>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

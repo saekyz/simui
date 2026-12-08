@@ -100,7 +100,7 @@ async function moveByTrackClick(
 	const before = await getSliderValue(thumb);
 	if (before === null) return false;
 
-	const track = card.locator('[brnSliderTrack], [brnslidertrack], [data-slot="slider-track"]').first();
+	const track = card.locator('[data-slot="slider-track"]').first();
 	const hasTrack = (await track.count()) > 0;
 	if (!hasTrack) return false;
 
@@ -123,7 +123,7 @@ async function moveSlider20ByDisplayedValue(
 	page: import('@playwright/test').Page,
 	card: import('@playwright/test').Locator,
 ): Promise<boolean> {
-	const track = card.locator('hlm-sim-slider [brnslidertrack], hlm-sim-slider [brnSliderTrack]').first();
+	const track = card.locator('[data-slot=sim-slider] [data-slot=slider-track]').first();
 	if ((await track.count()) === 0) return false;
 
 	const valueLabel = track.locator('div').filter({ hasText: /^\d+$/ }).last();

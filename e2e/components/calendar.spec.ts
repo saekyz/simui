@@ -15,7 +15,7 @@ test.describe('Calendar', () => {
 
 	test.describe('Behavior', () => {
 		test('renders calendar grid', async ({ page }) => {
-			const calendar = (await componentPreview(page, 'calendar-01')).locator('hlm-calendar');
+			const calendar = (await componentPreview(page, 'calendar-01')).locator('[data-slot=calendar]');
 			await expect(calendar).toBeVisible();
 		});
 

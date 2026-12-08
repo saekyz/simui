@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\nimport { PlusIcon } from 'lucide-react';\n\nexport function Button19() {\n\treturn (\n\t\t<div>\n\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\t<PlusIcon /> Add new\n\t\t\t</Button>\n\t\t</div>\n\t);\n}"
+}

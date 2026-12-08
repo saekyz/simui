@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "attachment-04",
+	"type": "registry:component",
+	"title": "Attachment 04",
+	"description": "SimUI Attachment 04 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-attachment.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/attachment-04.tsx",
+			"type": "registry:component",
+			"target": "components/simui/attachment-04.tsx",
+			"content": "import {\n\tAttachment,\n\tAttachmentContent,\n\tAttachmentDescription,\n\tAttachmentMedia,\n\tAttachmentTitle,\n} from '@/components/ui/attachment';\nimport { CircleXIcon } from 'lucide-react';\n\nexport function Attachment04() {\n\treturn (\n\t\t<div className=\"w-full max-w-sm\">\n\t\t\t<Attachment className=\"w-full\" state=\"error\">\n\t\t\t\t<AttachmentMedia>\n\t\t\t\t\t<CircleXIcon className=\"size-4\" />\n\t\t\t\t</AttachmentMedia>\n\t\t\t\t<AttachmentContent>\n\t\t\t\t\t<AttachmentTitle>brand-assets.zip</AttachmentTitle>\n\t\t\t\t\t<AttachmentDescription>Upload failed · File is too large</AttachmentDescription>\n\t\t\t\t</AttachmentContent>\n\t\t\t</Attachment>\n\t\t\t<p className=\"text-muted-foreground mt-2 truncate text-center text-xs\">Attachment in failed upload state</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-49",
+	"type": "registry:component",
+	"title": "Button 49",
+	"description": "SimUI Button 49 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-49.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-49.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';\nimport { createElement, useState } from 'react';\n\nexport function Button49() {\n\tconst [isShow, setIsShow] = useState<boolean>(false);\n\tconst buttonLabel = isShow ? 'Show less' : 'Show more';\n\tconst buttonIcon = isShow ? ChevronUpIcon : ChevronDownIcon;\n\tfunction toggle(): void {\n\t\tsetIsShow(!isShow);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button variant=\"ghost\" onClick={() => toggle()}>\n\t\t\t\t{buttonLabel} {createElement(buttonIcon, {})}\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

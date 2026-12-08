@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-24",
+	"type": "registry:component",
+	"title": "Select 24",
+	"description": "SimUI Select 24 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-24.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-24.tsx",
+			"content": "import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';\n\nexport function Select24() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"group relative gap-2\">\n\t\t\t\t\t<FieldLabel\n\t\t\t\t\t\tclassName=\"bg-background text-foreground absolute start-1 top-0 z-10 block w-fit! -translate-y-1/2 px-1 text-xs font-medium group-has-[select:disabled]:opacity-50\"\n\t\t\t\t\t\thtmlFor=\"select-24\">\n\t\t\t\t\t\tSelect with overlapping label\n\t\t\t\t\t</FieldLabel>\n\t\t\t\t\t<Select>\n\t\t\t\t\t\t<SelectTrigger className=\"w-full\" id=\"select-24\">\n\t\t\t\t\t\t\t<SelectValue placeholder=\"Select framework\" />\n\t\t\t\t\t\t</SelectTrigger>\n\t\t\t\t\t\t<SelectContent>\n\t\t\t\t\t\t\t<SelectGroup>\n\t\t\t\t\t\t\t\t<SelectItem value=\"Angular\">Angular</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"React\">React</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"Vue\">Vue</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"Svelte\">Svelte</SelectItem>\n\t\t\t\t\t\t\t</SelectGroup>\n\t\t\t\t\t\t</SelectContent>\n\t\t\t\t\t</Select>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

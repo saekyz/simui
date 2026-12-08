@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-15",
+	"type": "registry:component",
+	"title": "Button 15",
+	"description": "SimUI Button 15 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-15.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-15.tsx",
+			"content": "import { Button } from '@/components/ui/button';\n\nexport function Button15() {\n\treturn (\n\t\t<div>\n\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\tMessages{' '}\n\t\t\t\t<span className=\"text-muted-foreground inline-flex h-5 max-h-full items-center rounded border px-1 font-[inherit] text-[0.625rem] font-medium\">\n\t\t\t\t\t14\n\t\t\t\t</span>\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

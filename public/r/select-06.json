@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-06",
+	"type": "registry:component",
+	"title": "Select 06",
+	"description": "SimUI Select 06 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-field.json",
+		"https://simui.dev/r/ui-native-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-06.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-06.tsx",
+			"content": "import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';\n\nexport function Select06() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"gap-2 [--ring:var(--color-indigo-300)] in-[.dark]:[--ring:var(--color-indigo-900)]\">\n\t\t\t\t\t<FieldLabel htmlFor=\"native-select-06\">Select with error (native)</FieldLabel>\n\t\t\t\t\t<NativeSelect id=\"native-select-06\" defaultValue=\"angular\" aria-invalid=\"true\">\n\t\t\t\t\t\t<NativeSelectOption value=\"angular\">Angular</NativeSelectOption>\n\t\t\t\t\t\t<NativeSelectOption value=\"react\">React</NativeSelectOption>\n\t\t\t\t\t\t<NativeSelectOption value=\"vue\">Vue</NativeSelectOption>\n\t\t\t\t\t\t<NativeSelectOption value=\"svelte\">Svelte</NativeSelectOption>\n\t\t\t\t\t</NativeSelect>\n\t\t\t\t\t<FieldError className=\"text-xs\">Selected option is invalid.</FieldError>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

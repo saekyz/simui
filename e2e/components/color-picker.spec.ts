@@ -7,6 +7,9 @@ const COLOR_PICKER_ID = 'color-picker-01';
 const TEST_PRESET = '#737373';
 
 async function openColorPicker(page: Page): Promise<{ picker: Locator; trigger: Locator }> {
+	// Tall enough for the 530px picker to open fully below the trigger. Radix flips but does not
+	// push a popover vertically into the viewport the way Angular CDK's flexible overlay did.
+	await page.setViewportSize({ width: 1280, height: 1100 });
 	const card = await componentPreview(page, COLOR_PICKER_ID);
 	await page.evaluate(() => {
 		document.body.style.paddingBottom = '32rem';
@@ -15,7 +18,7 @@ async function openColorPicker(page: Page): Promise<{ picker: Locator; trigger: 
 	const trigger = card.getByRole('button', { name: 'Open color picker' });
 	await trigger.click();
 
-	const picker = page.locator('.cdk-overlay-container sim-color-picker');
+	const picker = page.locator('[data-slot=popover-content] [data-slot=color-picker]');
 	await expect(picker).toBeVisible();
 	return { picker, trigger };
 }
@@ -177,7 +180,7 @@ test.describe('Color Picker', () => {
 		await hue.press('ArrowRight');
 		await expect.poll(async () => Number(await hue.getAttribute('aria-valuenow'))).toBeGreaterThan(initialHue);
 
-		const opacityTrack = opacity.locator('xpath=..').locator('[brnslidertrack], [brnSliderTrack]');
+		const opacityTrack = picker.locator('[data-slot=slider-track]').last();
 		await opacityTrack.scrollIntoViewIfNeeded();
 		const trackBox = await opacityTrack.boundingBox();
 		expect(trackBox).not.toBeNull();

@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-spinner",
+	"type": "registry:ui",
+	"title": "Spinner",
+	"description": "SimUI Spinner primitive.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/spinner.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport { Loader2 } from 'lucide-react';\nimport * as React from 'react';\n\nexport function Spinner({\n\tclassName,\n\ticon: Icon = Loader2,\n\t'aria-label': ariaLabel = 'Loading',\n\t...props\n}: React.ComponentProps<'span'> & { icon?: React.ComponentType<{ className?: string }> }) {\n\treturn (\n\t\t<span\n\t\t\tdata-slot=\"spinner\"\n\t\t\trole=\"status\"\n\t\t\taria-label={ariaLabel}\n\t\t\tclassName={cn('inline-flex text-[length:--spacing(4)] motion-safe:animate-spin', className)}\n\t\t\t{...props}>\n\t\t\t<Icon />\n\t\t</span>\n\t);\n}\n"
+		}
+	]
+}

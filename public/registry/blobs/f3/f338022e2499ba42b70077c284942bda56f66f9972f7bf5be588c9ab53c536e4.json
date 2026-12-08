@@ -1,0 +1,3 @@
+{
+	"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\n\nexport function Input07() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-07\">\n\t\t\t\tInput with gray background\n\t\t\t</Label>\n\t\t\t<Input className=\"bg-muted border-transparent shadow-none\" id=\"input-07\" type=\"text\" placeholder=\"Email\" />\n\t\t</div>\n\t);\n}"
+}

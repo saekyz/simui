@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "alert-15",
+	"type": "registry:component",
+	"title": "Alert 15",
+	"description": "SimUI Alert 15 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-alert.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/alert-15.tsx",
+			"type": "registry:component",
+			"target": "components/simui/alert-15.tsx",
+			"content": "import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';\nimport { CircleAlertIcon } from 'lucide-react';\n\nexport function Alert15() {\n\treturn (\n\t\t<div className=\"w-full max-w-[550px]\">\n\t\t\t<Alert className=\"flex gap-3\">\n\t\t\t\t<span className=\"pt-0.5\">\n\t\t\t\t\t<CircleAlertIcon className=\"size-4 text-red-500\" />\n\t\t\t\t</span>\n\t\t\t\t<div>\n\t\t\t\t\t<AlertTitle className=\"text-sm font-medium\">Password does not meet requirements:</AlertTitle>\n\t\t\t\t\t<AlertDescription className=\"text-muted-foreground list-inside list-disc text-sm\">\n\t\t\t\t\t\t<li>Minimum 8 characters</li>\n\t\t\t\t\t\t<li>Include a special character</li>\n\t\t\t\t\t</AlertDescription>\n\t\t\t\t</div>\n\t\t\t</Alert>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

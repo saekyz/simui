@@ -48,10 +48,10 @@ test.describe('Checkbox', () => {
 			const card = componentCard(page, 'checkbox-01');
 			await expect(card).toHaveClass(/ring-2/);
 
-			await card.locator('button:has(ng-icon[name="lucideCode"])').click();
+			await card.locator('button:has(svg.lucide-code)').click();
 			const sheet = page.getByRole('dialog');
-			await expect(sheet.getByRole('heading', { name: /^Code for SpartanUI /, level: 4 })).toBeVisible();
-			await expect(sheet.locator('sim-code-preview').last().locator('pre')).toBeVisible();
+			await expect(sheet.getByRole('heading', { name: /^Code for /, level: 4 })).toBeVisible();
+			await expect(sheet.locator('[data-slot=code-preview]').last().locator('pre')).toBeVisible();
 		});
 
 		test.describe('Checked snapshots', () => {

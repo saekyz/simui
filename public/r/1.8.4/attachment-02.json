@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "attachment-02",
+	"type": "registry:component",
+	"title": "Attachment 02",
+	"description": "SimUI Attachment 02 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-attachment.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/attachment-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/attachment-02.tsx",
+			"content": "import {\n\tAttachment,\n\tAttachmentAction,\n\tAttachmentActions,\n\tAttachmentContent,\n\tAttachmentDescription,\n\tAttachmentMedia,\n\tAttachmentTitle,\n} from '@/components/ui/attachment';\nimport { XIcon } from 'lucide-react';\n\nexport function Attachment02() {\n\treturn (\n\t\t<div className=\"w-full max-w-sm\">\n\t\t\t<Attachment className=\"w-full\">\n\t\t\t\t<AttachmentMedia variant=\"image\">\n\t\t\t\t\t<img src=\"/assets/backgrounds/bg-01.jpg\" alt=\"Mountain landscape preview\" width=\"40\" height=\"40\" />\n\t\t\t\t</AttachmentMedia>\n\t\t\t\t<AttachmentContent>\n\t\t\t\t\t<AttachmentTitle>mountain-view.jpg</AttachmentTitle>\n\t\t\t\t\t<AttachmentDescription>1.8 MB · JPEG</AttachmentDescription>\n\t\t\t\t</AttachmentContent>\n\t\t\t\t<AttachmentActions>\n\t\t\t\t\t<AttachmentAction aria-label=\"Remove mountain-view.jpg\">\n\t\t\t\t\t\t<XIcon className=\"size-3\" />\n\t\t\t\t\t</AttachmentAction>\n\t\t\t\t</AttachmentActions>\n\t\t\t</Attachment>\n\t\t\t<p className=\"text-muted-foreground mt-2 truncate text-center text-xs\">Image attachment with remove action</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

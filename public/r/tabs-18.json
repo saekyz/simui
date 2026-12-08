@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "tabs-18",
+	"type": "registry:component",
+	"title": "Tabs 18",
+	"description": "SimUI Tabs 18 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-tabs.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/tabs-18.tsx",
+			"type": "registry:component",
+			"target": "components/simui/tabs-18.tsx",
+			"content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';\n\nexport function Tabs18() {\n\treturn (\n\t\t<div className=\"w-full max-w-[600px]\">\n\t\t\t<Tabs className=\"flex w-full flex-row gap-2\" defaultValue=\"tab01\" orientation=\"vertical\">\n\t\t\t\t<TabsList\n\t\t\t\t\tclassName=\"mt-0 h-auto flex-col gap-1 rounded-none border-l bg-transparent p-0\"\n\t\t\t\t\taria-label=\"tabs example\">\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"data-[state=active]:after:bg-primary! relative w-full justify-start rounded-none border-none after:absolute after:inset-y-0 after:-start-px! after:w-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none! data-[state=active]:after:opacity-100 dark:data-[state=active]:bg-transparent\"\n\t\t\t\t\t\tvalue=\"tab01\">\n\t\t\t\t\t\tOverview\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"data-[state=active]:after:bg-primary! relative w-full justify-start rounded-none border-none after:absolute after:inset-y-0 after:-start-px! after:w-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none! data-[state=active]:after:opacity-100 dark:data-[state=active]:bg-transparent\"\n\t\t\t\t\t\tvalue=\"tab02\">\n\t\t\t\t\t\tProject\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"data-[state=active]:after:bg-primary! relative w-full justify-start rounded-none border-none after:absolute after:inset-y-0 after:-start-px! after:w-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none! data-[state=active]:after:opacity-100 dark:data-[state=active]:bg-transparent\"\n\t\t\t\t\t\tvalue=\"tab03\">\n\t\t\t\t\t\tPackages\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t</TabsList>\n\t\t\t\t<div className=\"grow rounded-md border text-start\">\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab01\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Overview</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab02\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Project</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab03\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Packages</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t</div>\n\t\t\t</Tabs>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

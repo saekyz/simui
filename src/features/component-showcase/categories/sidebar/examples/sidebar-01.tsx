@@ -1,0 +1,325 @@
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuGroup,
+	DropdownMenuItem,
+	DropdownMenuLabel,
+	DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
+import { Kbd } from '@/components/ui/kbd';
+import { Label } from '@/components/ui/label';
+import { Progress } from '@/components/ui/progress';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import {
+	Sidebar,
+	SidebarContent,
+	SidebarFooter,
+	SidebarGroup,
+	SidebarHeader,
+	SidebarInset,
+	SidebarMenu,
+	SidebarMenuButton,
+	SidebarMenuItem,
+	SidebarProvider,
+	SidebarTrigger,
+	useSidebar,
+} from '@/components/ui/sidebar';
+import {
+	BookOpenIcon,
+	ChartColumnBigIcon,
+	ChevronsUpDownIcon,
+	ExternalLinkIcon,
+	FolderOpenDotIcon,
+	HouseIcon,
+	LayoutListIcon,
+	LogOutIcon,
+	MessageCircleQuestionMarkIcon,
+	PanelTopIcon,
+	PlusIcon,
+	SearchIcon,
+	SettingsIcon,
+	UserIcon,
+	XIcon,
+} from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router';
+
+const sidebarItems = [
+	{
+		title: 'Home',
+		url: '.',
+		icon: HouseIcon,
+	},
+	{
+		title: 'Dashboard',
+		url: '.',
+		icon: ChartColumnBigIcon,
+	},
+	{
+		title: 'Projects',
+		url: '.',
+		icon: FolderOpenDotIcon,
+	},
+	{
+		title: 'Tasks',
+		url: '.',
+		icon: LayoutListIcon,
+	},
+] as const;
+const accounts = [
+	{
+		name: 'Mathilde Lewis',
+		initials: 'ML',
+		email: 'mathilde.lewis@simui.com',
+		avatar: '/assets/avatars/mathilde-lewis.png',
+	},
+	{
+		name: 'Olivia Rhye',
+		initials: 'OR',
+		email: 'olivia.rhye@simui.com',
+		avatar: '/assets/avatars/olivia-rhye.jpg',
+	},
+] as const;
+
+function Sidebar01Content({ showFullscreenButton = true }: { showFullscreenButton?: boolean }) {
+	const sidebar = useSidebar();
+	const [value, setValue] = useState('mathilde.lewis@simui.com');
+	const [showCta, setShowCta] = useState(true);
+	const menuSide = sidebar.isMobile ? 'top' : 'right';
+	const isOpen = sidebar.isMobile ? sidebar.openMobile : sidebar.open;
+	const selectedAccount = accounts.find((account) => account.email === value) ?? accounts[0];
+	function closeCta(): void {
+		setShowCta(false);
+	}
+	return (
+		<>
+			<Sidebar collapsible="icon">
+				<SidebarHeader>
+					<SidebarMenu>
+						<SidebarMenuItem>
+							<SidebarMenuButton size="lg" type="button">
+								<div className="flex gap-2">
+									<img className="size-8 rounded-md" src="/assets/logos/logo-square.svg" alt="SimUI" />
+									<div className="grid flex-1 text-left text-sm leading-tight">
+										<span className="truncate font-medium">SimUI Inc</span>
+										<span className="truncate text-xs">Enterprise</span>
+									</div>
+								</div>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+					</SidebarMenu>
+					{isOpen ? (
+						<div className="px-2">
+							<InputGroup>
+								<InputGroupInput type="search" aria-label="Search navigation" placeholder="Search..." />
+								<InputGroupAddon>
+									<SearchIcon />
+								</InputGroupAddon>
+								<InputGroupAddon align="inline-end">
+									<Kbd>⌘K</Kbd>
+								</InputGroupAddon>
+							</InputGroup>
+						</div>
+					) : null}
+				</SidebarHeader>
+				<SidebarContent>
+					<SidebarGroup>
+						<SidebarMenu>
+							{sidebarItems.map((item) => (
+								<SidebarMenuItem key={item.title}>
+									<SidebarMenuButton type="button">
+										<item.icon className="text-muted-foreground!" /> {item.title}
+									</SidebarMenuButton>
+								</SidebarMenuItem>
+							))}
+						</SidebarMenu>
+					</SidebarGroup>
+				</SidebarContent>
+				<SidebarFooter>
+					<SidebarMenu>
+						<SidebarMenuItem>
+							<SidebarMenuButton type="button">
+								<SettingsIcon className="text-muted-foreground!" /> Settings
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+						<SidebarMenuItem>
+							<SidebarMenuButton type="button">
+								<MessageCircleQuestionMarkIcon className="text-muted-foreground!" /> Support{' '}
+								<Badge className="ml-auto gap-1.5 rounded-sm" variant="outline">
+									<span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+									<span>Online</span>
+								</Badge>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+						<SidebarMenuItem>
+							<SidebarMenuButton type="button">
+								<PanelTopIcon className="text-muted-foreground!" /> Open in browser{' '}
+								<ExternalLinkIcon className="text-muted-foreground! ml-auto" />
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+						{showCta ? (
+							<SidebarMenuItem className="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-200 ease-in-out group-data-[collapsible=icon]:hidden motion-reduce:transition-none">
+								<div className="min-h-0 overflow-hidden">
+									<div className="bg-muted/70 flex flex-col gap-2 rounded-xl p-3">
+										<div className="flex justify-between">
+											<span className="text-sm font-semibold">Used space</span>
+											<Button
+												type="button"
+												size="icon-xs"
+												variant="ghost"
+												aria-label="Dismiss storage usage notice"
+												onClick={() => closeCta()}>
+												<XIcon />
+											</Button>
+										</div>
+										<p className="text-muted-foreground text-xs">
+											Your team has used 80% of your available space. Need more?
+										</p>
+										<Progress className="bg-muted-foreground/30 w-full" value={80} aria-label="Storage used" />
+										<div className="flex justify-end">
+											<Button type="button" size="xs" variant="ghost" onClick={() => closeCta()}>
+												Dismiss
+											</Button>
+											<Button type="button" size="xs" variant="outline">
+												Upgrade plan
+											</Button>
+										</div>
+									</div>
+								</div>
+							</SidebarMenuItem>
+						) : null}
+						<SidebarMenuItem>
+							<DropdownMenu>
+								<DropdownMenuTrigger asChild>
+									<SidebarMenuButton
+										className="h-14 rounded-xl border p-2 group-data-[collapsible=icon]:rounded-none! group-data-[collapsible=icon]:border-0! group-data-[collapsible=icon]:bg-transparent! group-data-[collapsible=icon]:hover:bg-transparent!"
+										size="lg"
+										type="button"
+										aria-label={'Open account menu for ' + selectedAccount.name}>
+										<div className="relative">
+											<Avatar>
+												<AvatarImage src={selectedAccount.avatar} alt={selectedAccount.name} />
+												<AvatarFallback className="bg-primary text-primary-foreground">
+													{selectedAccount.initials}
+												</AvatarFallback>
+											</Avatar>
+											<div
+												className="border-background absolute top-5.5 right-0 size-3 rounded-full border-2 bg-emerald-500"
+												aria-hidden="true"
+											/>
+										</div>
+										{isOpen ? (
+											<>
+												<div className="grid flex-1 text-left text-sm leading-tight">
+													<span className="truncate font-medium">{selectedAccount.name}</span>
+													<span className="text-muted-foreground truncate text-xs">{selectedAccount.email}</span>
+												</div>
+												<ChevronsUpDownIcon className="ml-auto text-base" />
+											</>
+										) : null}
+									</SidebarMenuButton>
+								</DropdownMenuTrigger>
+								<DropdownMenuContent className="bg-muted min-w-60 rounded-lg p-0" align="end" side={menuSide}>
+									<DropdownMenuGroup className="bg-background border-b p-2">
+										<DropdownMenuItem>
+											<UserIcon /> View profile <Kbd className="ml-auto border">⌘K→P</Kbd>
+										</DropdownMenuItem>
+										<DropdownMenuItem>
+											<SettingsIcon /> Account settings <Kbd className="ml-auto border">⌘S</Kbd>
+										</DropdownMenuItem>
+										<DropdownMenuItem>
+											<BookOpenIcon /> Documentation <Kbd className="ml-auto border">⌘K→D</Kbd>
+										</DropdownMenuItem>
+									</DropdownMenuGroup>
+									<DropdownMenuGroup>
+										<DropdownMenuLabel className="bg-background px-3">Switch account</DropdownMenuLabel>
+										<RadioGroup
+											className="bg-background -mx-px -mb-px flex flex-col gap-0 rounded-b-xl border border-t-0 p-2 pt-0 text-sm font-medium"
+											value={value}
+											onValueChange={setValue}>
+											{accounts.map((account) => (
+												<Label
+													key={account.email}
+													className="hover:bg-muted/70 flex items-start gap-2 rounded-lg p-2"
+													htmlFor={'sidebar-01-' + account.email}
+													onClick={(event) => event.stopPropagation()}>
+													<div className="flex flex-1 gap-2">
+														<div className="relative">
+															<Avatar className="size-10 rounded-full">
+																<AvatarImage alt={account.name} src={account.avatar} />
+																<AvatarFallback className="bg-primary text-primary-foreground">
+																	{account.initials}
+																</AvatarFallback>
+															</Avatar>
+															<div className="border-background absolute top-7.5 right-0 size-3 rounded-full border-2 bg-emerald-500" />
+														</div>
+														<div className="grid flex-1 text-left text-sm leading-tight">
+															<span className="truncate font-medium">{account.name}</span>
+															<span className="text-muted-foreground truncate text-xs">{account.email}</span>
+														</div>
+													</div>
+													<RadioGroupItem className="gap-x-0" id={'sidebar-01-' + account.email} value={account.email}>
+														<div className="relative inline-flex size-4 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50">
+															<div className="border-input bg-background absolute inset-0 scale-100 rounded-full border transition-transform duration-100 ease-out group-data-[state=checked]:scale-[0.375] motion-reduce:transition-none" />
+															<div className="border-input ring-offset-background group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary group-focus-visible:ring-ring hover:border-primary/60 aspect-square rounded-full border bg-transparent transition-all duration-100 ease-out group-focus-visible:ring-2 group-focus-visible:ring-offset-2 motion-reduce:transition-none" />
+														</div>
+													</RadioGroupItem>
+												</Label>
+											))}
+											<Button className="mt-2" type="button" variant="outline" size="sm">
+												<PlusIcon className="text-muted-foreground" /> Add account
+											</Button>
+										</RadioGroup>
+									</DropdownMenuGroup>
+									<DropdownMenuGroup className="p-2">
+										<DropdownMenuItem
+											className="hover:bg-destructive/10 dark:hover:bg-destructive/40"
+											variant="destructive">
+											<LogOutIcon /> Log out <Kbd className="ml-auto border bg-transparent">⌥⇧Q</Kbd>
+										</DropdownMenuItem>
+									</DropdownMenuGroup>
+								</DropdownMenuContent>
+							</DropdownMenu>
+						</SidebarMenuItem>
+					</SidebarMenu>
+				</SidebarFooter>
+			</Sidebar>
+			<SidebarInset>
+				<header className="flex h-12 items-center justify-between px-4">
+					<SidebarTrigger type="button">
+						<span className="sr-only">Toggle sidebar</span>
+					</SidebarTrigger>
+					{showFullscreenButton ? (
+						<Button className="gap-2" variant="outline" size="sm" asChild>
+							<Link target="_blank" rel="noopener noreferrer" to="/components/sidebar/view/sidebar-01">
+								View fullscreen <ExternalLinkIcon />
+							</Link>
+						</Button>
+					) : null}
+				</header>
+				<div className="flex flex-1 flex-col gap-4 p-4 pt-0">
+					<div className="grid h-20 grid-cols-3 gap-4">
+						<div className="bg-muted/50 size-full rounded-xl" />
+						<div className="bg-muted/50 size-full rounded-xl" />
+						<div className="bg-muted/50 size-full rounded-xl" />
+					</div>
+					<div className="bg-muted/50 min-h-screen flex-1 rounded-xl md:min-h-min" />
+				</div>
+			</SidebarInset>
+		</>
+	);
+}
+
+export function Sidebar01(props: Parameters<typeof Sidebar01Content>[0]) {
+	return (
+		<div>
+			<SidebarProvider>
+				<Sidebar01Content {...props} />
+			</SidebarProvider>
+		</div>
+	);
+}

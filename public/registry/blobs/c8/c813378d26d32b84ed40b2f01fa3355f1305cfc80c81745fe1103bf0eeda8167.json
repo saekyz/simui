@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\nimport { ButtonGroup } from '@/components/ui/button-group';\nimport { EllipsisIcon, FilesIcon, FilmIcon } from 'lucide-react';\n\nexport function Button33() {\n\treturn (\n\t\t<div>\n\t\t\t<ButtonGroup>\n\t\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\t\t<FilesIcon /> Files\n\t\t\t\t</Button>\n\t\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\t\t<FilmIcon /> Media\n\t\t\t\t</Button>\n\t\t\t\t<Button variant=\"outline\" size=\"icon-sm\">\n\t\t\t\t\t<EllipsisIcon />\n\t\t\t\t</Button>\n\t\t\t</ButtonGroup>\n\t\t</div>\n\t);\n}"
+}

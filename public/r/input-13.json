@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-13",
+	"type": "registry:component",
+	"title": "Input 13",
+	"description": "SimUI Input 13 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-input-group.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-13.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-13.tsx",
+			"content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';\nimport { Label } from '@/components/ui/label';\nimport { EuroIcon } from 'lucide-react';\n\nexport function Input13() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-13\">\n\t\t\t\tInput with inline add-ons\n\t\t\t</Label>\n\t\t\t<InputGroup>\n\t\t\t\t<InputGroupInput id=\"input-13\" type=\"text\" placeholder=\"0.00\" />\n\t\t\t\t<InputGroupAddon>\n\t\t\t\t\t<EuroIcon />\n\t\t\t\t</InputGroupAddon>\n\t\t\t\t<InputGroupAddon align=\"inline-end\">\n\t\t\t\t\t<div className=\"text-muted-foreground/80 text-sm font-normal\">EUR</div>\n\t\t\t\t</InputGroupAddon>\n\t\t\t</InputGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

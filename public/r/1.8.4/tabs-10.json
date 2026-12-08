@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "tabs-10",
+	"type": "registry:component",
+	"title": "Tabs 10",
+	"description": "SimUI Tabs 10 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-tabs.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/tabs-10.tsx",
+			"type": "registry:component",
+			"target": "components/simui/tabs-10.tsx",
+			"content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';\nimport { HouseIcon, PackageIcon, PanelsTopLeftIcon } from 'lucide-react';\n\nexport function Tabs10() {\n\treturn (\n\t\t<div>\n\t\t\t<Tabs className=\"w-full\" defaultValue=\"tab01\">\n\t\t\t\t<TabsList\n\t\t\t\t\tclassName=\"grid h-auto w-full grid-cols-3 space-x-0 bg-transparent p-0 shadow-xs rtl:space-x-reverse\"\n\t\t\t\t\taria-label=\"tabs example\">\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"data-[state=active]:after:bg-primary! border-input relative mr-0 overflow-hidden rounded-none px-3 py-2 after:absolute after:inset-x-0 after:bottom-0! after:h-0.5 first:rounded-s first:border-r-0 last:rounded-e data-[state=active]:bg-transparent data-[state=active]:shadow-none! data-[state=active]:after:opacity-100 dark:data-[state=active]:bg-transparent\"\n\t\t\t\t\t\tvalue=\"tab01\">\n\t\t\t\t\t\t<HouseIcon className=\"size-4\" /> Overview\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"data-[state=active]:after:bg-primary! border-input relative mr-0 overflow-hidden rounded-none px-3 py-2 after:absolute after:inset-x-0 after:bottom-0! after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none! data-[state=active]:after:opacity-100 dark:data-[state=active]:bg-transparent\"\n\t\t\t\t\t\tvalue=\"tab02\">\n\t\t\t\t\t\t<PanelsTopLeftIcon className=\"size-4\" /> Projects\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"data-[state=active]:after:bg-primary! border-input relative mr-0 overflow-hidden rounded-none px-3 py-2 after:absolute after:inset-x-0 after:bottom-0! after:h-0.5 first:rounded-s last:rounded-e last:border-l-0 data-[state=active]:bg-transparent data-[state=active]:shadow-none! data-[state=active]:after:opacity-100 dark:data-[state=active]:bg-transparent\"\n\t\t\t\t\t\tvalue=\"tab03\">\n\t\t\t\t\t\t<PackageIcon className=\"size-4\" /> Packages\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t</TabsList>\n\t\t\t\t<TabsContent value=\"tab01\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Overview</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab02\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Projects</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab03\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Packages</p>\n\t\t\t\t</TabsContent>\n\t\t\t</Tabs>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

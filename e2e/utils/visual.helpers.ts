@@ -5,7 +5,7 @@ type SnapshotOptions = NonNullable<Parameters<ReturnType<typeof expect<Locator>>
 
 /** Card on the category grid. Only for tests of the grid itself; load it with `navigateToComponent` first. */
 export function componentCard(page: Page, id: string): Locator {
-	return page.locator(`sim-component-card#${id}`);
+	return page.locator(`[data-slot="component-card"]#${id}`);
 }
 
 /** Variant IDs follow `{category}-{number}`, e.g. `color-picker-01`. */

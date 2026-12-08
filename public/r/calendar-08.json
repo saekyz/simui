@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "calendar-08",
+	"type": "registry:component",
+	"title": "Calendar 08",
+	"description": "SimUI Calendar 08 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-calendar.json",
+		"https://simui.dev/r/ui-card.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/calendar-08.tsx",
+			"type": "registry:component",
+			"target": "components/simui/calendar-08.tsx",
+			"content": "import { Calendar } from '@/components/ui/calendar';\nimport { CardContent } from '@/components/ui/card';\nimport { useState } from 'react';\n\nconst minDate = new Date(2023, 0, 1);\nconst maxDate = new Date(2030, 11, 31);\n\nexport function Calendar08() {\n\tconst [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());\n\tconst [_captionLayout] = useState<'dropdown' | 'label' | 'dropdown-months' | 'dropdown-years'>('dropdown');\n\treturn (\n\t\t<div>\n\t\t\t<CardContent className=\"relative rounded-2xl border p-0\">\n\t\t\t\t<Calendar\n\t\t\t\t\tclassName=\"[&_[data-calendar-nav=next]]:hidden! [&_[data-calendar-nav=previous]]:hidden! **:[[data-calendar-select=month]]:flex-1! **:[[data-slot=select-trigger]]:w-full!\"\n\t\t\t\t\tdate={selectedDate}\n\t\t\t\t\tonDateChange={setSelectedDate}\n\t\t\t\t\tcaptionLayout={_captionLayout}\n\t\t\t\t\tmin={minDate}\n\t\t\t\t\tmax={maxDate}\n\t\t\t\t/>\n\t\t\t</CardContent>\n\t\t\t<p className=\"text-muted-foreground mt-4 text-center text-xs\">Monthly / yearly selects</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

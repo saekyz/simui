@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dialog-01",
+	"type": "registry:component",
+	"title": "Dialog 01",
+	"description": "SimUI Dialog 01 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-dialog.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dialog-01.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dialog-01.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport {\n\tDialog,\n\tDialogContent,\n\tDialogDescription,\n\tDialogFooter,\n\tDialogHeader,\n\tDialogTrigger,\n} from '@/components/ui/dialog';\nimport { useState } from 'react';\n\nexport function Dialog01() {\n\tconst [dialogOpen, setDialogOpen] = useState(false);\n\tfunction closeDialog(): void {\n\t\tsetDialogOpen(false);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Dialog open={dialogOpen} onOpenChange={setDialogOpen}>\n\t\t\t\t<DialogTrigger asChild>\n\t\t\t\t\t<Button id=\"dialog-01-button\" variant=\"outline\">\n\t\t\t\t\t\tConfirm dialog\n\t\t\t\t\t</Button>\n\t\t\t\t</DialogTrigger>\n\t\t\t\t<DialogContent>\n\t\t\t\t\t<DialogHeader>\n\t\t\t\t\t\t<h2 className=\"text-lg font-semibold\">Are you sure?</h2>\n\t\t\t\t\t\t<DialogDescription>\n\t\t\t\t\t\t\tTake a moment to review the details provided to ensure you understand the implications.\n\t\t\t\t\t\t</DialogDescription>\n\t\t\t\t\t</DialogHeader>\n\t\t\t\t\t<DialogFooter>\n\t\t\t\t\t\t<Button size=\"sm\" variant=\"outline\" onClick={() => closeDialog()}>\n\t\t\t\t\t\t\tCancel\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button size=\"sm\" type=\"submit\" onClick={() => closeDialog()}>\n\t\t\t\t\t\t\tOkay\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</DialogFooter>\n\t\t\t\t</DialogContent>\n\t\t\t</Dialog>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\nimport { Spinner } from '@/components/ui/spinner';\n\nexport function Button13() {\n\treturn (\n\t\t<div>\n\t\t\t<Button disabled size=\"sm\">\n\t\t\t\t<Spinner className=\"size-4\" /> Saving...\n\t\t\t</Button>\n\t\t</div>\n\t);\n}"
+}

@@ -1,0 +1,17 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-aspect-ratio",
+	"type": "registry:ui",
+	"title": "Aspect Ratio",
+	"description": "SimUI Aspect Ratio primitive.",
+	"registryDependencies": [
+		"https://simui.dev/r/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/aspect-ratio.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport * as React from 'react';\n\nfunction parseRatio(value: number | string | undefined): number {\n\tif (value === undefined) return 1;\n\tconst parsed =\n\t\ttypeof value === 'string' && value.includes('/')\n\t\t\t? value\n\t\t\t\t\t.split('/')\n\t\t\t\t\t.map((v) => Number.parseInt(v, 10))\n\t\t\t\t\t.reduce((a, b) => a / b)\n\t\t\t: Number(value);\n\treturn Number.isFinite(parsed) && parsed > 0 ? parsed : 1;\n}\n\nexport function AspectRatio({\n\tclassName,\n\tratio,\n\tstyle,\n\t...props\n}: React.ComponentProps<'div'> & { ratio?: number | string }) {\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"aspect-ratio\"\n\t\t\tclassName={cn('relative aspect-(--ratio)', className)}\n\t\t\tstyle={{ ...style, ['--ratio' as string]: parseRatio(ratio) }}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+		}
+	]
+}

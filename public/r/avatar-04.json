@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "avatar-04",
+	"type": "registry:component",
+	"title": "Avatar 04",
+	"description": "SimUI Avatar 04 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-avatar.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/avatar-04.tsx",
+			"type": "registry:component",
+			"target": "components/simui/avatar-04.tsx",
+			"content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';\n\nexport function Avatar04() {\n\treturn (\n\t\t<div>\n\t\t\t<Avatar className=\"border-border/50 size-10 rounded-lg border\">\n\t\t\t\t<AvatarImage src=\"/assets/avatars/mathilde-lewis.png\" alt=\"Mathilde Lewis\" />\n\t\t\t\t<AvatarFallback className=\"bg-primary text-primary-foreground\">ML</AvatarFallback>\n\t\t\t</Avatar>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

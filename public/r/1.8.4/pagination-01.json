@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "pagination-01",
+	"type": "registry:component",
+	"title": "Pagination 01",
+	"description": "SimUI Pagination 01 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/hook-use-page-query.json",
+		"https://simui.dev/r/1.8.4/ui-pagination.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/pagination-01.tsx",
+			"type": "registry:component",
+			"target": "components/simui/pagination-01.tsx",
+			"content": "import {\n\tPagination,\n\tPaginationContent,\n\tPaginationItem,\n\tPaginationNext,\n\tPaginationPrevious,\n} from '@/components/ui/pagination';\nimport { usePageQuery } from '@/hooks/use-page-query';\nimport { cn } from '@/lib/utils';\n\nconst pages = [1, 2, 3, 4];\n\nexport function Pagination01() {\n\tconst { page: _pageQuery, pageLink } = usePageQuery();\n\tconst currentPage = _pageQuery ?? 1;\n\tconst computedPreviousClass = navButtonClass(currentPage <= 1);\n\tconst computedNextClass = navButtonClass(currentPage >= pages.length);\n\tfunction navButtonClass(isDisabled: boolean): string {\n\t\treturn isDisabled ? 'opacity-50 select-none pointer-events-none' : '';\n\t}\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<Pagination className=\"w-full\">\n\t\t\t\t<PaginationContent className=\"w-full justify-between\">\n\t\t\t\t\t<PaginationItem>\n\t\t\t\t\t\t<PaginationPrevious className={cn(computedPreviousClass)} {...pageLink(currentPage - 1)} />\n\t\t\t\t\t</PaginationItem>\n\t\t\t\t\t<PaginationItem>\n\t\t\t\t\t\t<PaginationNext className={cn(computedNextClass)} {...pageLink(currentPage + 1)} />\n\t\t\t\t\t</PaginationItem>\n\t\t\t\t</PaginationContent>\n\t\t\t</Pagination>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

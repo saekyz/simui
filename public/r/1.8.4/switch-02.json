@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "switch-02",
+	"type": "registry:component",
+	"title": "Switch 02",
+	"description": "SimUI Switch 02 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-switch.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/switch-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/switch-02.tsx",
+			"content": "import { Switch } from '@/components/ui/switch';\n\nexport function Switch02() {\n\treturn (\n\t\t<div>\n\t\t\t<Switch />\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

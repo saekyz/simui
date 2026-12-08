@@ -1,0 +1,23 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-date-picker",
+	"type": "registry:ui",
+	"title": "Date Picker",
+	"description": "SimUI Date Picker primitive.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/simui-preset.json",
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-calendar.json",
+		"https://simui.dev/r/1.8.4/ui-popover.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/date-picker.tsx",
+			"type": "registry:ui",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Calendar, type CalendarProps } from '@/components/ui/calendar';\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';\nimport { cn } from '@/lib/utils';\nimport { ChevronDownIcon } from 'lucide-react';\nimport * as React from 'react';\n\nexport type DatePickerProps = Omit<CalendarProps, 'date' | 'onDateChange' | 'className'> & {\n\tdate?: Date;\n\tonDateChange?: (date: Date | undefined) => void;\n\t/** Text shown when no date is selected. */\n\tplaceholder?: React.ReactNode;\n\tformatDate?: (date: Date) => string;\n\t/** Close the popover after a date is picked. */\n\tautoCloseOnSelect?: boolean;\n\tbuttonId?: string;\n\tclassName?: string;\n\tvariant?: React.ComponentProps<typeof Button>['variant'];\n\talign?: 'start' | 'center' | 'end';\n\tshowTrigger?: boolean;\n};\n\n/** Button that opens a single-date calendar in a popover. */\nexport function DatePicker({\n\tdate,\n\tonDateChange,\n\tplaceholder = 'Pick a date',\n\tformatDate = (d) => d.toDateString(),\n\tautoCloseOnSelect = false,\n\tbuttonId,\n\tclassName,\n\tvariant = 'outline',\n\talign = 'start',\n\tshowTrigger = true,\n\tdisabled,\n\t...calendarProps\n}: DatePickerProps) {\n\tconst [open, setOpen] = React.useState(false);\n\treturn (\n\t\t<Popover open={open} onOpenChange={setOpen}>\n\t\t\t<PopoverTrigger asChild>\n\t\t\t\t<Button\n\t\t\t\t\tid={buttonId}\n\t\t\t\t\ttype=\"button\"\n\t\t\t\t\tvariant={variant}\n\t\t\t\t\tdisabled={disabled}\n\t\t\t\t\tdata-placeholder={date ? undefined : ''}\n\t\t\t\t\tclassName={cn('data-placeholder:text-muted-foreground justify-between', className)}>\n\t\t\t\t\t<span className=\"truncate\">{date ? formatDate(date) : placeholder}</span>\n\t\t\t\t\t{showTrigger && <ChevronDownIcon />}\n\t\t\t\t</Button>\n\t\t\t</PopoverTrigger>\n\t\t\t<PopoverContent className=\"w-fit p-0\" align={align} sideOffset={5}>\n\t\t\t\t<Calendar\n\t\t\t\t\tclassName=\"rounded-none border-0\"\n\t\t\t\t\t{...calendarProps}\n\t\t\t\t\tdate={date}\n\t\t\t\t\tdefaultFocusedDate={date ?? calendarProps.defaultFocusedDate}\n\t\t\t\t\tonDateChange={(next) => {\n\t\t\t\t\t\tonDateChange?.(next);\n\t\t\t\t\t\tif (autoCloseOnSelect) setOpen(false);\n\t\t\t\t\t}}\n\t\t\t\t/>\n\t\t\t</PopoverContent>\n\t\t</Popover>\n\t);\n}\n"
+		}
+	]
+}

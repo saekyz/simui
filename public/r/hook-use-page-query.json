@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "hook-use-page-query",
+	"type": "registry:hook",
+	"title": "Use Page Query",
+	"description": "SimUI use-page-query hook.",
+	"dependencies": [
+		"react-router@7.18.7"
+	],
+	"files": [
+		{
+			"path": "hooks/use-page-query.ts",
+			"type": "registry:hook",
+			"target": "hooks/use-page-query.ts",
+			"content": "import type { MouseEvent } from 'react';\nimport { useSearchParams } from 'react-router';\n\n/**\n * Reads a numeric page from the URL query string and builds links that update it\n * client-side while preserving the other query params.\n */\nexport function usePageQuery(param = 'page') {\n\tconst [searchParams, setSearchParams] = useSearchParams();\n\tconst raw = searchParams.get(param);\n\tconst parsed = raw === null ? undefined : Number(raw);\n\tconst page = parsed === undefined ? undefined : Number.isNaN(parsed) ? 1 : parsed;\n\n\tfunction pageLink(target: number) {\n\t\tconst next = new URLSearchParams(searchParams);\n\t\tnext.set(param, String(target));\n\t\treturn {\n\t\t\thref: `?${next.toString()}`,\n\t\t\tonClick: (event: MouseEvent<HTMLAnchorElement>) => {\n\t\t\t\tif (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;\n\t\t\t\tevent.preventDefault();\n\t\t\t\tsetSearchParams(next, { preventScrollReset: true });\n\t\t\t},\n\t\t};\n\t}\n\n\tfunction setPage(target: number) {\n\t\tconst next = new URLSearchParams(searchParams);\n\t\tnext.set(param, String(target));\n\t\tsetSearchParams(next, { preventScrollReset: true });\n\t}\n\n\treturn { page, pageLink, setPage };\n}\n"
+		}
+	]
+}

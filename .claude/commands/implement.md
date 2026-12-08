@@ -9,8 +9,8 @@ Implement a change in this SimUI repository. Prefer working from a plan file und
 `docs/implementation-plan/`. If no plan exists, ask whether the user wants `/create-implementation-plan`
 first unless the requested change is small and unambiguous.
 
-This repo is Angular 22 under `src/`, with standalone components, strict TypeScript, Tailwind CSS
-v4, SpartanNG, SSR/prerender, and `pnpm`.
+This repo is React 19 + React Router 7 under `src/`, with function components, strict TypeScript,
+Tailwind CSS v4, Radix UI, prerendering, and `pnpm`.
 
 ## Step 1: Parse Input
 
@@ -31,13 +31,11 @@ tasks are checked off before finishing.
 
 Read the applicable skill instructions before editing:
 
-| Trigger                                                                              | Skill                 |
-| ------------------------------------------------------------------------------------ | --------------------- |
-| Angular components, services, routing, guards, signals, forms, SSR, tests            | `angular-developer`   |
-| SpartanNG, `components.json`, `@spartan-ng/brain`, `@spartan-ng/helm`, `src/libs/ui` | `spartan`             |
-| Tailwind classes, theme tokens, dark mode, responsive styling                        | `tailwindcss-styling` |
-| Complete new showcase category/list                                                  | `new-component-list`  |
-| Browser/e2e/visual verification                                                      | `playwright-cli`      |
+| Trigger                                                       | Skill                 |
+| ------------------------------------------------------------- | --------------------- |
+| Tailwind classes, theme tokens, dark mode, responsive styling | `tailwindcss-styling` |
+| Complete new showcase category/list                           | `new-component-list`  |
+| Browser/e2e/visual verification                               | `playwright-cli`      |
 
 Use the minimal set that applies.
 
@@ -48,7 +46,7 @@ Read before editing:
 - `AGENTS.md`
 - The plan/spec if provided
 - `package.json`
-- `angular.json`
+- `react-router.config.ts`, `vite.config.ts`
 - `components.json`
 - Relevant nearby files in `src/`
 
@@ -65,7 +63,7 @@ Rules:
 - Preserve standalone components, inline templates, Tailwind utilities, and local formatting.
 - Prefer signal APIs for new reactive state where appropriate.
 - Prefer `ChangeDetectionStrategy.OnPush` for new stateful components when it fits nearby code.
-- Import SpartanNG from specific entry points such as `@spartan-ng/helm/button`.
+- Import UI primitives from their own modules such as `@/components/ui/button`.
 - Use semantic theme utilities like `bg-background`, `text-foreground`, and `border-border`.
 - Keep browser-only APIs SSR-safe.
 - Preserve accessibility semantics, labels, keyboard behavior, and visible focus states.
@@ -99,7 +97,7 @@ Run the checks appropriate to the touched files:
 
 1. Format touched files with the configured Prettier setup. Prefer `pnpm format` for broad changes;
    for a small set, use `pnpm exec prettier --write <files>`.
-2. Run `pnpm build` after Angular source changes.
+2. Run `pnpm build` after source changes.
 3. Run `pnpm lint` when changes affect application code broadly or when requested.
 4. Run `pnpm test` or targeted specs when tests were added/changed or logic risk warrants it.
 5. Do not update the changelog or regenerate registry metadata during implementation. Run

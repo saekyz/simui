@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "radio-13",
+	"type": "registry:component",
+	"title": "Radio 13",
+	"description": "SimUI Radio 13 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-radio-group.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/radio-13.tsx",
+			"type": "registry:component",
+			"target": "components/simui/radio-13.tsx",
+			"content": "import { Label } from '@/components/ui/label';\nimport { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';\nimport { useId } from 'react';\n\ninterface RadioItem {\n\tid: number;\n\tvalue: string;\n\tlabel: string;\n}\nconst items: RadioItem[] = [\n\t{ id: 1, value: '2cpu', label: '2 CPU' },\n\t{ id: 2, value: '4cpu', label: '4 CPU' },\n\t{ id: 3, value: '6cpu', label: '6 CPU' },\n\t{ id: 4, value: '8cpu', label: '8 CPU' },\n\t{ id: 5, value: '10cpu', label: '10 CPU' },\n\t{ id: 6, value: '12cpu', label: '12 CPU' },\n];\n\nexport function Radio13() {\n\tconst id = useId();\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `radio-13-${id}-${suffix}`;\n\t}\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<div className=\"flex flex-col gap-4\">\n\t\t\t\t<span className=\"text-sm\">CPU Cores Option:</span>\n\t\t\t\t<RadioGroup className=\"grid grid-cols-3 justify-between gap-2 text-sm font-medium\" defaultValue=\"2cpu\">\n\t\t\t\t\t{items.map((item) => (\n\t\t\t\t\t\t<div\n\t\t\t\t\t\t\tkey={item.id}\n\t\t\t\t\t\t\tclassName=\"border-input has-data-[state=checked]:border-primary/50 relative flex w-full rounded-md border shadow-xs outline-none\">\n\t\t\t\t\t\t\t<Label\n\t\t\t\t\t\t\t\tclassName=\"flex w-full flex-col items-center justify-between px-2 py-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50\"\n\t\t\t\t\t\t\t\thtmlFor={uniqueId('radio-13-' + item.value)}>\n\t\t\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t\t\t<p className=\"text-foreground text-sm leading-none font-medium select-none\">{item.label}</p>\n\t\t\t\t\t\t\t\t\t<RadioGroupItem value={item.value} id={uniqueId('radio-13-' + item.value)} indicator={false} />\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</Label>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t))}\n\t\t\t\t</RadioGroup>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,3 @@
+{
+	"content": "import { Switch } from '@/components/ui/switch';\n\nexport function Switch02() {\n\treturn (\n\t\t<div>\n\t\t\t<Switch />\n\t\t</div>\n\t);\n}"
+}

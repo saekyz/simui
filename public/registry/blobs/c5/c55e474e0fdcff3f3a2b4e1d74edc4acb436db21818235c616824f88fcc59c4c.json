@@ -1,0 +1,3 @@
+{
+	"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\nimport { type MaskitoOptions } from '@maskito/core';\nimport { useMaskito } from '@maskito/react';\n\nconst cvcMask: MaskitoOptions = {\n\tmask: [...new Array(3).fill(/\\d/)],\n};\n\nexport function Input46() {\n\tconst maskitoRef = useMaskito({ options: cvcMask });\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-46\">\n\t\t\t\tCVC Code\n\t\t\t</Label>\n\t\t\t<Input id=\"input-46\" type=\"text\" placeholder=\"CVC\" ref={maskitoRef} />\n\t\t</div>\n\t);\n}"
+}

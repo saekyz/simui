@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-07",
+	"type": "registry:component",
+	"title": "Button 07",
+	"description": "SimUI Button 07 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-07.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-07.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { FlameIcon } from 'lucide-react';\n\nexport function Button07() {\n\treturn (\n\t\t<div>\n\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\t<FlameIcon /> Live\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "breadcrumb-07",
+	"type": "registry:component",
+	"title": "Breadcrumb 07",
+	"description": "SimUI Breadcrumb 07 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0",
+		"react-router@7.18.7"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-breadcrumb.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/breadcrumb-07.tsx",
+			"type": "registry:component",
+			"target": "components/simui/breadcrumb-07.tsx",
+			"content": "import {\n\tBreadcrumb,\n\tBreadcrumbItem,\n\tBreadcrumbLink,\n\tBreadcrumbList,\n\tBreadcrumbPage,\n\tBreadcrumbSeparator,\n} from '@/components/ui/breadcrumb';\nimport { DotIcon, HouseIcon } from 'lucide-react';\nimport { Link } from 'react-router';\n\nexport function Breadcrumb07() {\n\treturn (\n\t\t<div>\n\t\t\t<Breadcrumb>\n\t\t\t\t<BreadcrumbList>\n\t\t\t\t\t<BreadcrumbItem>\n\t\t\t\t\t\t<BreadcrumbLink className=\"flex items-center\" asChild>\n\t\t\t\t\t\t\t<Link to=\"/home\">\n\t\t\t\t\t\t\t\t<HouseIcon className=\"size-4\" />\n\t\t\t\t\t\t\t</Link>\n\t\t\t\t\t\t</BreadcrumbLink>\n\t\t\t\t\t</BreadcrumbItem>\n\t\t\t\t\t<BreadcrumbSeparator className=\"flex items-center\">\n\t\t\t\t\t\t<DotIcon className=\"size-4\" />\n\t\t\t\t\t</BreadcrumbSeparator>\n\t\t\t\t\t<BreadcrumbItem>\n\t\t\t\t\t\t<BreadcrumbLink asChild>\n\t\t\t\t\t\t\t<Link to=\"/components\">Components</Link>\n\t\t\t\t\t\t</BreadcrumbLink>\n\t\t\t\t\t</BreadcrumbItem>\n\t\t\t\t\t<BreadcrumbSeparator className=\"flex items-center\">\n\t\t\t\t\t\t<DotIcon className=\"size-4\" />\n\t\t\t\t\t</BreadcrumbSeparator>\n\t\t\t\t\t<BreadcrumbItem>\n\t\t\t\t\t\t<BreadcrumbPage>Breadcrumb</BreadcrumbPage>\n\t\t\t\t\t</BreadcrumbItem>\n\t\t\t\t</BreadcrumbList>\n\t\t\t</Breadcrumb>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

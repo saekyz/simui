@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "slider-05",
+	"type": "registry:component",
+	"title": "Slider 05",
+	"description": "SimUI Slider 05 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-label.json",
+		"https://simui.dev/r/1.8.4/ui-slider.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/slider-05.tsx",
+			"type": "registry:component",
+			"target": "components/simui/slider-05.tsx",
+			"content": "import { labelClass } from '@/components/ui/label';\nimport { Slider } from '@/components/ui/slider';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\nexport function Slider05() {\n\tconst [value, setValue] = useState([25]);\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<span className={cn(labelClass, 'mb-4')}>Slider with tiny thumb</span>\n\t\t\t<Slider\n\t\t\t\tclassName=\"[&>div>span]:border-background [&>div>span]:bg-primary [&>div>span]:h-6 [&>div>span]:w-2.5 [&>div>span]:border-[3px] [&>div>span]:shadow-none [&>div>span]:ring-offset-0\"\n\t\t\t\tvalue={value}\n\t\t\t\tonValueChange={setValue}\n\t\t\t/>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

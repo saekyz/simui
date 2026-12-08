@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "popover-05",
+	"type": "registry:component",
+	"title": "Popover 05",
+	"description": "SimUI Popover 05 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-input.json",
+		"https://simui.dev/r/ui-popover.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/popover-05.tsx",
+			"type": "registry:component",
+			"target": "components/simui/popover-05.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { inputClass } from '@/components/ui/input';\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\nexport function Popover05() {\n\tconst [open, setOpen] = useState(false);\n\tfunction close(ctx: { close: () => void }): void {\n\t\tctx.close();\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Popover open={open} onOpenChange={setOpen}>\n\t\t\t\t<PopoverTrigger asChild>\n\t\t\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\t\t\tFeedback\n\t\t\t\t\t</Button>\n\t\t\t\t</PopoverTrigger>\n\t\t\t\t<PopoverContent className=\"grid gap-2\" sideOffset={5}>\n\t\t\t\t\t<div className=\"text-sm font-semibold\">Send us feedback</div>\n\t\t\t\t\t<textarea className={cn(inputClass, 'min-h-20 w-full')} placeholder=\"Type your message here.\" />\n\t\t\t\t\t<div className=\"mt-1 flex justify-end\">\n\t\t\t\t\t\t<Button variant=\"default\" size=\"sm\" onClick={() => close({ close: () => setOpen(false) })}>\n\t\t\t\t\t\t\tSend feedback\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t</PopoverContent>\n\t\t\t</Popover>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

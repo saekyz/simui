@@ -3,7 +3,7 @@ import { expect, test, waitForHydration } from '../fixtures/base.fixture';
 test.describe('Zoneless change detection', () => {
 	test('renders asynchronously highlighted source code', async ({ page }) => {
 		await page.goto('/components/button?full=#button-14');
-		await expect(page.locator('sim-code-preview pre.shiki').last()).toContainText('Button14Component');
+		await expect(page.locator('[data-slot=code-preview] pre.shiki').last()).toContainText('Button14');
 	});
 
 	test('renders the image cropper result after its image and canvas promises resolve', async ({ page }) => {
@@ -16,7 +16,7 @@ test.describe('Zoneless change detection', () => {
 
 	test('renders timer-driven loading updates without Zone.js', async ({ page }) => {
 		await page.goto('/components/button?full=preview#button-14');
-		const button = page.locator('sim-button-14 button');
+		const button = page.locator('[data-component-id="button-14"] button');
 		await expect(button).toHaveText('Submit');
 		expect(await page.evaluate(() => 'Zone' in globalThis)).toBe(false);
 		// The server-rendered button already shows "Submit"; a click before hydration depends on event replay.

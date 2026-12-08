@@ -1,0 +1,23 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-dialog",
+	"type": "registry:ui",
+	"title": "Dialog",
+	"description": "SimUI Dialog primitive.",
+	"dependencies": [
+		"lucide-react@^1.88.0",
+		"radix-ui@1.8.4"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/lib-focus.json",
+		"https://simui.dev/r/1.8.4/simui-preset.json",
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/dialog.tsx",
+			"type": "registry:ui",
+			"content": "import { focusFirstTabbable } from '@/lib/focus';\nimport { cn } from '@/lib/utils';\nimport { X } from 'lucide-react';\nimport { Dialog as DialogPrimitive } from 'radix-ui';\nimport * as React from 'react';\nimport { Button } from '@/components/ui/button';\n\nexport function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {\n\treturn <DialogPrimitive.Root data-slot=\"dialog\" {...props} />;\n}\n\nexport function DialogTrigger(props: React.ComponentProps<typeof DialogPrimitive.Trigger>) {\n\treturn <DialogPrimitive.Trigger data-slot=\"dialog-trigger\" {...props} />;\n}\n\nexport function DialogPortal(props: React.ComponentProps<typeof DialogPrimitive.Portal>) {\n\treturn <DialogPrimitive.Portal data-slot=\"dialog-portal\" {...props} />;\n}\n\nexport function DialogClose(props: React.ComponentProps<typeof DialogPrimitive.Close>) {\n\treturn <DialogPrimitive.Close data-slot=\"dialog-close\" {...props} />;\n}\n\nexport const dialogOverlayClass =\n\t'data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs';\n\nexport function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {\n\treturn (\n\t\t<DialogPrimitive.Overlay data-slot=\"dialog-overlay\" className={cn(dialogOverlayClass, className)} {...props} />\n\t);\n}\n\nexport function DialogContent({\n\tclassName,\n\tchildren,\n\tshowCloseButton = true,\n\tcloseLabel = 'Close',\n\toverlayClassName,\n\tonOpenAutoFocus,\n\t...props\n}: React.ComponentProps<typeof DialogPrimitive.Content> & {\n\tshowCloseButton?: boolean;\n\tcloseLabel?: string;\n\toverlayClassName?: string;\n}) {\n\treturn (\n\t\t<DialogPortal>\n\t\t\t<DialogOverlay className={overlayClassName} />\n\t\t\t<DialogPrimitive.Content\n\t\t\t\tdata-slot=\"dialog-content\"\n\t\t\t\taria-describedby={undefined}\n\t\t\t\tclassName={cn(\n\t\t\t\t\t'bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-foreground/10 fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl p-6 text-sm ring-1 duration-100 outline-none sm:max-w-md',\n\t\t\t\t\tclassName,\n\t\t\t\t)}\n\t\t\t\tonOpenAutoFocus={(event) => {\n\t\t\t\t\tonOpenAutoFocus?.(event);\n\t\t\t\t\tfocusFirstTabbable(event);\n\t\t\t\t}}\n\t\t\t\t{...props}>\n\t\t\t\t{children}\n\t\t\t\t{showCloseButton && (\n\t\t\t\t\t<DialogPrimitive.Close asChild>\n\t\t\t\t\t\t<Button variant=\"ghost\" size=\"icon-sm\" className=\"absolute end-4 top-4\" data-slot=\"dialog-close\">\n\t\t\t\t\t\t\t<span className=\"sr-only\">{closeLabel}</span>\n\t\t\t\t\t\t\t<X />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</DialogPrimitive.Close>\n\t\t\t\t)}\n\t\t\t</DialogPrimitive.Content>\n\t\t</DialogPortal>\n\t);\n}\n\nexport function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {\n\treturn <div data-slot=\"dialog-header\" className={cn('flex flex-col gap-2', className)} {...props} />;\n}\n\nexport function DialogFooter({ className, ...props }: React.ComponentProps<'div'>) {\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"dialog-footer\"\n\t\t\tclassName={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nexport function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {\n\treturn (\n\t\t<DialogPrimitive.Title data-slot=\"dialog-title\" className={cn('leading-none font-medium', className)} {...props} />\n\t);\n}\n\nexport function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {\n\treturn (\n\t\t<DialogPrimitive.Description\n\t\t\tdata-slot=\"dialog-description\"\n\t\t\tclassName={cn(\n\t\t\t\t'text-muted-foreground *:[a]:hover:text-foreground text-sm *:[a]:underline *:[a]:underline-offset-3',\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+		}
+	]
+}

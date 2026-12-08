@@ -1,0 +1,23 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "radio-12",
+	"type": "registry:component",
+	"title": "Radio 12",
+	"description": "SimUI Radio 12 example.",
+	"dependencies": [
+		"@remixicon/react@^4.9.0",
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-radio-group.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/radio-12.tsx",
+			"type": "registry:component",
+			"target": "components/simui/radio-12.tsx",
+			"content": "import { Label } from '@/components/ui/label';\nimport { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';\nimport { RiAppleFill, RiPaypalFill } from '@remixicon/react';\nimport { WalletCardsIcon } from 'lucide-react';\nimport { useId, type ElementType } from 'react';\n\ninterface RadioItem {\n\tid: number;\n\tvalue: string;\n\tlabel: string;\n\ticon: ElementType;\n}\nconst items: RadioItem[] = [\n\t{ id: 1, value: 'card', label: 'Card', icon: WalletCardsIcon },\n\t{ id: 2, value: 'paypal', label: 'PayPal', icon: RiPaypalFill },\n\t{ id: 3, value: 'applePay', label: 'Apple Pay', icon: RiAppleFill },\n];\n\nexport function Radio12() {\n\tconst id = useId();\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `radio-12-${id}-${suffix}`;\n\t}\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<RadioGroup className=\"grid grid-cols-3 justify-between gap-3 text-sm font-medium\" defaultValue=\"card\">\n\t\t\t\t{items.map((item) => (\n\t\t\t\t\t<div\n\t\t\t\t\t\tkey={item.id}\n\t\t\t\t\t\tclassName=\"border-input has-data-[state=checked]:border-primary/50 relative flex w-full rounded-md border shadow-xs outline-none\">\n\t\t\t\t\t\t<Label\n\t\t\t\t\t\t\tclassName=\"flex w-full cursor-pointer flex-col items-start justify-between px-2 py-3 has-data-disabled:cursor-not-allowed! has-data-disabled:opacity-70\"\n\t\t\t\t\t\t\thtmlFor={uniqueId('radio-12-' + item.value)}>\n\t\t\t\t\t\t\t<div className=\"flex w-full flex-1 flex-col items-center justify-center gap-2\">\n\t\t\t\t\t\t\t\t<item.icon className=\"size-4 opacity-60\" />\n\t\t\t\t\t\t\t\t<div className=\"text-foreground text-xs leading-none font-medium after:absolute after:inset-0\">\n\t\t\t\t\t\t\t\t\t{item.label}\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<RadioGroupItem value={item.value} id={uniqueId('radio-12-' + item.value)} indicator={false} />\n\t\t\t\t\t\t</Label>\n\t\t\t\t\t</div>\n\t\t\t\t))}\n\t\t\t</RadioGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

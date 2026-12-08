@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-06",
+	"type": "registry:component",
+	"title": "Button 06",
+	"description": "SimUI Button 06 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-06.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-06.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { XIcon } from 'lucide-react';\n\nexport function Button06() {\n\treturn (\n\t\t<div>\n\t\t\t<Button variant=\"secondary\" size=\"sm\">\n\t\t\t\t<XIcon /> Discard\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

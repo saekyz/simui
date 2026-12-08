@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-18",
+	"type": "registry:component",
+	"title": "Select 18",
+	"description": "SimUI Select 18 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-18.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-18.tsx",
+			"content": "import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';\n\nexport function Select18() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"gap-2 [--ring:var(--color-indigo-300)] in-[.dark]:[--ring:var(--color-indigo-900)]\">\n\t\t\t\t\t<FieldLabel htmlFor=\"select-18\">Select with gray background</FieldLabel>\n\t\t\t\t\t<Select defaultValue=\"Angular\">\n\t\t\t\t\t\t<SelectTrigger className=\"bg-muted w-full border-transparent shadow-none\" id=\"select-18\">\n\t\t\t\t\t\t\t<SelectValue placeholder=\"Select an option\" />\n\t\t\t\t\t\t</SelectTrigger>\n\t\t\t\t\t\t<SelectContent>\n\t\t\t\t\t\t\t<SelectGroup>\n\t\t\t\t\t\t\t\t<SelectItem value=\"Angular\">Angular</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"React\">React</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"Vue\">Vue</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"Svelte\">Svelte</SelectItem>\n\t\t\t\t\t\t\t</SelectGroup>\n\t\t\t\t\t\t</SelectContent>\n\t\t\t\t\t</Select>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

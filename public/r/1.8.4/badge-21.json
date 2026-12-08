@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "badge-21",
+	"type": "registry:component",
+	"title": "Badge 21",
+	"description": "SimUI Badge 21 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-badge.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/badge-21.tsx",
+			"type": "registry:component",
+			"target": "components/simui/badge-21.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\nimport { ArrowRightIcon } from 'lucide-react';\n\nexport function Badge21() {\n\treturn (\n\t\t<div>\n\t\t\t<Badge\n\t\t\t\tclassName=\"h-fit gap-2 border-amber-200 bg-amber-50 py-[3px] pl-[3px] hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950 dark:hover:bg-amber-900\"\n\t\t\t\tvariant=\"outline\">\n\t\t\t\t<Badge\n\t\t\t\t\tclassName=\"bg-background truncate border-amber-200 text-amber-600 select-none dark:border-amber-800\"\n\t\t\t\t\tvariant=\"outline\">\n\t\t\t\t\tWarning\n\t\t\t\t</Badge>\n\t\t\t\t<span className=\"truncate text-amber-600 select-none\">Password expired in 3 days</span>\n\t\t\t\t<ArrowRightIcon className=\"text-amber-600\" />\n\t\t\t</Badge>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

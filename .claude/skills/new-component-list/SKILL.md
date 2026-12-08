@@ -1,6 +1,6 @@
 ---
 name: new-component-list
-description: Scaffold a complete SimUI component category with numbered Angular examples, barrels, registry data, a showcase page, routing, a home thumbnail, and preview registration. Use when asked to add a new component category or component list to this repository.
+description: Scaffold a complete SimUI component category with numbered React examples, barrels, registry data, a showcase page, routing, SEO metadata, a home thumbnail, and catalog registration. Use when asked to add a new component category or component list to this repository.
 ---
 
 # Scaffold a SimUI component list
@@ -23,78 +23,38 @@ Derive:
 
 ## Inspect
 
-Read these files before editing:
-
-- `src/app/constants/index.ts`
-- `src/app/pages/index.ts`
-- `src/app/app.routes.ts`
-- `src/app/constants/home.constant.ts`
-- `src/app/core/thumbnails/index.ts`
-
-Inspect one nearby component category end to end: its examples, barrel, registry, page, thumbnail, route, and home preview entry. Treat current repository code as authoritative when it differs from examples in this skill.
+Read one nearby category end to end before editing (for example `src/features/component-showcase/categories/badge/`): its examples, barrels, registry, page, thumbnail, route module, SEO entry, and catalog entries. Treat current repository code as authoritative when it differs from this skill.
 
 ## Create
 
-Create `count` standalone components under `src/app/components/{name}/`:
+Under `src/features/component-showcase/categories/{name}/`:
 
-- Name files `{name}-01.component.ts` through `{name}-{count}.component.ts`, using two-digit numbering.
-- Use selectors `sim-{name}-01` through `sim-{name}-{count}`.
-- Name classes `{Pascal}01Component` through `{Pascal}{count}Component`.
-- Give each component an accessible placeholder template consistent with nearby examples.
-- Add `src/app/components/{name}/index.ts` exporting every stub.
-
-Create `src/app/constants/{name}.constant.ts`:
-
-- Import all generated components using the repository's current import convention.
-- Export `{camel}Components: ComponentCardItem[]`.
-- Add one entry per component with the established `id`, `component`, `colNumber`, and `itemStyle` conventions.
-
-Create `src/app/pages/{name}.component.ts`:
-
-- Import `{camel}Components` from `../constants`.
-- Use `PageGridComponent` and `ComponentHeaderComponent`.
-- Match the structure and style of existing component pages.
-
-Create `src/app/core/thumbnails/{name}-thumbnail.component.ts`:
-
-- Name the class `{Pascal}ThumbnailComponent`.
-- Match nearby thumbnail host sizing and visual language.
-- Build a lightweight semantic preview with theme tokens; do not reproduce a full showcase example.
+- `examples/{name}-01.tsx` … `examples/{name}-{count}.tsx` (two-digit numbering), each exporting a function component `{Pascal}01` … with an accessible placeholder consistent with nearby examples. Import UI primitives from `@/components/ui/*` and reusable SimUI parts from `@/components/sim/*`.
+- `examples/index.ts` re-exporting every example.
+- `{name}.registry.ts` exporting `{camel}Components: ComponentCardItem[]` with one entry per example (`id: '{name}-NN'`, `component`, `colNumber`, `itemStyle` as in nearby registries).
+- `{name}.page.tsx` exporting `{Pascal}Page` that renders `ComponentHeader` and `PageGrid`.
+- `{name}.thumbnail.tsx` exporting `{Pascal}Thumbnail` (use the `generate-thumbnail` skill).
+- `index.ts` re-exporting the page, registry, and thumbnail.
 
 ## Register
 
 Preserve the ordering scheme of each target file:
 
-1. Export `./{name}.constant` from `src/app/constants/index.ts`.
-2. Export `./{name}.component` from `src/app/pages/index.ts`.
-3. Export `{Pascal}ThumbnailComponent` from `src/app/core/thumbnails/index.ts`.
-4. Add the `{name}` lazy-loaded route to the component children in `src/app/app.routes.ts`.
-5. Import `{camel}Components` and `{Pascal}ThumbnailComponent` in `src/app/constants/home.constant.ts`.
-6. Add the category to `previewComponents`. Keep featured `isNew` entries grouped at the top and sort within the appropriate group.
-
-Use:
-
-- Title: `{Title}`
-- Description: `{Title} component.`
-- Keywords: `{name}, angular component`
-- Thumbnail: `{Pascal}ThumbnailComponent`
-- Path: `components/{name}`
+1. `src/routes/components/{name}.tsx`: route module with `meta` from `CATEGORY_SEO['{name}']` and the page as default export.
+2. `src/routes.ts`: add `route('{name}', 'routes/components/{name}.tsx')` to the `components` children.
+3. `src/routes/route-paths.ts`: add `{name}` to `CATEGORY_PATHS` (drives prerendering and the sitemap).
+4. `src/routes/seo-data.ts`: add the `CATEGORY_SEO` entry.
+5. `src/features/component-showcase/category-catalog.ts`: add the catalog entry (`path: 'components/{name}'`, `compNumber: {count}`); keep featured `isNew` entries grouped at the top.
+6. `src/features/component-showcase/home-catalog.ts`: map `'components/{name}'` to `{Pascal}Thumbnail`.
 
 ## Verify
 
-Format only the touched files with the configured Prettier setup, then run:
+Format the touched files with Prettier, then run:
 
 ```bash
+pnpm typecheck
+pnpm test:structure
 pnpm build
 ```
 
-Confirm that:
-
-- The component directory contains `count` stubs plus `index.ts`.
-- The constant contains `count` entries.
-- The constant, page, and thumbnail barrel exports are present.
-- The route and home preview entry use the derived names and path.
-- No existing category or unrelated file was overwritten.
-- The build succeeds.
-
-Report all created and modified files, plus verification results.
+Confirm that every example renders at `/components/{name}`, the counts match, and no unrelated file was overwritten. Report all created and modified files, plus verification results.

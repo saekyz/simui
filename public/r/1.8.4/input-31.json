@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-31",
+	"type": "registry:component",
+	"title": "Input 31",
+	"description": "SimUI Input 31 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-input-group.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-31.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-31.tsx",
+			"content": "import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';\nimport { Label } from '@/components/ui/label';\nimport { useState } from 'react';\n\nconst maxLength = 50;\n\nexport function Input31() {\n\tconst [value, setValue] = useState('');\n\tconst computedCharacterCount = `${value.length}/${maxLength}`;\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-31\">\n\t\t\t\tInput with character limit\n\t\t\t</Label>\n\t\t\t<InputGroup>\n\t\t\t\t<InputGroupInput\n\t\t\t\t\tid=\"input-31\"\n\t\t\t\t\ttype=\"text\"\n\t\t\t\t\tplaceholder=\"Type somethings...\"\n\t\t\t\t\tmaxLength={maxLength}\n\t\t\t\t\tvalue={value}\n\t\t\t\t\tonChange={(e) => {\n\t\t\t\t\t\tconst event = e.target.value;\n\t\t\t\t\t\tsetValue(event);\n\t\t\t\t\t}}\n\t\t\t\t/>\n\t\t\t\t<InputGroupAddon align=\"inline-end\">{computedCharacterCount}</InputGroupAddon>\n\t\t\t</InputGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

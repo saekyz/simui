@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "banner-08",
+	"type": "registry:component",
+	"title": "Banner 08",
+	"description": "SimUI Banner 08 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/banner-08.tsx",
+			"type": "registry:component",
+			"target": "components/simui/banner-08.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { ArrowRightIcon, SparkleIcon, XIcon } from 'lucide-react';\n\nexport function Banner08() {\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<div className=\"bg-secondary-foreground px-4 py-2\">\n\t\t\t\t<div className=\"relative flex gap-2 md:items-center\">\n\t\t\t\t\t<div className=\"flex grow flex-col justify-between gap-0.5 md:flex-row md:items-center md:gap-3\">\n\t\t\t\t\t\t<div className=\"flex items-center justify-start gap-3 truncate\">\n\t\t\t\t\t\t\t<SparkleIcon className=\"text-primary-foreground size-4\" />\n\t\t\t\t\t\t\t<span className=\"text-primary-foreground text-center\">\n\t\t\t\t\t\t\t\tIntroducing our redesigned dashboard experience\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"text-primary-foreground group flex cursor-pointer items-center gap-1 pl-7 md:pl-0\">\n\t\t\t\t\t\t\t<span>Learn more</span>\n\t\t\t\t\t\t\t<ArrowRightIcon className=\"size-4 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5\" />\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Button\n\t\t\t\t\t\tclassName=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent max-md:absolute max-md:right-0\"\n\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\tsize=\"icon\">\n\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t<XIcon className=\"size-4\" color=\"text-red-500\" />\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

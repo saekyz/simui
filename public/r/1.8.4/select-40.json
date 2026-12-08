@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-40",
+	"type": "registry:component",
+	"title": "Select 40",
+	"description": "SimUI Select 40 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-40.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-40.tsx",
+			"content": "import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';\nimport { useState } from 'react';\n\ninterface Option {\n\tlabel: string;\n\tdescription: string;\n\tvalue?: string;\n}\nconst options: Option[] = [\n\t{ label: 'Standard Plan', description: 'Ideal for individuals', value: '1' },\n\t{ label: 'Pro Plan', description: 'For professional users', value: '2' },\n\t{ label: 'Enterprise Plan', description: 'Built for large teams', value: '3' },\n];\n\nexport function Select40() {\n\tconst [value, setValue] = useState<Option>(options[0]);\n\tconst findOption = (next: string) => options.find((item) => item.value === next) ?? value;\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t<FieldLabel htmlFor=\"select-40\">Select with description</FieldLabel>\n\t\t\t\t\t<Select value={value.value!} onValueChange={(next) => setValue(findOption(next))}>\n\t\t\t\t\t\t<SelectTrigger className=\"w-full\" id=\"select-40\">\n\t\t\t\t\t\t\t<SelectValue placeholder=\"Select an option\">\n\t\t\t\t\t\t\t\t<SelectValue>\n\t\t\t\t\t\t\t\t\t<span>{value.label}</span>\n\t\t\t\t\t\t\t\t</SelectValue>\n\t\t\t\t\t\t\t</SelectValue>\n\t\t\t\t\t\t</SelectTrigger>\n\t\t\t\t\t\t<SelectContent>\n\t\t\t\t\t\t\t<SelectGroup>\n\t\t\t\t\t\t\t\t{options.map((option) => (\n\t\t\t\t\t\t\t\t\t<SelectItem key={option.value} value={option.value!}>\n\t\t\t\t\t\t\t\t\t\t<div className=\"flex flex-col\">\n\t\t\t\t\t\t\t\t\t\t\t{option.label}{' '}\n\t\t\t\t\t\t\t\t\t\t\t<p className=\"text-muted-foreground mt-1 block text-xs\" data-desc=\"\">\n\t\t\t\t\t\t\t\t\t\t\t\t{option.description}\n\t\t\t\t\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t\t</SelectGroup>\n\t\t\t\t\t\t</SelectContent>\n\t\t\t\t\t</Select>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

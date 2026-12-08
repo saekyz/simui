@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "attachment-03",
+	"type": "registry:component",
+	"title": "Attachment 03",
+	"description": "SimUI Attachment 03 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-attachment.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/attachment-03.tsx",
+			"type": "registry:component",
+			"target": "components/simui/attachment-03.tsx",
+			"content": "import {\n\tAttachment,\n\tAttachmentContent,\n\tAttachmentDescription,\n\tAttachmentMedia,\n\tAttachmentTitle,\n} from '@/components/ui/attachment';\nimport { CloudUploadIcon } from 'lucide-react';\n\nexport function Attachment03() {\n\treturn (\n\t\t<div className=\"w-full max-w-sm\">\n\t\t\t<Attachment className=\"w-full\" state=\"uploading\">\n\t\t\t\t<AttachmentMedia>\n\t\t\t\t\t<CloudUploadIcon className=\"size-4\" />\n\t\t\t\t</AttachmentMedia>\n\t\t\t\t<AttachmentContent>\n\t\t\t\t\t<AttachmentTitle>product-demo.mov</AttachmentTitle>\n\t\t\t\t\t<AttachmentDescription>Uploading · 68%</AttachmentDescription>\n\t\t\t\t</AttachmentContent>\n\t\t\t</Attachment>\n\t\t\t<p className=\"text-muted-foreground mt-2 truncate text-center text-xs\">Attachment in uploading state</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

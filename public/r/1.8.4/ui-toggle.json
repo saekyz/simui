@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-toggle",
+	"type": "registry:ui",
+	"title": "Toggle",
+	"description": "SimUI Toggle primitive.",
+	"dependencies": [
+		"class-variance-authority@^0.7.1",
+		"radix-ui@1.8.4"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/toggle.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { Toggle as TogglePrimitive } from 'radix-ui';\nimport * as React from 'react';\n\nexport const toggleVariants = cva(\n\t\"hover:text-foreground aria-pressed:bg-muted data-[state=on]:bg-muted focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 group/toggle hover:bg-muted inline-flex items-center justify-center gap-1 rounded-md text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='text-'])]:text-[length:--spacing(4)]\",\n\t{\n\t\tvariants: {\n\t\t\tvariant: {\n\t\t\t\tdefault: 'bg-transparent',\n\t\t\t\toutline: 'border-input hover:bg-muted border bg-transparent shadow-xs',\n\t\t\t},\n\t\t\tsize: {\n\t\t\t\tdefault: 'h-9 min-w-9 px-2.5',\n\t\t\t\tsm: 'h-8 min-w-8 px-2.5',\n\t\t\t\tlg: 'h-10 min-w-10 px-2.5',\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: { variant: 'default', size: 'default' },\n\t},\n);\n\nexport type ToggleVariants = VariantProps<typeof toggleVariants>;\n\nexport function Toggle({\n\tclassName,\n\tvariant,\n\tsize,\n\t...props\n}: React.ComponentProps<typeof TogglePrimitive.Root> & ToggleVariants) {\n\treturn (\n\t\t<TogglePrimitive.Root data-slot=\"toggle\" className={cn(toggleVariants({ variant, size }), className)} {...props} />\n\t);\n}\n"
+		}
+	]
+}

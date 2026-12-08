@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "radio-20",
+	"type": "registry:component",
+	"title": "Radio 20",
+	"description": "SimUI Radio 20 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-radio-group.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/radio-20.tsx",
+			"type": "registry:component",
+			"target": "components/simui/radio-20.tsx",
+			"content": "import { Label } from '@/components/ui/label';\nimport { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';\nimport { useId, useState } from 'react';\n\nexport function Radio20() {\n\tconst id = useId();\n\tconst [value, setValue] = useState<'month' | 'year'>('month');\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `radio-20-${id}-${suffix}`;\n\t}\n\treturn (\n\t\t<div className=\"w-full max-w-[300px]\">\n\t\t\t<div className=\"bg-input/50 inline-flex h-9 w-full rounded-md p-0.5\">\n\t\t\t\t<RadioGroup\n\t\t\t\t\tclassName=\"group after:bg-background relative grid w-full grid-cols-[1fr_1fr] gap-0 text-sm font-medium after:absolute after:inset-y-0 after:w-1/2 after:rounded-sm after:transition-[translate,box-shadow] after:duration-300 after:ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=month]:after:translate-x-0 data-[state=year]:after:translate-x-full after:motion-reduce:transition-none\"\n\t\t\t\t\tdata-state={value}\n\t\t\t\t\tvalue={value}\n\t\t\t\t\tonValueChange={(event) => {\n\t\t\t\t\t\tsetValue(event as 'month' | 'year');\n\t\t\t\t\t}}>\n\t\t\t\t\t<Label\n\t\t\t\t\t\tclassName=\"has-data-[state=unchecked]:text-muted-foreground/70 z-10 flex items-center justify-center px-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50\"\n\t\t\t\t\t\thtmlFor={uniqueId('radio-20-month')}>\n\t\t\t\t\t\tBill Monthly <RadioGroupItem className=\"hidden\" value=\"month\" id={uniqueId('radio-20-month')} indicator={false} />\n\t\t\t\t\t</Label>\n\t\t\t\t\t<Label\n\t\t\t\t\t\tclassName=\"has-data-[state=unchecked]:text-muted-foreground/70 z-10 flex items-center justify-center px-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50\"\n\t\t\t\t\t\thtmlFor={uniqueId('radio-20-year')}>\n\t\t\t\t\t\t<span>\n\t\t\t\t\t\t\tBill Yearly <span className=\"group-has-data-[state=year]:text-emerald-600\">-20%</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<RadioGroupItem className=\"hidden\" value=\"year\" id={uniqueId('radio-20-year')} indicator={false} />\n\t\t\t\t\t</Label>\n\t\t\t\t</RadioGroup>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

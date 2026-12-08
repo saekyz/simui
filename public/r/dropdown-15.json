@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dropdown-15",
+	"type": "registry:component",
+	"title": "Dropdown 15",
+	"description": "SimUI Dropdown 15 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-dropdown-menu.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dropdown-15.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dropdown-15.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport {\n\tDropdownMenu,\n\tDropdownMenuContent,\n\tDropdownMenuGroup,\n\tDropdownMenuItem,\n\tDropdownMenuTrigger,\n} from '@/components/ui/dropdown-menu';\nimport { MonitorCogIcon, MoonIcon, SunIcon, type LucideIcon } from 'lucide-react';\nimport { createElement, useState } from 'react';\n\nexport function Dropdown15() {\n\tconst [themeValue, setThemeValue] = useState<'light' | 'dark' | 'system'>('light');\n\tconst computedIcon: LucideIcon = (() => {\n\t\tswitch (themeValue) {\n\t\t\tcase 'light':\n\t\t\t\treturn SunIcon;\n\t\t\tcase 'dark':\n\t\t\t\treturn MoonIcon;\n\t\t\tcase 'system':\n\t\t\t\treturn MonitorCogIcon;\n\t\t}\n\t})();\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex w-40 items-center justify-center\">\n\t\t\t\t<DropdownMenu>\n\t\t\t\t\t<DropdownMenuTrigger asChild>\n\t\t\t\t\t\t<Button variant=\"outline\" size=\"icon\">\n\t\t\t\t\t\t\t{createElement(computedIcon, { className: 'size-4' })}\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</DropdownMenuTrigger>\n\t\t\t\t\t<DropdownMenuContent className=\"w-40\" align=\"center\">\n\t\t\t\t\t\t<DropdownMenuGroup>\n\t\t\t\t\t\t\t<DropdownMenuItem onSelect={() => setThemeValue('light')}>\n\t\t\t\t\t\t\t\t<SunIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t<span>Light</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem onSelect={() => setThemeValue('dark')}>\n\t\t\t\t\t\t\t\t<MoonIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t<span>Dark</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t\t<DropdownMenuItem onSelect={() => setThemeValue('system')}>\n\t\t\t\t\t\t\t\t<MonitorCogIcon className=\"size-4\" />\n\t\t\t\t\t\t\t\t<span>System</span>\n\t\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t\t</DropdownMenuGroup>\n\t\t\t\t\t</DropdownMenuContent>\n\t\t\t\t</DropdownMenu>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

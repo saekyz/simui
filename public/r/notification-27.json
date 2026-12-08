@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-27",
+	"type": "registry:component",
+	"title": "Notification 27",
+	"description": "SimUI Notification 27 example.",
+	"dependencies": [
+		"date-fns@^4.4.0",
+		"sonner@^2.0.7"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-27.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-27.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { format } from 'date-fns';\nimport { toast } from 'sonner';\n\nexport function Notification27() {\n\tfunction showNotification(): void {\n\t\ttoast('Your request is created!', {\n\t\t\tdescription: format(new Date(), \"EEEE, MMMM dd 'at' hh:mm:ss a\"),\n\t\t});\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button className=\"h-8\" variant=\"outline\" size=\"sm\" onClick={() => showNotification()}>\n\t\t\t\tBasic\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

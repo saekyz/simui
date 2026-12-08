@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-02",
+	"type": "registry:component",
+	"title": "Button 02",
+	"description": "SimUI Button 02 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-02.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { TrashIcon } from 'lucide-react';\n\nexport function Button02() {\n\treturn (\n\t\t<div>\n\t\t\t<Button variant=\"destructive\" size=\"sm\">\n\t\t\t\t<TrashIcon /> Delete\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "tabs-07",
+	"type": "registry:component",
+	"title": "Tabs 07",
+	"description": "SimUI Tabs 07 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-tabs.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/tabs-07.tsx",
+			"type": "registry:component",
+			"target": "components/simui/tabs-07.tsx",
+			"content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';\n\nexport function Tabs07() {\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<Tabs defaultValue=\"tab01\">\n\t\t\t\t<TabsList\n\t\t\t\t\tclassName=\"relative h-auto w-full gap-0.5 bg-transparent p-0 [&>button]:mr-0 [&>button]:data-[state=active]:shadow-none\"\n\t\t\t\t\taria-label=\"tabs example\">\n\t\t\t\t\t<div className=\"bg-border absolute bottom-[0.5px] h-px w-full\" />\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"border-border bg-muted dark:data-[state=active]:bg-background data-[state=active]:border-b-background flex-none overflow-hidden rounded-b-none px-3 py-2 data-[state=active]:z-10 data-[state=active]:shadow-none\"\n\t\t\t\t\t\tvalue=\"tab01\">\n\t\t\t\t\t\tTab 1\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"border-border bg-muted dark:data-[state=active]:bg-background data-[state=active]:border-b-background flex-none overflow-hidden rounded-b-none px-3 py-2 data-[state=active]:z-10 data-[state=active]:shadow-none\"\n\t\t\t\t\t\tvalue=\"tab02\">\n\t\t\t\t\t\tTab 2\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger\n\t\t\t\t\t\tclassName=\"border-border bg-muted dark:data-[state=active]:bg-background data-[state=active]:border-b-background flex-none overflow-hidden rounded-b-none px-3 py-2 data-[state=active]:z-10 data-[state=active]:shadow-none\"\n\t\t\t\t\t\tvalue=\"tab03\">\n\t\t\t\t\t\tTab 3\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t</TabsList>\n\t\t\t\t<TabsContent value=\"tab01\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Tab 1</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab02\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Tab 2</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab03\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Tab 3</p>\n\t\t\t\t</TabsContent>\n\t\t\t</Tabs>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

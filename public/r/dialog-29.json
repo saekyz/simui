@@ -1,0 +1,23 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dialog-29",
+	"type": "registry:component",
+	"title": "Dialog 29",
+	"description": "SimUI Dialog 29 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-aspect-ratio.json",
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-dialog.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dialog-29.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dialog-29.tsx",
+			"content": "import { AspectRatio } from '@/components/ui/aspect-ratio';\nimport { Button } from '@/components/ui/button';\nimport { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';\nimport { cn } from '@/lib/utils';\nimport { CheckIcon, CopyIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Dialog29() {\n\tconst [copied, setCopied] = useState<boolean>(false);\n\tconst [open, setOpen] = useState(false);\n\tfunction onSelect(): void {\n\t\tsetCopied(true);\n\t\tnavigator.clipboard.writeText('I love React!');\n\t\tsetTimeout(() => {\n\t\t\tsetCopied(false);\n\t\t}, 1500);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Dialog open={open} onOpenChange={setOpen}>\n\t\t\t\t<DialogTrigger asChild>\n\t\t\t\t\t<Button variant=\"outline\">Publish post</Button>\n\t\t\t\t</DialogTrigger>\n\t\t\t\t<DialogContent className=\"w-[calc(100vw-2rem)] gap-0 p-0 sm:max-w-[500px]\">\n\t\t\t\t\t<div className=\"flex flex-col gap-6\">\n\t\t\t\t\t\t<div className=\"px-2 pt-2\">\n\t\t\t\t\t\t\t<AspectRatio ratio={4 / 3}>\n\t\t\t\t\t\t\t\t<img\n\t\t\t\t\t\t\t\t\tclassName=\"absolute inset-0 size-full rounded-md object-cover\"\n\t\t\t\t\t\t\t\t\tsrc=\"/assets/backgrounds/bg-01.jpg\"\n\t\t\t\t\t\t\t\t\talt=\"Logo\"\n\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t</AspectRatio>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"flex flex-col gap-1 px-6 text-center\">\n\t\t\t\t\t\t\t<span className=\"text-lg font-semibold\">Blog post published</span>\n\t\t\t\t\t\t\t<span className=\"text-muted-foreground text-sm\">\n\t\t\t\t\t\t\t\tThis blog post has been published. Team members will be able to edit this post and republish changes.\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"flex gap-2 px-6 pb-6\">\n\t\t\t\t\t\t\t<Button className=\"flex-1\" variant=\"outline\" size=\"sm\" disabled={copied} onClick={() => onSelect()}>\n\t\t\t\t\t\t\t\t<div className=\"relative flex items-center justify-center\">\n\t\t\t\t\t\t\t\t\t<CopyIcon\n\t\t\t\t\t\t\t\t\t\tclassName={cn('size-4 transition-all motion-reduce:transition-none', {\n\t\t\t\t\t\t\t\t\t\t\t'scale-95 opacity-0': copied,\n\t\t\t\t\t\t\t\t\t\t\t'scale-100 opacity-100': !copied,\n\t\t\t\t\t\t\t\t\t\t})}\n\t\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t\t<CheckIcon\n\t\t\t\t\t\t\t\t\t\tclassName={cn('absolute size-4 text-emerald-500 transition-all motion-reduce:transition-none', {\n\t\t\t\t\t\t\t\t\t\t\t'scale-95 opacity-0': !copied,\n\t\t\t\t\t\t\t\t\t\t\t'scale-100 opacity-100': copied,\n\t\t\t\t\t\t\t\t\t\t})}\n\t\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t<span>Copy link</span>\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t<Button className=\"flex-1\" size=\"sm\" onClick={() => setOpen(false)}>\n\t\t\t\t\t\t\t\tFinished\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</DialogContent>\n\t\t\t</Dialog>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

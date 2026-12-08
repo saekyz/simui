@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-16",
+	"type": "registry:component",
+	"title": "Select 16",
+	"description": "SimUI Select 16 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-field.json",
+		"https://simui.dev/r/ui-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-16.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-16.tsx",
+			"content": "import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';\nimport { ClockIcon } from 'lucide-react';\n\nexport function Select16() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t<FieldLabel htmlFor=\"select-16\">Select with icon</FieldLabel>\n\t\t\t\t\t<Select>\n\t\t\t\t\t\t<SelectTrigger className=\"relative w-full ps-9\" id=\"select-16\">\n\t\t\t\t\t\t\t<div className=\"text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 group-has-[select[disabled]]:opacity-50\">\n\t\t\t\t\t\t\t\t<ClockIcon className=\"size-4\" />\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<SelectValue placeholder=\"Select a timeslot\" />\n\t\t\t\t\t\t</SelectTrigger>\n\t\t\t\t\t\t<SelectContent>\n\t\t\t\t\t\t\t<SelectGroup>\n\t\t\t\t\t\t\t\t<SelectItem value=\"1\">00:00 AM - 11:59 PM</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"2\">01:00 AM - 12:59 PM</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"3\">02:00 AM - 01:59 PM</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"4\">03:00 AM - 02:59 PM</SelectItem>\n\t\t\t\t\t\t\t</SelectGroup>\n\t\t\t\t\t\t</SelectContent>\n\t\t\t\t\t</Select>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

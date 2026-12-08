@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "hook-use-debounced-callback",
+	"type": "registry:hook",
+	"title": "Use Debounced Callback",
+	"description": "SimUI use-debounced-callback hook.",
+	"files": [
+		{
+			"path": "hooks/use-debounced-callback.ts",
+			"type": "registry:hook",
+			"target": "hooks/use-debounced-callback.ts",
+			"content": "import { useEffect, useRef } from 'react';\n\n/** Returns a stable function that calls the latest `callback` after `delay` ms of inactivity. */\nexport function useDebouncedCallback<A extends unknown[]>(callback: (...args: A) => void, delay: number) {\n\tconst callbackRef = useRef(callback);\n\tcallbackRef.current = callback;\n\tconst timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);\n\tconst debouncedRef = useRef<((...args: A) => void) | null>(null);\n\n\tuseEffect(() => () => clearTimeout(timerRef.current), []);\n\n\tif (!debouncedRef.current) {\n\t\tdebouncedRef.current = (...args: A) => {\n\t\t\tclearTimeout(timerRef.current);\n\t\t\ttimerRef.current = setTimeout(() => callbackRef.current(...args), delay);\n\t\t};\n\t}\n\treturn debouncedRef.current;\n}\n"
+		}
+	]
+}

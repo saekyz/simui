@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-10",
+	"type": "registry:component",
+	"title": "Button 10",
+	"description": "SimUI Button 10 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-10.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-10.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { ArrowRightIcon, MailIcon } from 'lucide-react';\n\nexport function Button10() {\n\treturn (\n\t\t<div>\n\t\t\t<Button className=\"group/btn10\" size=\"sm\" variant=\"secondary\">\n\t\t\t\t<MailIcon /> Subscribe{' '}\n\t\t\t\t<ArrowRightIcon className=\"transition-transform motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover/btn10:translate-x-0.5\" />\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

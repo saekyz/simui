@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "banner-10",
+	"type": "registry:component",
+	"title": "Banner 10",
+	"description": "SimUI Banner 10 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/banner-10.tsx",
+			"type": "registry:component",
+			"target": "components/simui/banner-10.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { MailIcon, XIcon } from 'lucide-react';\n\nexport function Banner10() {\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<div className=\"bg-secondary-foreground px-4 py-3\">\n\t\t\t\t<div className=\"relative flex gap-2 md:items-center\">\n\t\t\t\t\t<div className=\"flex grow flex-col justify-between gap-2 md:flex-row md:items-center md:gap-3\">\n\t\t\t\t\t\t<div className=\"flex items-start gap-3 md:items-center\">\n\t\t\t\t\t\t\t<div className=\"flex size-10 shrink-0 items-center justify-center rounded-lg border shadow-xs md:size-12\">\n\t\t\t\t\t\t\t\t<MailIcon className=\"text-primary-foreground size-6\" />\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<div className=\"flex flex-col max-md:pr-4\">\n\t\t\t\t\t\t\t\t<span className=\"text-primary-foreground font-semibold\">\n\t\t\t\t\t\t\t\t\tStay up to date with the latest news and updates\n\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t<span className=\"text-muted\">Subscribe to our newsletter and get the latest updates and news</span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<Button variant=\"secondary\">Subscribe</Button>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Button\n\t\t\t\t\t\tclassName=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent max-md:absolute max-md:right-0\"\n\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\tsize=\"icon\">\n\t\t\t\t\t\t<XIcon className=\"text-primary-foreground size-4 opacity-60 transition-opacity group-hover:opacity-100 motion-reduce:transition-none\" />\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

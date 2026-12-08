@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "popover-11",
+	"type": "registry:component",
+	"title": "Popover 11",
+	"description": "SimUI Popover 11 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-popover.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/popover-11.tsx",
+			"type": "registry:component",
+			"target": "components/simui/popover-11.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';\nimport { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react';\nimport { useState } from 'react';\n\ninterface PopoverStep {\n\ttitle: string;\n\tdescription: string;\n}\nconst steps: PopoverStep[] = [\n\t{\n\t\ttitle: 'Welcome',\n\t\tdescription:\n\t\t\t'Get started with a comprehensive quick overview of the interface and learn about the main features available to you.',\n\t},\n\t{\n\t\ttitle: 'Quick actions',\n\t\tdescription:\n\t\t\t'Access your most frequently used actions and shortcuts right from here to streamline your workflow and boost productivity.',\n\t},\n\t{\n\t\ttitle: 'Help',\n\t\tdescription:\n\t\t\t'Need assistance or have questions about any feature? Visit our comprehensive Help Center anytime for detailed guides.',\n\t},\n\t{\n\t\ttitle: 'Settings',\n\t\tdescription:\n\t\t\t'Customize your experience by adjusting preferences, themes, and configurations to match your working style and needs.',\n\t},\n\t{\n\t\ttitle: 'Explore',\n\t\tdescription:\n\t\t\t'Discover advanced features and hidden gems throughout the application to unlock its full potential and capabilities.',\n\t},\n];\n\nexport function Popover11() {\n\tconst [currentStep, setCurrentStep] = useState(0);\n\tfunction nextStep(): void {\n\t\tif (currentStep < steps.length - 1) {\n\t\t\tsetCurrentStep((value: number) => value + 1);\n\t\t}\n\t}\n\tfunction previousStep(): void {\n\t\tif (currentStep > 0) {\n\t\t\tsetCurrentStep((value: number) => value - 1);\n\t\t}\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Popover>\n\t\t\t\t<PopoverTrigger asChild>\n\t\t\t\t\t<Button variant=\"outline\">Tooltip-like with nav</Button>\n\t\t\t\t</PopoverTrigger>\n\t\t\t\t<PopoverContent className=\"grid gap-1\" sideOffset={5}>\n\t\t\t\t\t<div className=\"text-sm font-medium\">{steps[currentStep].title}</div>\n\t\t\t\t\t<p className=\"text-muted-foreground text-xs\">{steps[currentStep].description}</p>\n\t\t\t\t\t<div className=\"mt-1 flex items-center justify-between gap-2\">\n\t\t\t\t\t\t<span className=\"text-muted-foreground text-xs\">\n\t\t\t\t\t\t\t{currentStep + 1}/{steps.length}\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\tclassName=\"size-6\"\n\t\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\t\tsize=\"icon\"\n\t\t\t\t\t\t\t\tdisabled={currentStep === 0}\n\t\t\t\t\t\t\t\tonClick={() => previousStep()}>\n\t\t\t\t\t\t\t\t<ArrowLeftIcon className=\"size-4\" />\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\tclassName=\"size-6\"\n\t\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\t\tsize=\"icon\"\n\t\t\t\t\t\t\t\tdisabled={currentStep === steps.length - 1}\n\t\t\t\t\t\t\t\tonClick={() => nextStep()}>\n\t\t\t\t\t\t\t\t<ArrowRightIcon className=\"size-4\" />\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</PopoverContent>\n\t\t\t</Popover>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -18,9 +18,9 @@ test.describe('Breadcrumb', () => {
 
 		test('opens the dropdown menu when pressing the breadcrumb ellipsis in breadcrumb-01', async ({ page }) => {
 			const card = await componentPreview(page, 'breadcrumb-01');
-			const trigger = card.locator('hlm-breadcrumb-ellipsis');
+			const trigger = card.locator('[data-slot="dropdown-menu-trigger"]');
 			const menu = page.locator('[role="menu"]').first();
-			await trigger.dispatchEvent('click');
+			await trigger.click();
 			await expect(menu).toBeVisible({ timeout: 3000 });
 			await expect.soft(menu).toHaveScreenshot(`breadcrumb-menu/breadcrumb-01.png`);
 		});
@@ -29,7 +29,7 @@ test.describe('Breadcrumb', () => {
 			const card = await componentPreview(page, 'breadcrumb-02');
 			const trigger = card.locator('[data-slot="dropdown-menu-trigger"]');
 			const menu = page.locator('[role="menu"]').first();
-			await trigger.dispatchEvent('click');
+			await trigger.click();
 			await expect(menu).toBeVisible({ timeout: 3000 });
 			await expect.soft(menu).toHaveScreenshot(`breadcrumb-menu/breadcrumb-02.png`);
 		});

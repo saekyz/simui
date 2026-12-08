@@ -1,0 +1,3 @@
+{
+	"content": "import { Button } from '@/components/ui/button';\n\nexport function Button01() {\n\treturn (\n\t\t<div>\n\t\t\t<Button size=\"sm\">Primary</Button>\n\t\t</div>\n\t);\n}"
+}

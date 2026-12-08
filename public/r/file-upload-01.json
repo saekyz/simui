@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "file-upload-01",
+	"type": "registry:component",
+	"title": "File Upload 01",
+	"description": "SimUI File Upload 01 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/file-upload-01.tsx",
+			"type": "registry:component",
+			"target": "components/simui/file-upload-01.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { CircleUserRoundIcon } from 'lucide-react';\nimport * as React from 'react';\nimport { useRef, useState } from 'react';\n\nexport function FileUpload01() {\n\tconst [previewUrl, setPreviewUrl] = useState<string | null>(null);\n\tconst [fileName, setFileName] = useState<string | null>(null);\n\tconst fileInputRef = useRef<HTMLInputElement>(null);\n\tconst buttonLabel = previewUrl ? 'Change image' : 'Upload image';\n\tfunction onFileSelected(event: React.SyntheticEvent): void {\n\t\tconst input = event.target as HTMLInputElement;\n\t\tif (input.files && input.files.length > 0) {\n\t\t\tconst file = input.files[0];\n\t\t\tconst url = URL.createObjectURL(file);\n\t\t\tsetPreviewUrl(url);\n\t\t\tsetFileName(file.name);\n\t\t}\n\t}\n\tfunction onRemoveImage(): void {\n\t\tsetPreviewUrl(null);\n\t\tsetFileName(null);\n\t\tconst fileInputElement = fileInputRef.current;\n\t\tif (fileInputElement) {\n\t\t\tfileInputElement.value = '';\n\t\t}\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"grid grid-cols-1 items-center justify-center gap-2\">\n\t\t\t\t<div className=\"flex items-center justify-center gap-2\">\n\t\t\t\t\t<div className=\"border-input relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border\">\n\t\t\t\t\t\t{previewUrl ? (\n\t\t\t\t\t\t\t<img\n\t\t\t\t\t\t\t\tclassName=\"h-full w-full object-cover\"\n\t\t\t\t\t\t\t\talt=\"Preview of uploaded image\"\n\t\t\t\t\t\t\t\tsrc={previewUrl}\n\t\t\t\t\t\t\t\twidth={32}\n\t\t\t\t\t\t\t\theight={32}\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t) : (\n\t\t\t\t\t\t\t<CircleUserRoundIcon className=\"size-4 opacity-60\" />\n\t\t\t\t\t\t)}\n\t\t\t\t\t</div>\n\t\t\t\t\t<Button onClick={() => fileInputRef.current?.click()}>{buttonLabel}</Button>\n\t\t\t\t\t<input\n\t\t\t\t\t\tclassName=\"hidden\"\n\t\t\t\t\t\ttype=\"file\"\n\t\t\t\t\t\taccept=\"image/*\"\n\t\t\t\t\t\tonChange={(event) => onFileSelected(event)}\n\t\t\t\t\t\tref={fileInputRef}\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t\t{previewUrl ? (\n\t\t\t\t\t<div className=\"inline-flex justify-center gap-2 text-xs\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground truncate\">{fileName}</p>\n\t\t\t\t\t\t<button className=\"font-medium text-red-500 hover:underline\" onClick={() => onRemoveImage()}>\n\t\t\t\t\t\t\tRemove\n\t\t\t\t\t\t</button>\n\t\t\t\t\t</div>\n\t\t\t\t) : null}\n\t\t\t\t<p className=\"text-muted-foreground mt-2 truncate text-center text-xs\">Basic image uploader</p>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -10,12 +10,12 @@ const DISABLE_ANIMATIONS_CSS = `
 `;
 
 /**
- * Wait until Angular has hydrated the server-rendered page. Before that, the page shows server
- * HTML: avatars show their fallback because the client has not created their images yet, and
- * clicks depend on event replay. Angular removes the `ngh` and `jsaction` markers once hydrated.
+ * Wait until React has hydrated the prerendered page. Before that, the page shows static HTML:
+ * live demos are not mounted yet and clicks do nothing. The app sets `data-hydrated` on <html>
+ * once the root component has mounted.
  */
 export async function waitForHydration(page: Page): Promise<void> {
-	await page.waitForFunction(() => !document.querySelector('[ngh], [jsaction]'));
+	await page.waitForFunction(() => document.documentElement.dataset['hydrated'] === 'true');
 }
 
 /** Load the category grid. Only tests of the grid itself, or of many variants at once, need it. */
@@ -24,7 +24,7 @@ async function goToComponent(page: Page, type: string): Promise<void> {
 	// Input masks and other lazily initialised examples are not ready until the network settles.
 	await page.waitForLoadState('networkidle');
 	await waitForHydration(page);
-	await page.locator('sim-component-card').first().waitFor({ state: 'visible', timeout: 10_000 });
+	await page.locator('[data-slot="component-card"]').first().waitFor({ state: 'visible', timeout: 10_000 });
 	await page.waitForFunction(() =>
 		Array.from(document.querySelectorAll('img')).every((img) => (img as HTMLImageElement).complete),
 	);

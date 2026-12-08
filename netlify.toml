@@ -1,9 +1,52 @@
 [build]
-command = "node scripts/set-env.js && node scripts/generate-sitemap.js && ng build"
-publish = "dist/simui/browser"
+command = "pnpm build"
+publish = "build/client"
 
 [build.environment]
 NODE_VERSION = "24.15.0"
+
+# Client-only routes (not prerendered) are served by the React Router SPA shell.
+[[redirects]]
+from = "/profile"
+to = "/__spa-fallback.html"
+status = 200
+
+[[redirects]]
+from = "/auth/google/callback"
+to = "/__spa-fallback.html"
+status = 200
+
+[[redirects]]
+from = "/payment/success"
+to = "/__spa-fallback.html"
+status = 200
+
+# Every public route is prerendered; anything else is a real 404.
+[[redirects]]
+from = "/*"
+to = "/404.html"
+status = 404
+
+# Private client shells must never be cached by shared caches.
+[[headers]]
+for = "/__spa-fallback.html"
+[headers.values]
+Cache-Control = "no-store"
+
+[[headers]]
+for = "/profile"
+[headers.values]
+Cache-Control = "no-store"
+
+[[headers]]
+for = "/auth/google/callback"
+[headers.values]
+Cache-Control = "no-store"
+
+[[headers]]
+for = "/payment/success"
+[headers.values]
+Cache-Control = "no-store"
 
 # Netlify revalidates documents by default. Keep mutable metadata explicit.
 [[headers]]
@@ -11,13 +54,19 @@ for = "/registry/manifest.json"
 [headers.values]
 Cache-Control = "public, max-age=0, must-revalidate"
 
-# Angular production builds fingerprint all root JavaScript and CSS files.
 [[headers]]
-for = "/*.js"
+for = "/r/*"
+[headers.values]
+Cache-Control = "public, max-age=0, must-revalidate"
+Access-Control-Allow-Origin = "*"
+
+# Vite fingerprints every JavaScript and CSS asset.
+[[headers]]
+for = "/assets/*.js"
 [headers.values]
 Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-for = "/*.css"
+for = "/assets/*.css"
 [headers.values]
 Cache-Control = "public, max-age=31536000, immutable"

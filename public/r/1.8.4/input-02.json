@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-02",
+	"type": "registry:component",
+	"title": "Input 02",
+	"description": "SimUI Input 02 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-input.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-02.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\n\nexport function Input02() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-02\">\n\t\t\t\tRequired input <span className=\"text-destructive\">*</span>\n\t\t\t</Label>\n\t\t\t<Input id=\"input-02\" type=\"text\" placeholder=\"Email\" />\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

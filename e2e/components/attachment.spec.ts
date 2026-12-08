@@ -19,7 +19,7 @@ test.describe('Attachment', () => {
 
 	test('retries a failed attachment upload', async ({ page }) => {
 		const card = await componentPreview(page, 'attachment-07');
-		const attachment = card.locator('hlm-attachment');
+		const attachment = card.locator('[data-slot=attachment]');
 
 		await expect(attachment).toHaveAttribute('data-state', 'error');
 		await card.getByRole('button', { name: 'Retry customer-data.csv upload' }).click();

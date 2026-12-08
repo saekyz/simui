@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "color-picker-02",
+	"type": "registry:component",
+	"title": "Color Picker 02",
+	"description": "SimUI Color Picker 02 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/sim-color-picker.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/color-picker-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/color-picker-02.tsx",
+			"content": "import { ColorPicker, ColorPresets, ColorValueEditor, formatColor, parseColor } from '@/components/sim/color-picker';\nimport { useState } from 'react';\n\nconst PRESETS = [\n\t'#0A0A0A',\n\t'#171717',\n\t'#262626',\n\t'#404040',\n\t'#525252',\n\t'#737373',\n\t'#A3A3A3',\n\t'#D4D4D4',\n\t'#E5E5E5',\n\t'#F5F5F5',\n\t'#FAFAFA',\n\t'#FFFFFF',\n] as const;\nconst presets = PRESETS;\n\nexport function ColorPicker02() {\n\tconst [value, setValue] = useState('#404040');\n\tconst displayValue = (() => {\n\t\tconst parsed = parseColor(value);\n\t\treturn parsed ? formatColor(parsed, 'hex').toUpperCase() : value;\n\t})();\n\treturn (\n\t\t<div>\n\t\t\t<ColorPicker\n\t\t\t\tclassName=\"w-[220px] gap-4 p-1 pb-4\"\n\t\t\t\tvalue={value}\n\t\t\t\tonValueChange={setValue}\n\t\t\t\tformat={'hex'}\n\t\t\t\tpresets={presets}>\n\t\t\t\t<div\n\t\t\t\t\tclassName=\"flex h-32 items-center justify-center rounded-xl border border-black/10 font-mono text-xl font-semibold text-white shadow-xs\"\n\t\t\t\t\taria-live=\"polite\"\n\t\t\t\t\tstyle={{ background: value }}>\n\t\t\t\t\t<span className=\"sr-only\">Selected color:</span>\n\t\t\t\t\t<span className=\"text-white/50\" aria-hidden=\"true\">\n\t\t\t\t\t\t{displayValue.slice(0, 1)}\n\t\t\t\t\t</span>\n\t\t\t\t\t<span>{displayValue.slice(1)}</span>\n\t\t\t\t</div>\n\t\t\t\t<ColorPresets className=\"mx-3 **:data-[slot=color-preset]:rounded-full [&>span]:sr-only\" />\n\t\t\t\t<ColorValueEditor className=\"mx-3 w-auto [&_[data-slot=native-select-wrapper]]:hidden [&_label]:sr-only [&>div]:grid-cols-1\" />\n\t\t\t</ColorPicker>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

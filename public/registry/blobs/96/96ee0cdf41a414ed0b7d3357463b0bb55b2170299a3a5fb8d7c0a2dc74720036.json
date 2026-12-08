@@ -1,0 +1,3 @@
+{
+	"content": "import { Avatar, AvatarFallback } from '@/components/ui/avatar';\n\nexport function Avatar02() {\n\treturn (\n\t\t<div>\n\t\t\t<Avatar className=\"border-border/50 size-10 border\">\n\t\t\t\t<AvatarFallback className=\"bg-muted\">ML</AvatarFallback>\n\t\t\t</Avatar>\n\t\t</div>\n\t);\n}"
+}

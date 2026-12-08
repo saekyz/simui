@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "calendar-16",
+	"type": "registry:component",
+	"title": "Calendar 16",
+	"description": "SimUI Calendar 16 example.",
+	"dependencies": [
+		"date-fns@^4.4.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-calendar.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/calendar-16.tsx",
+			"type": "registry:component",
+			"target": "components/simui/calendar-16.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { CalendarRange } from '@/components/ui/calendar';\nimport { endOfMonth, endOfYear, startOfMonth, startOfYear, subDays, subMonths, subYears } from 'date-fns';\nimport { useState } from 'react';\n\ninterface DateRange {\n\tfrom: Date;\n\tto: Date;\n}\nconst today = new Date();\nconst todayRange: DateRange = {\n\tfrom: new Date(),\n\tto: new Date(),\n};\n\nexport function Calendar16() {\n\tconst yesterday: DateRange = {\n\t\tfrom: subDays(today, 1),\n\t\tto: subDays(today, 1),\n\t};\n\tconst last7Days: DateRange = {\n\t\tfrom: subDays(today, 6),\n\t\tto: today,\n\t};\n\tconst last30Days: DateRange = {\n\t\tfrom: subDays(today, 29),\n\t\tto: today,\n\t};\n\tconst monthToDate: DateRange = {\n\t\tfrom: startOfMonth(today),\n\t\tto: today,\n\t};\n\tconst lastMonth: DateRange = {\n\t\tfrom: startOfMonth(subMonths(today, 1)),\n\t\tto: endOfMonth(subMonths(today, 1)),\n\t};\n\tconst yearToDate: DateRange = {\n\t\tfrom: startOfYear(today),\n\t\tto: today,\n\t};\n\tconst lastYear: DateRange = {\n\t\tfrom: startOfYear(subYears(today, 1)),\n\t\tto: endOfYear(subYears(today, 1)),\n\t};\n\tconst [selectedDate, setSelectedDate] = useState<DateRange>(last7Days);\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"relative flex flex-col overflow-hidden rounded-2xl border sm:flex-row\">\n\t\t\t\t<div className=\"flex size-full flex-1 items-start gap-2 max-sm:order-1 max-sm:border-t sm:border-r\">\n\t\t\t\t\t<div className=\"grid w-full gap-0.5 p-3\">\n\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\tclassName=\"w-full justify-start\"\n\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\tonClick={() => setSelectedDate(todayRange)}>\n\t\t\t\t\t\t\tToday\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\tclassName=\"w-full justify-start\"\n\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\tonClick={() => setSelectedDate(yesterday)}>\n\t\t\t\t\t\t\tYesterday\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\tclassName=\"w-full justify-start\"\n\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\tonClick={() => setSelectedDate(last7Days)}>\n\t\t\t\t\t\t\tLast 7 days\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\tclassName=\"w-full justify-start\"\n\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\tonClick={() => setSelectedDate(last30Days)}>\n\t\t\t\t\t\t\tLast 30 days\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\tclassName=\"w-full justify-start\"\n\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\tonClick={() => setSelectedDate(monthToDate)}>\n\t\t\t\t\t\t\tMonth to date\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\tclassName=\"w-full justify-start\"\n\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\tonClick={() => setSelectedDate(lastMonth)}>\n\t\t\t\t\t\t\tLast month\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\tclassName=\"w-full justify-start\"\n\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\tonClick={() => setSelectedDate(yearToDate)}>\n\t\t\t\t\t\t\tYear to date\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\tclassName=\"w-full justify-start\"\n\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\tonClick={() => setSelectedDate(lastYear)}>\n\t\t\t\t\t\t\tLast year\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<CalendarRange className=\"border-none\" startDate={selectedDate.from} endDate={selectedDate.to} />\n\t\t\t</div>\n\t\t\t<p className=\"text-muted-foreground mt-4 text-center text-xs\">Range calendar with presets</p>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

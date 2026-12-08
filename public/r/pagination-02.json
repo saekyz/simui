@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "pagination-02",
+	"type": "registry:component",
+	"title": "Pagination 02",
+	"description": "SimUI Pagination 02 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/hook-use-page-query.json",
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-pagination.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/pagination-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/pagination-02.tsx",
+			"content": "import { buttonVariants } from '@/components/ui/button';\nimport {\n\tPagination,\n\tPaginationContent,\n\tPaginationItem,\n\tPaginationNext,\n\tPaginationPrevious,\n} from '@/components/ui/pagination';\nimport { usePageQuery } from '@/hooks/use-page-query';\nimport { cn } from '@/lib/utils';\n\nconst pages = [1, 2, 3, 4];\n\nexport function Pagination02() {\n\tconst { page: _pageQuery, pageLink } = usePageQuery();\n\tconst currentPage = _pageQuery ?? 1;\n\tconst computedPreviousClass = navButtonClass(currentPage <= 1);\n\tconst computedNextClass = navButtonClass(currentPage >= pages.length);\n\tfunction navButtonClass(isDisabled: boolean): string {\n\t\treturn cn(\n\t\t\tbuttonVariants({\n\t\t\t\tvariant: 'outline',\n\t\t\t}),\n\t\t\tisDisabled && 'opacity-50 select-none pointer-events-none',\n\t\t);\n\t}\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<Pagination>\n\t\t\t\t<PaginationContent className=\"w-full justify-between\">\n\t\t\t\t\t<PaginationItem>\n\t\t\t\t\t\t<PaginationPrevious className={cn(computedPreviousClass)} {...pageLink(currentPage - 1)} />\n\t\t\t\t\t</PaginationItem>\n\t\t\t\t\t<PaginationItem>\n\t\t\t\t\t\t<PaginationNext className={cn(computedNextClass)} {...pageLink(currentPage + 1)} />\n\t\t\t\t\t</PaginationItem>\n\t\t\t\t</PaginationContent>\n\t\t\t</Pagination>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

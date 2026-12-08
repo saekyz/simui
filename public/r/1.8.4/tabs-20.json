@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "tabs-20",
+	"type": "registry:component",
+	"title": "Tabs 20",
+	"description": "SimUI Tabs 20 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-tabs.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/tabs-20.tsx",
+			"type": "registry:component",
+			"target": "components/simui/tabs-20.tsx",
+			"content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';\n\nexport function Tabs20() {\n\treturn (\n\t\t<div className=\"w-full max-w-[600px]\">\n\t\t\t<Tabs className=\"flex w-full flex-row gap-2\" defaultValue=\"tab01\" orientation=\"vertical\">\n\t\t\t\t<TabsList\n\t\t\t\t\tclassName=\"[&>button]:data-[state=active]:bg-muted mt-0 flex w-fit flex-col gap-1 bg-transparent [&>button]:data-[state=active]:shadow-none\"\n\t\t\t\t\taria-label=\"tabs example\">\n\t\t\t\t\t<TabsTrigger className=\"w-full justify-start\" value=\"tab01\">\n\t\t\t\t\t\tOverview\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger className=\"w-full justify-start\" value=\"tab02\">\n\t\t\t\t\t\tProjects\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger className=\"w-full justify-start\" value=\"tab03\">\n\t\t\t\t\t\tPackages\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t</TabsList>\n\t\t\t\t<div className=\"grow rounded-md border text-start\">\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab01\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Overview</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab02\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Project</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab03\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Packages</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t</div>\n\t\t\t</Tabs>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

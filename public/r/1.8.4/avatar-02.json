@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "avatar-02",
+	"type": "registry:component",
+	"title": "Avatar 02",
+	"description": "SimUI Avatar 02 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-avatar.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/avatar-02.tsx",
+			"type": "registry:component",
+			"target": "components/simui/avatar-02.tsx",
+			"content": "import { Avatar, AvatarFallback } from '@/components/ui/avatar';\n\nexport function Avatar02() {\n\treturn (\n\t\t<div>\n\t\t\t<Avatar className=\"border-border/50 size-10 border\">\n\t\t\t\t<AvatarFallback className=\"bg-muted\">ML</AvatarFallback>\n\t\t\t</Avatar>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

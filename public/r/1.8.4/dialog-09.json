@@ -1,0 +1,23 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dialog-09",
+	"type": "registry:component",
+	"title": "Dialog 09",
+	"description": "SimUI Dialog 09 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-dialog.json",
+		"https://simui.dev/r/1.8.4/ui-input-group.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dialog-09.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dialog-09.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport {\n\tDialog,\n\tDialogContent,\n\tDialogDescription,\n\tDialogFooter,\n\tDialogHeader,\n\tDialogTrigger,\n} from '@/components/ui/dialog';\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';\nimport { MailIcon } from 'lucide-react';\nimport { useState } from 'react';\n\nexport function Dialog09() {\n\tconst [dialogOpen, setDialogOpen] = useState(false);\n\tfunction closeDialog(): void {\n\t\tsetDialogOpen(false);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Dialog open={dialogOpen} onOpenChange={setDialogOpen}>\n\t\t\t\t<DialogTrigger asChild>\n\t\t\t\t\t<Button id=\"dialog-09-button\" variant=\"outline\">\n\t\t\t\t\t\tNewsletter\n\t\t\t\t\t</Button>\n\t\t\t\t</DialogTrigger>\n\t\t\t\t<DialogContent className=\"w-[calc(100vw-2rem)] sm:max-w-[400px]\">\n\t\t\t\t\t<div className=\"flex flex-col items-center gap-2\">\n\t\t\t\t\t\t<div className=\"flex size-9 shrink-0 items-center justify-center\">\n\t\t\t\t\t\t\t<svg\n\t\t\t\t\t\t\t\tclassName=\"fill-primary\"\n\t\t\t\t\t\t\t\twidth=\"36\"\n\t\t\t\t\t\t\t\theight=\"36\"\n\t\t\t\t\t\t\t\tviewBox=\"0 0 36 36\"\n\t\t\t\t\t\t\t\txmlns=\"http://www.w3.org/2000/svg\">\n\t\t\t\t\t\t\t\t<g clipPath=\"url(#clip0_380_1629)\">\n\t\t\t\t\t\t\t\t\t<path\n\t\t\t\t\t\t\t\t\t\tfillRule=\"evenodd\"\n\t\t\t\t\t\t\t\t\t\tclipRule=\"evenodd\"\n\t\t\t\t\t\t\t\t\t\td=\"M8.47059 9C3.79241 9 0 12.7722 0 17.4255C0 22.0788 3.79241 25.8511 8.47059 25.8511H27.5294C32.2076 25.8511 36 22.0788 36 17.4255C36 12.7722 32.2076 9 27.5294 9H8.47059ZM4.23529 17.4255C4.23529 15.0989 6.1315 13.2128 8.47059 13.2128H27.5294C29.8685 13.2128 31.7647 15.0989 31.7647 17.4255C31.7647 19.7521 29.8685 21.6383 27.5294 21.6383H8.47059C6.1315 21.6383 4.23529 19.7521 4.23529 17.4255ZM6.35294 17.4255C6.35294 16.2622 7.30104 15.3191 8.47059 15.3191H27.1444C28.3139 15.3191 29.2621 16.2622 29.2621 17.4255C29.2621 18.5889 28.3139 19.5319 27.1444 19.5319H8.47059C7.30104 19.5319 6.35294 18.5889 6.35294 17.4255Z\"\n\t\t\t\t\t\t\t\t\t\tfill=\"currentColor\"\n\t\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t</g>\n\t\t\t\t\t\t\t\t<defs>\n\t\t\t\t\t\t\t\t\t<clipPath id=\"clip0_380_1629\">\n\t\t\t\t\t\t\t\t\t\t<rect width=\"36\" height=\"16.8511\" fill=\"white\" transform=\"translate(0 9)\" />\n\t\t\t\t\t\t\t\t\t</clipPath>\n\t\t\t\t\t\t\t\t</defs>\n\t\t\t\t\t\t\t</svg>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<DialogHeader>\n\t\t\t\t\t\t\t<h2 className=\"mb-0 text-center text-lg font-semibold\">Never miss an update</h2>\n\t\t\t\t\t\t\t<DialogDescription className=\"text-center\">\n\t\t\t\t\t\t\t\tSubscribe to receive news and special offers.\n\t\t\t\t\t\t\t</DialogDescription>\n\t\t\t\t\t\t</DialogHeader>\n\t\t\t\t\t</div>\n\t\t\t\t\t<InputGroup>\n\t\t\t\t\t\t<InputGroupInput type=\"email\" placeholder=\"Enter your email\" />\n\t\t\t\t\t\t<InputGroupAddon>\n\t\t\t\t\t\t\t<MailIcon />\n\t\t\t\t\t\t</InputGroupAddon>\n\t\t\t\t\t</InputGroup>\n\t\t\t\t\t<DialogFooter className=\"flex-row\">\n\t\t\t\t\t\t<Button className=\"h-9 flex-1\" type=\"submit\" onClick={() => closeDialog()}>\n\t\t\t\t\t\t\tSubscribe\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</DialogFooter>\n\t\t\t\t\t<p className=\"text-muted-foreground text-center text-xs\">\n\t\t\t\t\t\tBy subscribing you agree to our{' '}\n\t\t\t\t\t\t<a className=\"underline hover:no-underline\" href=\"#\">\n\t\t\t\t\t\t\tPrivacy Policy\n\t\t\t\t\t\t</a>{' '}\n\t\t\t\t\t\t.\n\t\t\t\t\t</p>\n\t\t\t\t</DialogContent>\n\t\t\t</Dialog>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

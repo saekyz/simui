@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-12",
+	"type": "registry:component",
+	"title": "Select 12",
+	"description": "SimUI Select 12 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-native-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-12.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-12.tsx",
+			"content": "import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';\n\nexport function Select12() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"group relative gap-2\">\n\t\t\t\t\t<FieldLabel\n\t\t\t\t\t\tclassName=\"bg-background text-foreground absolute start-1 top-0 z-10 block w-fit! -translate-y-1/2 px-2 text-xs font-medium group-has-[select:disabled]:opacity-50\"\n\t\t\t\t\t\thtmlFor=\"native-select-12\">\n\t\t\t\t\t\tSelect with overlapping label (native)\n\t\t\t\t\t</FieldLabel>\n\t\t\t\t\t<NativeSelect id=\"native-select-12\" defaultValue=\"placeholder\">\n\t\t\t\t\t\t<NativeSelectOption disabled value=\"placeholder\">\n\t\t\t\t\t\t\tSelect framework\n\t\t\t\t\t\t</NativeSelectOption>\n\t\t\t\t\t\t<NativeSelectOption value=\"angular\">Angular</NativeSelectOption>\n\t\t\t\t\t\t<NativeSelectOption value=\"react\">React</NativeSelectOption>\n\t\t\t\t\t\t<NativeSelectOption value=\"vue\">Vue</NativeSelectOption>\n\t\t\t\t\t\t<NativeSelectOption value=\"svelte\">Svelte</NativeSelectOption>\n\t\t\t\t\t</NativeSelect>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

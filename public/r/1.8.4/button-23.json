@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-23",
+	"type": "registry:component",
+	"title": "Button 23",
+	"description": "SimUI Button 23 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-23.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-23.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { useState } from 'react';\n\nexport function Button23() {\n\tconst [open, setOpen] = useState<boolean>(false);\n\tfunction onOpen(): void {\n\t\tsetOpen(!open);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Button className=\"group\" variant=\"outline\" size=\"icon\" aria-expanded={open} onClick={() => onOpen()}>\n\t\t\t\t<svg\n\t\t\t\t\tclassName=\"pointer-events-none\"\n\t\t\t\t\twidth=\"16\"\n\t\t\t\t\theight=\"16\"\n\t\t\t\t\tviewBox=\"0 0 24 24\"\n\t\t\t\t\tfill=\"none\"\n\t\t\t\t\tstroke=\"currentColor\"\n\t\t\t\t\tstrokeWidth=\"2\"\n\t\t\t\t\tstrokeLinecap=\"round\"\n\t\t\t\t\tstrokeLinejoin=\"round\"\n\t\t\t\t\txmlns=\"http://www.w3.org/2000/svg\">\n\t\t\t\t\t<path\n\t\t\t\t\t\tclassName=\"origin-center -translate-y-[7px] transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] group-aria-expanded:translate-x-0 group-aria-expanded:translate-y-0 group-aria-expanded:rotate-315 motion-reduce:transition-none\"\n\t\t\t\t\t\td=\"M4 12L20 12\"\n\t\t\t\t\t/>\n\t\t\t\t\t<path\n\t\t\t\t\t\tclassName=\"origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.8)] group-aria-expanded:rotate-45 motion-reduce:transition-none\"\n\t\t\t\t\t\td=\"M4 12H20\"\n\t\t\t\t\t/>\n\t\t\t\t\t<path\n\t\t\t\t\t\tclassName=\"origin-center translate-y-[7px] transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] group-aria-expanded:translate-y-0 group-aria-expanded:rotate-135 motion-reduce:transition-none\"\n\t\t\t\t\t\td=\"M4 12H20\"\n\t\t\t\t\t/>\n\t\t\t\t</svg>\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-26",
+	"type": "registry:component",
+	"title": "Notification 26",
+	"description": "SimUI Notification 26 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-progress.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-26.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-26.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Progress } from '@/components/ui/progress';\nimport { CloudUploadIcon, XIcon } from 'lucide-react';\n\nexport function Notification26() {\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"bg-background flex max-w-[400px] gap-3 rounded-md border p-4 shadow-lg\">\n\t\t\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t\t\t<div className=\"flex size-9 shrink-0 items-center justify-center rounded-md border\">\n\t\t\t\t\t\t<CloudUploadIcon className=\"size-4 shadow-xs\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex grow flex-col gap-3\">\n\t\t\t\t\t\t<div className=\"space-y-1\">\n\t\t\t\t\t\t\t<p className=\"text-sm font-semibold\">Uploading ‘my-avatar.png’</p>\n\t\t\t\t\t\t\t<p className=\"text-muted-foreground text-sm\">Please wait while we upload your file.</p>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"flex-1\">\n\t\t\t\t\t\t\t<Progress className=\"w-full\" aria-labelledby=\"loading\" />\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"flex gap-1\">\n\t\t\t\t\t\t\t<Button size=\"xs\" variant=\"outline\">\n\t\t\t\t\t\t\t\tCancel\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t<Button size=\"xs\">Upload another</Button>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<Button className=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent\" variant=\"ghost\">\n\t\t\t\t\t<XIcon className=\"size-4 opacity-60 transition-opacity group-hover:opacity-100 motion-reduce:transition-none\" />\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

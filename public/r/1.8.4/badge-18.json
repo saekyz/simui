@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "badge-18",
+	"type": "registry:component",
+	"title": "Badge 18",
+	"description": "SimUI Badge 18 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-badge.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/badge-18.tsx",
+			"type": "registry:component",
+			"target": "components/simui/badge-18.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\nimport { ArrowRightIcon } from 'lucide-react';\n\nexport function Badge18() {\n\treturn (\n\t\t<div>\n\t\t\t<Badge className=\"h-fit gap-1.5 rounded-md py-[3px] pl-[3px]\" variant=\"outline\">\n\t\t\t\t<Badge className=\"gap-1.5 rounded-sm\" variant=\"outline\">\n\t\t\t\t\t<div className=\"size-3 rounded-full border-[3px] border-red-100 bg-red-500 dark:border-red-900\" />\n\t\t\t\t\t<span className=\"truncate\">Error</span>\n\t\t\t\t</Badge>\n\t\t\t\t<span className=\"truncate\">There was a problem</span>\n\t\t\t\t<ArrowRightIcon />\n\t\t\t</Badge>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

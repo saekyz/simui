@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-label",
+	"type": "registry:ui",
+	"title": "Label",
+	"description": "SimUI Label primitive.",
+	"dependencies": [
+		"radix-ui@1.8.4"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/label.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport { Label as LabelPrimitive } from 'radix-ui';\nimport * as React from 'react';\n\nexport const labelClass =\n\t'gap-2 text-sm leading-none font-medium group-data-disabled:opacity-50 peer-disabled:opacity-50 flex items-center select-none group-data-disabled:pointer-events-none peer-disabled:cursor-not-allowed';\n\nexport function Label({ className, ...props }: React.ComponentProps<typeof LabelPrimitive.Root>) {\n\treturn <LabelPrimitive.Root data-slot=\"label\" className={cn(labelClass, className)} {...props} />;\n}\n"
+		}
+	]
+}

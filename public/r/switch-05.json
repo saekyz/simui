@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "switch-05",
+	"type": "registry:component",
+	"title": "Switch 05",
+	"description": "SimUI Switch 05 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-switch.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/switch-05.tsx",
+			"type": "registry:component",
+			"target": "components/simui/switch-05.tsx",
+			"content": "import { Switch } from '@/components/ui/switch';\n\nexport function Switch05() {\n\treturn (\n\t\t<div>\n\t\t\t<Switch\n\t\t\t\tclassName=\"h-6! w-10! rounded-md border-2 [&>[data-slot=switch-thumb]]:size-5! [&>[data-slot=switch-thumb]]:rounded-[6px] [&>[data-slot=switch-thumb][data-state=checked]]:translate-x-[calc(100%-4px)]!\"\n\t\t\t\tid=\"switch-05\"\n\t\t\t/>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

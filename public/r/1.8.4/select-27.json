@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-27",
+	"type": "registry:component",
+	"title": "Select 27",
+	"description": "SimUI Select 27 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-27.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-27.tsx",
+			"content": "import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';\nimport { cn } from '@/lib/utils';\nimport { type ClassValue } from 'clsx';\nimport { useState } from 'react';\n\ninterface Option {\n\tvalue: string;\n\tlabel: string;\n\tdotColor: string;\n}\nconst options: Option[] = [\n\t{ value: 'completed', label: 'Completed', dotColor: 'fill-emerald-500' },\n\t{ value: 'in-progress', label: 'In Progress', dotColor: 'fill-yellow-500' },\n\t{ value: 'on-hold', label: 'On Hold', dotColor: 'fill-blue-500' },\n\t{ value: 'cancelled', label: 'Cancelled', dotColor: 'fill-gray-500' },\n\t{ value: 'failed', label: 'Failed', dotColor: 'fill-red-500' },\n];\n\nexport function Select27() {\n\tconst [value, setValue] = useState<Option>(options[0]);\n\tconst findOption = (next: string) => options.find((item) => item.value === next) ?? value;\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t<FieldLabel htmlFor=\"select-27\">Simple select with status indicator</FieldLabel>\n\t\t\t\t\t<Select value={value.value} onValueChange={(next) => setValue(findOption(next))}>\n\t\t\t\t\t\t<SelectTrigger className=\"w-full\" id=\"select-27\">\n\t\t\t\t\t\t\t<SelectValue>\n\t\t\t\t\t\t\t\t<span className=\"flex items-center gap-2\">\n\t\t\t\t\t\t\t\t\t<StatusDot className={cn(value.dotColor)} />\n\t\t\t\t\t\t\t\t\t<span className=\"truncate\">{value.label}</span>\n\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t</SelectValue>\n\t\t\t\t\t\t</SelectTrigger>\n\t\t\t\t\t\t<SelectContent className=\"[&_*[role=option]>span>svg]:text-muted-foreground/80 [&_*[role=option]]:ps-2 [&_*[role=option]]:pe-8 [&_*[role=option]>span]:start-auto [&_*[role=option]>span]:end-2 [&_*[role=option]>span]:flex [&_*[role=option]>span]:items-center [&_*[role=option]>span]:gap-2 [&_*[role=option]>span>svg]:shrink-0\">\n\t\t\t\t\t\t\t<SelectGroup>\n\t\t\t\t\t\t\t\t{options.map((option) => (\n\t\t\t\t\t\t\t\t\t<SelectItem key={option.label} value={option.value!}>\n\t\t\t\t\t\t\t\t\t\t<span className=\"flex items-center gap-2\">\n\t\t\t\t\t\t\t\t\t\t\t<StatusDot className={cn(option.dotColor)} />\n\t\t\t\t\t\t\t\t\t\t\t<span className=\"truncate\">{option.label}</span>\n\t\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t\t</SelectGroup>\n\t\t\t\t\t\t</SelectContent>\n\t\t\t\t\t</Select>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n\nfunction StatusDot({ className }: { className?: ClassValue }) {\n\treturn (\n\t\t<div className=\"flex items-center gap-2\">\n\t\t\t<svg\n\t\t\t\tclassName={cn(className)}\n\t\t\t\taria-hidden=\"true\"\n\t\t\t\tfill=\"currentColor\"\n\t\t\t\theight=\"8\"\n\t\t\t\tviewBox=\"0 0 8 8\"\n\t\t\t\twidth=\"8\"\n\t\t\t\txmlns=\"http://www.w3.org/2000/svg\">\n\t\t\t\t<circle cx=\"4\" cy=\"4\" r=\"4\" />\n\t\t\t</svg>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

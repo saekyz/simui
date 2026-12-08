@@ -36,30 +36,30 @@ test.describe('Input', () => {
 				await expect.poll(async () => (await input.inputValue()).replaceAll(' ', ' ')).toBe(expected);
 			};
 
-			await typeAndExpect('sim-input-25 input', '1234.56', '1,234.56');
-			await typeAndExpect('sim-input-26 input', '1234.56', '1,234.56');
-			await typeAndExpect('sim-input-33 input', '01152025', '01/15/2025');
-			await typeAndExpect('sim-input-34 input', '1159PM', '11:59 PM');
-			await typeAndExpect('sim-input-35 input', '1159PM', '11:59 PM');
-			await typeAndExpect('sim-input-36 input', '1159PM', '11:59 PM');
-			await typeAndExpect('sim-input-37 input', '011520251430', '01.15.2025 , 14:30');
-			await typeAndExpect('sim-input-38 input', '01152025', '01/15/2025');
-			await typeAndExpect('sim-input-39 input', '0115202501202025', '01/15/2025 - 01/20/2025');
-			await typeAndExpect('sim-input-40 input', '0115202501202025', '01/15/2025 - 01/20/2025');
-			await typeAndExpect('sim-input-44 input', '4242424242424242', '4242 4242 4242 4242');
-			await typeAndExpect('sim-input-45 input', '1231', '12 / 31');
-			await typeAndExpect('sim-input-46 input', '12a34', '123');
-			await typeAndExpect('sim-input-51 input', 'AB12CDE', 'AB12 CDE');
-			await typeAndExpect('sim-input-52 input', '235959', '23:59:59');
+			await typeAndExpect('[data-slot=component-card]#input-25 input', '1234.56', '1,234.56');
+			await typeAndExpect('[data-slot=component-card]#input-26 input', '1234.56', '1,234.56');
+			await typeAndExpect('[data-slot=component-card]#input-33 input', '01152025', '01/15/2025');
+			await typeAndExpect('[data-slot=component-card]#input-34 input', '1159PM', '11:59 PM');
+			await typeAndExpect('[data-slot=component-card]#input-35 input', '1159PM', '11:59 PM');
+			await typeAndExpect('[data-slot=component-card]#input-36 input', '1159PM', '11:59 PM');
+			await typeAndExpect('[data-slot=component-card]#input-37 input', '011520251430', '01.15.2025 , 14:30');
+			await typeAndExpect('[data-slot=component-card]#input-38 input', '01152025', '01/15/2025');
+			await typeAndExpect('[data-slot=component-card]#input-39 input', '0115202501202025', '01/15/2025 - 01/20/2025');
+			await typeAndExpect('[data-slot=component-card]#input-40 input', '0115202501202025', '01/15/2025 - 01/20/2025');
+			await typeAndExpect('[data-slot=component-card]#input-44 input', '4242424242424242', '4242 4242 4242 4242');
+			await typeAndExpect('[data-slot=component-card]#input-45 input', '1231', '12 / 31');
+			await typeAndExpect('[data-slot=component-card]#input-46 input', '12a34', '123');
+			await typeAndExpect('[data-slot=component-card]#input-51 input', 'AB12CDE', 'AB12 CDE');
+			await typeAndExpect('[data-slot=component-card]#input-52 input', '235959', '23:59:59');
 
-			const cardDetails = page.locator('sim-input-47');
+			const cardDetails = page.locator('[data-slot=component-card]#input-47');
 			await typeAndExpect(
-				'sim-input-47 input[formcontrolname="cardNumber"]',
+				'[data-slot=component-card]#input-47 input[name="cardNumber"]',
 				'4242424242424242',
 				'4242 4242 4242 4242',
 			);
-			await typeAndExpect('sim-input-47 input[formcontrolname="expiryDate"]', '1231', '12 / 31');
-			await typeAndExpect('sim-input-47 input[formcontrolname="cvc"]', '12a34', '123');
+			await typeAndExpect('[data-slot=component-card]#input-47 input[name="expiryDate"]', '1231', '12 / 31');
+			await typeAndExpect('[data-slot=component-card]#input-47 input[name="cvc"]', '12a34', '123');
 			await expect(cardDetails.locator('input')).toHaveCount(3);
 		});
 	});

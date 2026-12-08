@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "select-17",
+	"type": "registry:component",
+	"title": "Select 17",
+	"description": "SimUI Select 17 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-field.json",
+		"https://simui.dev/r/1.8.4/ui-select.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/select-17.tsx",
+			"type": "registry:component",
+			"target": "components/simui/select-17.tsx",
+			"content": "import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';\n\nexport function Select17() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<FieldGroup>\n\t\t\t\t<Field className=\"gap-2\">\n\t\t\t\t\t<FieldLabel htmlFor=\"select-17\">Select with helper text</FieldLabel>\n\t\t\t\t\t<Select defaultValue=\"Angular\">\n\t\t\t\t\t\t<SelectTrigger className=\"w-full\" id=\"select-17\">\n\t\t\t\t\t\t\t<SelectValue placeholder=\"Select an option\" />\n\t\t\t\t\t\t</SelectTrigger>\n\t\t\t\t\t\t<SelectContent>\n\t\t\t\t\t\t\t<SelectGroup>\n\t\t\t\t\t\t\t\t<SelectItem value=\"Angular\">Angular</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"React\">React</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"Vue\">Vue</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem value=\"Svelte\">Svelte</SelectItem>\n\t\t\t\t\t\t\t</SelectGroup>\n\t\t\t\t\t\t</SelectContent>\n\t\t\t\t\t</Select>\n\t\t\t\t\t<FieldDescription className=\"text-xs\">Tell us what‘s your favorite Select framework.</FieldDescription>\n\t\t\t\t</Field>\n\t\t\t</FieldGroup>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

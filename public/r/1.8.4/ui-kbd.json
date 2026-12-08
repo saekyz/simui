@@ -1,0 +1,17 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-kbd",
+	"type": "registry:ui",
+	"title": "Kbd",
+	"description": "SimUI Kbd primitive.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/simui-preset.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/kbd.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport * as React from 'react';\n\nexport function Kbd({ className, ...props }: React.ComponentProps<'kbd'>) {\n\treturn (\n\t\t<kbd\n\t\t\tdata-slot=\"kbd\"\n\t\t\tclassName={cn(\n\t\t\t\t\"bg-muted text-muted-foreground in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm px-1 font-sans text-xs font-medium select-none [&_svg:not([class*='text-'])]:text-[length:--spacing(3)]\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nexport function KbdGroup({ className, ...props }: React.ComponentProps<'kbd'>) {\n\treturn <kbd data-slot=\"kbd-group\" className={cn('inline-flex items-center gap-1', className)} {...props} />;\n}\n"
+		}
+	]
+}

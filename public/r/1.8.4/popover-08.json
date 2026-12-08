@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "popover-08",
+	"type": "registry:component",
+	"title": "Popover 08",
+	"description": "SimUI Popover 08 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-avatar.json",
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-popover.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/popover-08.tsx",
+			"type": "registry:component",
+			"target": "components/simui/popover-08.tsx",
+			"content": "import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';\nimport { Button } from '@/components/ui/button';\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';\nimport { useState } from 'react';\n\ninterface User {\n\tname: string;\n\tinitials: string;\n\tavatar: string;\n}\nconst users: User[] = [\n\t{ name: 'Alan Cooper', initials: 'AC', avatar: '/assets/avatars/alan-cooper.png' },\n\t{ name: 'Skylar Dias', initials: 'JW', avatar: '/assets/avatars/skylar-dias.png' },\n\t{ name: 'Alexis Sears', initials: 'AS', avatar: '/assets/avatars/alexis-sears.png' },\n];\n\nexport function Popover08() {\n\tconst [currentAccount, setCurrentAccount] = useState(users[0]);\n\tconst [open, setOpen] = useState(false);\n\tfunction switchUser(user: User, ctx: { close: () => void }): void {\n\t\tsetCurrentAccount(user);\n\t\tctx.close();\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Popover open={open} onOpenChange={setOpen}>\n\t\t\t\t<PopoverTrigger asChild>\n\t\t\t\t\t<Button className=\"pl-3\" variant=\"outline\" size=\"sm\">\n\t\t\t\t\t\t<div className=\"flex items-center gap-2\">\n\t\t\t\t\t\t\t<Avatar className=\"size-6 border\">\n\t\t\t\t\t\t\t\t<AvatarImage src={currentAccount.avatar} alt={currentAccount.name} />\n\t\t\t\t\t\t\t\t<AvatarFallback>{currentAccount.initials}</AvatarFallback>\n\t\t\t\t\t\t\t</Avatar>\n\t\t\t\t\t\t\t<span className=\"text-sm font-medium\">{currentAccount.name}</span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</Button>\n\t\t\t\t</PopoverTrigger>\n\t\t\t\t<PopoverContent className=\"grid w-64 gap-2 p-0\" sideOffset={5}>\n\t\t\t\t\t<div className=\"px-2 pt-2\">\n\t\t\t\t\t\t<div className=\"px-2 pt-2 text-sm font-semibold\">Switch account</div>\n\t\t\t\t\t\t<ul className=\"mt-2 space-y-1\">\n\t\t\t\t\t\t\t{users.map((user, index) => (\n\t\t\t\t\t\t\t\t<li\n\t\t\t\t\t\t\t\t\tkey={index}\n\t\t\t\t\t\t\t\t\tclassName=\"hover:bg-muted flex cursor-pointer items-center gap-2 rounded-md p-2 transition-colors motion-reduce:transition-none\"\n\t\t\t\t\t\t\t\t\tonClick={() => switchUser(user, { close: () => setOpen(false) })}>\n\t\t\t\t\t\t\t\t\t<Avatar className=\"size-6 border\">\n\t\t\t\t\t\t\t\t\t\t<AvatarImage src={user.avatar} alt={user.name} />\n\t\t\t\t\t\t\t\t\t\t<AvatarFallback>{user.initials}</AvatarFallback>\n\t\t\t\t\t\t\t\t\t</Avatar>\n\t\t\t\t\t\t\t\t\t<span className=\"text-sm\">{user.name}</span>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t</ul>\n\t\t\t\t\t</div>\n\t\t\t\t\t<hr className=\"border-muted\" />\n\t\t\t\t\t<div className=\"grid gap-2 p-2 pt-0\">\n\t\t\t\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\t\t\t\tManage account\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button variant=\"ghost\" size=\"sm\">\n\t\t\t\t\t\t\tSign out\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t</PopoverContent>\n\t\t\t</Popover>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

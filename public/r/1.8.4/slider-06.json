@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "slider-06",
+	"type": "registry:component",
+	"title": "Slider 06",
+	"description": "SimUI Slider 06 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-label.json",
+		"https://simui.dev/r/1.8.4/ui-slider.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/slider-06.tsx",
+			"type": "registry:component",
+			"target": "components/simui/slider-06.tsx",
+			"content": "import { labelClass } from '@/components/ui/label';\nimport { Slider } from '@/components/ui/slider';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\nexport function Slider06() {\n\tconst [value, setValue] = useState([45]);\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<span className={cn(labelClass, 'mb-4')}>Slider with reference labels</span>\n\t\t\t<Slider value={value} onValueChange={setValue} />\n\t\t\t<div className=\"text-muted-foreground mt-4 flex items-center justify-between gap-1 text-xs\">\n\t\t\t\t<span>5 GB</span>\n\t\t\t\t<span>20 GB</span>\n\t\t\t\t<span>35 GB</span>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

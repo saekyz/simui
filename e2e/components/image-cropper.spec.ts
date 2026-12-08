@@ -9,8 +9,8 @@ test.describe('Image Cropper', () => {
 		// image-cropper-01 has no upload control; the old grid check only matched the card's own buttons.
 		test('renders the cropper with its source image', async ({ page }) => {
 			const preview = await componentPreview(page, 'image-cropper-01');
-			await expect(preview.locator('sim-cropper')).toBeVisible();
-			await expect(preview.locator('sim-cropper-image img')).toHaveJSProperty('complete', true);
+			await expect(preview.locator('[data-slot=cropper]')).toBeVisible();
+			await expect(preview.locator('img[data-slot=cropper-image]')).toHaveJSProperty('complete', true);
 		});
 	});
 });

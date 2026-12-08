@@ -1,0 +1,3 @@
+{
+	"content": "import { Badge } from '@/components/ui/badge';\n\nexport function Badge02() {\n\treturn (\n\t\t<div>\n\t\t\t<Badge variant=\"secondary\">Badge</Badge>\n\t\t</div>\n\t);\n}"
+}

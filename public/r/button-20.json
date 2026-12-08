@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-20",
+	"type": "registry:component",
+	"title": "Button 20",
+	"description": "SimUI Button 20 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-20.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-20.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { PlusIcon } from 'lucide-react';\n\nexport function Button20() {\n\treturn (\n\t\t<div>\n\t\t\t<Button className=\"rounded-full\" variant=\"outline\" size=\"icon\">\n\t\t\t\t<PlusIcon />\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

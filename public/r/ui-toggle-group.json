@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "ui-toggle-group",
+	"type": "registry:ui",
+	"title": "Toggle Group",
+	"description": "SimUI Toggle Group primitive.",
+	"dependencies": [
+		"radix-ui@1.8.4"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/simui-preset.json",
+		"https://simui.dev/r/ui-toggle.json"
+	],
+	"files": [
+		{
+			"path": "components/ui/toggle-group.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from '@/lib/utils';\nimport { ToggleGroup as ToggleGroupPrimitive } from 'radix-ui';\nimport * as React from 'react';\nimport { toggleVariants, type ToggleVariants } from '@/components/ui/toggle';\n\nconst ToggleGroupContext = React.createContext<ToggleVariants & { spacing: number }>({\n\tsize: 'default',\n\tvariant: 'default',\n\tspacing: 0,\n});\n\nexport function ToggleGroup({\n\tclassName,\n\tvariant,\n\tsize,\n\tspacing = 0,\n\torientation = 'horizontal',\n\tchildren,\n\tstyle,\n\t...props\n}: React.ComponentProps<typeof ToggleGroupPrimitive.Root> & ToggleVariants & { spacing?: number }) {\n\treturn (\n\t\t<ToggleGroupPrimitive.Root\n\t\t\tdata-slot=\"toggle-group\"\n\t\t\tdata-variant={variant ?? 'default'}\n\t\t\tdata-size={size ?? 'default'}\n\t\t\tdata-spacing={spacing}\n\t\t\tdata-orientation={orientation}\n\t\t\torientation={orientation}\n\t\t\tstyle={{ ...style, ['--gap' as string]: spacing }}\n\t\t\tclassName={cn(\n\t\t\t\t'group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-md data-vertical:flex-col data-vertical:items-stretch data-[spacing=0]:data-[variant=outline]:shadow-xs',\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}>\n\t\t\t<ToggleGroupContext.Provider value={{ variant, size, spacing }}>{children}</ToggleGroupContext.Provider>\n\t\t</ToggleGroupPrimitive.Root>\n\t);\n}\n\nexport function ToggleGroupItem({\n\tclassName,\n\tvariant,\n\tsize,\n\t...props\n}: React.ComponentProps<typeof ToggleGroupPrimitive.Item> & ToggleVariants) {\n\tconst context = React.useContext(ToggleGroupContext);\n\tconst resolvedVariant = context.variant || variant || 'default';\n\tconst resolvedSize = context.size || size || 'default';\n\treturn (\n\t\t<ToggleGroupPrimitive.Item\n\t\t\tdata-slot=\"toggle-group-item\"\n\t\t\tdata-variant={resolvedVariant}\n\t\t\tdata-size={resolvedSize}\n\t\t\tdata-spacing={context.spacing}\n\t\t\tclassName={cn(\n\t\t\t\t'data-[state=on]:bg-muted shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 group-data-[spacing=0]/toggle-group:shadow-none focus:z-10 focus-visible:z-10 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-md group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-md group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-md group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-md group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-s-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-s group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t',\n\t\t\t\ttoggleVariants({ variant: resolvedVariant, size: resolvedSize }),\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+		}
+	]
+}

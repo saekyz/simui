@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-13",
+	"type": "registry:component",
+	"title": "Button 13",
+	"description": "SimUI Button 13 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-button.json",
+		"https://simui.dev/r/1.8.4/ui-spinner.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-13.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-13.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Spinner } from '@/components/ui/spinner';\n\nexport function Button13() {\n\treturn (\n\t\t<div>\n\t\t\t<Button disabled size=\"sm\">\n\t\t\t\t<Spinner className=\"size-4\" /> Saving...\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

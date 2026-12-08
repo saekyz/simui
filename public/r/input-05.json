@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-05",
+	"type": "registry:component",
+	"title": "Input 05",
+	"description": "SimUI Input 05 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-input.json",
+		"https://simui.dev/r/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-05.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-05.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\n\nexport function Input05() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-05\">\n\t\t\t\tInput with colored border and ring\n\t\t\t</Label>\n\t\t\t<Input\n\t\t\t\tclassName=\"[--ring:var(--color-indigo-300)] in-[.dark]:[--ring:var(--color-indigo-900)]\"\n\t\t\t\tid=\"input-05\"\n\t\t\t\ttype=\"text\"\n\t\t\t\tplaceholder=\"Email\"\n\t\t\t/>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

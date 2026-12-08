@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "button-16",
+	"type": "registry:component",
+	"title": "Button 16",
+	"description": "SimUI Button 16 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/button-16.tsx",
+			"type": "registry:component",
+			"target": "components/simui/button-16.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { PrinterIcon } from 'lucide-react';\n\nexport function Button16() {\n\treturn (\n\t\t<div>\n\t\t\t<Button variant=\"outline\" size=\"sm\">\n\t\t\t\t<PrinterIcon /> Print{' '}\n\t\t\t\t<span className=\"text-muted-foreground inline-flex h-5 max-h-full items-center rounded border px-1 font-[inherit] text-[0.625rem] font-medium\">\n\t\t\t\t\t⌘ + P\n\t\t\t\t</span>\n\t\t\t</Button>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

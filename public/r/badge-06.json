@@ -1,0 +1,21 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "badge-06",
+	"type": "registry:component",
+	"title": "Badge 06",
+	"description": "SimUI Badge 06 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-badge.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/badge-06.tsx",
+			"type": "registry:component",
+			"target": "components/simui/badge-06.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\nimport { XIcon } from 'lucide-react';\n\nexport function Badge06() {\n\treturn (\n\t\t<div>\n\t\t\t<Badge>\n\t\t\t\t<XIcon /> Icon Badge\n\t\t\t</Badge>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

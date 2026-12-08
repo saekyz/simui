@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-04",
+	"type": "registry:component",
+	"title": "Input 04",
+	"description": "SimUI Input 04 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-input.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-04.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-04.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\n\nexport function Input04() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<div className=\"mb-2 flex items-center justify-between text-sm\">\n\t\t\t\t<Label htmlFor=\"input-04\">Input with hint</Label>\n\t\t\t\t<span className=\"text-muted-foreground\">Optional</span>\n\t\t\t</div>\n\t\t\t<Input id=\"input-04\" type=\"text\" placeholder=\"Email\" />\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

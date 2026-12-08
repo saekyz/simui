@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-45",
+	"type": "registry:component",
+	"title": "Input 45",
+	"description": "SimUI Input 45 example.",
+	"dependencies": [
+		"@maskito/core@^5.6.0",
+		"@maskito/kit@^5.6.0",
+		"@maskito/react@^5.6.1"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-input.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-45.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-45.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\nimport { type MaskitoOptions } from '@maskito/core';\nimport { maskitoDate } from '@maskito/kit';\nimport { useMaskito } from '@maskito/react';\n\nconst mask: MaskitoOptions = maskitoDate({ mode: 'mm/dd', separator: ' / ' });\n\nexport function Input45() {\n\tconst maskitoRef = useMaskito({ options: mask });\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<Label className=\"mb-2 text-sm\" htmlFor=\"input-45\">\n\t\t\t\tExpiry date\n\t\t\t</Label>\n\t\t\t<Input id=\"input-45\" type=\"text\" placeholder=\"mm / dd\" ref={maskitoRef} />\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "tabs-17",
+	"type": "registry:component",
+	"title": "Tabs 17",
+	"description": "SimUI Tabs 17 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-tabs.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/tabs-17.tsx",
+			"type": "registry:component",
+			"target": "components/simui/tabs-17.tsx",
+			"content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';\n\nexport function Tabs17() {\n\treturn (\n\t\t<div className=\"w-full max-w-[600px]\">\n\t\t\t<Tabs className=\"flex w-full flex-row gap-2\" defaultValue=\"tab01\" orientation=\"vertical\">\n\t\t\t\t<TabsList className=\"mt-0 h-auto w-fit p-0.5\" aria-label=\"tabs example\">\n\t\t\t\t\t<TabsTrigger className=\"w-full justify-center!\" value=\"tab01\">\n\t\t\t\t\t\tOverview\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger className=\"w-full justify-center!\" value=\"tab02\">\n\t\t\t\t\t\tProject\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger className=\"w-full justify-center!\" value=\"tab03\">\n\t\t\t\t\t\tPackage\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t</TabsList>\n\t\t\t\t<div className=\"grow rounded-md border text-start\">\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab01\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Overview</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab02\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Project</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t\t<TabsContent className=\"mt-0\" value=\"tab03\">\n\t\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-xs\">Content for Packages</p>\n\t\t\t\t\t</TabsContent>\n\t\t\t\t</div>\n\t\t\t</Tabs>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

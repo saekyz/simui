@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "radio-07",
+	"type": "registry:component",
+	"title": "Radio 07",
+	"description": "SimUI Radio 07 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-label.json",
+		"https://simui.dev/r/1.8.4/ui-radio-group.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/radio-07.tsx",
+			"type": "registry:component",
+			"target": "components/simui/radio-07.tsx",
+			"content": "import { Label } from '@/components/ui/label';\nimport { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';\nimport { cn } from '@/lib/utils';\nimport { useId, useState } from 'react';\n\ntype OptionColor = 'sky' | 'amber' | 'violet' | 'rose' | 'emerald' | 'orange';\n\ninterface ColorOption {\n\tvalue: OptionColor;\n\tlabel: string;\n\tbgClass: string;\n}\nconst colorOptions: ColorOption[] = [\n\t{\n\t\tvalue: 'sky',\n\t\tlabel: 'Sky',\n\t\tbgClass: 'bg-sky-400 data-[state=checked]:bg-sky-400 border-sky-400 data-[state=checked]:border-sky-400',\n\t},\n\t{\n\t\tvalue: 'amber',\n\t\tlabel: 'Amber',\n\t\tbgClass: 'bg-amber-400 data-[state=checked]:bg-amber-400 border-amber-400 data-[state=checked]:border-amber-400',\n\t},\n\t{\n\t\tvalue: 'violet',\n\t\tlabel: 'Violet',\n\t\tbgClass:\n\t\t\t'bg-violet-400 data-[state=checked]:bg-violet-400 border-violet-400 data-[state=checked]:border-violet-400',\n\t},\n\t{\n\t\tvalue: 'rose',\n\t\tlabel: 'Rose',\n\t\tbgClass: 'bg-rose-400 data-[state=checked]:bg-rose-400 border-rose-400 data-[state=checked]:border-rose-400',\n\t},\n\t{\n\t\tvalue: 'emerald',\n\t\tlabel: 'Emerald',\n\t\tbgClass:\n\t\t\t'bg-emerald-400 data-[state=checked]:bg-emerald-400 border-emerald-400 data-[state=checked]:border-emerald-400',\n\t},\n\t{\n\t\tvalue: 'orange',\n\t\tlabel: 'Orange',\n\t\tbgClass:\n\t\t\t'bg-orange-400 data-[state=checked]:bg-orange-400 border-orange-400 data-[state=checked]:border-orange-400',\n\t},\n];\n\nexport function Radio07() {\n\tconst id = useId();\n\tconst [color, setColor] = useState(colorOptions[0]!);\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `radio-07-${id}-${suffix}`;\n\t}\n\tfunction tagColor(color: string) {\n\t\treturn cn(\n\t\t\t'ring-offset-background group-focus-visible:ring-ring aspect-square rounded-full border group-focus-visible:ring-2 group-focus-visible:ring-offset-2',\n\t\t\tcolor,\n\t\t);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<div className=\"flex flex-1 flex-col gap-2\">\n\t\t\t\t<Label className=\"flex-1\" htmlFor={uniqueId('radio-07-1')}>\n\t\t\t\t\tChoose a color\n\t\t\t\t</Label>\n\t\t\t\t<div className=\"flex-1\">\n\t\t\t\t\t<RadioGroup\n\t\t\t\t\t\tclassName=\"mt-2 flex gap-2 rounded-md\"\n\t\t\t\t\t\tid={uniqueId('radio-07-1')}\n\t\t\t\t\t\tvalue={color.value}\n\t\t\t\t\t\tonValueChange={(event) => {\n\t\t\t\t\t\t\tsetColor(colorOptions.find((option) => option.value === event) ?? colorOptions[0]!);\n\t\t\t\t\t\t}}>\n\t\t\t\t\t\t{colorOptions.map((item, index) => (\n\t\t\t\t\t\t\t<Label key={index} htmlFor={uniqueId(item.value + 'radio-07')}>\n\t\t\t\t\t\t\t\t<RadioGroupItem className=\"gap-x-0\" id={uniqueId(item.value + 'radio-07')} value={item.value}>\n\t\t\t\t\t\t\t\t\t<div className=\"relative inline-flex size-6 group-data-disabled:cursor-not-allowed group-data-disabled:opacity-50\">\n\t\t\t\t\t\t\t\t\t\t<div className=\"bg-primary-foreground absolute inset-0 scale-0 rounded-full transition-transform duration-100 ease-out group-data-[state=checked]:scale-[30%] motion-reduce:transition-none\" />\n\t\t\t\t\t\t\t\t\t\t<div className={cn(tagColor(item.bgClass))} />\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</RadioGroupItem>\n\t\t\t\t\t\t\t</Label>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</RadioGroup>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

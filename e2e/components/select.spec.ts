@@ -7,7 +7,7 @@ test.describe('Select', () => {
 
 	test.describe('Behavior', () => {
 		test('native select accepts a selection', async ({ page }) => {
-			// select-01 uses hlm-native-select (a styled <select> element)
+			// select-01 uses NativeSelect (a styled <select> element)
 			const nativeSelect = (await componentPreview(page, 'select-01')).locator('select').first();
 			await expect(nativeSelect).toBeVisible();
 			await nativeSelect.selectOption({ index: 1 });

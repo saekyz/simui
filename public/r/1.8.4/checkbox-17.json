@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "checkbox-17",
+	"type": "registry:component",
+	"title": "Checkbox 17",
+	"description": "SimUI Checkbox 17 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-checkbox.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/checkbox-17.tsx",
+			"type": "registry:component",
+			"target": "components/simui/checkbox-17.tsx",
+			"content": "import { Checkbox } from '@/components/ui/checkbox';\nimport { Label } from '@/components/ui/label';\nimport { FrameIcon, HandIcon, MousePointer2Icon, PenToolIcon, type LucideIcon } from 'lucide-react';\nimport { useId } from 'react';\n\ninterface CheckboxItem {\n\tid: number;\n\tvalue: string;\n\tlabel: string;\n\ticon: LucideIcon;\n}\nconst items: CheckboxItem[] = [\n\t{ id: 1, value: 'frame', label: 'Frame', icon: FrameIcon },\n\t{ id: 2, value: 'pointer', label: 'Pointer', icon: MousePointer2Icon },\n\t{ id: 3, value: 'pen', label: 'Pen', icon: PenToolIcon },\n\t{ id: 4, value: 'handTool', label: 'Hand tool', icon: HandIcon },\n];\n\nexport function Checkbox17() {\n\tconst id = useId();\n\tfunction uniqueId(suffix: string): string {\n\t\treturn `checkbox-17-${id}-${suffix}`;\n\t}\n\treturn (\n\t\t<div className=\"w-full max-w-[500px]\">\n\t\t\t<div className=\"grid grid-cols-2 gap-3\">\n\t\t\t\t{items.map((item) => (\n\t\t\t\t\t<Label\n\t\t\t\t\t\tkey={item.id}\n\t\t\t\t\t\tclassName=\"border-input has-data-[state=checked]:border-ring tran ease relative grid w-full items-start gap-3 rounded-md border p-4 shadow-xs transition-colors duration-200 motion-reduce:transition-none\"\n\t\t\t\t\t\thtmlFor={uniqueId('checkbox' + item.value)}>\n\t\t\t\t\t\t<div className=\"flex flex-1 items-center justify-between\">\n\t\t\t\t\t\t\t<item.icon className=\"size-4 opacity-60\" />\n\t\t\t\t\t\t\t<Checkbox id={uniqueId('checkbox' + item.value)} />\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"text-md text-primary select-none\">{item.label}</div>\n\t\t\t\t\t</Label>\n\t\t\t\t))}\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

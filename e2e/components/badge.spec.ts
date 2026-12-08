@@ -11,7 +11,7 @@ test.describe('Badge', () => {
 		for (const id of HOVER_BADGE_IDS) {
 			test(`hover state for ${id}`, async ({ page }) => {
 				const card = await componentPreview(page, id);
-				const badge = card.locator(`sim-${id} > span`).first();
+				const badge = card.locator(`:scope > * > [data-slot=badge], :scope > [data-slot=badge]`).first();
 				await badge.scrollIntoViewIfNeeded();
 
 				const backgroundBeforeHover = await badge.evaluate((element) => getComputedStyle(element).backgroundColor);

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "accordion-05",
+	"type": "registry:component",
+	"title": "Accordion 05",
+	"description": "SimUI Accordion 05 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0",
+		"radix-ui@1.8.4"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-accordion.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/accordion-05.tsx",
+			"type": "registry:component",
+			"target": "components/simui/accordion-05.tsx",
+			"content": "import { Accordion, AccordionContent, AccordionItem } from '@/components/ui/accordion';\nimport {\n\tChevronDownIcon,\n\tChevronUpIcon,\n\tGroupIcon,\n\tLaptopIcon,\n\tServerCogIcon,\n\tZapIcon,\n\ttype LucideIcon,\n} from 'lucide-react';\nimport { Accordion as AccordionPrimitive } from 'radix-ui';\n\ninterface AccordionItemData {\n\tid: string;\n\ticon: LucideIcon;\n\ttitle: string;\n\tcontent: string;\n}\nconst items: AccordionItemData[] = [\n\t{\n\t\tid: 'acc-05-1',\n\t\ticon: GroupIcon,\n\t\ttitle: 'Why choose SimUI?',\n\t\tcontent:\n\t\t\t'SimUI offers a carefully crafted component library that balances aesthetics with functionality. Built on Angular and Spartan UI, it provides a solid foundation for modern web applications.',\n\t},\n\t{\n\t\tid: 'acc-05-2',\n\t\ticon: LaptopIcon,\n\t\ttitle: 'Is it developer-friendly?',\n\t\tcontent:\n\t\t\t'Absolutely. SimUI components are designed with a consistent API, comprehensive documentation, and ready-to-use examples to make implementation straightforward and intuitive.',\n\t},\n\t{\n\t\tid: 'acc-05-3',\n\t\ticon: ServerCogIcon,\n\t\ttitle: 'Can I customize it?',\n\t\tcontent:\n\t\t\t'Yes. With Tailwind CSS integration, SimUI components can be easily styled to match your brand.  The underlying architecture supports theming and allows for component variants with minimal effort.',\n\t},\n\t{\n\t\tid: 'acc-05-4',\n\t\ticon: ZapIcon,\n\t\ttitle: 'What about performance?',\n\t\tcontent:\n\t\t\t\"SimUI is built with performance in mind. Components are lightweight, tree-shakable, and optimized  for modern browsers. They're designed to maintain responsiveness even in complex applications.\",\n\t},\n];\n\nexport function Accordion05() {\n\treturn (\n\t\t<div className=\"w-full max-w-[600px]\">\n\t\t\t<div className=\"space-y-4\">\n\t\t\t\t<h2 className=\"text-xl font-bold\">W/ icon and chevron</h2>\n\t\t\t\t<Accordion type=\"single\">\n\t\t\t\t\t{items.map((item) => (\n\t\t\t\t\t\t<AccordionItem key={item.id}>\n\t\t\t\t\t\t\t<AccordionPrimitive.Header className=\"flex\">\n\t\t\t\t\t\t\t\t<AccordionPrimitive.Trigger\n\t\t\t\t\t\t\t\t\tclassName=\"focus-visible:ring-ring/50 focus-visible:border-ring focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:text-muted-foreground! **:data-[slot=accordion-support-icon]:text-muted-foreground! group/accordion-trigger relative flex flex-1 items-start justify-between rounded-md border border-transparent py-4 text-start text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-3 aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-support-icon]:text-[calc(var(--spacing)*4)] **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:text-[calc(var(--spacing)*4)] motion-reduce:transition-none\"\n\t\t\t\t\t\t\t\t\tdata-slot=\"accordion-trigger\">\n\t\t\t\t\t\t\t\t\t<item.icon className=\"pointer-events-none me-2 shrink-0\" data-slot=\"accordion-support-icon\" />{' '}\n\t\t\t\t\t\t\t\t\t{item.title}{' '}\n\t\t\t\t\t\t\t\t\t<ChevronDownIcon\n\t\t\t\t\t\t\t\t\t\tclassName=\"pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden\"\n\t\t\t\t\t\t\t\t\t\tdata-slot=\"accordion-trigger-icon\"\n\t\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t\t<ChevronUpIcon\n\t\t\t\t\t\t\t\t\t\tclassName=\"pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:inline group-aria-[expanded=false]/accordion-trigger:hidden\"\n\t\t\t\t\t\t\t\t\t\tdata-slot=\"accordion-trigger-icon\"\n\t\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t</AccordionPrimitive.Trigger>\n\t\t\t\t\t\t\t</AccordionPrimitive.Header>\n\t\t\t\t\t\t\t<AccordionContent className=\"pl-6\">{item.content}</AccordionContent>\n\t\t\t\t\t\t</AccordionItem>\n\t\t\t\t\t))}\n\t\t\t\t</Accordion>\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

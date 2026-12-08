@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "notification-01",
+	"type": "registry:component",
+	"title": "Notification 01",
+	"description": "SimUI Notification 01 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-alert.json",
+		"https://simui.dev/r/ui-button.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/notification-01.tsx",
+			"type": "registry:component",
+			"target": "components/simui/notification-01.tsx",
+			"content": "import { Alert } from '@/components/ui/alert';\nimport { Button } from '@/components/ui/button';\nimport { TriangleAlertIcon, XIcon } from 'lucide-react';\n\nexport function Notification01() {\n\treturn (\n\t\t<div>\n\t\t\t<Alert className=\"bg-background z-15 flex gap-3 py-3 shadow-lg\">\n\t\t\t\t<span className=\"flex items-center\">\n\t\t\t\t\t<TriangleAlertIcon className=\"size-4 text-amber-500\" />\n\t\t\t\t</span>\n\t\t\t\t<p className=\"grow text-sm\">Some information is missing</p>\n\t\t\t\t<Button className=\"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent\" variant=\"ghost\">\n\t\t\t\t\t<XIcon className=\"size-4 opacity-60 transition-opacity group-hover:opacity-100 motion-reduce:transition-none\" />\n\t\t\t\t</Button>\n\t\t\t</Alert>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

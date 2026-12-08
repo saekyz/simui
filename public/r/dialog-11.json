@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "dialog-11",
+	"type": "registry:component",
+	"title": "Dialog 11",
+	"description": "SimUI Dialog 11 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/ui-button.json",
+		"https://simui.dev/r/ui-dialog.json",
+		"https://simui.dev/r/ui-input.json",
+		"https://simui.dev/r/ui-label.json",
+		"https://simui.dev/r/ui-radio-group.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/dialog-11.tsx",
+			"type": "registry:component",
+			"target": "components/simui/dialog-11.tsx",
+			"content": "import { Button } from '@/components/ui/button';\nimport { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTrigger } from '@/components/ui/dialog';\nimport { inputClass } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\nimport { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\nexport function Dialog11() {\n\tconst [dialogOpen, setDialogOpen] = useState(false);\n\tconst [ratingNumber, setRatingNumber] = useState<number>();\n\tfunction closeDialog(): void {\n\t\tsetDialogOpen(false);\n\t}\n\treturn (\n\t\t<div>\n\t\t\t<Dialog open={dialogOpen} onOpenChange={setDialogOpen}>\n\t\t\t\t<DialogTrigger asChild>\n\t\t\t\t\t<Button variant=\"outline\">Rating</Button>\n\t\t\t\t</DialogTrigger>\n\t\t\t\t<DialogContent className=\"w-[calc(100vw-2rem)] gap-0 p-0 sm:max-w-[400px]\">\n\t\t\t\t\t<DialogHeader className=\"contents space-y-0 border-b text-left\">\n\t\t\t\t\t\t<h2 className=\"mb-0 border-b px-6 py-4 text-lg font-semibold\">Help us improve</h2>\n\t\t\t\t\t</DialogHeader>\n\t\t\t\t\t<div className=\"flex flex-1 flex-col px-6 py-4\">\n\t\t\t\t\t\t<Label className=\"flex-1\" htmlFor=\"rating-group-11\">\n\t\t\t\t\t\t\tHow hard was it to set up your account?\n\t\t\t\t\t\t</Label>\n\t\t\t\t\t\t<div className=\"flex-1\">\n\t\t\t\t\t\t\t<RadioGroup\n\t\t\t\t\t\t\t\tclassName=\"mt-2 flex gap-0 -space-x-px rounded-md shadow-xs\"\n\t\t\t\t\t\t\t\tid=\"rating-group-11\"\n\t\t\t\t\t\t\t\tvalue={ratingNumber === undefined ? '' : String(ratingNumber)}\n\t\t\t\t\t\t\t\tonValueChange={(event) => {\n\t\t\t\t\t\t\t\t\tsetRatingNumber(Number(event));\n\t\t\t\t\t\t\t\t}}>\n\t\t\t\t\t\t\t\t{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((item) => (\n\t\t\t\t\t\t\t\t\t<Label\n\t\t\t\t\t\t\t\t\t\tkey={item}\n\t\t\t\t\t\t\t\t\t\tclassName=\"border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex size-9 flex-1 cursor-pointer flex-col items-center justify-center border text-center text-sm transition-[color,box-shadow] duration-150 outline-none first:rounded-s-md last:rounded-e-md has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-data-[state=checked]:z-10 motion-reduce:transition-none\"\n\t\t\t\t\t\t\t\t\t\thtmlFor={item + 'radio'}>\n\t\t\t\t\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t\t\t\t\t{item} <RadioGroupItem value={String(item)} id={item + 'radio'} indicator={false} />\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</Label>\n\t\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t\t</RadioGroup>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div className=\"text-muted-foreground mt-2 mb-4 flex justify-between text-xs\">\n\t\t\t\t\t\t\t<span>Very easy</span>\n\t\t\t\t\t\t\t<span>Very difficult</span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<Label htmlFor=\"reason-textarea\">Why did you give this rating?</Label>\n\t\t\t\t\t\t<textarea\n\t\t\t\t\t\t\tclassName={cn(inputClass, 'mt-2 min-h-20 w-full')}\n\t\t\t\t\t\t\tid=\"reason-textarea\"\n\t\t\t\t\t\t\tplaceholder=\"How can we improve Sim UI?\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t</div>\n\t\t\t\t\t<DialogFooter className=\"flex-row space-x-0 px-6 pb-4\">\n\t\t\t\t\t\t<Button className=\"h-9 flex-1\" type=\"submit\" onClick={() => closeDialog()}>\n\t\t\t\t\t\t\tSend feedback\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</DialogFooter>\n\t\t\t\t</DialogContent>\n\t\t\t</Dialog>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

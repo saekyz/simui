@@ -1,0 +1,22 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "tabs-08",
+	"type": "registry:component",
+	"title": "Tabs 08",
+	"description": "SimUI Tabs 08 example.",
+	"dependencies": [
+		"lucide-react@^1.88.0"
+	],
+	"registryDependencies": [
+		"https://simui.dev/r/ui-badge.json",
+		"https://simui.dev/r/ui-tabs.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/tabs-08.tsx",
+			"type": "registry:component",
+			"target": "components/simui/tabs-08.tsx",
+			"content": "import { Badge } from '@/components/ui/badge';\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';\nimport { HouseIcon, PackageIcon, PanelsTopLeftIcon } from 'lucide-react';\n\nexport function Tabs08() {\n\treturn (\n\t\t<div>\n\t\t\t<Tabs className=\"w-full\" defaultValue=\"tab01\">\n\t\t\t\t<TabsList className=\"h-auto w-full p-0.5\" aria-label=\"tabs example\">\n\t\t\t\t\t<TabsTrigger className=\"gap-1.5\" value=\"tab01\">\n\t\t\t\t\t\t<HouseIcon className=\"size-4\" /> Overview\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger className=\"gap-1.5\" value=\"tab02\">\n\t\t\t\t\t\t<PanelsTopLeftIcon className=\"size-4\" /> Project{' '}\n\t\t\t\t\t\t<Badge className=\"bg-primary/15 px-1.5\" variant=\"secondary\">\n\t\t\t\t\t\t\t3\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t\t<TabsTrigger className=\"gap-1.5\" value=\"tab03\">\n\t\t\t\t\t\t<PackageIcon className=\"size-4\" /> Package <Badge>New</Badge>\n\t\t\t\t\t</TabsTrigger>\n\t\t\t\t</TabsList>\n\t\t\t\t<TabsContent value=\"tab01\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Overview</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab02\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Project</p>\n\t\t\t\t</TabsContent>\n\t\t\t\t<TabsContent value=\"tab03\">\n\t\t\t\t\t<p className=\"text-muted-foreground p-4 text-center text-xs\">Content for Package</p>\n\t\t\t\t</TabsContent>\n\t\t\t</Tabs>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}

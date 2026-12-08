@@ -10,14 +10,16 @@ test.describe('Accordion', () => {
 		for (const id of COMPONENT_IDS.accordion) {
 			test(`captures expanded states in ${id}`, async ({ page }) => {
 				const card = await componentPreview(page, id);
-				const items = card.locator('hlm-accordion > hlm-accordion-item');
-				const itemCount = await items.count();
-				expect(itemCount).toBeGreaterThan(0);
+				const items = card.locator('[data-slot=accordion] > [data-slot=accordion-item]');
+				expect(await items.count()).toBeGreaterThan(0);
 
-				for (let i = 0; i < itemCount; i++) {
-					const item = items.nth(i);
+				// Radix unmounts closed content, so nested items appear as their parents open: count live.
+				for (let i = 0; i < (await items.count()); i++) {
+					// Pin the item: opening it can collapse a sibling and shift the live nth() index.
+					await items.nth(i).evaluate((element, index) => element.setAttribute('data-e2e-item', String(index)), i);
+					const item = card.locator(`[data-e2e-item="${i}"]`);
 					const trigger = item.locator('button[data-slot="accordion-trigger"]').first();
-					const content = item.locator('hlm-accordion-content').first();
+					const content = item.locator('[data-slot=accordion-content]').first();
 
 					await trigger.scrollIntoViewIfNeeded();
 					const expanded = await trigger.getAttribute('aria-expanded');

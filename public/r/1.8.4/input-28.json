@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "input-28",
+	"type": "registry:component",
+	"title": "Input 28",
+	"description": "SimUI Input 28 example.",
+	"registryDependencies": [
+		"https://simui.dev/r/1.8.4/ui-input.json",
+		"https://simui.dev/r/1.8.4/ui-label.json"
+	],
+	"files": [
+		{
+			"path": "components/simui/input-28.tsx",
+			"type": "registry:component",
+			"target": "components/simui/input-28.tsx",
+			"content": "import { Input } from '@/components/ui/input';\nimport { Label } from '@/components/ui/label';\n\nexport function Input28() {\n\treturn (\n\t\t<div className=\"w-full max-w-[350px]\">\n\t\t\t<div className=\"group relative\">\n\t\t\t\t<Label\n\t\t\t\t\tclassName=\"bg-background text-foreground absolute start-1 top-0 block -translate-y-1/2 px-2 text-xs group-has-disabled:opacity-50\"\n\t\t\t\t\thtmlFor=\"input-28\">\n\t\t\t\t\tInput with overlapping label\n\t\t\t\t</Label>\n\t\t\t\t<Input id=\"input-28\" type=\"text\" placeholder=\"Email\" />\n\t\t\t</div>\n\t\t</div>\n\t);\n}\n"
+		}
+	]
+}
