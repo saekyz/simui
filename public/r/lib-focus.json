@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "lib-focus",
+	"type": "registry:lib",
+	"title": "Focus",
+	"description": "SimUI focus helper.",
+	"files": [
+		{
+			"path": "lib/focus.ts",
+			"type": "registry:lib",
+			"target": "lib/focus.ts",
+			"content": "const TABBABLE =\n\t'a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])';\n\n/**\n * `onOpenAutoFocus` handler that mirrors Angular CDK's `first-tabbable` auto focus: it moves focus\n * to the first tabbable element without selecting input text or forcing a `:focus-visible` ring,\n * both of which Radix's default focus does.\n */\nexport function focusFirstTabbable(event: Event): void {\n\tif (event.defaultPrevented) return;\n\tevent.preventDefault();\n\tconst container = event.currentTarget as HTMLElement | null;\n\tconst first = Array.from(container?.querySelectorAll<HTMLElement>(TABBABLE) ?? []).find(\n\t\t(element) => element.getClientRects().length > 0,\n\t);\n\t(first ?? container)?.focus({ preventScroll: true, focusVisible: false } as FocusOptions);\n}\n"
+		}
+	]
+}

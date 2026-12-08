@@ -3,7 +3,7 @@ import { expect, test } from '../fixtures/base.fixture';
 import { COMPONENT_IDS } from '../utils/component-ids';
 import { componentPreview, snapshotVariants, waitForRenderedMedia } from '../utils/visual.helpers';
 
-async function getPopoverTrigger(card: Locator, id: string): Promise<Locator> {
+async function getPopoverTrigger(card: Locator, _id: string): Promise<Locator> {
 	const variantHost = card;
 	const triggerByDirective = variantHost.locator('[data-slot=popover-trigger]').first();
 	if ((await triggerByDirective.count()) > 0) {

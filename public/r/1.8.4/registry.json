@@ -11242,6 +11242,7 @@
 				"radix-ui@1.8.4"
 			],
 			"registryDependencies": [
+				"https://simui.dev/r/1.8.4/lib-focus.json",
 				"https://simui.dev/r/1.8.4/simui-preset.json",
 				"https://simui.dev/r/1.8.4/ui-button.json"
 			],
@@ -12009,6 +12010,19 @@
 			]
 		},
 		{
+			"name": "hook-use-debounced-callback",
+			"type": "registry:hook",
+			"title": "Use Debounced Callback",
+			"description": "SimUI use-debounced-callback hook.",
+			"files": [
+				{
+					"path": "hooks/use-debounced-callback.ts",
+					"type": "registry:hook",
+					"target": "hooks/use-debounced-callback.ts"
+				}
+			]
+		},
+		{
 			"name": "hook-use-page-query",
 			"type": "registry:hook",
 			"title": "Use Page Query",
@@ -12021,6 +12035,32 @@
 					"path": "hooks/use-page-query.ts",
 					"type": "registry:hook",
 					"target": "hooks/use-page-query.ts"
+				}
+			]
+		},
+		{
+			"name": "hook-use-resource",
+			"type": "registry:hook",
+			"title": "Use Resource",
+			"description": "SimUI use-resource hook.",
+			"files": [
+				{
+					"path": "hooks/use-resource.ts",
+					"type": "registry:hook",
+					"target": "hooks/use-resource.ts"
+				}
+			]
+		},
+		{
+			"name": "lib-focus",
+			"type": "registry:lib",
+			"title": "Focus",
+			"description": "SimUI focus helper.",
+			"files": [
+				{
+					"path": "lib/focus.ts",
+					"type": "registry:lib",
+					"target": "lib/focus.ts"
 				}
 			]
 		},

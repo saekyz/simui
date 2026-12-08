@@ -1,0 +1,3 @@
+{
+	"content": "import { labelClass } from '@/components/ui/label';\nimport { Slider } from '@/components/ui/slider';\nimport { cn } from '@/lib/utils';\nimport { useState } from 'react';\n\nexport function Slider04() {\n\tconst [value, setValue] = useState([25]);\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<span className={cn(labelClass, 'mb-4')}>Slider with solid thumb</span>\n\t\t\t<Slider className=\"[&_[data-slot=slider-track]]:opacity-70\" value={value} onValueChange={setValue} />\n\t\t</div>\n\t);\n}"
+}
