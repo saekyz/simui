@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
 import type { ThemeStyleProps } from '@shared/types';
+import { describe, expect, it } from 'vitest';
 import { applyShadowVariablesToElement, getShadowMap } from './shadow.utils';
 
 describe('Shadow Utils', () => {

@@ -45,7 +45,7 @@ export function Select32() {
 						<SelectContent className="[&>button]:h-fit">
 							<SelectGroup>
 								<SelectLabel>Marketing team</SelectLabel>
-								{options.map((option, index) => (
+								{options.map((option) => (
 									<SelectItem key={option.label} value={option.value!}>
 										<span className="flex items-center gap-2">
 											<img

@@ -35,10 +35,10 @@ export function CodeViewer() {
 								</span>
 								<span />
 								<span>
-									openai.api_key = os.getenv( <span className="text-green-300">"OPENAI_API_KEY"</span> )
+									openai.api_key{'\u00a0=\u00a0'}os.getenv( <span className="text-green-300">"OPENAI_API_KEY"</span> )
 								</span>
 								<span />
-								<span>response = openai.Completion.create(</span>
+								<span>response{'\u00a0=\u00a0'}openai.Completion.create(</span>
 								<span>
 									model= <span className="text-green-300">"davinci"</span> ,
 								</span>

@@ -5,8 +5,8 @@ argument-hint: <description | issue/ticket | approved spec path | scope hint>
 
 # Create Implementation Plan
 
-Create a detailed, trackable implementation plan for this SimUI repository. This is an Angular 22
-application under `src/` using standalone components, strict TypeScript, Tailwind CSS v4, SpartanNG,
+Create a detailed, trackable implementation plan for this SimUI repository. This is a React 19
+application under `src/` using function components, strict TypeScript, Tailwind CSS v4, Radix UI,
 SSR/prerender, and `pnpm`.
 
 > PLANNING ONLY. Do not implement code. Run the plan with `/implement` in a separate session.
@@ -31,15 +31,12 @@ Analyze the approved spec and read the relevant skill instructions before resear
 
 | Trigger                                                                                                                 | Skill                  |
 | ----------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| Angular components, services, routing, guards, signals, forms, SSR, tests                                               | `angular-developer`    |
-| SpartanNG, `components.json`, `@spartan-ng/brain`, `@spartan-ng/helm`, `src/libs/ui`                                    | `spartan`              |
 | Tailwind classes, theme tokens, dark mode, responsive styling                                                           | `tailwindcss-styling`  |
 | Animations, motion, easing, transitions, hover/active effects, microinteractions, reduced motion, animation performance | `web-animation-design` |
 | Complete new showcase category/list                                                                                     | `new-component-list`   |
 | Browser/e2e/visual verification                                                                                         | `playwright-cli`       |
 
-Use the minimal set that applies. For Angular version/API details, use official Angular docs or the
-local Angular skill references instead of memory when uncertain.
+Use the minimal set that applies. For React/React Router/Radix API details, use the official docs instead of memory when uncertain.
 
 ## Step 3: Read Project Guidelines
 
@@ -47,7 +44,7 @@ Always read:
 
 - `AGENTS.md`
 - `package.json`
-- `angular.json`
+- `react-router.config.ts`, `vite.config.ts`
 - `components.json`
 - The approved spec
 
@@ -61,11 +58,10 @@ Read only relevant nearby files after that:
 - Home catalog: `src/app/constants/home.constant.ts`
 - Services/models/guards: `src/app/services/`, `src/app/models/`, `src/app/guards/`
 - Sim libraries: `src/libs/sim/`
-- Spartan wrappers/primitives: `src/libs/ui/`
+- UI primitives (Radix UI + Tailwind): `src/components/ui/`
 - Environment and SSR files when relevant: `src/environments/`, `src/server.ts`, `src/main.server.ts`
 
-For Angular 22 migration work, read `docs/angular-v22-migration/IMPLEMENTATION_PLAN.md` and
-`docs/angular-v22-migration/TODO.md` if they exist.
+For context on the Angular to React port, read `docs/react-migration/NOTES.md`.
 
 ## Step 4: Research
 
@@ -177,7 +173,7 @@ registration checklist.
 Ground details in the approved spec and researched files. Include:
 
 - Component selectors/classes and import paths.
-- SpartanNG entry points from specific packages.
+- UI primitives imported from `@/components/ui/*`.
 - Tailwind/theme-token guidance.
 - Animation and motion guidance: easing, duration, transform/opacity-only performance, hover/touch
   behavior, paired-element timing, and `prefers-reduced-motion` requirements.
@@ -218,4 +214,3 @@ use old full-stack paths, use npm/Yarn, or require docs that do not exist.
 | `/create-implementation-plan Add tooltip component category with 12 examples` | Brainstorm spec, then plan a new SimUI category with examples, registry, page, route, thumbnail, and verification |
 | `/create-implementation-plan docs/specs/2026-07-05-tooltip-design.md`         | Plan from the approved spec                                                                                       |
 | `/create-implementation-plan Add loading state to payment success page`       | Brainstorm spec, then plan page/service changes and verification                                                  |
-| `/create-implementation-plan Angular 22 migration task 3`                     | Read migration docs/TODO, brainstorm if needed, then plan that migration slice                                    |

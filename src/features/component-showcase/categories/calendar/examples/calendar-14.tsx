@@ -40,7 +40,7 @@ export function Calendar14() {
 					<p className="px-3 pt-3 text-sm font-medium">{format(selectedDate!, 'EEE, dd')}</p>
 					<ScrollArea className="h-40 w-full sm:h-72 sm:w-40">
 						<div className="grid gap-1.5 px-4 pb-2 max-sm:grid-cols-2">
-							{timeSlots.map((timeslot, index) => (
+							{timeSlots.map((timeslot) => (
 								<Button
 									key={timeslot.time}
 									size="sm"

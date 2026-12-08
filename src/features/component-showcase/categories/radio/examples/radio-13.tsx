@@ -26,7 +26,7 @@ export function Radio13() {
 			<div className="flex flex-col gap-4">
 				<span className="text-sm">CPU Cores Option:</span>
 				<RadioGroup className="grid grid-cols-3 justify-between gap-2 text-sm font-medium" defaultValue="2cpu">
-					{items.map((item, index) => (
+					{items.map((item) => (
 						<div
 							key={item.id}
 							className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full rounded-md border shadow-xs outline-none">

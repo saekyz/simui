@@ -113,7 +113,7 @@ export function Card14() {
 				</CardHeader>
 				<Card className="ring-background! w-full rounded-3xl py-4">
 					<CardContent className="flex flex-col items-center gap-1 px-4">
-						{taskItems.map((task, index) => (
+						{taskItems.map((task) => (
 							<div
 								key={task.id}
 								className={cn(

@@ -25,7 +25,11 @@ export function RegistryVersionMenu() {
 	// Close on navigation.
 	useEffect(() => setOpen(false), [location.pathname]);
 
-	const badgeValue = registry.isLoading ? '…' : registry.hasError ? 'Unavailable' : `v${registry.selectedVersion ?? '—'}`;
+	const badgeValue = registry.isLoading
+		? '…'
+		: registry.hasError
+			? 'Unavailable'
+			: `v${registry.selectedVersion ?? '—'}`;
 	const badgeAriaLabel = registry.selectedVersion
 		? `${REGISTRY_LIBRARY_NAME} ${registry.selectedVersion}. Change version`
 		: `Choose a ${REGISTRY_LIBRARY_NAME} version`;

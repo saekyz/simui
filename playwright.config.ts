@@ -9,6 +9,9 @@ export default defineConfig({
 	workers: process.env['CI'] ? 1 : undefined,
 	reporter: [['html', { outputFolder: 'playwright-report', open: 'never' }]],
 	snapshotDir: './e2e/snapshots',
+	// Baselines were captured from the Angular build on another machine. Allow sub-1% differences,
+	// which are text anti-aliasing (font rasterization) rather than layout changes.
+	expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
 	snapshotPathTemplate: '{snapshotDir}/{arg}-{projectName}{ext}',
 	use: {
 		baseURL: 'http://localhost:4200',

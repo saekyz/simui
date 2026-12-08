@@ -96,7 +96,7 @@ export function ThemeVersionHistory({ currentTheme }: { currentTheme: ThemePrese
 				</Empty>
 			) : (
 				<>
-					{historyEntries.map((entry, index) => (
+					{historyEntries.map((entry) => (
 						<div key={entry.id} className="grid grid-cols-[auto_1fr_auto] gap-1">
 							<div className="flex w-[42px] flex-col items-center">
 								<Badge className="rounded-full">v{entry.version}</Badge>
@@ -114,13 +114,13 @@ export function ThemeVersionHistory({ currentTheme }: { currentTheme: ThemePrese
 									</div>
 									{entry.changeDetail && entry.changeDetail.length > 0 ? (
 										<div className="mt-2 space-y-2">
-											{groupChangesByMode(entry.changeDetail).map((modeGroup, index) => (
+											{groupChangesByMode(entry.changeDetail).map((modeGroup) => (
 												<div key={modeGroup.mode} className="space-y-1">
 													<p className="text-muted-foreground text-xs font-medium">
 														{modeGroup.label} ({modeGroup.changes.length} changes)
 													</p>
 													<div className="space-y-1">
-														{modeGroup.changes.map((change, index) => (
+														{modeGroup.changes.map((change) => (
 															<div key={change.property} className="flex items-center gap-2 text-xs">
 																<span className="text-muted-foreground">{change.label}:</span>
 																{modeGroup.isColorGroup ? (

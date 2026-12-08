@@ -1,6 +1,6 @@
 ---
 name: brainstorm-story
-description: Polish a user story into a consistent design spec file through structured brainstorming dialogue BEFORE planning. Use when the user wants to refine, clarify, brainstorm, or "polish" a user story / work item / feature idea for this Angular 22 SimUI repository, or before running /create-implementation-plan on an ambiguous feature, bug, component category, UI variant, documentation, or migration task. Input is an issue/ticket key or URL, Figma/design link, or free-form feature description.
+description: Polish a user story into a consistent design spec file through structured brainstorming dialogue BEFORE planning. Use when the user wants to refine, clarify, brainstorm, or "polish" a user story / work item / feature idea for this SimUI repository, or before running /create-implementation-plan on an ambiguous feature, bug, component category, UI variant, documentation, or migration task. Input is an issue/ticket key or URL, Figma/design link, or free-form feature description.
 ---
 
 # Brainstorm Story
@@ -20,8 +20,8 @@ to that command when it invoked this skill.
 
 This project is SimUI:
 
-- Angular 22 standalone-component application under `src/`
-- Tailwind CSS v4, SpartanNG, strict TypeScript, SSR/prerender
+- React 19 + React Router 7 (framework mode, prerendered) application under `src/`
+- Tailwind CSS v4, Radix UI, strict TypeScript, prerender
 - Showcase examples: `src/app/components/{category}/`
 - Component registries: `src/app/constants/`
 - Showcase pages: `src/app/pages/`
@@ -57,7 +57,7 @@ Input may be an issue/ticket key or URL, a Figma/design link, or a free-form des
   title, description, acceptance criteria, and relevant comments. Read the original description
   first, then comments oldest to newest. Later comments override earlier text.
 - Figma/design present: fetch design context and screenshots if tools are available. Carry the
-  findings into the design as Angular template, SpartanNG, Tailwind, accessibility, and responsive
+  findings into the design as React component, Radix UI, Tailwind, accessibility, and responsive
   behavior notes.
 - Free-form description: proceed from the description and derive a short kebab-case slug.
 
@@ -77,8 +77,7 @@ Do focused local research before asking final questions:
   `src/app/guards/`, and `src/environments/`.
 - For SSR-sensitive work, inspect `src/server.ts`, `src/main.server.ts`, and existing guards around
   browser-only APIs.
-- For Angular 22 migration work, read `docs/angular-v22-migration/IMPLEMENTATION_PLAN.md` and
-  `docs/angular-v22-migration/TODO.md` if they exist.
+- For context on the Angular to React port, read `docs/react-migration/NOTES.md`.
 
 If the request spans multiple independent component categories or unrelated features, help the user
 split it into separate specs.
@@ -105,7 +104,7 @@ Answered questions belong in Design Decisions, not Open Questions.
 When meaningful choices exist, present 2-3 options with trade-offs and a recommendation. Examples:
 
 - New component category via `new-component-list` vs. extending an existing category.
-- SpartanNG primitive composition vs. Sim-specific component under `src/libs/sim/`.
+- Radix UI primitive composition (`src/components/ui/`) vs. Sim-specific component under `src/components/sim/`.
 - Local component state vs. shared service with signals.
 - Static registry data vs. generated registry refresh via `pnpm run codes`.
 - Unit test only vs. adding Playwright visual/flow coverage.
@@ -165,7 +164,7 @@ is approved.
 - Never guess; ask or mark an Open Question.
 - Keep the spec concise but complete.
 - Use SimUI paths and vocabulary only.
-- Preserve accessibility, SSR safety, and existing Angular/Spartan/Tailwind conventions.
+- Preserve accessibility, SSR safety, and existing React/Radix/Tailwind conventions.
 - Use `new-component-list` for complete component categories.
-- Use `angular-developer`, `spartan`, `tailwindcss-styling`, and `playwright-cli` only when their
+- Use `tailwindcss-styling`, and `playwright-cli` only when their
   task area is relevant.

@@ -5,7 +5,10 @@ import type { CalendarEvent } from './type';
 /** Native HTML drag & drop helpers shared by the month, week and day views. */
 let draggedEvent: CalendarEvent | null = null;
 
-export function dragProps(event: CalendarEvent, enabled = true): React.HTMLAttributes<HTMLDivElement> & { draggable: boolean } {
+export function dragProps(
+	event: CalendarEvent,
+	enabled = true,
+): React.HTMLAttributes<HTMLDivElement> & { draggable: boolean } {
 	return {
 		draggable: enabled,
 		onDragStart: (e) => {
@@ -26,7 +29,10 @@ export function dragProps(event: CalendarEvent, enabled = true): React.HTMLAttri
  * Drop-zone props. `resolveStart` returns the new start date for the dropped event; the
  * event duration is preserved.
  */
-export function useDropZone(resolveStart: (event: CalendarEvent) => Date | null, onDrop: (event: CalendarEvent) => void) {
+export function useDropZone(
+	resolveStart: (event: CalendarEvent) => Date | null,
+	onDrop: (event: CalendarEvent) => void,
+) {
 	const [over, setOver] = React.useState(false);
 	return {
 		'data-dragging': over || undefined,

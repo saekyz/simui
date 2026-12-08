@@ -33,7 +33,7 @@ export function Select26() {
 						</SelectTrigger>
 						<SelectContent className="max-h-96 [&>div]:[scrollbar-width:none] [&>div]:[-ms-overflow-style:none] [&>div]:[-webkit-overflow-scrolling:touch] [&>div]:[&::-webkit-scrollbar]:hidden">
 							<SelectGroup>
-								{formattedTimezones.map((timezone, index) => (
+								{formattedTimezones.map((timezone) => (
 									<SelectItem key={timezone.label} value={timezone.value}>
 										{timezone.label}
 									</SelectItem>

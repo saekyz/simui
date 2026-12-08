@@ -17,7 +17,7 @@ const frameworkOptions: FrameworkOption[] = [
 ];
 
 export function Card04() {
-	const itemToString = (value: string) => frameworkOptions.find((d) => d.value === value)?.label ?? '';
+	const _itemToString = (value: string) => frameworkOptions.find((d) => d.value === value)?.label ?? '';
 	return (
 		<div>
 			<Card className="bg-muted w-80 gap-4 py-0">
@@ -41,7 +41,7 @@ export function Card04() {
 										</SelectTrigger>
 										<SelectContent>
 											<SelectGroup>
-												{frameworkOptions.map((framework, index) => (
+												{frameworkOptions.map((framework) => (
 													<SelectItem key={framework.value} value={framework.value}>
 														{framework.label}
 													</SelectItem>

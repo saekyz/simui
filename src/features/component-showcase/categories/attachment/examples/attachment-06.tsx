@@ -30,7 +30,7 @@ export function Attachment06() {
 		<div className="w-full max-w-sm">
 			<div className="flex flex-col gap-3" role="list" aria-label="Attached files">
 				{attachments.length ? (
-					attachments.map((attachment, index) => (
+					attachments.map((attachment) => (
 						<Attachment key={attachment.id} className="w-full" role="listitem">
 							<AttachmentMedia>
 								<attachment.icon className="size-4" />

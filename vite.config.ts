@@ -10,5 +10,7 @@ export default defineConfig({
 		environment: 'jsdom',
 		globals: true,
 		include: ['src/**/*.spec.{ts,tsx}'],
+		// Runs under the Node test runner (pnpm codes:test).
+		exclude: ['src/tools/**', 'node_modules/**'],
 	},
 } as never);

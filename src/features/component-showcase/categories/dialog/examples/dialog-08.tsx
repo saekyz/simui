@@ -13,7 +13,7 @@ import { CircleAlertIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export function Dialog08() {
-	const [projectName, setProjectName] = useState<string>('Sim UI');
+	const [projectName] = useState<string>('Sim UI');
 	const [inputValue, setInputValue] = useState<string>('');
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const isDisabled = inputValue !== projectName;

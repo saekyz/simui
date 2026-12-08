@@ -33,7 +33,7 @@ export function Select41() {
 						</SelectTrigger>
 						<SelectContent>
 							<SelectGroup>
-								{options.map((option, index) => (
+								{options.map((option) => (
 									<SelectItem key={option.value} value={option.value!}>
 										<div className="flex flex-col">
 											{option.label}{' '}

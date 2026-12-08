@@ -145,7 +145,7 @@ function Sidebar09Content({ showFullscreenButton = true }: { showFullscreenButto
 								<div className="bg-border h-px" />
 							</div>
 							<SidebarMenu>
-								{group.map((item, index) => (
+								{group.map((item) => (
 									<SidebarMenuItem key={item.title} className="relative">
 										{selectedItem === item.title ? (
 											<div className="absolute -left-px h-full py-2">
@@ -250,7 +250,7 @@ function Sidebar09Content({ showFullscreenButton = true }: { showFullscreenButto
 											className="bg-background -mx-px -mb-px flex flex-col gap-0 rounded-b-xl border border-t-0 p-2 pt-0 text-sm font-medium"
 											value={value}
 											onValueChange={setValue}>
-											{accounts.map((account, index) => (
+											{accounts.map((account) => (
 												<Label
 													key={account.email}
 													className="hover:bg-muted/70 flex items-start gap-2 rounded-lg p-2"

@@ -24,7 +24,7 @@ export function Checkbox17() {
 	return (
 		<div className="w-full max-w-[500px]">
 			<div className="grid grid-cols-2 gap-3">
-				{items.map((item, index) => (
+				{items.map((item) => (
 					<Label
 						key={item.id}
 						className="border-input has-data-[state=checked]:border-ring tran ease relative grid w-full items-start gap-3 rounded-md border p-4 shadow-xs transition-colors duration-200 motion-reduce:transition-none"

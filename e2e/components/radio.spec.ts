@@ -4,16 +4,16 @@ import { COMPONENT_IDS } from '../utils/component-ids';
 import { componentPreview, expectPreviewScreenshot, snapshotVariants } from '../utils/visual.helpers';
 
 async function getCheckedValue(card: Locator): Promise<string | null> {
-	const checkedRadio = card.locator('.brn-radio-checked').first();
+	const checkedRadio = card.locator('[data-slot=radio-group-item][data-state=checked]').first();
 	if ((await checkedRadio.count()) === 0) return null;
 	return checkedRadio.evaluate((element) => {
-		const radio = element.closest('hlm-radio') ?? element;
+		const radio = element.closest('[data-slot=radio-group-item]') ?? element;
 		return radio.getAttribute('id') ?? radio.getAttribute('data-value');
 	});
 }
 
 async function ensureCheckedState(card: Locator): Promise<void> {
-	const checkedRadios = card.locator('.brn-radio-checked');
+	const checkedRadios = card.locator('[data-slot=radio-group-item][data-state=checked]');
 	if ((await checkedRadios.count()) > 0) {
 		return;
 	}
@@ -29,7 +29,7 @@ async function ensureCheckedState(card: Locator): Promise<void> {
 		}
 	}
 
-	const radios = card.locator('hlm-radio:not(.brn-radio-disabled)');
+	const radios = card.locator('[data-slot=radio-group-item]:not([data-disabled])');
 	const radioCount = await radios.count();
 	if (radioCount > 0) {
 		await radios.first().click({ force: true });
@@ -41,9 +41,9 @@ async function ensureCheckedState(card: Locator): Promise<void> {
 async function checkDifferentOptionFromDefault(card: Locator): Promise<void> {
 	await ensureCheckedState(card);
 
-	const enabledRadioCount = await card.locator('brn-radio[data-disabled="false"]').count();
+	const enabledRadioCount = await card.locator('[data-slot=radio-group-item]:not([data-disabled])').count();
 	if (enabledRadioCount <= 1) {
-		await expect(card.locator('.brn-radio-checked')).toHaveCount(1);
+		await expect(card.locator('[data-slot=radio-group-item][data-state=checked]')).toHaveCount(1);
 		return;
 	}
 
@@ -55,20 +55,20 @@ async function checkDifferentOptionFromDefault(card: Locator): Promise<void> {
 		const label = labels.nth(index);
 		if (!(await label.isVisible())) continue;
 		await label.click({ force: true });
-		if ((await card.locator('.brn-radio-checked').count()) !== 1) continue;
+		if ((await card.locator('[data-slot=radio-group-item][data-state=checked]').count()) !== 1) continue;
 		const nextValue = await getCheckedValue(card);
 		if (nextValue && nextValue !== initialValue) {
 			return;
 		}
 	}
 
-	const radios = card.locator('hlm-radio:not(.brn-radio-disabled)');
+	const radios = card.locator('[data-slot=radio-group-item]:not([data-disabled])');
 	const radioCount = await radios.count();
 	for (let index = 0; index < radioCount; index++) {
 		const radio = radios.nth(index);
 		if (!(await radio.isVisible())) continue;
 		await radio.click({ force: true });
-		if ((await card.locator('.brn-radio-checked').count()) !== 1) continue;
+		if ((await card.locator('[data-slot=radio-group-item][data-state=checked]').count()) !== 1) continue;
 		const nextValue = await getCheckedValue(card);
 		if (nextValue && nextValue !== initialValue) {
 			return;
@@ -77,7 +77,7 @@ async function checkDifferentOptionFromDefault(card: Locator): Promise<void> {
 
 	const finalValue = await getCheckedValue(card);
 	if (finalValue === initialValue) {
-		await expect(card.locator('.brn-radio-checked')).toHaveCount(1);
+		await expect(card.locator('[data-slot=radio-group-item][data-state=checked]')).toHaveCount(1);
 	}
 }
 
@@ -90,7 +90,7 @@ test.describe('Radio', () => {
 			const card = await componentPreview(page, id);
 			await card.scrollIntoViewIfNeeded();
 			await checkDifferentOptionFromDefault(card);
-			await expect(card.locator('.brn-radio-checked')).toHaveCount(1);
+			await expect(card.locator('[data-slot=radio-group-item][data-state=checked]')).toHaveCount(1);
 			await expectPreviewScreenshot(page, card, `radio-checked/${id}.png`, { maxDiffPixelRatio: 0.02 });
 		});
 	}
@@ -103,8 +103,8 @@ test.describe('Radio', () => {
 			const count = await labels.count();
 			expect(count).toBeGreaterThan(0);
 			await labels.nth(1).click({ force: true });
-			// After clicking, the radio group has a selected item (brn-radio-checked class)
-			const checkedRadio = card.locator('.brn-radio-checked');
+			// After clicking, the radio group has a selected item (data-state=checked)
+			const checkedRadio = card.locator('[data-slot=radio-group-item][data-state=checked]');
 			await expect(checkedRadio).toBeVisible();
 		});
 
@@ -114,7 +114,7 @@ test.describe('Radio', () => {
 			await labels.first().click({ force: true });
 			await labels.nth(1).click({ force: true });
 			// Only one element should have the checked class
-			const checkedRadios = card.locator('.brn-radio-checked');
+			const checkedRadios = card.locator('[data-slot=radio-group-item][data-state=checked]');
 			await expect(checkedRadios).toHaveCount(1);
 		});
 	});

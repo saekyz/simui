@@ -104,7 +104,7 @@ export function Select37() {
 								<CommandEmpty>No results found.</CommandEmpty>
 								<CommandList>
 									<CommandGroup>
-										{items.map((item, index) => (
+										{items.map((item) => (
 											<CommandItem
 												key={item.label}
 

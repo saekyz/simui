@@ -129,7 +129,7 @@ function Sidebar01Content({ showFullscreenButton = true }: { showFullscreenButto
 				<SidebarContent>
 					<SidebarGroup>
 						<SidebarMenu>
-							{sidebarItems.map((item, index) => (
+							{sidebarItems.map((item) => (
 								<SidebarMenuItem key={item.title}>
 									<SidebarMenuButton type="button">
 										<item.icon className="text-muted-foreground!" /> {item.title}
@@ -241,7 +241,7 @@ function Sidebar01Content({ showFullscreenButton = true }: { showFullscreenButto
 											className="bg-background -mx-px -mb-px flex flex-col gap-0 rounded-b-xl border border-t-0 p-2 pt-0 text-sm font-medium"
 											value={value}
 											onValueChange={setValue}>
-											{accounts.map((account, index) => (
+											{accounts.map((account) => (
 												<Label
 													key={account.email}
 													className="hover:bg-muted/70 flex items-start gap-2 rounded-lg p-2"

@@ -7,7 +7,11 @@ import { cn } from '@/lib/utils';
 import { PercentIcon, PipetteIcon } from 'lucide-react';
 import { Slider as SliderPrimitive } from 'radix-ui';
 import * as React from 'react';
-import { COLOR_PICKER_DEFAULT_PRESETS, COLOR_PICKER_KEYBOARD_LARGE_STEP, COLOR_PICKER_KEYBOARD_STEP } from './constants';
+import {
+	COLOR_PICKER_DEFAULT_PRESETS,
+	COLOR_PICKER_KEYBOARD_LARGE_STEP,
+	COLOR_PICKER_KEYBOARD_STEP,
+} from './constants';
 import { COLOR_PICKER_DEFAULT_PALETTE, type ColorPickerPalette } from './palette';
 import type { ColorPickerFormat, ColorPickerHsva, ColorPickerPreset } from './type';
 import { clamp, clampHsva, colorsEqual, formatColor, parseColor } from './utils';
@@ -187,7 +191,8 @@ export function ColorArea({ className, ...props }: React.ComponentProps<'div'>) 
 			}}
 			onPointerUp={(event) => {
 				if (event.pointerId !== activePointer.current) return;
-				if (event.currentTarget.hasPointerCapture?.(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+				if (event.currentTarget.hasPointerCapture?.(event.pointerId))
+					event.currentTarget.releasePointerCapture(event.pointerId);
 				activePointer.current = null;
 			}}
 			onPointerCancel={() => (activePointer.current = null)}

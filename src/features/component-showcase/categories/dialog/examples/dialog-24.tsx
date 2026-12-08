@@ -69,7 +69,7 @@ export function Dialog24() {
 						</div>
 						<div className="flex justify-between">
 							<div className="flex items-center justify-center gap-2">
-								{steps.map((step, index) => (
+								{steps.map((step) => (
 									<div key={step.id} className={cn(step.id === currentStep?.id ? 'opacity-100' : 'opacity-20')} />
 								))}
 							</div>

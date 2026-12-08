@@ -26,9 +26,9 @@ export function ModelSelector({ models, types }: { models: Model[]; types: Model
 					<Command>
 						<CommandInput placeholder="Search Models" />
 						<CommandList>
-							{types.map((type, index) => (
+							{types.map((type) => (
 								<CommandGroup key={type} heading={<>{type}</>}>
-									{getModelsByType(type).map((model, index) => (
+									{getModelsByType(type).map((model) => (
 										<CommandItem
 											key={model.id}
 

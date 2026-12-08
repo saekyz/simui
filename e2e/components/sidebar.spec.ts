@@ -172,7 +172,7 @@ test.describe('Sidebar advanced variants', () => {
 			expect(imageHandle).not.toBeNull();
 
 			await host.getByRole('button', { name: 'Toggle sidebar' }).click();
-			await expect(host.locator('hlm-sidebar')).toHaveAttribute('data-state', 'collapsed');
+			await expect(host.locator('[data-slot=sidebar]')).toHaveAttribute('data-state', 'collapsed');
 			expect(await imageHandle!.evaluate((image) => image.isConnected)).toBe(true);
 			await expect(accountImage).toHaveCount(1);
 			if (variant === 'sidebar-04') {
@@ -184,7 +184,7 @@ test.describe('Sidebar advanced variants', () => {
 			}
 
 			const hasHorizontalOverflow = await host
-				.locator('hlm-sidebar')
+				.locator('[data-slot=sidebar]')
 				.evaluate((sidebar) => sidebar.scrollWidth > sidebar.clientWidth);
 			expect(hasHorizontalOverflow).toBe(false);
 

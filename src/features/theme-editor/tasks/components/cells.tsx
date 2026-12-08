@@ -15,7 +15,7 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import type { CellContext, HeaderContext } from '@tanstack/react-table';
-import { ArrowUpDownIcon, EllipsisIcon } from 'lucide-react';
+import { ArrowUpDownIcon, ChevronRightIcon, EllipsisIcon } from 'lucide-react';
 import type { Task } from '../services/tasks.models';
 import { priorityIcon, statusIcon } from './task-icons';
 
@@ -105,7 +105,10 @@ export function ActionDropdown({ row }: CellContext<Task, unknown>) {
 				<DropdownMenuSeparator />
 				<DropdownMenuGroup>
 					<DropdownMenuSub>
-						<DropdownMenuSubTrigger>Labels</DropdownMenuSubTrigger>
+						<DropdownMenuSubTrigger>
+							Labels
+							<ChevronRightIcon className="ml-auto size-4" />
+						</DropdownMenuSubTrigger>
 						<DropdownMenuSubContent>
 							<DropdownMenuRadioGroup value={element.type}>
 								<DropdownMenuRadioItem value="Bug">Bug</DropdownMenuRadioItem>

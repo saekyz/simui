@@ -244,7 +244,12 @@ export function MonthView({ currentDate, events, onEventSelect, onEventCreate, o
 									resolveStart={(moved) => {
 										const start = new Date(dayBucket.date);
 										const original = new Date(moved.start);
-										start.setHours(original.getHours(), original.getMinutes(), original.getSeconds(), original.getMilliseconds());
+										start.setHours(
+											original.getHours(),
+											original.getMinutes(),
+											original.getSeconds(),
+											original.getMilliseconds(),
+										);
 										return start;
 									}}
 									onEventDrop={(event) => onEventUpdated?.(event)}
@@ -406,7 +411,10 @@ export function WeekView({ currentDate, events, onEventSelect, onEventCreate, on
 
 export function DayView({ currentDate, events, onEventSelect, onEventCreate, onEventUpdated }: ViewProps) {
 	const normalized = React.useMemo(() => normalizeCalendarEvents(events), [events]);
-	const positioned = React.useMemo(() => positioning.processEventsForDay(normalized, currentDate), [normalized, currentDate]);
+	const positioned = React.useMemo(
+		() => positioning.processEventsForDay(normalized, currentDate),
+		[normalized, currentDate],
+	);
 	const hours = hoursOf(currentDate);
 	const indicator = useCurrentTimeIndicator(currentDate, 'day');
 	const allDay = buildAllDayEventViews(currentDate, normalized, startOfDay(currentDate));
@@ -422,7 +430,9 @@ export function DayView({ currentDate, events, onEventSelect, onEventCreate, onE
 					</div>
 					<div className="grid auto-cols-fr grid-flow-row">
 						{allDay.map((view) => (
-							<div key={view.event.id} className="border-border/70 relative flex flex-col gap-1 border-r py-1 last:border-r-0">
+							<div
+								key={view.event.id}
+								className="border-border/70 relative flex flex-col gap-1 border-r py-1 last:border-r-0">
 								<AllDayItem view={view} withTitle />
 							</div>
 						))}

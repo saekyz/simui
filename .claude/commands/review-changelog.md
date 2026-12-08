@@ -1,6 +1,6 @@
 ---
 description: Review completed SimUI changes, write the user-facing changelog, and publish generated registry metadata.
-argument-hint: <optional scope, SpartanUI version, or changelog context>
+argument-hint: <optional scope, registry version, or changelog context>
 ---
 
 # Review Changelog
@@ -61,19 +61,19 @@ stop without adding an entry or regenerating the registry.
 Derive the changelog from the reviewed source changes, not from commit messages or generated files.
 Use `$ARGUMENTS` as optional context, but verify it against the implementation.
 
-Determine the compatible SpartanUI version from `package.json` unless the user explicitly supplies
+Determine the registry version (the exact `radix-ui` version) from `package.json` unless the user explicitly supplies
 a different supported version. Create the smallest number of entries that accurately represent the
 logical user-facing changes. Each entry must have:
 
 - A unique date-prefixed `id` using the current calendar date.
 - The current calendar `date`.
-- The compatible `spartanVersion`.
+- The `registryVersion`.
 - A `type` of `feature`, `improvement`, `fix`, or `breaking`.
 - A concise user-facing `title`.
 - A description explaining what changed and why it matters to SimUI users.
 
 Avoid implementation details, test notes, formatting work, and duplicate entries. Keep entries
-newest first; multiple entries may share a date and SpartanUI version.
+newest first; multiple entries may share a date and registry version.
 
 ## Step 5: Write and Publish
 
@@ -82,7 +82,7 @@ newest first; multiple entries may share a date and SpartanUI version.
 3. Run `pnpm codes`; let the script exclusively create or update files under `public/registry/`.
 4. Run `pnpm codes:test` to validate the generator when available.
 5. Inspect the resulting registry diff and confirm the new changelog entry appears in
-   `public/registry/manifest.json` with the expected SpartanUI release metadata.
+   `public/registry/manifest.json` with the expected registry release metadata.
 
 Never hand-edit generated registry manifests, releases, or blobs. If generation or validation
 fails, report the failure and leave the source changelog entry visible for follow-up; do not fake or
@@ -94,7 +94,7 @@ Report:
 
 - Review findings, or explicitly say no findings were found.
 - The changelog entry or entries created.
-- The compatible SpartanUI version used.
+- The compatible registry version used.
 - Results of `pnpm codes` and `pnpm codes:test`.
 - Generated registry files changed at a summary level.
 - Any remaining risks or follow-up work.

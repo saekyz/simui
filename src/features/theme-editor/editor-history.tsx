@@ -8,7 +8,7 @@ import { useThemeStorageStore } from '@core/services/theme-storage.store';
 import type { ThemeHistory, ThemePreset } from '@shared/types/theme';
 import { ClipboardClockIcon } from 'lucide-react';
 
-const getLabelForProperty = (key?: string): string => {
+const _getLabelForProperty = (key?: string): string => {
 	if (!key) return 'property';
 	const propertyLabels: Record<string, string> = {
 		radius: 'border radius',
@@ -39,16 +39,16 @@ export function EditorHistory() {
 	const themeStorageService = useThemeStorageStore();
 	const appearanceService = useAppearanceStore();
 	const currentTheme = themeStorageService.currentTheme;
-	const appearance = appearanceService.appearance;
-	const historyList = [...themeStorageService.history].filter((h) => h.values && h.action !== 'APPLY').reverse();
+	const _appearance = appearanceService.appearance;
+	const _historyList = [...themeStorageService.history].filter((h) => h.values && h.action !== 'APPLY').reverse();
 	const canShowHistory = (() => {
 		const theme = currentTheme;
 		return theme?.source !== 'BUILT_IN';
 	})();
-	function onRevert(history: ThemeHistory): void {
+	function _onRevert(history: ThemeHistory): void {
 		themeStorageService.restore(history);
 	}
-	function getTheme(themeId?: string): ThemePreset | undefined {
+	function _getTheme(themeId?: string): ThemePreset | undefined {
 		return themeStorageService.themePresets.find((t) => t.id === themeId);
 	}
 	return (

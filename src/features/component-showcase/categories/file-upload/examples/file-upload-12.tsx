@@ -33,7 +33,7 @@ const maxFiles = 6;
 
 export function FileUpload12() {
 	const [filesState, setFilesState] = useState<FileUploadState | null>(null);
-	const [initialFiles, setInitialFiles] = useState<FileMetadata[]>([
+	const [initialFiles] = useState<FileMetadata[]>([
 		{
 			id: '123',
 			name: 'bg-03.jpg',
@@ -153,7 +153,7 @@ export function FileUpload12() {
 									</div>
 								</div>
 								<div className="grid w-full grid-cols-2 gap-4 md:grid-cols-3" role="list" aria-label="Uploaded files">
-									{files.map((file, idx) => (
+									{files.map((file) => (
 										<Attachment
 											key={file.id}
 											className="w-full min-w-0 has-data-[slot=attachment-content]:w-full"
@@ -209,7 +209,7 @@ export function FileUpload12() {
 			</div>
 			{errors.length > 0 ? (
 				<>
-					{errors.map((error, index) => (
+					{errors.map((error) => (
 						<span key={error} className="text-destructive mt-2 flex items-center gap-1 text-xs">
 							<CircleAlertIcon className="size-3 shrink-0" /> {error}
 						</span>

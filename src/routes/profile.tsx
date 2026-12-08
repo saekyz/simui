@@ -1,9 +1,9 @@
-import { buildMeta } from '@core/services/seo';
 import { useAuthStore } from '@core/services/auth.store';
-import { redirect } from 'react-router';
+import { buildMeta } from '@core/services/seo';
 import { ProfileSettingsPage } from '@features/profile/profile-settings.page';
-import { PAGE_SEO } from './seo-data';
+import { redirect } from 'react-router';
 import type { Route } from './+types/profile';
+import { PAGE_SEO } from './seo-data';
 
 export const meta: Route.MetaFunction = ({ location }) => buildMeta(PAGE_SEO['profile'], location.pathname);
 

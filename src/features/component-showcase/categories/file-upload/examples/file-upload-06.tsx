@@ -11,7 +11,7 @@ const accept = 'image/svg+xml,image/png,image/jpeg,image/jpg,image/gif';
 
 export function FileUpload06() {
 	const [filesState, setFilesState] = useState<FileUploadState | null>(null);
-	const [initialFiles, setInitialFiles] = useState<FileMetadata[]>([
+	const [initialFiles] = useState<FileMetadata[]>([
 		{
 			id: '123',
 			name: 'bg-03.jpg',
@@ -102,7 +102,7 @@ export function FileUpload06() {
 									</div>
 								</div>
 								<div className="grid grid-cols-2 gap-4 md:grid-cols-3" role="list" aria-label="Uploaded images">
-									{files.map((file, idx) => (
+									{files.map((file) => (
 										<Attachment
 											key={file.id}
 											className="relative aspect-square w-full min-w-0! overflow-visible rounded-lg border-0 bg-transparent p-0 shadow-none"
@@ -150,7 +150,7 @@ export function FileUpload06() {
 			</div>
 			{errors.length > 0 ? (
 				<>
-					{errors.map((error, index) => (
+					{errors.map((error) => (
 						<span key={error} className="text-destructive mt-2 flex items-center gap-1 text-xs">
 							<CircleAlertIcon className="size-3 shrink-0" /> {error}
 						</span>

@@ -40,7 +40,7 @@ export function Accordion13() {
 			<div className="space-y-4">
 				<h2 className="text-xl font-bold">Tabs W/ left chevron</h2>
 				<Accordion className="gap-2" type="single">
-					{items.map((item, index) => (
+					{items.map((item) => (
 						<AccordionItem
 							key={item.id}
 							className="has-focus-visible:ring-ring/50 rounded-md border px-4 has-focus-visible:ring-[3px] has-focus-visible:outline-none">

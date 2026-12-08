@@ -95,7 +95,7 @@ export const EditorColorPicker = memo(function EditorColorPicker({
 		setColorType(format);
 	}
 	return (
-		<div id={id} className={cn(isHighlighted && 'ring-primary rounded-md ring-2')}>
+		<div id={id} data-slot="editor-color-picker" className={cn(isHighlighted && 'ring-primary rounded-md ring-2')}>
 			<div className="flex w-full flex-col items-start gap-2 p-1.5">
 				<Label className="text-xs font-medium" htmlFor={inputId}>
 					{label}

@@ -103,7 +103,7 @@ export function Card16() {
 					<CardContent>
 						<div className="text-muted-foreground mb-2">ENABLED</div>
 						{enabledTools.length ? (
-							enabledTools.map((tool, index) => (
+							enabledTools.map((tool) => (
 								<div key={tool.name} className={cn(toolRowClass(tool.name))} onClick={() => toggle(tool)}>
 									<div className="flex items-center gap-2">
 										<div className="size-2 shrink-0 rounded-full bg-emerald-500" />
@@ -121,7 +121,7 @@ export function Card16() {
 						)}
 						<div className="text-muted-foreground mt-6 mb-2">AVAILABLE</div>
 						{availableTools.length ? (
-							availableTools.map((tool, index) => (
+							availableTools.map((tool) => (
 								<div key={tool.name} className={cn(toolRowClass(tool.name))} onClick={() => toggle(tool)}>
 									<div className="flex items-center gap-2">
 										<div className="bg-muted-foreground/30 size-2 shrink-0 rounded-full" />

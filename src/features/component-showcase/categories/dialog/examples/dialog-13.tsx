@@ -45,7 +45,7 @@ export function Dialog13() {
 			setOtpValue('');
 		}
 	}
-	function resendCode(): void {
+	function _resendCode(): void {
 		resetCountdown();
 	}
 	function resendOtp(): void {

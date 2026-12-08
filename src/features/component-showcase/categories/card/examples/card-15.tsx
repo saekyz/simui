@@ -242,7 +242,7 @@ export function Card15() {
 						<div className="text-muted-foreground text-sm">{format(selectedDate ?? focusedDate, 'EEEE, MMM dd')}</div>
 						<div className="flex w-full flex-col gap-2">
 							{selectedDateEvents.length ? (
-								selectedDateEvents.map((event, index) => (
+								selectedDateEvents.map((event) => (
 									<div key={event.id} className="event-enter flex flex-row items-center justify-between px-0.5 py-1">
 										<div className="flex items-center gap-2 text-sm">
 											<div className={cn('size-2 rounded-full ' + event.category.dotClass)} />
@@ -311,7 +311,7 @@ export function Card15() {
 														if (option) selectCategory(option);
 													}}
 													aria-invalid={(submitted && !_eventModel.category) || undefined}>
-													{colorOptions.map((item, index) => (
+													{colorOptions.map((item) => (
 														<Label key={item.value} htmlFor={item.value}>
 															<RadioGroupItem className="gap-x-0" id={item.value} value={item.value}>
 																<div className="relative inline-flex size-6">

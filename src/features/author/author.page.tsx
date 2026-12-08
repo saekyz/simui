@@ -1,8 +1,8 @@
 import { GithubIcon, LinkedinIcon } from '@/components/icons/brand-icons';
-import { RiTwitterXFill } from '@remixicon/react';
-import { MailIcon } from 'lucide-react';
 import { analytics, type AuthorSocialPlatform } from '@core/services/analytics.service';
 import { Footer } from '@core/shell/footer';
+import { RiTwitterXFill } from '@remixicon/react';
+import { MailIcon } from 'lucide-react';
 import { useEffect } from 'react';
 
 export function AuthorPage() {

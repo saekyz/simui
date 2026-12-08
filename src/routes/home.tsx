@@ -1,5 +1,10 @@
 import { buildMeta } from '@core/services/seo';
-import { SEO_DEFAULT_DESCRIPTION, SEO_DEFAULT_KEYWORDS, SEO_DEFAULT_TITLE, SEO_SITE_ORIGIN } from '@core/services/seo.constants';
+import {
+	SEO_DEFAULT_DESCRIPTION,
+	SEO_DEFAULT_KEYWORDS,
+	SEO_DEFAULT_TITLE,
+	SEO_SITE_ORIGIN,
+} from '@core/services/seo.constants';
 import { HomePage } from '@features/home/home.page';
 import type { Route } from './+types/home';
 

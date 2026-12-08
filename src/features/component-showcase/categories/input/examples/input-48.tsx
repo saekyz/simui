@@ -82,7 +82,7 @@ export function Input48() {
 			</div>
 			<p className="mt-3 mb-2 text-sm">{strengthText}. Must contain:</p>
 			<ul className="space-y-1.5" aria-label="Password requirements">
-				{strength.map((str, index) => (
+				{strength.map((str) => (
 					<li key={str.text} className="flex items-center gap-2">
 						{str.met ? (
 							<CheckIcon className="size-4 text-emerald-500" />

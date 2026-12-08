@@ -117,7 +117,10 @@ export function useRegistryVersionSync(): void {
 		if (keys.some((key) => params.has(key))) {
 			keys.forEach((key) => params.delete(key));
 			const search = params.toString();
-			void navigate({ pathname: location.pathname, search: search ? `?${search}` : '', hash: location.hash }, { replace: true });
+			void navigate(
+				{ pathname: location.pathname, search: search ? `?${search}` : '', hash: location.hash },
+				{ replace: true },
+			);
 		}
 	}, [status, location.pathname, location.search, location.hash, navigate]);
 }

@@ -156,7 +156,7 @@ export function Slider17() {
 			<span className={cn(labelClass, 'mb-4')}>Price slider</span>
 			<div>
 				<div className="flex h-12 w-full items-end px-3" aria-hidden="true">
-					{itemCounts.map((count, i) => (
+					{itemCounts.map((count) => (
 						<div
 							key={generateRandomId()}
 							className="flex flex-1 justify-center"

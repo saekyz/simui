@@ -54,11 +54,11 @@ export function ThemeSelector() {
 		}
 		themeStorageService.selectTheme(preset);
 	}
-	function onEditTheme() {
+	function _onEditTheme() {
 		// Enter edit mode
 		themeStorageService.enterEditMode(currentPreset);
 	}
-	function onDiscardChanges() {
+	function _onDiscardChanges() {
 		themeStorageService.discardChanges();
 	}
 	function cancelChangeTheme() {

@@ -215,7 +215,11 @@ function generateReleaseIndex(
 	let simCount = 0;
 	for (const filePath of walkFiles(simDir)) {
 		if (!/\.tsx?$/.test(filePath) || /\.(spec|test)\.tsx?$/.test(filePath)) continue;
-		const relativePath = path.relative(simDir, filePath).replace(/\.tsx?$/, '').split(path.sep).join('/');
+		const relativePath = path
+			.relative(simDir, filePath)
+			.replace(/\.tsx?$/, '')
+			.split(path.sep)
+			.join('/');
 		addSource(sources, `sim/${relativePath}`, filePath);
 		simCount++;
 	}

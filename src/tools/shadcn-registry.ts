@@ -78,11 +78,23 @@ function collectUnits(srcDir: string): SourceUnit[] {
 	for (const file of walk(categoriesDir)) {
 		if (!file.endsWith('.tsx') || path.basename(path.dirname(file)) !== 'examples') continue;
 		const id = path.basename(file, '.tsx');
-		units.push({ name: id, type: 'registry:component', title: titleCase(id), description: `SimUI ${titleCase(id)} example.`, files: [file] });
+		units.push({
+			name: id,
+			type: 'registry:component',
+			title: titleCase(id),
+			description: `SimUI ${titleCase(id)} example.`,
+			files: [file],
+		});
 	}
 	for (const file of walk(path.join(srcDir, 'components/ui')).filter(isSource)) {
 		const name = path.basename(file).replace(/\.tsx?$/, '');
-		units.push({ name: `ui-${name}`, type: 'registry:ui', title: titleCase(name), description: `SimUI ${titleCase(name)} primitive.`, files: [file] });
+		units.push({
+			name: `ui-${name}`,
+			type: 'registry:ui',
+			title: titleCase(name),
+			description: `SimUI ${titleCase(name)} primitive.`,
+			files: [file],
+		});
 	}
 	const simDir = path.join(srcDir, 'components/sim');
 	if (fs.existsSync(simDir)) {
@@ -98,16 +110,34 @@ function collectUnits(srcDir: string): SourceUnit[] {
 	}
 	for (const file of walk(path.join(srcDir, 'hooks')).filter(isSource)) {
 		const name = path.basename(file).replace(/\.tsx?$/, '');
-		units.push({ name: `hook-${name}`, type: 'registry:hook', title: titleCase(name), description: `SimUI ${name} hook.`, files: [file] });
+		units.push({
+			name: `hook-${name}`,
+			type: 'registry:hook',
+			title: titleCase(name),
+			description: `SimUI ${name} hook.`,
+			files: [file],
+		});
 	}
 	for (const file of walk(path.join(srcDir, 'lib')).filter(isSource)) {
 		const name = path.basename(file).replace(/\.tsx?$/, '');
 		if (name === 'utils') continue;
-		units.push({ name: `lib-${name}`, type: 'registry:lib', title: titleCase(name), description: `SimUI ${name} helper.`, files: [file] });
+		units.push({
+			name: `lib-${name}`,
+			type: 'registry:lib',
+			title: titleCase(name),
+			description: `SimUI ${name} helper.`,
+			files: [file],
+		});
 	}
 	for (const file of walk(path.join(srcDir, 'components/icons')).filter(isSource)) {
 		const name = path.basename(file).replace(/\.tsx?$/, '');
-		units.push({ name: `icons-${name}`, type: 'registry:lib', title: titleCase(name), description: `SimUI ${name} icons.`, files: [file] });
+		units.push({
+			name: `icons-${name}`,
+			type: 'registry:lib',
+			title: titleCase(name),
+			description: `SimUI ${name} icons.`,
+			files: [file],
+		});
 	}
 	const preset = path.join(srcDir, 'styles/simui-preset.css');
 	if (fs.existsSync(preset)) {
@@ -115,7 +145,8 @@ function collectUnits(srcDir: string): SourceUnit[] {
 			name: PRESET_ITEM,
 			type: 'registry:file',
 			title: 'SimUI preset',
-			description: 'Tailwind CSS variants and utilities the SimUI primitives rely on. Import it from your global stylesheet.',
+			description:
+				'Tailwind CSS variants and utilities the SimUI primitives rely on. Import it from your global stylesheet.',
 			files: [preset],
 		});
 	}
@@ -123,7 +154,13 @@ function collectUnits(srcDir: string): SourceUnit[] {
 }
 
 function resolveModule(base: string): string | null {
-	for (const candidate of [base, `${base}.ts`, `${base}.tsx`, path.join(base, 'index.ts'), path.join(base, 'index.tsx')]) {
+	for (const candidate of [
+		base,
+		`${base}.ts`,
+		`${base}.tsx`,
+		path.join(base, 'index.ts'),
+		path.join(base, 'index.tsx'),
+	]) {
 		if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
 	}
 	return null;
@@ -158,7 +195,8 @@ export function publishShadcnRegistry(options: ShadcnRegistryOptions): ShadcnReg
 		if (unit.type === 'registry:ui') registryDependencies.add(`${REGISTRY_ORIGIN}/r/${version}/${PRESET_ITEM}.json`);
 		const files = unit.files.map((file) => {
 			let content = fs.readFileSync(file, 'utf8');
-			if (file.endsWith('.css')) return { path: projectPath(srcDir, file), type: unit.type, target: projectPath(srcDir, file), content };
+			if (file.endsWith('.css'))
+				return { path: projectPath(srcDir, file), type: unit.type, target: projectPath(srcDir, file), content };
 			content = content.replace(/(from\s+|import\s+)'([^']+)'/g, (match, keyword: string, specifier: string) => {
 				if (specifier.startsWith('.') || specifier.startsWith('@/')) {
 					const target = specifier.startsWith('@/')
@@ -186,8 +224,16 @@ export function publishShadcnRegistry(options: ShadcnRegistryOptions): ShadcnReg
 				return match;
 			});
 			const relative = projectPath(srcDir, file);
-			const target = unit.type === 'registry:component' && unit.files.length === 1 ? `components/simui/${path.basename(file)}` : relative;
-			return { path: target, type: unit.type, ...(target !== relative || unit.type !== 'registry:ui' ? { target: target } : {}), content };
+			const target =
+				unit.type === 'registry:component' && unit.files.length === 1
+					? `components/simui/${path.basename(file)}`
+					: relative;
+			return {
+				path: target,
+				type: unit.type,
+				...(target !== relative || unit.type !== 'registry:ui' ? { target: target } : {}),
+				content,
+			};
 		});
 		return {
 			$schema: SCHEMA_ITEM,
@@ -223,7 +269,10 @@ export function publishShadcnRegistry(options: ShadcnRegistryOptions): ShadcnReg
 		})),
 	};
 	fs.writeFileSync(path.join(versionDir, 'registry.json'), `${JSON.stringify(index, null, '\t')}\n`);
-	fs.writeFileSync(path.join(outDir, 'registry.json'), `${JSON.stringify(index, null, '\t')}\n`.replaceAll(`${REGISTRY_ORIGIN}/r/${version}/`, `${REGISTRY_ORIGIN}/r/`));
+	fs.writeFileSync(
+		path.join(outDir, 'registry.json'),
+		`${JSON.stringify(index, null, '\t')}\n`.replaceAll(`${REGISTRY_ORIGIN}/r/${version}/`, `${REGISTRY_ORIGIN}/r/`),
+	);
 	log(`Published ${items.length} shadcn registry items for ${version}.`);
 	return items;
 }

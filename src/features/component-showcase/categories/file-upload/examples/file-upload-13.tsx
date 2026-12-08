@@ -81,7 +81,7 @@ const simulateUpload = (totalBytes: number, onProgress: (progress: number) => vo
 export function FileUpload13() {
 	const [uploadProgress, setUploadProgress] = useState<UploadProgress[]>([]);
 	const [filesState, setFilesState] = useState<FileUploadState | null>(null);
-	const [initialFiles, setInitialFiles] = useState<FileMetadata[]>([
+	const [initialFiles] = useState<FileMetadata[]>([
 		{
 			name: 'certificate.pdf',
 			size: 312412,
@@ -235,7 +235,7 @@ export function FileUpload13() {
 									</div>
 								</div>
 								<div className="flex w-full flex-col gap-2" role="list" aria-label="Uploading files">
-									{files.map((file, idx) => (
+									{files.map((file) => (
 										<Attachment
 											key={file.id}
 											className="w-full items-start"
@@ -288,7 +288,7 @@ export function FileUpload13() {
 			</div>
 			{errors.length > 0 ? (
 				<>
-					{errors.map((error, index) => (
+					{errors.map((error) => (
 						<span key={error} className="text-destructive mt-2 flex items-center gap-1 text-xs">
 							<CircleAlertIcon className="size-3 shrink-0" /> {error}
 						</span>

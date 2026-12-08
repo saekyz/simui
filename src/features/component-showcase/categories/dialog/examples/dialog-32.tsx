@@ -5,7 +5,7 @@ import { LockKeyholeIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 export function Dialog32() {
-	const [otpValue, setOtpValue] = useState<string>('');
+	const [otpValue] = useState<string>('');
 	const [countdown, setCountdown] = useState(60);
 	const _intervalId = useRef<NodeJS.Timeout | undefined>(undefined);
 	const [open, setOpen] = useState(false);

@@ -96,7 +96,7 @@ export function Select38() {
 								ref={triggerBtn38Ref}>
 								<div className="border-input bg-background focus-within:border-ring focus-within:ring-ring/50 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive ease relative rounded-md border shadow-xs transition-[color,box-shadow] duration-150 outline-none focus-within:ring-[3px] has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-[input:is(:disabled)]:*:pointer-events-none motion-reduce:transition-none">
 									<div className="flex flex-row flex-wrap gap-1 p-1">
-										{(currentFramework ?? []).map((framework, index) => (
+										{(currentFramework ?? []).map((framework) => (
 											<span
 												key={framework.value}
 												className="text-secondary-foreground animate-fadeIn bg-background border-input hover:bg-background relative inline-flex h-7 cursor-default items-center rounded-md border border-solid ps-2 pe-7 pl-2 text-xs font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:animate-none motion-reduce:transition-none">
@@ -136,7 +136,7 @@ export function Select38() {
 								<CommandEmpty>No results found.</CommandEmpty>
 								<CommandList autoFocus>
 									<CommandGroup>
-										{displayedFrameworks.map((framework, index) => (
+										{displayedFrameworks.map((framework) => (
 											<CommandItem
 												key={framework.value}
 

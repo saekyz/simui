@@ -3,7 +3,7 @@ import { CookieIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export function Banner06() {
-	const [isVisible, setIsVisible] = useState<boolean>(true);
+	const [_isVisible, setIsVisible] = useState<boolean>(true);
 	function onHideBanner(): void {
 		setIsVisible(false);
 	}

@@ -60,7 +60,7 @@ const reasons: SupportReason[] = [
 
 export function Dialog26() {
 	const [dialogOpen, setDialogOpen] = useState(false);
-	function closeDialog(): void {
+	function _closeDialog(): void {
 		setDialogOpen(false);
 	}
 	return (
@@ -82,7 +82,7 @@ export function Dialog26() {
 							</div>
 						</DialogHeader>
 						<div className="flex flex-row flex-wrap items-center justify-center gap-2 px-6 pb-8">
-							{reasons.map((item, index) => (
+							{reasons.map((item) => (
 								<Label
 									key={item.id}
 									className="border-input has-data-[state=checked]:border-ring ease relative flex w-fit cursor-pointer items-center justify-center gap-1 rounded-md border py-0.75 pr-2.5 pl-2 shadow-xs transition-colors duration-200 motion-reduce:transition-none"

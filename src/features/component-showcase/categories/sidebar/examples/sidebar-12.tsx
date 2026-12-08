@@ -163,7 +163,7 @@ function Sidebar12Content({ showFullscreenButton = true }: { showFullscreenButto
 								</DropdownMenuTrigger>
 								<DropdownMenuContent className="min-w-56" side={menuSide}>
 									<DropdownMenuLabel>Workspaces</DropdownMenuLabel>
-									{workspaces.map((workspace, index) => (
+									{workspaces.map((workspace) => (
 										<DropdownMenuItem key={workspace.id} onClick={() => selectWorkspace(workspace.id)}>
 											<Avatar className="border-sidebar border-2">
 												<AvatarImage src={workspace.avatar} alt={workspace.name} />
@@ -194,7 +194,7 @@ function Sidebar12Content({ showFullscreenButton = true }: { showFullscreenButto
 									</InputGroupAddon>
 								</InputGroup>
 							</li>
-							{sidebarItems.map((item, index) => (
+							{sidebarItems.map((item) => (
 								<SidebarMenuItem key={item.id}>
 									<SidebarMenuButton
 										className="hover:bg-background active:bg-background data-active:bg-background opacity-60 data-active:opacity-100 data-active:shadow-xs"

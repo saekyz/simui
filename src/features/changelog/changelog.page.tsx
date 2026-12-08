@@ -110,7 +110,7 @@ export function ChangelogPage() {
 							</p>
 						</div>
 						<div className="divide-y">
-							{changelogGroups.map((group, index) => (
+							{changelogGroups.map((group) => (
 								<section
 									key={group.date}
 									className="grid gap-5 py-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8"
@@ -120,10 +120,8 @@ export function ChangelogPage() {
 											{group.label}
 										</h3>
 										<div className="mt-3 flex flex-wrap gap-1.5">
-											{group.registryVersions.map((version, index) => (
-												<Badge
-													key={version}
-													variant={version === registry.selectedVersion ? 'secondary' : 'outline'}>
+											{group.registryVersions.map((version) => (
+												<Badge key={version} variant={version === registry.selectedVersion ? 'secondary' : 'outline'}>
 													Radix UI v{version}
 												</Badge>
 											))}
@@ -144,7 +142,7 @@ export function ChangelogPage() {
 													</Badge>
 												</div>
 												<ul className="space-y-3">
-													{category.entries.map((entry, index) => (
+													{category.entries.map((entry) => (
 														<li key={entry.id} className="space-x-1 text-sm leading-relaxed">
 															<span className="font-medium">{entry.title}:</span>
 															<span className="text-muted-foreground">{entry.description}</span>
@@ -200,7 +198,7 @@ export function ChangelogPage() {
 																	<h5 className="mb-2 text-sm font-medium">Added components</h5>
 																	{comparison.added.length ? (
 																		<ul className="space-y-1.5">
-																			{comparison.added.map((componentId, index) => (
+																			{comparison.added.map((componentId) => (
 																				<li key={componentId} className="text-sm">
 																					<code>{componentId}</code>
 																				</li>
@@ -214,7 +212,7 @@ export function ChangelogPage() {
 																	<h5 className="mb-2 text-sm font-medium">Updated components</h5>
 																	{comparison.updated.length ? (
 																		<ul className="space-y-1.5">
-																			{comparison.updated.map((componentId, index) => (
+																			{comparison.updated.map((componentId) => (
 																				<li key={componentId} className="text-sm">
 																					<code>{componentId}</code>
 																				</li>
@@ -228,7 +226,7 @@ export function ChangelogPage() {
 																	<h5 className="mb-2 text-sm font-medium">Removed components</h5>
 																	{comparison.removed.length ? (
 																		<ul className="space-y-1.5">
-																			{comparison.removed.map((componentId, index) => (
+																			{comparison.removed.map((componentId) => (
 																				<li key={componentId} className="text-sm">
 																					<code>{componentId}</code>
 																				</li>

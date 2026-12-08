@@ -38,7 +38,7 @@ export function ColorTypeSelector({ select }: { select?: (value: ColorType) => v
 				</DropdownMenuTrigger>
 				<DropdownMenuContent className="w-56">
 					<DropdownMenuGroup>
-						{colorTypes.map((color, index) => (
+						{colorTypes.map((color) => (
 							<DropdownMenuCheckboxItem
 								key={color.value}
 								checked={selectedColorType === color.value}

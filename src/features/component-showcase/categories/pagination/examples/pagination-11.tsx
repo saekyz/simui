@@ -17,7 +17,7 @@ const pages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 export function Pagination11() {
 	const { page: _pageQuery, pageLink, setPage } = usePageQuery();
 	const currentPage = _pageQuery ?? 1;
-	const totalPages = pages.length;
+	const _totalPages = pages.length;
 	const computedPreviousClass = navButtonClass(currentPage <= 1);
 	const computedNextClass = navButtonClass(currentPage >= pages.length);
 	function navButtonClass(isDisabled: boolean): string {
@@ -49,7 +49,7 @@ export function Pagination11() {
 								</SelectTrigger>
 								<SelectContent>
 									<SelectGroup>
-										{pages.map((pageSize, index) => (
+										{pages.map((pageSize) => (
 											<SelectItem key={pageSize} value={String(pageSize)}>
 												Page {pageSize}
 											</SelectItem>

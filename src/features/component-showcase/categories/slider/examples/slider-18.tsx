@@ -118,7 +118,7 @@ export function Slider18() {
 						</td>
 						<th className="text-muted-foreground border-0 pb-2 text-left text-xs font-normal">
 							<div className="text-muted-foreground mt-3 flex w-full items-center justify-between gap-1 px-3 text-xs font-medium">
-								{ticks.map((tick, index) => (
+								{ticks.map((tick) => (
 									<span key={tick} className="flex w-0 flex-col items-center justify-center gap-2">
 										<span className={cn({ 'opacity-0': tick % skipInterval !== 0 })}>{valueLabels[tick]}</span>
 										<span className={cn('bg-muted-foreground/70 h-1 w-px', { 'h-0.5!': tick % skipInterval !== 0 })} />

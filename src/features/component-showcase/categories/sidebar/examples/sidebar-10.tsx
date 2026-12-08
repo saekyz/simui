@@ -208,7 +208,7 @@ export function Sidebar10({ showFullscreenButton = true }: { showFullscreenButto
 							</div>
 							<h2 className="text-lg">Product Designer</h2>
 							<div className="flex -space-x-2">
-								{teammates.map((teammate, index) => (
+								{teammates.map((teammate) => (
 									<Avatar key={teammate.name} className="border-sidebar size-7 border-2">
 										<AvatarImage src={teammate.avatar} alt={teammate.name} />
 										<AvatarFallback>{teammate.initials}</AvatarFallback>
@@ -228,7 +228,7 @@ export function Sidebar10({ showFullscreenButton = true }: { showFullscreenButto
 					<SidebarContent>
 						<SidebarGroup className="pl-5">
 							<SidebarMenu>
-								{sidebarItems.map((item, index) => (
+								{sidebarItems.map((item) => (
 									<SidebarMenuItem key={item.id}>
 										<SidebarMenuButton
 											type="button"
@@ -298,7 +298,7 @@ export function Sidebar10({ showFullscreenButton = true }: { showFullscreenButto
 						<div className="bg-background flex min-h-0 w-full flex-col overflow-hidden rounded-4xl shadow-sm">
 							<span className="px-6 py-4 text-lg">Applicants</span>
 							<div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-hidden px-4 pb-4 lg:grid-cols-2 xl:grid-cols-3">
-								{applicantColumns.map((column, index) => (
+								{applicantColumns.map((column) => (
 									<section
 										key={column.id}
 										className="bg-sidebar flex min-h-0 flex-col gap-4 overflow-hidden rounded-2xl border shadow-xs">
@@ -309,7 +309,7 @@ export function Sidebar10({ showFullscreenButton = true }: { showFullscreenButto
 										</div>
 										<ScrollArea className="min-h-0 flex-1 rounded-none">
 											<div className="flex flex-col gap-3 px-4 pb-4">
-												{column.people.map((person, index) => (
+												{column.people.map((person) => (
 													<article
 														key={person.id}
 														className="bg-background flex w-full flex-col gap-3 rounded-4xl p-4"

@@ -40,7 +40,7 @@ export function Accordion03() {
 			<div className="space-y-4">
 				<h2 className="text-xl font-bold">W/ left chevron</h2>
 				<Accordion type="single">
-					{items.map((item, index) => (
+					{items.map((item) => (
 						<AccordionItem key={item.id}>
 							<AccordionPrimitive.Header className="flex">
 								<AccordionPrimitive.Trigger

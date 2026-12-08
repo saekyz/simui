@@ -229,5 +229,15 @@ export function useFileDragDrop(options: FileDragDropOptions = {}) {
 
 	const dropzoneClassName = disabled ? 'opacity-50 pointer-events-none' : isDragging ? cn(dragClass) : '';
 
-	return { state, files: state.files, errors: state.errors, isDragging, addFiles, removeFile, clearFiles, rootProps, dropzoneClassName };
+	return {
+		state,
+		files: state.files,
+		errors: state.errors,
+		isDragging,
+		addFiles,
+		removeFile,
+		clearFiles,
+		rootProps,
+		dropzoneClassName,
+	};
 }

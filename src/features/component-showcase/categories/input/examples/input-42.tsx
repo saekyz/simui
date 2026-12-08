@@ -4,7 +4,7 @@ import { MinusIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export function Input42() {
-	const [otpValue, setOtpValue] = useState<string>('');
+	const [otpValue] = useState<string>('');
 	return (
 		<div className="w-full max-w-[350px]">
 			<Label className="mb-2 text-sm" htmlFor="input-42">

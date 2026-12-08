@@ -153,7 +153,7 @@ function Sidebar06Content({ showFullscreenButton = true }: { showFullscreenButto
 					<SidebarGroup>
 						<SidebarGroupLabel>Navigation</SidebarGroupLabel>
 						<SidebarMenu>
-							{primaryNavigation.map((item, index) => (
+							{primaryNavigation.map((item) => (
 								<SidebarMenuItem key={item.id}>
 									<SidebarMenuButton
 										type="button"
@@ -177,7 +177,7 @@ function Sidebar06Content({ showFullscreenButton = true }: { showFullscreenButto
 						<SidebarGroupLabel>Favorites</SidebarGroupLabel>
 						{favorites.length ? (
 							<SidebarMenu>
-								{favorites.map((shortcut, index) => (
+								{favorites.map((shortcut) => (
 									<SidebarMenuItem key={shortcut.id}>
 										<SidebarMenuButton
 											type="button"
@@ -220,7 +220,7 @@ function Sidebar06Content({ showFullscreenButton = true }: { showFullscreenButto
 					<SidebarGroup className="group-data-[collapsible=icon]:hidden">
 						<SidebarGroupLabel>Recent</SidebarGroupLabel>
 						<SidebarMenu>
-							{recentItems.map((item, index) => (
+							{recentItems.map((item) => (
 								<SidebarMenuItem key={item.id}>
 									<SidebarMenuButton
 										type="button"
@@ -238,7 +238,7 @@ function Sidebar06Content({ showFullscreenButton = true }: { showFullscreenButto
 						<SidebarGroupLabel>Suggested</SidebarGroupLabel>
 						{suggested.length ? (
 							<SidebarMenu>
-								{suggested.map((shortcut, index) => (
+								{suggested.map((shortcut) => (
 									<SidebarMenuItem key={shortcut.id}>
 										<SidebarMenuButton
 											className="h-fit px-2 py-1.5"
@@ -319,7 +319,7 @@ function Sidebar06Content({ showFullscreenButton = true }: { showFullscreenButto
 											className="bg-background -mx-px -mb-px flex flex-col gap-0 rounded-b-xl border border-t-0 p-2 pt-0 text-sm font-medium"
 											value={selectedAccountEmail}
 											onValueChange={setSelectedAccountEmail}>
-											{accounts.map((account, index) => (
+											{accounts.map((account) => (
 												<Label
 													key={account.email}
 													className="hover:bg-muted/70 flex items-start gap-2 rounded-lg p-2"

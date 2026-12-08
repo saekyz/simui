@@ -2,7 +2,17 @@ import type { BundledLanguage, BundledTheme, Highlighter } from 'shiki/bundle/we
 
 export type CodePreviewLanguage = 'tsx' | 'ts' | 'js' | 'jsx' | 'css' | 'json' | 'sh' | 'html' | 'text';
 
-const SUPPORTED_LANGUAGES = new Set<CodePreviewLanguage>(['tsx', 'ts', 'js', 'jsx', 'css', 'json', 'sh', 'html', 'text']);
+const SUPPORTED_LANGUAGES = new Set<CodePreviewLanguage>([
+	'tsx',
+	'ts',
+	'js',
+	'jsx',
+	'css',
+	'json',
+	'sh',
+	'html',
+	'text',
+]);
 const SHIKI_LANGUAGES: BundledLanguage[] = ['tsx', 'ts', 'js', 'jsx', 'css', 'json', 'sh', 'html'];
 const SHIKI_THEMES: BundledTheme[] = ['github-light', 'github-dark'];
 

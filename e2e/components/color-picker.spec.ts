@@ -15,7 +15,7 @@ async function openColorPicker(page: Page): Promise<{ picker: Locator; trigger: 
 	const trigger = card.getByRole('button', { name: 'Open color picker' });
 	await trigger.click();
 
-	const picker = page.locator('.cdk-overlay-container sim-color-picker');
+	const picker = page.locator('[data-slot=popover-content] [data-slot=color-picker]');
 	await expect(picker).toBeVisible();
 	return { picker, trigger };
 }
@@ -177,7 +177,7 @@ test.describe('Color Picker', () => {
 		await hue.press('ArrowRight');
 		await expect.poll(async () => Number(await hue.getAttribute('aria-valuenow'))).toBeGreaterThan(initialHue);
 
-		const opacityTrack = opacity.locator('xpath=..').locator('[brnslidertrack], [brnSliderTrack]');
+		const opacityTrack = opacity.locator('xpath=..').locator('[data-slot=slider-track]');
 		await opacityTrack.scrollIntoViewIfNeeded();
 		const trackBox = await opacityTrack.boundingBox();
 		expect(trackBox).not.toBeNull();

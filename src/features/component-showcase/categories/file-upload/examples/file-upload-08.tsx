@@ -15,7 +15,7 @@ const maxSize = 10 * 1024 * 1024;
 
 export function FileUpload08() {
 	const [filesState, setFilesState] = useState<FileUploadState | null>(null);
-	const [initialFiles, setInitialFiles] = useState<FileMetadata[]>([
+	const [initialFiles] = useState<FileMetadata[]>([
 		{
 			url: '/assets/backgrounds/bg-03.jpg',
 			name: 'background-01.jpg',
@@ -46,7 +46,7 @@ export function FileUpload08() {
 	function onFileStateChange(event: FileUploadState): void {
 		setFilesState(event);
 	}
-	function removeAllFiles(): void {
+	function _removeAllFiles(): void {
 		fileUploadDirective?.clearFiles();
 	}
 	function onRemoveImage(id: string): void {
@@ -74,7 +74,7 @@ export function FileUpload08() {
 					</div>
 					{files.length > 0 ? (
 						<div className="flex flex-col gap-2" role="list" aria-label="Uploaded files">
-							{files.map((file, idx) => (
+							{files.map((file) => (
 								<Attachment key={file.id} className="bg-muted w-full" size="sm" role="listitem">
 									<AttachmentContent className="flex items-center gap-2">
 										<PaperclipIcon className="size-4" />
@@ -100,7 +100,7 @@ export function FileUpload08() {
 			</div>
 			{errors.length > 0 ? (
 				<>
-					{errors.map((error, index) => (
+					{errors.map((error) => (
 						<span key={error} className="text-destructive mt-2 flex items-center gap-1 text-xs">
 							<CircleAlertIcon className="size-3 shrink-0" /> {error}
 						</span>

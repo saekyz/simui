@@ -80,7 +80,7 @@ export function Select34() {
 								<CommandEmpty>No results found.</CommandEmpty>
 								<CommandList>
 									<CommandGroup>
-										{frameworks.map((framework, index) => (
+										{frameworks.map((framework) => (
 											<CommandItem
 												key={framework.value}
 

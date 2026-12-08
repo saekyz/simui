@@ -24,7 +24,7 @@ export function Radio12() {
 	return (
 		<div className="w-full">
 			<RadioGroup className="grid grid-cols-3 justify-between gap-3 text-sm font-medium" defaultValue="card">
-				{items.map((item, index) => (
+				{items.map((item) => (
 					<div
 						key={item.id}
 						className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full rounded-md border shadow-xs outline-none">

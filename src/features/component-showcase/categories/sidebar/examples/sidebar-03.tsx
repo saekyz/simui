@@ -159,7 +159,7 @@ function Sidebar03Content({ showFullscreenButton = true }: { showFullscreenButto
 					<SidebarContent>
 						<SidebarGroup>
 							<SidebarMenu>
-								{sidebarItems.map((item, index) => (
+								{sidebarItems.map((item) => (
 									<SidebarMenuItem key={item.title} className="flex justify-center">
 										<SidebarMenuButton
 											type="button"
@@ -229,7 +229,7 @@ function Sidebar03Content({ showFullscreenButton = true }: { showFullscreenButto
 												className="bg-background -mx-px -mb-px flex flex-col gap-0 rounded-b-xl border border-t-0 p-2 pt-0 text-sm font-medium"
 												value={selectedAccountEmail}
 												onValueChange={setSelectedAccountEmail}>
-												{accounts.map((account, index) => (
+												{accounts.map((account) => (
 													<Label
 														key={account.email}
 														className="hover:bg-muted/70 flex items-start gap-2 rounded-lg p-2"
@@ -293,7 +293,7 @@ function Sidebar03Content({ showFullscreenButton = true }: { showFullscreenButto
 										<h3 className="text-lg font-semibold">{activeItem.title}</h3>
 										<nav aria-label={activeItem.title + ' navigation'}>
 											<ul className="flex flex-col gap-1">
-												{activeItem.items.map((subItem, index) => (
+												{activeItem.items.map((subItem) => (
 													<li key={subItem.title}>
 														<a
 															className="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-sidebar-ring flex h-9 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors duration-150 ease-in-out outline-none focus-visible:ring-2 motion-reduce:transition-none"

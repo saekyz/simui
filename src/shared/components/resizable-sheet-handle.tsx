@@ -17,7 +17,10 @@ function maximumWidthPercent(viewportWidth: number): number {
 
 function minimumWidthPercent(viewportWidth: number): number {
 	if (!viewportWidth) return MIN_WIDTH_PERCENT;
-	return Math.min(maximumWidthPercent(viewportWidth), Math.max(MIN_WIDTH_PERCENT, (MIN_WIDTH_PX / viewportWidth) * 100));
+	return Math.min(
+		maximumWidthPercent(viewportWidth),
+		Math.max(MIN_WIDTH_PERCENT, (MIN_WIDTH_PX / viewportWidth) * 100),
+	);
 }
 
 /** Drag/keyboard handle that resizes its parent sheet and persists the width. */

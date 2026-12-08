@@ -48,7 +48,7 @@ export function Input54() {
 				}}
 			/>
 			<div className="flex w-full flex-row flex-wrap gap-1 py-2">
-				{tags.map((tag, index) => (
+				{tags.map((tag) => (
 					<span
 						key={tag.id}
 						className="text-secondary-foreground animate-fadeIn bg-background border-input hover:bg-background relative inline-flex h-7 cursor-default items-center rounded-md border border-solid ps-2 pe-7 pl-2 text-xs font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:animate-none motion-reduce:transition-none">

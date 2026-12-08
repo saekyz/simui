@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { Check, ChevronRight } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { DropdownMenu as DropdownMenuPrimitive } from 'radix-ui';
 import * as React from 'react';
 
@@ -174,9 +174,6 @@ export function DropdownMenuSubTrigger({
 			className={cn(dropdownMenuItemClass, 'data-open:bg-accent data-open:text-accent-foreground', className)}
 			{...props}>
 			{children}
-			<span className="ms-auto flex items-center justify-center">
-				<ChevronRight className="text-[length:--spacing(4)] rtl:rotate-180" />
-			</span>
 		</DropdownMenuPrimitive.SubTrigger>
 	);
 }

@@ -7,7 +7,7 @@ export function Button51() {
 	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 	const [fileName, setFileName] = useState<string | null>(null);
 	const fileInputRef = useRef<HTMLInputElement>(null);
-	const buttonLabel = previewUrl ? 'Change image' : 'Upload image';
+	const _buttonLabel = previewUrl ? 'Change image' : 'Upload image';
 	function onFileSelected(event: React.SyntheticEvent): void {
 		const input = event.target as HTMLInputElement;
 		if (input.files && input.files.length > 0) {

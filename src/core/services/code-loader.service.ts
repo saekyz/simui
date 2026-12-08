@@ -29,7 +29,9 @@ function registryKey(version: string, componentId: string): string {
 function loadReleaseIndex(version: string): Promise<RegistryReleaseIndex> {
 	let request = indexRequests.get(version);
 	if (!request) {
-		request = getJson(`/registry/releases/${version}.json`).then((value) => validateRegistryReleaseIndex(value, version));
+		request = getJson(`/registry/releases/${version}.json`).then((value) =>
+			validateRegistryReleaseIndex(value, version),
+		);
 		request.catch(() => indexRequests.delete(version));
 		indexRequests.set(version, request);
 	}
@@ -77,7 +79,11 @@ export const codeLoaderService = {
 		return request;
 	},
 
-	preloadComponents(version: string, componentIds: string[], isAvailable: (componentId: string) => boolean = () => true): void {
+	preloadComponents(
+		version: string,
+		componentIds: string[],
+		isAvailable: (componentId: string) => boolean = () => true,
+	): void {
 		if (typeof window === 'undefined' || !isExactRegistryVersion(version)) return;
 		for (const componentId of componentIds) {
 			if (!isAvailable(componentId)) continue;

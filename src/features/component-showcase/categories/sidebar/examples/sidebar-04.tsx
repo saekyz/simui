@@ -162,7 +162,7 @@ function Sidebar04Content({ showFullscreenButton = true }: { showFullscreenButto
 								</DropdownMenuTrigger>
 								<DropdownMenuContent className="min-w-56" side={menuSide}>
 									<DropdownMenuLabel>Workspaces</DropdownMenuLabel>
-									{workspaces.map((workspace, index) => (
+									{workspaces.map((workspace) => (
 										<DropdownMenuItem key={workspace.id} onClick={() => setSelectedWorkspaceId(workspace.id)}>
 											<span className="bg-muted flex size-7 items-center justify-center rounded-md text-xs font-semibold">
 												{workspace.initials}
@@ -242,7 +242,7 @@ function Sidebar04Content({ showFullscreenButton = true }: { showFullscreenButto
 								<SidebarGroup>
 									<SidebarGroupLabel>Favorites</SidebarGroupLabel>
 									<SidebarMenu>
-										{filteredFavorites.map((item, index) => (
+										{filteredFavorites.map((item) => (
 											<SidebarMenuItem key={item.id}>
 												<SidebarMenuButton
 													type="button"
@@ -267,7 +267,7 @@ function Sidebar04Content({ showFullscreenButton = true }: { showFullscreenButto
 								<SidebarGroup>
 									<SidebarGroupLabel>Workspace</SidebarGroupLabel>
 									<SidebarMenu>
-										{filteredWorkspaceItems.map((item, index) => (
+										{filteredWorkspaceItems.map((item) => (
 											<SidebarMenuItem key={item.id}>
 												<SidebarMenuButton
 													type="button"
@@ -292,7 +292,7 @@ function Sidebar04Content({ showFullscreenButton = true }: { showFullscreenButto
 								<SidebarGroup className="group-data-[collapsible=icon]:hidden">
 									<SidebarGroupLabel>Recent projects</SidebarGroupLabel>
 									<SidebarMenu>
-										{filteredRecentItems.map((item, index) => (
+										{filteredRecentItems.map((item) => (
 											<SidebarMenuItem key={item.id}>
 												<SidebarMenuButton
 													type="button"
@@ -328,7 +328,7 @@ function Sidebar04Content({ showFullscreenButton = true }: { showFullscreenButto
 					<div className="group-data-[collapsible=icon]:hidden">
 						<div className="flex items-center justify-between px-2 pb-2">
 							<div className="flex -space-x-2">
-								{teammates.map((teammate, index) => (
+								{teammates.map((teammate) => (
 									<Avatar key={teammate.name} className="border-sidebar size-7 border-2">
 										<AvatarImage src={teammate.avatar} alt={teammate.name} />
 										<AvatarFallback>{teammate.initials}</AvatarFallback>
@@ -386,7 +386,7 @@ function Sidebar04Content({ showFullscreenButton = true }: { showFullscreenButto
 											className="bg-background -mx-px -mb-px flex flex-col gap-0 rounded-b-xl border border-t-0 p-2 pt-0 text-sm font-medium"
 											value={selectedAccountEmail}
 											onValueChange={setSelectedAccountEmail}>
-											{accounts.map((account, index) => (
+											{accounts.map((account) => (
 												<Label
 													key={account.email}
 													className="hover:bg-muted/70 flex items-start gap-2 rounded-lg p-2"

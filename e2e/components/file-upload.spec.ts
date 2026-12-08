@@ -5,7 +5,7 @@ import { expect, test } from '../fixtures/base.fixture';
 import { componentPreview, expectPreviewScreenshot, snapshotVariants } from '../utils/visual.helpers';
 
 const TEST_IMAGE_NAME = 'bg-01.jpg';
-const TEST_IMAGE_PATH = join(process.cwd(), 'src/assets/backgrounds', TEST_IMAGE_NAME);
+const TEST_IMAGE_PATH = join(process.cwd(), 'public/assets/backgrounds', TEST_IMAGE_NAME);
 
 const TEST_FILES = [
 	{

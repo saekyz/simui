@@ -1,3 +1,3 @@
 export * from './color-label.utils';
-export * from './shadow.utils';
 export * from './formatters';
+export * from './shadow.utils';

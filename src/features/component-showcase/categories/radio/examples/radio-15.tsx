@@ -27,7 +27,7 @@ export function Radio15() {
 			<div className="flex flex-col gap-4">
 				<span className="text-sm">Choose a plan</span>
 				<RadioGroup className="flex flex-col justify-between gap-0 -space-y-px text-sm font-medium" defaultValue="plus">
-					{items.map((item, index) => (
+					{items.map((item) => (
 						<div
 							key={item.id}
 							className="border-input has-data-[state=checked]:border-primary/50 has-data-[state=checked]:bg-accent relative flex w-full border shadow-xs outline-none first:rounded-t-md last:rounded-b-md has-data-[state=checked]:z-10">

@@ -23,7 +23,7 @@ export function Radio14() {
 			<div className="flex flex-col gap-4">
 				<span className="text-sm">Server location</span>
 				<RadioGroup className="grid grid-cols-3 justify-between gap-2 text-sm font-medium" defaultValue="usa">
-					{items.map((item, index) => (
+					{items.map((item) => (
 						<div
 							key={item.id}
 							className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full rounded-md border shadow-xs outline-none">

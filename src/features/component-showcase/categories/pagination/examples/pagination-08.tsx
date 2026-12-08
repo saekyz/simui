@@ -90,7 +90,7 @@ export function Pagination08() {
 			'rounded-s-none',
 		);
 	})();
-	function generatePageStyle(page: number): string {
+	function _generatePageStyle(page: number): string {
 		return cn('rounded-none shadow-none focus-visible:z-10', currentPage === page ? 'bg-accent ' : '');
 	}
 	function generateEllipsisStyle(): string {
@@ -118,7 +118,7 @@ export function Pagination08() {
 							<PaginationEllipsis className={cn(generateEllipsisStyle())} />
 						</PaginationItem>
 					) : null}
-					{paginationRange.pages.map((page, index) => (
+					{paginationRange.pages.map((page) => (
 						<PaginationItem key={page}>
 							<PaginationLink {...pageLink(page)}>
 								<Button

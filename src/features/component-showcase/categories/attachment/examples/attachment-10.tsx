@@ -21,7 +21,7 @@ export function Attachment10() {
 		<div className="block w-full max-w-[600px]">
 			<div className="grid grid-cols-2 gap-4 md:grid-cols-3" role="list" aria-label="Image attachments">
 				{attachments.length ? (
-					attachments.map((attachment, index) => (
+					attachments.map((attachment) => (
 						<Attachment
 							key={attachment.id}
 							className="relative aspect-square min-w-0 overflow-visible rounded-3xl border-0 bg-transparent p-0 shadow-none"

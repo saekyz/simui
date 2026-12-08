@@ -36,7 +36,9 @@ export function Cropper({
 }
 
 export function CropperDescription({ className, ...props }: React.ComponentProps<typeof CropperPrimitive.Description>) {
-	return <CropperPrimitive.Description data-slot="cropper-description" className={cn('sr-only', className)} {...props} />;
+	return (
+		<CropperPrimitive.Description data-slot="cropper-description" className={cn('sr-only', className)} {...props} />
+	);
 }
 
 export function CropperImage({ className, ...props }: React.ComponentProps<typeof CropperPrimitive.Image>) {

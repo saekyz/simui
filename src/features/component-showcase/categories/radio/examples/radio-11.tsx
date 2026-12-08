@@ -24,7 +24,7 @@ export function Radio11() {
 	return (
 		<div>
 			<RadioGroup className="grid grid-cols-2 justify-between gap-3 text-sm font-medium" defaultValue="frame">
-				{items.map((item, index) => (
+				{items.map((item) => (
 					<div
 						key={item.id}
 						className="border-input has-data-[state=checked]:border-primary/50 relative flex w-full items-start gap-2 rounded-md border shadow-xs outline-none">

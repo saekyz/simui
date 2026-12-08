@@ -3,7 +3,7 @@ const path = require('node:path');
 
 const SITE_ORIGIN = 'https://simui.dev';
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
-const CATEGORY_CATALOG = path.join(process.cwd(), 'src/app/features/component-showcase/category-catalog.ts');
+const CATEGORY_CATALOG = path.join(process.cwd(), 'src/features/component-showcase/category-catalog.ts');
 const OUTPUT_PATH = path.join(PUBLIC_DIR, 'sitemap.xml');
 
 const STATIC_ROUTES = [

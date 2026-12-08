@@ -52,9 +52,9 @@ export function Card12() {
 	});
 	const [amountSlot, setAmountSlot] = useState({ key: 0, amount: 80 });
 	const [badgeSlot, setBadgeSlot] = useState({ key: 0, sendCode: 'VND', rate: '0.00004', getCode: 'USD' });
-	const sendCurrency = sendSlot.currency;
+	const _sendCurrency = sendSlot.currency;
 	const getCurrency = getSlot.currency;
-	const formattedRate = (() => {
+	const _formattedRate = (() => {
 		const rate = sendSlot.currency.rateToVND / getSlot.currency.rateToVND;
 		return new Intl.NumberFormat('en', { maximumSignificantDigits: 4 }).format(rate);
 	})();
@@ -121,7 +121,7 @@ export function Card12() {
 								<span className="invisible whitespace-nowrap" aria-hidden="true">
 									1 {badgeSlot.sendCode} = {badgeSlot.rate} {badgeSlot.getCode}
 								</span>
-								{[badgeSlot].map((slot, index) => (
+								{[badgeSlot].map((slot) => (
 									<span key={slot.key} className="absolute inset-0 flex items-center whitespace-nowrap">
 										1 {slot.sendCode} = {slot.rate} {slot.getCode}
 									</span>
@@ -142,14 +142,14 @@ export function Card12() {
 							<div className="bg-background flex items-center gap-1 rounded-full border px-3 py-2">
 								<div className="relative overflow-hidden">
 									<div className="invisible grid" aria-hidden="true">
-										{currencies.map((c, index) => (
+										{currencies.map((c) => (
 											<span key={c.code} className="col-start-1 row-start-1 flex items-center gap-1 whitespace-nowrap">
 												<span className="size-5" />
 												<span className="ml-2 text-lg font-semibold">{c.code}</span>
 											</span>
 										))}
 									</div>
-									{[sendSlot].map((slot, index) => (
+									{[sendSlot].map((slot) => (
 										<div key={slot.key} className="absolute inset-0 flex items-center gap-1 whitespace-nowrap">
 											{slot.currency.flag ? (
 												<img
@@ -186,7 +186,7 @@ export function Card12() {
 											sendAmountSlot.decimals,
 										)}
 									</span>
-									{[sendAmountSlot].map((slot, index) => (
+									{[sendAmountSlot].map((slot) => (
 										<span
 											key={slot.key}
 											className="absolute inset-0 flex items-center justify-end text-right text-2xl whitespace-nowrap tabular-nums">
@@ -208,14 +208,14 @@ export function Card12() {
 							<div className="bg-background flex items-center gap-1 rounded-full border px-3 py-2">
 								<div className="relative overflow-hidden">
 									<div className="invisible grid" aria-hidden="true">
-										{currencies.map((c, index) => (
+										{currencies.map((c) => (
 											<span key={c.code} className="col-start-1 row-start-1 flex items-center gap-1 whitespace-nowrap">
 												<span className="size-5" />
 												<span className="ml-2 text-lg font-semibold">{c.code}</span>
 											</span>
 										))}
 									</div>
-									{[getSlot].map((slot, index) => (
+									{[getSlot].map((slot) => (
 										<div key={slot.key} className="absolute inset-0 flex items-center gap-1 whitespace-nowrap">
 											{slot.currency.flag ? (
 												<img
@@ -247,7 +247,7 @@ export function Card12() {
 									<span className="invisible text-2xl whitespace-nowrap tabular-nums" aria-hidden="true">
 										{formatCurrency(amountSlot.amount, getCurrency.code, 'symbol-narrow', getCurrency.decimals)}
 									</span>
-									{[amountSlot].map((slot, index) => (
+									{[amountSlot].map((slot) => (
 										<span
 											key={slot.key}
 											className="absolute inset-0 flex items-center justify-end text-right text-2xl whitespace-nowrap tabular-nums">

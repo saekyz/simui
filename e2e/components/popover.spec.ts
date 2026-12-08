@@ -5,7 +5,7 @@ import { componentPreview, snapshotVariants, waitForRenderedMedia } from '../uti
 
 async function getPopoverTrigger(card: Locator, id: string): Promise<Locator> {
 	const variantHost = card.locator(`sim-${id}`);
-	const triggerByDirective = variantHost.locator('[hlmPopoverTrigger]').first();
+	const triggerByDirective = variantHost.locator('[data-slot=popover-trigger]').first();
 	if ((await triggerByDirective.count()) > 0) {
 		return triggerByDirective;
 	}

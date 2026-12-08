@@ -7,9 +7,7 @@ const maxDate = new Date(2030, 11, 31);
 
 export function Calendar09() {
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
-	const [_captionLayout, setCaptionLayout] = useState<'dropdown' | 'label' | 'dropdown-months' | 'dropdown-years'>(
-		'dropdown-years',
-	);
+	const [_captionLayout] = useState<'dropdown' | 'label' | 'dropdown-months' | 'dropdown-years'>('dropdown-years');
 	return (
 		<div>
 			<CardContent className="relative rounded-2xl border p-0">

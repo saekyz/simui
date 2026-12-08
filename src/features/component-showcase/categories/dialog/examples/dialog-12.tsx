@@ -48,7 +48,7 @@ export function Dialog12() {
 	function resendCode(): void {
 		resetCountdown();
 	}
-	function resendOtp(): void {
+	function _resendOtp(): void {
 		resetCountdown();
 	}
 	function resetCountdown(): void {

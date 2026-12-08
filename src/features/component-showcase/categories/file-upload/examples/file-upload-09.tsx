@@ -31,7 +31,7 @@ const maxFiles = 10;
 
 export function FileUpload09() {
 	const [filesState, setFilesState] = useState<FileUploadState | null>(null);
-	const [initialFiles, setInitialFiles] = useState<FileMetadata[]>([
+	const [initialFiles] = useState<FileMetadata[]>([
 		{
 			url: '/assets/backgrounds/bg-03.jpg',
 			name: 'background-01.jpg',
@@ -128,7 +128,7 @@ export function FileUpload09() {
 					{files.length > 0 ? (
 						<>
 							<div className="flex flex-col gap-2" role="list" aria-label="Uploaded files">
-								{files.map((file, idx) => (
+								{files.map((file) => (
 									<Attachment key={file.id} className="w-full" role="listitem">
 										<AttachmentMedia>
 											{createElement(getFileIcon(file), { className: 'size-4 shrink-0 opacity-60' })}
@@ -172,7 +172,7 @@ export function FileUpload09() {
 			</div>
 			{errors.length > 0 ? (
 				<>
-					{errors.map((error, index) => (
+					{errors.map((error) => (
 						<span key={error} className="text-destructive mt-2 flex items-center gap-1 text-xs">
 							<CircleAlertIcon className="size-3 shrink-0" /> {error}
 						</span>

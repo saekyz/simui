@@ -11,7 +11,16 @@ type SimSliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
  * Tall slider with its label and value drawn inside the track. The range "thumb" bar fades
  * when it would overlap the label or the value.
  */
-export function SimSlider({ className, label, value, defaultValue, onValueChange, min = 0, max = 100, ...props }: SimSliderProps) {
+export function SimSlider({
+	className,
+	label,
+	value,
+	defaultValue,
+	onValueChange,
+	min = 0,
+	max = 100,
+	...props
+}: SimSliderProps) {
 	const [internal, setInternal] = React.useState<number[]>(defaultValue ?? [min]);
 	const values = value ?? internal;
 	const trackRef = React.useRef<HTMLSpanElement>(null);
@@ -55,7 +64,9 @@ export function SimSlider({ className, label, value, defaultValue, onValueChange
 			)}
 			{...props}>
 			<div className="relative flex w-full items-center group-data-vertical:w-auto group-data-vertical:flex-col">
-				<SliderPrimitive.Track ref={trackRef} className="bg-muted relative h-9 w-full grow overflow-hidden rounded-[8px]">
+				<SliderPrimitive.Track
+					ref={trackRef}
+					className="bg-muted relative h-9 w-full grow overflow-hidden rounded-[8px]">
 					<div className="absolute top-1/2 z-2 flex w-full -translate-y-1/2 justify-between px-4">
 						<div ref={labelRef} className="text-muted-foreground font-medium">
 							{label}

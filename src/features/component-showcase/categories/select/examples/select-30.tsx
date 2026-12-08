@@ -41,7 +41,7 @@ export function Select30() {
 						<SelectContent className="[&_*[role=option]>span>svg]:text-muted-foreground/80 [&_*[role=option]]:ps-2 [&_*[role=option]]:pe-8 [&_*[role=option]>span]:start-auto [&_*[role=option]>span]:end-2 [&_*[role=option]>span]:flex [&_*[role=option]>span]:items-center [&_*[role=option]>span]:gap-2 [&_*[role=option]>span>svg]:shrink-0">
 							<SelectGroup>
 								<SelectLabel>Marketing team</SelectLabel>
-								{options.map((option, index) => (
+								{options.map((option) => (
 									<SelectItem key={option.label} value={option.value!}>
 										<span className="flex items-center gap-2">
 											<img className="size-5 rounded" src={'/assets/avatars/' + option.avatarUrl} alt={option.label} />

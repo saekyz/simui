@@ -28,7 +28,7 @@ export function FileUpload03() {
 	function onFileStateChange(event: FileUploadState): void {
 		setFilesState(event);
 	}
-	function removeAllFiles(): void {
+	function _removeAllFiles(): void {
 		fileUploadDirective?.clearFiles();
 	}
 	function onRemoveImage(id: string): void {

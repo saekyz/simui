@@ -50,7 +50,7 @@ export function FieldHear() {
 									Select the option that best describes how you heard about us.
 								</FieldDescription>
 								<FieldGroup className="flex flex-row flex-wrap gap-2 [--radius:9999rem]">
-									{_options.map((option, index) => (
+									{_options.map((option) => (
 										<FieldLabel key={option.value} className="w-fit!" htmlFor={uniqueId(option.value)}>
 											<Field
 												className="gap-1.5 overflow-hidden px-3! py-1.5! transition-all duration-100 ease-linear group-has-data-[state=checked]/field-label:px-2! motion-reduce:transition-none"

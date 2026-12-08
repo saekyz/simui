@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 export function Dialog35() {
 	const [purchaseSeats, setPurchaseSeats] = useState(28);
-	const [pricePerSeat, setPricePerSeat] = useState(10);
+	const [pricePerSeat] = useState(10);
 	const [open, setOpen] = useState(false);
 	const totalPrice = purchaseSeats * pricePerSeat;
 	function increaseSeats(): void {

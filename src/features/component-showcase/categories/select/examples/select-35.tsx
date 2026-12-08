@@ -89,7 +89,7 @@ export function Select35() {
 								<CommandEmpty>No results found.</CommandEmpty>
 								<CommandList>
 									<CommandGroup>
-										{formattedTimezones.map((timezone, index) => (
+										{formattedTimezones.map((timezone) => (
 											<CommandItem
 												key={timezone.value}
 

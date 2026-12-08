@@ -321,7 +321,9 @@ export function EventDialog({
 								{rangeError && (
 									<div className="bg-destructive/15 text-destructive rounded-md px-3 py-2 text-sm">{rangeError}</div>
 								)}
-								<Label htmlFor="is-default" className="text-muted-foreground flex items-center gap-2 text-sm font-normal">
+								<Label
+									htmlFor="is-default"
+									className="text-muted-foreground flex items-center gap-2 text-sm font-normal">
 									<Checkbox
 										id="is-default"
 										className="border-input"
@@ -395,7 +397,13 @@ export type EventCalendarProps = {
 };
 
 /** Month / week / day / agenda event calendar with drag & drop and a create/edit dialog. */
-export function EventCalendar({ initialView = 'month', events = [], onEventUpdate, onEventAdded, className }: EventCalendarProps) {
+export function EventCalendar({
+	initialView = 'month',
+	events = [],
+	onEventUpdate,
+	onEventAdded,
+	className,
+}: EventCalendarProps) {
 	const [currentDate, setCurrentDate] = React.useState(() => new Date());
 	const [view, setView] = React.useState<CalendarView>(initialView);
 	const dialogRef = React.useRef<EventDialogHandle>(null);
@@ -418,7 +426,9 @@ export function EventCalendar({ initialView = 'month', events = [], onEventUpdat
 		if (view === 'week') {
 			const start = startOfWeek(currentDate, { weekStartsOn: 0 });
 			const end = endOfWeek(currentDate, { weekStartsOn: 0 });
-			return isSameMonth(start, end) ? format(start, 'MMMM yyyy') : `${format(start, 'MMM')} - ${format(end, 'MMM yyyy')}`;
+			return isSameMonth(start, end)
+				? format(start, 'MMMM yyyy')
+				: `${format(start, 'MMM')} - ${format(end, 'MMM yyyy')}`;
 		}
 		if (view === 'agenda') {
 			const end = addDays(currentDate, AgendaDaysToShow - 1);

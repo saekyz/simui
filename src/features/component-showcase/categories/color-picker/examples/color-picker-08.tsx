@@ -26,7 +26,7 @@ const presets = PRESETS;
 
 export function ColorPicker08() {
 	const [value, setValue] = useState('#404040');
-	const [format, setFormat] = useState<ColorPickerFormat>('hex');
+	const [_format] = useState<ColorPickerFormat>('hex');
 	return (
 		<div>
 			<ColorPicker

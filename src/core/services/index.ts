@@ -13,5 +13,5 @@ export * from './seo.constants';
 export * from './seo.types';
 export * from './shiki-highlighter.service';
 export * from './theme-http.service';
-export * from './theme.service';
 export * from './theme-storage.store';
+export * from './theme.service';

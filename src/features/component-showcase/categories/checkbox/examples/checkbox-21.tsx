@@ -29,7 +29,7 @@ export function Checkbox21() {
 			<fieldset className="space-y-4">
 				<legend className="text-foreground text-sm leading-none font-medium">Days of the week</legend>
 				<div className="flex gap-1.5">
-					{items.map((item, index) => (
+					{items.map((item) => (
 						<Label
 							key={item.value}
 							className="border-input has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-primary-foreground has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex size-9 cursor-pointer flex-col items-center justify-center gap-3 rounded-full border text-center shadow-xs transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none"

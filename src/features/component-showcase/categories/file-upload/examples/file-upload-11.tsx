@@ -25,7 +25,7 @@ const maxFiles = 10;
 
 export function FileUpload11() {
 	const [filesState, setFilesState] = useState<FileUploadState | null>(null);
-	const [initialFiles, setInitialFiles] = useState<FileMetadata[]>([
+	const [initialFiles] = useState<FileMetadata[]>([
 		{
 			name: 'certificate.pdf',
 			size: 312412,
@@ -145,7 +145,7 @@ export function FileUpload11() {
 											</TableRow>
 										</TableHeader>
 										<TableBody>
-											{files.map((file, index) => (
+											{files.map((file) => (
 												<TableRow key={file.id}>
 													<TableCell className="h-12.5 w-[40%] px-3 py-2">
 														<div className="flex items-center gap-2 truncate">
@@ -218,7 +218,7 @@ export function FileUpload11() {
 			</div>
 			{errors.length > 0 ? (
 				<>
-					{errors.map((error, index) => (
+					{errors.map((error) => (
 						<span key={error} className="text-destructive mt-2 flex items-center gap-1 text-xs">
 							<CircleAlertIcon className="size-3 shrink-0" /> {error}
 						</span>

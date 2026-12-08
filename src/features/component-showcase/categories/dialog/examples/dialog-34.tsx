@@ -63,7 +63,7 @@ const countries: Country[] = [
 ];
 
 export function Dialog34() {
-	const [isEmailVerified, setIsEmailVerified] = useState(true);
+	const [isEmailVerified] = useState(true);
 	const [country, setCountry] = useState<Country>(countries[0]!);
 	const [open, setOpen] = useState(false);
 	return (
@@ -238,7 +238,7 @@ export function Dialog34() {
 											</SelectTrigger>
 											<SelectContent>
 												<SelectGroup>
-													{countries.map((country, index) => (
+													{countries.map((country) => (
 														<SelectItem key={country.label} className="gap-2" value={String(country.id)}>
 															<img alt="flag-icon" src={'/assets/flags/' + country.icon} />
 															<span className="text-secondary-foreground text-sm font-medium">{country.label}</span>

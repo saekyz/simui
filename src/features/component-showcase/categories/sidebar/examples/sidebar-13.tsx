@@ -134,7 +134,7 @@ function Sidebar13Content({ showFullscreenButton = true }: { showFullscreenButto
 								</DropdownMenuTrigger>
 								<DropdownMenuContent className="min-w-56" side={menuSide}>
 									<DropdownMenuLabel>Workspaces</DropdownMenuLabel>
-									{workspaces.map((workspace, index) => (
+									{workspaces.map((workspace) => (
 										<DropdownMenuItem key={workspace.id} onClick={() => selectWorkspace(workspace.id)}>
 											<span className={cn(workspace.color)}>
 												<img className="size-full mix-blend-screen" src="/assets/logos/logo-square.svg" alt="SimUI" />
@@ -149,7 +149,7 @@ function Sidebar13Content({ showFullscreenButton = true }: { showFullscreenButto
 						</CardHeader>
 						<Card className="w-full gap-2 rounded-2xl p-2 shadow-none">
 							<CardContent className="flex flex-col gap-3 border-b px-2 pt-2 pb-5">
-								{workspaces.map((workspace, index) => (
+								{workspaces.map((workspace) => (
 									<div
 										key={workspace.id}
 										className="data-active:text-primary text-muted-foreground flex items-center justify-between data-active:font-medium"
@@ -180,7 +180,7 @@ function Sidebar13Content({ showFullscreenButton = true }: { showFullscreenButto
 				<SidebarContent>
 					<SidebarGroup className="pt-0 pl-4">
 						<SidebarMenu className="border-t pt-4">
-							{sidebarItems.map((item, index) => (
+							{sidebarItems.map((item) => (
 								<SidebarMenuItem key={item.id}>
 									<SidebarMenuButton
 										className="hover:bg-background active:bg-background data-active:bg-background opacity-80 data-active:opacity-100 data-active:shadow-xs"

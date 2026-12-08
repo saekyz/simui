@@ -3,7 +3,7 @@ import { expect, test, waitForHydration } from '../fixtures/base.fixture';
 test.describe('Zoneless change detection', () => {
 	test('renders asynchronously highlighted source code', async ({ page }) => {
 		await page.goto('/components/button?full=#button-14');
-		await expect(page.locator('sim-code-preview pre.shiki').last()).toContainText('Button14Component');
+		await expect(page.locator('[data-slot=code-preview] pre.shiki').last()).toContainText('Button14');
 	});
 
 	test('renders the image cropper result after its image and canvas promises resolve', async ({ page }) => {

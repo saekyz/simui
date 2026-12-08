@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 export function Button34() {
 	const [theme, setTheme] = useState<'light' | 'dark'>('light');
-	function changeTheme(): void {
+	function _changeTheme(): void {
 		setTheme(theme === 'light' ? 'dark' : 'light');
 	}
 	return (

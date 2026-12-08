@@ -33,7 +33,7 @@ export function PresetSelector({ presets }: { presets: Preset[] }) {
 						<CommandInput placeholder="Search Presets" />
 						<CommandList>
 							<CommandGroup heading={<>Examples</>}>
-								{presets.map((preset, index) => (
+								{presets.map((preset) => (
 									<CommandItem
 										key={preset.id}
 

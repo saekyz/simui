@@ -21,10 +21,7 @@ afterEach(() => {
 
 describe('registry publication configuration', () => {
 	it('accepts matching exact versions and rejects unsafe version declarations', () => {
-		assert.equal(
-			resolveRegistryVersion({ dependencies: { 'radix-ui': '1.0.2' } }),
-			'1.0.2',
-		);
+		assert.equal(resolveRegistryVersion({ dependencies: { 'radix-ui': '1.0.2' } }), '1.0.2');
 		for (const value of ['^1.0.2', '~1.0.2', 'latest', 'workspace:*', 'file:../brain', ' 1.0.2', '1.0.2/next']) {
 			assert.equal(isExactRegistryVersion(value), false, value);
 		}

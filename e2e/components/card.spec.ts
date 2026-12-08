@@ -15,7 +15,7 @@ async function selectMeetingCategory(card: Locator): Promise<void> {
 
 async function completeOnboarding(card: Locator): Promise<void> {
 	for (let i = 0; i < 4; i++) {
-		const item = card.locator('hlm-accordion-item').nth(i);
+		const item = card.locator('[data-slot=accordion-item]').nth(i);
 		await expect(item.locator('button[data-slot="accordion-trigger"]')).toHaveAttribute('aria-expanded', 'true');
 		await item.getByRole('button', { name: 'Got it', exact: true }).dispatchEvent('click');
 		const remaining = 3 - i;
@@ -64,7 +64,7 @@ test.describe('Card', () => {
 
 		test('select trigger opens framework dropdown', async ({ page }) => {
 			const card = await componentPreview(page, 'card-01');
-			const trigger = card.locator('hlm-select-trigger button').first();
+			const trigger = card.locator('[data-slot=select-trigger]').first();
 			await expect(trigger).toBeVisible();
 			await trigger.click();
 			// dropdown items rendered via portal — visible anywhere on page
@@ -214,7 +214,7 @@ test.describe('Card', () => {
 			// The rate badge header shows "1 {sendCode} = {rate} {getCode}" — read it to detect changes.
 			// The badge renders the live value in an .absolute span; innerText skips the .invisible ghost.
 			const rateBadge = card
-				.locator('[hlmbadge]')
+				.locator('[data-slot=badge]')
 				.filter({ hasText: /1 \w+ =/ })
 				.first();
 			const before = await rateBadge.innerText();
@@ -228,7 +228,7 @@ test.describe('Card', () => {
 			const card = await componentPreview(page, 'card-12');
 
 			const rateBadge = card
-				.locator('[hlmbadge]')
+				.locator('[data-slot=badge]')
 				.filter({ hasText: /1 \w+ =/ })
 				.first();
 			const before = await rateBadge.innerText();
@@ -249,7 +249,7 @@ test.describe('Card', () => {
 			};
 
 			const rateBadge = card
-				.locator('[hlmbadge]')
+				.locator('[data-slot=badge]')
 				.filter({ hasText: /1 \w+ =/ })
 				.first();
 			const before = extractCodes(await rateBadge.innerText());
@@ -285,7 +285,7 @@ test.describe('Card', () => {
 		test('first step accordion is open by default', async ({ page }) => {
 			const card = await componentPreview(page, 'card-13');
 			// The content of the first step should be expanded
-			await expect(card.locator('hlm-accordion-content').first()).toBeVisible();
+			await expect(card.locator('[data-slot=accordion-content]').first()).toBeVisible();
 		});
 
 		test('"Got it" button marks a step as done and advances to next', async ({ page }) => {
@@ -298,7 +298,7 @@ test.describe('Card', () => {
 			// Click "Got it" only within the currently OPEN accordion item to avoid
 			// pointer-event interception from closed accordion items.
 			const gotItBtn = card
-				.locator('hlm-accordion-item[data-state="open"] button')
+				.locator('[data-slot=accordion-item][data-state="open"] button')
 				.filter({ hasText: /got it/i })
 				.first();
 			await expect(gotItBtn).toBeVisible();
@@ -339,7 +339,7 @@ test.describe('Card', () => {
 		test('snapshot — after first step completed', async ({ page }) => {
 			const card = await componentPreview(page, 'card-13');
 			await card
-				.locator('hlm-accordion-item[data-state="open"] button')
+				.locator('[data-slot=accordion-item][data-state="open"] button')
 				.filter({ hasText: /got it/i })
 				.first()
 				.click();
@@ -388,7 +388,7 @@ test.describe('Card', () => {
 
 		test('progress bar is present', async ({ page }) => {
 			const card = await componentPreview(page, 'card-14');
-			await expect(card.locator('hlm-progress')).toBeVisible();
+			await expect(card.locator('[data-slot=progress]')).toBeVisible();
 		});
 
 		test('"Re-run" button appears after pipeline completes and restarts it', async ({ page }) => {
@@ -422,15 +422,15 @@ test.describe('Card', () => {
 		test('calendar is visible with month/year heading', async ({ page }) => {
 			const card = await componentPreview(page, 'card-15');
 			// Heading shows current month/year via DatePipe "MMM yyyy"
-			await expect(card.locator('[hlmcardtitle]').first()).toBeVisible();
+			await expect(card.locator('[data-slot=card-title]').first()).toBeVisible();
 		});
 
 		test('"Today" button navigates calendar back to current month', async ({ page }) => {
 			const card = await componentPreview(page, 'card-15');
 
 			// Navigate forward a month, then click Today to return.
-			// Prev/next buttons have no accessible name (icon-only) — find by position in [hlmcardheader].
-			const navContainer = card.locator('[hlmcardheader]');
+			// Prev/next buttons have no accessible name (icon-only) — find by position in [data-slot=card-header].
+			const navContainer = card.locator('[data-slot=card-header]');
 			const nextBtn = navContainer.locator('button').nth(2); // 0=Today, 1=prev, 2=next
 			await nextBtn.click();
 			await card.getByRole('button', { name: 'Today' }).click();
@@ -438,7 +438,7 @@ test.describe('Card', () => {
 			// After "Today" the card title heading returns to the mocked current month.
 			// The browser Date is mocked to FIXED_DATE, so we must match against that, not the real system date.
 			const monthYear = FIXED_DATE.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-			await expect(card.locator('[hlmcardtitle]').first()).toContainText(monthYear);
+			await expect(card.locator('[data-slot=card-title]').first()).toContainText(monthYear);
 		});
 
 		test('previous/next month buttons navigate the calendar', async ({ page }) => {
@@ -446,12 +446,12 @@ test.describe('Card', () => {
 
 			// Nav buttons update focusedDate (calendar grid view), NOT selectedDate (card title).
 			// Verify navigation by watching the BRN calendar header which tracks the grid view.
-			// Scope to [hlmcardheader] to avoid counting hidden BRN calendar internal buttons.
-			const cardHeader = card.locator('[hlmcardheader]');
+			// Scope to [data-slot=card-header] to avoid counting hidden calendar internal buttons.
+			const cardHeader = card.locator('[data-slot=card-header]');
 			const prevBtn = cardHeader.locator('button').nth(1); // 0=Today, 1=prev, 2=next
 			const nextBtn2 = cardHeader.locator('button').nth(2);
 
-			const calHeader = card.locator('[brncalendarheader]').first();
+			const calHeader = card.locator('[data-calendar-header]').first();
 			const before = await calHeader.innerText();
 
 			await nextBtn2.click();

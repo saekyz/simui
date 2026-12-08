@@ -99,7 +99,7 @@ export function Pagination09() {
 									<PaginationEllipsis />
 								</PaginationItem>
 							) : null}
-							{paginationRange.pages.map((page, index) => (
+							{paginationRange.pages.map((page) => (
 								<PaginationItem key={page}>
 									<PaginationLink isActive={currentPage === page} {...pageLink(page)}>
 										{page}
@@ -124,7 +124,7 @@ export function Pagination09() {
 						</SelectTrigger>
 						<SelectContent>
 							<SelectGroup>
-								{pageSizes.map((pageSize, index) => (
+								{pageSizes.map((pageSize) => (
 									<SelectItem key={pageSize} value={String(pageSize)}>
 										{pageSize} / page
 									</SelectItem>

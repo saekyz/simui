@@ -81,10 +81,10 @@ export function Select29() {
 							</SelectValue>
 						</SelectTrigger>
 						<SelectContent className="max-h-96 [&>div]:[scrollbar-width:none] [&>div]:[-ms-overflow-style:none] [&>div]:[-webkit-overflow-scrolling:touch] [&>div]:[&::-webkit-scrollbar]:hidden">
-							{countries.map((country, index) => (
+							{countries.map((country) => (
 								<SelectGroup key={country.continent}>
 									<SelectLabel>{country.continent}</SelectLabel>
-									{country.items.map((item, index) => (
+									{country.items.map((item) => (
 										<SelectItem key={item.label} className="gap-2" value={item.value}>
 											<span className="text-lg leading-none">{item.flag}</span>
 											<span className="truncate">{item.label}</span>

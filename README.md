@@ -2,7 +2,7 @@
   <h1>Sim UI</h1>
 
   <p>
-    Beautiful, accessible Angular UI components built with Tailwind CSS and Spartan.<br />
+    Beautiful, accessible React UI components built with Tailwind CSS and Radix UI.<br />
     Copy, customize, and ship modern apps — fast.
   </p>
 
@@ -17,7 +17,7 @@
   </p>
 
   <p>
-    <img alt="Angular" src="https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white&style=flat-square" />
+    <img alt="React" src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white&style=flat-square" />
     <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwind-css&logoColor=white&style=flat-square" />
     <img alt="License" src="https://img.shields.io/github/license/dofu-lab/simui?style=flat-square" />
     <img alt="GitHub stars" src="https://img.shields.io/github/stars/dofu-lab/simui?style=flat-square&color=yellow" />
@@ -29,14 +29,14 @@
 
 ## What is Sim UI?
 
-Sim UI is a **free, open-source component library** for Angular applications, inspired by the philosophy of [shadcn/ui](https://ui.shadcn.com/). Instead of installing a package, you **copy components directly into your project** — giving you full ownership over the code, styles, and behavior.
+Sim UI is a **free, open-source component library** for React applications, inspired by the philosophy of [shadcn/ui](https://ui.shadcn.com/). Instead of installing a package, you **copy components directly into your project** — giving you full ownership over the code, styles, and behavior.
 
-Built on top of **[Spartan UI](https://spartan.ng)** (headless primitives) and powered by **Tailwind CSS v4**, every component is crafted to be:
+Built on top of **[Radix UI](https://www.radix-ui.com)** (headless primitives) and powered by **Tailwind CSS v4**, every component is crafted to be:
 
-- **Accessible** — built on Spartan's WAI-ARIA-compliant headless primitives
+- **Accessible** — built on Radix UI's WAI-ARIA-compliant headless primitives
 - **Customizable** — own the code, tweak anything without fighting a library's API
 - **Beautiful by default** — polished visual design that works out of the box
-- **Angular-native** — built with Angular 22, standalone components, SSR, and signals
+- **React-native** — built with React 19, React Router 7 and prerendered pages
 
 ---
 
@@ -45,9 +45,9 @@ Built on top of **[Spartan UI](https://spartan.ng)** (headless primitives) and p
 - **530+ component variants** across 24 categories — from simple badges to complex application patterns
 - **43 low-level UI primitives** (accordion, dialog, command palette, date picker, and more)
 - **Tailwind CSS v4** with backward compatibility for v3
-- **Angular 22** with standalone components, SSR, and signals-ready architecture
+- **React 19** with React Router 7 framework mode and prerendered public pages
 - **Built-in Theme Editor** — visually customize your color palette at [simui.dev/theme-editor](https://simui.dev/theme-editor)
-- **Multiple icon sets** — Lucide, Remix Icons, and Tabler Icons via `@ng-icons`
+- **Multiple icon sets** — Lucide, Remix Icons, and Tabler Icons via `lucide-react`, `@remixicon/react` and `@tabler/icons-react`
 - **Copy-paste model** — no lock-in, no black boxes, full ownership
 - **AI-readable docs** — `/llms.txt`, `/llms-full.txt`, and sitemap metadata help coding agents understand when to recommend Sim UI
 
@@ -76,42 +76,39 @@ Browse all components and copy the source code at **[simui.dev](https://simui.de
 
 ## 🚀 Getting Started
 
-Sim UI follows a **copy-paste model** — there is no npm package to install. Components are built on top of [Spartan UI](https://spartan.ng) primitives.
+Sim UI follows a **copy-paste model** — there is no npm package to install. Components are built on top of [Radix UI](https://www.radix-ui.com) primitives, in the same style as [shadcn/ui](https://ui.shadcn.com).
 
 ### Prerequisites
 
-- Angular **20+**
+- React **19+**
 - Tailwind CSS **4.x** ([install guide](https://tailwindcss.com/docs/installation))
 
-### 1. Set up Spartan UI
+### 1. Set up shadcn/ui
 
-Follow the official Spartan UI installation guide to add the headless primitives to your project:
+SimUI follows the shadcn/ui conventions (`@/components/ui`, `cn()` in `@/lib/utils`). Initialize it once:
 
+```bash
+npx shadcn@latest init
 ```
-https://spartan.ng/documentation/installation
+
+### 2. Add a component
+
+Every variant is published as a shadcn registry item. Install one (and the primitives it depends on) with:
+
+```bash
+npx shadcn@latest add https://simui.dev/r/button-01.json
 ```
 
-### 2. Browse & copy a component
+Or visit **[simui.dev](https://simui.dev)**, pick a variant, and click **"Copy"** to paste its source into your project.
 
-Visit **[simui.dev](https://simui.dev)**, pick a component variant you like, and click **"Copy"** to grab its source code. Paste it anywhere in your project.
+### 3. Use it
 
-### 3. Import and use
+```tsx
+import { Button01 } from '@/components/button-01';
 
-```typescript
-// Import the component you copied
-import { SimButtonComponent } from './ui/button/sim-button.component';
-
-@Component({
-	selector: 'app-root',
-	standalone: true,
-	imports: [SimButtonComponent],
-	template: `
-		<sim-button variant="default">Get started</sim-button>
-		<sim-button variant="outline">Learn more</sim-button>
-		<sim-button variant="ghost">Cancel</sim-button>
-	`,
-})
-export class AppComponent {}
+export default function App() {
+	return <Button01 />;
+}
 ```
 
 > **Tip:** Because you own the component code, you can rename, extend, or restyle anything freely — no API constraints.
@@ -146,7 +143,7 @@ The app will be available at `http://localhost:4200`.
 <summary><strong>Environment variables reference</strong></summary>
 <br />
 
-The Angular environment files are generated at build time and are **not committed to source control**. You need a `.env` file for local development:
+The environment files (`src/environments`) are generated at build time and are **not committed to source control**. You need a `.env` file for local development:
 
 ```env
 NG_APP_BASE_URL=...
@@ -162,7 +159,7 @@ NG_APP_GOOGLE_CLIENT_ID=...
 | `NG_APP_API_URL`          | Full API URL           |
 | `NG_APP_GOOGLE_CLIENT_ID` | Google OAuth Client ID |
 
-The build command (`node scripts/set-env.js && node scripts/generate-sitemap.js && ng build`) generates the environment files and sitemap automatically on every build.
+The build command (`pnpm build`) generates the environment files and sitemap, prerenders every public route with React Router, and writes the static site to `build/client`. The variable names keep their `NG_APP_` prefix so existing Netlify settings keep working.
 
 </details>
 
@@ -172,7 +169,9 @@ The build command (`node scripts/set-env.js && node scripts/generate-sitemap.js 
 | ---------------- | ---------------------------------- |
 | `pnpm start`     | Start the development server       |
 | `pnpm build`     | Production build                   |
-| `pnpm test`      | Run unit tests (Karma + Jasmine)   |
+| `pnpm test`      | Run unit tests (Vitest)            |
+| `pnpm typecheck` | Type-check the project             |
+| `pnpm e2e`       | Run Playwright tests               |
 | `pnpm run codes` | Regenerate component registry JSON |
 | `pnpm sitemap`   | Regenerate `public/sitemap.xml`    |
 | `pnpm lint`      | Lint the codebase                  |
@@ -181,17 +180,19 @@ The build command (`node scripts/set-env.js && node scripts/generate-sitemap.js 
 
 ## 🛠️ Tech Stack
 
-| Technology                                         | Version | Purpose                           |
-| -------------------------------------------------- | ------- | --------------------------------- |
-| [Angular](https://angular.dev)                     | 22      | Core framework                    |
-| [Spartan UI](https://spartan.ng)                   | 1.0     | Headless component primitives     |
-| [Tailwind CSS](https://tailwindcss.com)            | v4      | Utility-first styling             |
-| [TanStack Table](https://tanstack.com/table)       | v8      | Advanced table functionality      |
-| [@ng-icons](https://github.com/ng-icons/ng-icons)  | v32     | Icon sets (Lucide, Remix, Tabler) |
-| [class-variance-authority](https://cva.style)      | 0.7     | Component variant management      |
-| [date-fns](https://date-fns.org)                   | v4      | Date utilities                    |
-| [ngx-sonner](https://github.com/tutkli/ngx-sonner) | v3      | Toast notifications               |
-| [Express](https://expressjs.com)                   | v4      | SSR server runtime                |
+| Technology                                    | Version | Purpose                           |
+| --------------------------------------------- | ------- | --------------------------------- |
+| [React](https://react.dev)                    | 19      | Core framework                    |
+| [React Router](https://reactrouter.com)       | 7       | Routing and prerendering          |
+| [Vite](https://vite.dev)                      | 7       | Build tool and dev server         |
+| [Radix UI](https://www.radix-ui.com)          | 1.8     | Headless component primitives     |
+| [Tailwind CSS](https://tailwindcss.com)       | v4      | Utility-first styling             |
+| [TanStack Table](https://tanstack.com/table)  | v8      | Advanced table functionality      |
+| [Lucide](https://lucide.dev)                  | 1.x     | Icon sets (with Remix and Tabler) |
+| [class-variance-authority](https://cva.style) | 0.7     | Component variant management      |
+| [date-fns](https://date-fns.org)              | v4      | Date utilities                    |
+| [Sonner](https://sonner.emilkowal.ski)        | v2      | Toast notifications               |
+| [zustand](https://zustand.docs.pmnd.rs)       | v5      | App state                         |
 
 ---
 
@@ -213,10 +214,11 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on coding standards a
 
 Sim UI stands on the shoulders of great open-source projects:
 
-- **[Spartan UI](https://spartan.ng)** — the headless primitives powering every component
+- **[Radix UI](https://www.radix-ui.com)** — the headless primitives powering every component
+- **[Spartan UI](https://spartan.ng)** — the primitives behind the original Angular version
 - **[shadcn/ui](https://ui.shadcn.com)** — the inspiration for the copy-paste component model
 - **[Tailwind CSS](https://tailwindcss.com)** — the utility-first CSS engine
-- **[Angular](https://angular.dev)** — the framework that makes it all possible
+- **[React](https://react.dev)** — the framework that makes it all possible
 
 ---
 

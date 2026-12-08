@@ -34,7 +34,7 @@ export function Attachment08() {
 		<div className="block w-full min-w-0">
 			<AttachmentGroup className="mx-auto max-w-fit gap-2" role="list" aria-label="Compact attachments">
 				{attachments.length ? (
-					attachments.map((attachment, index) => (
+					attachments.map((attachment) => (
 						<Tooltip key={attachment.id}>
 							<TooltipTrigger asChild>
 								<Attachment

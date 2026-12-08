@@ -12,7 +12,7 @@ export function EmptyState08({ addAgent }: { addAgent?: (value: void) => void })
 						className="mb-3 w-full overflow-hidden mask-[linear-gradient(to_right,transparent,black_30%,black_70%,transparent)] py-2"
 						aria-hidden="true">
 						<div className="flex shrink-0 items-center gap-4">
-							{[0, 1, 2].map((card, index) => (
+							{[0, 1, 2].map((card) => (
 								<div
 									key={card}
 									className={cn(

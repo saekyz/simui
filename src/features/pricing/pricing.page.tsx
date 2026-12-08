@@ -101,7 +101,7 @@ export function PricingPage() {
 							<p className="text-muted-foreground text-sm">Everything you need to get started.</p>
 						</div>
 						<ul className="flex flex-col gap-2">
-							{freeFeatures.map((feature, index) => (
+							{freeFeatures.map((feature) => (
 								<li key={feature.label} className="flex items-center gap-2 text-sm">
 									{feature.included ? (
 										<CheckIcon className="size-4 shrink-0 text-green-500" />
@@ -138,7 +138,7 @@ export function PricingPage() {
 							)}
 						</div>
 						<ul className="flex flex-col gap-2">
-							{proFeatures.map((feature, index) => (
+							{proFeatures.map((feature) => (
 								<li key={feature.label} className="flex items-center gap-2 text-sm">
 									<CheckIcon className="size-4 shrink-0 text-green-500" />
 									<span>{feature.label}</span>

@@ -79,7 +79,7 @@ export function Accordion22() {
 			<div className="space-y-4">
 				<h2 className="text-xl font-bold">Connected W/ checkbox and state</h2>
 				<Accordion type="single">
-					{items.map((item, index) => (
+					{items.map((item) => (
 						<Fragment key={item.id}>
 							<AccordionItem className="border-b-0!">
 								<AccordionPrimitive.Header className="flex">
@@ -126,7 +126,7 @@ export function Accordion22() {
 										<div className="space-y-4">
 											<p className="mb-4">{item.content}</p>
 											<div className="grid gap-2">
-												{item.options.map((option, index) => (
+												{item.options.map((option) => (
 													<div key={option.id} className="flex items-center space-x-2">
 														<Label className="text-primary flex items-center" htmlFor={option.id}>
 															<Checkbox

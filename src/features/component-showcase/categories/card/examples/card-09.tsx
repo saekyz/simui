@@ -16,7 +16,7 @@ const frameworkOptions: FrameworkOption[] = [
 ];
 
 export function Card09() {
-	const itemToString = (value: string) => frameworkOptions.find((d) => d.value === value)?.label ?? '';
+	const _itemToString = (value: string) => frameworkOptions.find((d) => d.value === value)?.label ?? '';
 	return (
 		<div>
 			<section className="bg-muted flex w-80 flex-col gap-4 rounded-2xl px-1.5 pb-1.5 shadow-none">
@@ -40,7 +40,7 @@ export function Card09() {
 										</SelectTrigger>
 										<SelectContent>
 											<SelectGroup>
-												{frameworkOptions.map((framework, index) => (
+												{frameworkOptions.map((framework) => (
 													<SelectItem key={framework.value} value={framework.value}>
 														{framework.label}
 													</SelectItem>

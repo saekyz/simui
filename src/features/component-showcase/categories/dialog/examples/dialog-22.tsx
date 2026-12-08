@@ -70,7 +70,7 @@ export function Dialog22() {
 											className="flex flex-col gap-2 rounded-md shadow-xs"
 											value={field.value}
 											onValueChange={field.onChange}>
-											{options.map((option, index) => (
+											{options.map((option) => (
 												<Label
 													key={option.value}
 													className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex flex-1 cursor-pointer flex-col items-start justify-center rounded-md border px-4 py-3 text-center text-sm transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-data-[state=checked]:z-10 motion-reduce:transition-none"

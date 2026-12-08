@@ -19,7 +19,7 @@ test.describe('Theme editor OnPush migration', () => {
 		await preview.getByText('Examples', { exact: true }).click();
 		await page.getByRole('button', { name: 'Layout' }).click();
 
-		const radius = page.locator('sim-radius-slider');
+		const radius = page.locator('[data-slot=radius-slider]');
 		await radius.locator('button').click();
 		const radiusInput = radius.getByRole('spinbutton', { name: 'Radius value in rem' });
 		await radiusInput.fill('2');
@@ -30,13 +30,13 @@ test.describe('Theme editor OnPush migration', () => {
 		await page.goto('/theme-editor');
 		await page.waitForLoadState('networkidle');
 
-		const row = page.locator('sim-editor-color-picker#color-picker-primary').filter({ visible: true }).first();
+		const row = page.locator('[data-slot=editor-color-picker]#color-picker-primary').filter({ visible: true }).first();
 		await expect(row).toBeVisible({ timeout: 10_000 });
 		await expect(row.locator('input[type="color"]')).toHaveCount(0);
 
 		const trigger = row.getByRole('button', { name: 'Edit Primary color' });
 		await trigger.click();
-		const picker = page.locator('sim-color-picker');
+		const picker = page.locator('[data-slot=popover-content] [data-slot=color-picker]');
 		await expect(picker).toBeVisible();
 
 		await picker.getByRole('button', { name: 'Select #f43f5e' }).click();

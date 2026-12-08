@@ -28,7 +28,7 @@ export function Select11() {
 				<Field className="gap-2">
 					<FieldLabel htmlFor="native-select-11">Timezone select (native)</FieldLabel>
 					<NativeSelect id="native-select-11" defaultValue="Asia/Saigon">
-						{formattedTimezones.map((timezone, index) => (
+						{formattedTimezones.map((timezone) => (
 							<NativeSelectOption key={timezone.label} value={timezone.value}>
 								{timezone.label}
 							</NativeSelectOption>

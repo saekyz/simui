@@ -146,7 +146,7 @@ export function Accordion20() {
 							</AccordionPrimitive.Header>
 							<AccordionContent className="has-data-[state=open]:h-auto! data-[state=closed]:h-0! [&>div]:pb-0!">
 								<Accordion className="border-t" type="single">
-									{item.subItem.map((subItem, index) => (
+									{item.subItem.map((subItem) => (
 										<AccordionItem key={subItem.id}>
 											<AccordionPrimitive.Header className="flex ps-6 pe-4">
 												<AccordionPrimitive.Trigger

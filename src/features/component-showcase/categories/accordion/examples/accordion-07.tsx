@@ -43,7 +43,7 @@ export function Accordion07() {
 			<div className="space-y-4">
 				<h2 className="text-xl font-bold">W/ sub-title and chevron</h2>
 				<Accordion type="single">
-					{items.map((item, index) => (
+					{items.map((item) => (
 						<AccordionItem key={item.id}>
 							<AccordionTrigger>
 								<div className="flex flex-col items-start gap-1">

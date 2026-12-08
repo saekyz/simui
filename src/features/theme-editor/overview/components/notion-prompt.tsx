@@ -180,12 +180,12 @@ export function NotionPrompt() {
 							<Command>
 								<CommandInput placeholder="Type a command or search..." />
 								<CommandList>
-									{_groupTypes.map((groupType, index) => (
+									{_groupTypes.map((groupType) => (
 										<CommandGroup
 											key={groupType}
 											id={groupType}
 											heading={<>{groupType === 'page' ? 'Pages' : 'Users'}</>}>
-											{_grouped[groupType].map((item, index) => (
+											{_grouped[groupType].map((item) => (
 												<CommandItem
 													key={item.title}
 
@@ -205,7 +205,7 @@ export function NotionPrompt() {
 						</PopoverContent>
 					</Popover>
 					<div className="no-scrollbar -m-1.5 flex gap-1 overflow-y-auto p-1.5">
-						{_mentions.map((mention, index) => (
+						{_mentions.map((mention) => (
 							<InputGroupButton
 								key={mention.title}
 								className="rounded-full"
@@ -232,7 +232,7 @@ export function NotionPrompt() {
 						<DropdownMenuContent className="w-50 [--radius:1rem]">
 							<DropdownMenuGroup>
 								<DropdownMenuLabel className="text-muted-foreground text-xs">Select Agent Mode</DropdownMenuLabel>
-								{_models.map((model, index) => (
+								{_models.map((model) => (
 									<DropdownMenuCheckboxItem
 										key={model.name}
 										checked={isChecked(model)}

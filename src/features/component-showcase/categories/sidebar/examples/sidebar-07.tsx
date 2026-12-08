@@ -157,7 +157,7 @@ export function Sidebar07({ showFullscreenButton = true }: { showFullscreenButto
 					<SidebarContent>
 						<SidebarGroup className="pl-5">
 							<SidebarMenu>
-								{sidebarItems.map((item, index) => (
+								{sidebarItems.map((item) => (
 									<Collapsible
 										key={item.id}
 										asChild
@@ -176,7 +176,7 @@ export function Sidebar07({ showFullscreenButton = true }: { showFullscreenButto
 											</CollapsibleTrigger>
 											<CollapsibleContent asChild>
 												<SidebarMenuSub>
-													{item.items.map((subItem, index) => (
+													{item.items.map((subItem) => (
 														<SidebarMenuSubItem key={subItem.id} className="relative">
 															<SidebarMenuSubButton
 																className="data-active:bg-background! w-full"
@@ -329,7 +329,7 @@ export function Sidebar07({ showFullscreenButton = true }: { showFullscreenButto
 											className="bg-background -mx-px -mb-px flex flex-col gap-0 rounded-b-xl border border-t-0 p-2 pt-0 text-sm font-medium"
 											value={selectedAccountEmail}
 											onValueChange={setSelectedAccountEmail}>
-											{accounts.map((account, index) => (
+											{accounts.map((account) => (
 												<Label
 													key={account.email}
 													className="hover:bg-muted/70 flex items-start gap-2 rounded-lg p-2"

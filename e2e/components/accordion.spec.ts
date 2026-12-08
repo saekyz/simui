@@ -10,14 +10,14 @@ test.describe('Accordion', () => {
 		for (const id of COMPONENT_IDS.accordion) {
 			test(`captures expanded states in ${id}`, async ({ page }) => {
 				const card = await componentPreview(page, id);
-				const items = card.locator('hlm-accordion > hlm-accordion-item');
+				const items = card.locator('[data-slot=accordion] > [data-slot=accordion-item]');
 				const itemCount = await items.count();
 				expect(itemCount).toBeGreaterThan(0);
 
 				for (let i = 0; i < itemCount; i++) {
 					const item = items.nth(i);
 					const trigger = item.locator('button[data-slot="accordion-trigger"]').first();
-					const content = item.locator('hlm-accordion-content').first();
+					const content = item.locator('[data-slot=accordion-content]').first();
 
 					await trigger.scrollIntoViewIfNeeded();
 					const expanded = await trigger.getAttribute('aria-expanded');

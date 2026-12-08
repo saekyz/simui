@@ -85,7 +85,7 @@ export function Pagination06() {
 							<PaginationEllipsis />
 						</PaginationItem>
 					) : null}
-					{paginationRange.pages.map((page, index) => (
+					{paginationRange.pages.map((page) => (
 						<PaginationItem key={page}>
 							<PaginationLink isActive={currentPage === page} {...pageLink(page)}>
 								{page}

@@ -120,9 +120,9 @@ export function Select36() {
 								<CommandInput placeholder="Search country..." />
 								<CommandEmpty>No results found.</CommandEmpty>
 								<CommandList>
-									{countries.map((country, index) => (
+									{countries.map((country) => (
 										<CommandGroup key={country.continent} heading={<>{country.continent}</>}>
-											{country.items.map((item, index) => (
+											{country.items.map((item) => (
 												<CommandItem
 													key={item.label}
 

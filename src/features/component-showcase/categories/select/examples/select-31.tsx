@@ -44,7 +44,7 @@ export function Select31() {
 						<SelectContent>
 							<SelectGroup>
 								<SelectLabel>Engineering team</SelectLabel>
-								{options.map((option, index) => (
+								{options.map((option) => (
 									<SelectItem key={option.label} value={option.value!}>
 										<span className="flex items-center gap-2">
 											<PlaceholderAvatar option={option} />

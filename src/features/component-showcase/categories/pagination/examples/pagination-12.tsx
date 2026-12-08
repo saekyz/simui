@@ -64,7 +64,7 @@ function calculatePaginationRange(
 	};
 }
 const pages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-const pageSizes = [5, 10, 20, 50, 100];
+const _pageSizes = [5, 10, 20, 50, 100];
 
 export function Pagination12() {
 	const { page: _pageQuery, pageLink } = usePageQuery();
@@ -94,7 +94,7 @@ export function Pagination12() {
 									<PaginationEllipsis />
 								</PaginationItem>
 							) : null}
-							{paginationRange.pages.map((page, index) => (
+							{paginationRange.pages.map((page) => (
 								<PaginationItem key={page}>
 									<PaginationLink isActive={currentPage === page} {...pageLink(page)}>
 										{page}
@@ -114,7 +114,15 @@ export function Pagination12() {
 				</div>
 				<div className="flex items-center gap-3">
 					<Label htmlFor="page-input">Go to page:</Label>
-					<Input className="w-14" id="page-input" type="number" min={1} max={totalPages} key={currentPage} defaultValue={currentPage} />
+					<Input
+						className="w-14"
+						id="page-input"
+						type="number"
+						min={1}
+						max={totalPages}
+						key={currentPage}
+						defaultValue={currentPage}
+					/>
 				</div>
 			</div>
 		</div>

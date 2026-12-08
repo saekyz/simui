@@ -59,7 +59,7 @@ export function Accordion21() {
 			<div className="space-y-4">
 				<h2 className="text-xl font-bold">Connected W/ icon and chevron</h2>
 				<Accordion type="single">
-					{items.map((item, index) => (
+					{items.map((item) => (
 						<Fragment key={item.id}>
 							<AccordionItem className="border-b-0!">
 								<AccordionPrimitive.Header className="flex">

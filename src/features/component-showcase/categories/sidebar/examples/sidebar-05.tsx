@@ -171,7 +171,7 @@ function Sidebar05Content({ showFullscreenButton = true }: { showFullscreenButto
 								</DropdownMenuTrigger>
 								<DropdownMenuContent className="min-w-60" side={menuSide}>
 									<DropdownMenuLabel>Projects</DropdownMenuLabel>
-									{projects.map((project, index) => (
+									{projects.map((project) => (
 										<DropdownMenuItem key={project.id} onClick={() => setSelectedProjectId(project.id)}>
 											<span className="bg-muted flex size-7 items-center justify-center rounded-md text-xs font-semibold">
 												{project.mark}
@@ -241,7 +241,7 @@ function Sidebar05Content({ showFullscreenButton = true }: { showFullscreenButto
 							</div>
 							{selectedProject.members.length ? (
 								<div className="flex -space-x-2" aria-label="Project members">
-									{selectedProject.members.map((member, index) => (
+									{selectedProject.members.map((member) => (
 										<Avatar key={member.name} className="border-sidebar size-7 border-2">
 											<AvatarImage src={member.avatar} alt={member.name} />
 											<AvatarFallback>{member.initials}</AvatarFallback>
@@ -256,7 +256,7 @@ function Sidebar05Content({ showFullscreenButton = true }: { showFullscreenButto
 					<SidebarGroup>
 						<SidebarGroupLabel>Project</SidebarGroupLabel>
 						<SidebarMenu>
-							{navigation.map((item, index) => (
+							{navigation.map((item) => (
 								<SidebarMenuItem key={item.id}>
 									<SidebarMenuButton
 										type="button"
@@ -275,7 +275,7 @@ function Sidebar05Content({ showFullscreenButton = true }: { showFullscreenButto
 						<SidebarGroupLabel>Upcoming milestones</SidebarGroupLabel>
 						{selectedProject.milestones.length ? (
 							<SidebarMenu>
-								{selectedProject.milestones.map((milestone, index) => (
+								{selectedProject.milestones.map((milestone) => (
 									<SidebarMenuItem key={milestone.id}>
 										<SidebarMenuButton
 											type="button"
@@ -343,7 +343,7 @@ function Sidebar05Content({ showFullscreenButton = true }: { showFullscreenButto
 											className="bg-background -mx-px -mb-px flex flex-col gap-0 rounded-b-xl border border-t-0 p-2 pt-0 text-sm font-medium"
 											value={selectedAccountEmail}
 											onValueChange={setSelectedAccountEmail}>
-											{accounts.map((account, index) => (
+											{accounts.map((account) => (
 												<Label
 													key={account.email}
 													className="hover:bg-muted/70 flex items-start gap-2 rounded-lg p-2"

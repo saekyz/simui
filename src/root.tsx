@@ -113,7 +113,9 @@ export default function App() {
 
 	// Page views (title is set by the route meta after navigation commits).
 	useEffect(() => {
-		const id = requestAnimationFrame(() => analytics.trackPageView(location.pathname + location.search, document.title));
+		const id = requestAnimationFrame(() =>
+			analytics.trackPageView(location.pathname + location.search, document.title),
+		);
 		return () => cancelAnimationFrame(id);
 	}, [location.pathname, location.search]);
 

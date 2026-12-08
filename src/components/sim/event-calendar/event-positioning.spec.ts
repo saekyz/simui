@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
 import { setHours, setMinutes } from 'date-fns';
+import { describe, expect, it } from 'vitest';
 import { normalizeCalendarEvents } from './calendar-view-model';
 import { EventPositioningService } from './event-positioning';
 import type { CalendarEvent } from './type';

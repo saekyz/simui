@@ -24,7 +24,7 @@ export function EmptyState09({
 			<Empty className="gap-5 px-4 py-8 sm:px-6">
 				<EmptyHeader className="w-full max-w-none gap-3">
 					<EmptyMedia className="relative isolate h-64 w-full max-w-96 overflow-hidden" aria-hidden="true">
-						{avatars.map((avatar, index) => (
+						{avatars.map((avatar) => (
 							<img
 								key={avatar.src}
 								className="absolute size-6 rounded-md object-cover opacity-40 grayscale"
@@ -36,7 +36,7 @@ export function EmptyState09({
 							/>
 						))}
 						<div className="relative flex w-64 max-w-[70%] flex-col gap-3">
-							{[0, 1, 2].map((card, index) => (
+							{[0, 1, 2].map((card) => (
 								<div
 									key={card}
 									className={cn(

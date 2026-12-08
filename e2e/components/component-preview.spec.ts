@@ -10,7 +10,9 @@ test.describe('Isolated component preview', () => {
 		const preview = await componentPreview(page, 'card-01');
 		await expect(page).toHaveURL(/full=preview#card-01$/);
 		await expect(page.locator('[data-slot="component-card"]')).toHaveCount(0);
-		await expect(page.locator('hlm-resizable-group, hlm-tabs-list, sim-code-preview')).toHaveCount(0);
+		await expect(
+			page.locator('[data-slot=resizable-group], [data-slot=tabs-list], [data-slot=code-preview]'),
+		).toHaveCount(0);
 		await expect(page.getByRole('button', { name: 'Next component' })).toHaveCount(0);
 		await expect(page.getByRole('button', { name: 'Close full view' })).toHaveCount(0);
 

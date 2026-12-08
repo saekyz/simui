@@ -109,7 +109,7 @@ export function Card13() {
 						) : (
 							<div className="px-2">
 								<Accordion type="single" key={currentStep} defaultValue={currentStep}>
-									{steps.map((item, index) => (
+									{steps.map((item) => (
 										<AccordionItem key={item.id} className="border-dashed" value={item.id}>
 											<AccordionPrimitive.Header className="flex">
 												<AccordionPrimitive.Trigger

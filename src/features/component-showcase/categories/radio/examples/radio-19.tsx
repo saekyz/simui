@@ -33,7 +33,7 @@ export function Radio19() {
 					onValueChange={(event) => {
 						setTheme(event);
 					}}>
-					{items.map((item, index) => (
+					{items.map((item) => (
 						<Label
 							key={item.id}
 							className="group flex w-full flex-col items-start justify-start gap-2 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50"
