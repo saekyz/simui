@@ -22,14 +22,28 @@ export function DropdownMenuContent({
 	className,
 	sideOffset = 4,
 	align = 'start',
+	onOpenAutoFocus,
 	...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
+}: React.ComponentProps<typeof DropdownMenuPrimitive.Content> & {
+	onOpenAutoFocus?: (event: Event) => void;
+}) {
 	return (
 		<DropdownMenuPrimitive.Portal>
 			<DropdownMenuPrimitive.Content
 				data-slot="dropdown-menu"
 				sideOffset={sideOffset}
 				align={align}
+				// Like the Spartan menu, move focus to the first item when the menu opens.
+				{...({
+					onOpenAutoFocus: (event: Event) => {
+						onOpenAutoFocus?.(event);
+						if (event.defaultPrevented) return;
+						event.preventDefault();
+						const content = event.currentTarget as HTMLElement | null;
+						const first = content?.querySelector<HTMLElement>('[role^="menuitem"]:not([data-disabled])');
+						(first ?? content)?.focus({ preventScroll: true });
+					},
+				} as object)}
 				className={cn(dropdownMenuContentClass, className)}
 				{...props}
 			/>

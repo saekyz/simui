@@ -7,6 +7,9 @@ const COLOR_PICKER_ID = 'color-picker-01';
 const TEST_PRESET = '#737373';
 
 async function openColorPicker(page: Page): Promise<{ picker: Locator; trigger: Locator }> {
+	// Tall enough for the 530px picker to open fully below the trigger. Radix flips but does not
+	// push a popover vertically into the viewport the way Angular CDK's flexible overlay did.
+	await page.setViewportSize({ width: 1280, height: 1100 });
 	const card = await componentPreview(page, COLOR_PICKER_ID);
 	await page.evaluate(() => {
 		document.body.style.paddingBottom = '32rem';

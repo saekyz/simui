@@ -9,9 +9,11 @@ export function Tabs15() {
 				<TabsList className="h-auto w-fit p-0.5 group-data-horizontal/tabs:h-fit" aria-label="tabs example">
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<TabsTrigger className="size-10" value="tab01">
-								<HouseIcon className="size-4" />
-							</TabsTrigger>
+							<span className="inline-flex">
+								<TabsTrigger className="size-10" value="tab01">
+									<HouseIcon className="size-4" />
+								</TabsTrigger>
+							</span>
 						</TooltipTrigger>
 						<TooltipContent>
 							<span className="flex items-center text-xs">Overview</span>
@@ -20,9 +22,11 @@ export function Tabs15() {
 					<span className="relative">
 						<Tooltip>
 							<TooltipTrigger asChild>
-								<TabsTrigger className="size-10" value="tab02">
-									<PanelsTopLeftIcon className="size-4" />
-								</TabsTrigger>
+								<span className="inline-flex">
+									<TabsTrigger className="size-10" value="tab02">
+										<PanelsTopLeftIcon className="size-4" />
+									</TabsTrigger>
+								</span>
 							</TooltipTrigger>
 							<TooltipContent>
 								<span className="flex items-center text-xs">Project</span>
@@ -34,9 +38,11 @@ export function Tabs15() {
 					</span>
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<TabsTrigger className="size-10" value="tab03">
-								<PackageIcon className="size-4" />
-							</TabsTrigger>
+							<span className="inline-flex">
+								<TabsTrigger className="size-10" value="tab03">
+									<PackageIcon className="size-4" />
+								</TabsTrigger>
+							</span>
 						</TooltipTrigger>
 						<TooltipContent>
 							<span className="flex items-center text-xs">Packages</span>

@@ -21,7 +21,7 @@ const advancedVariants = ['sidebar-04', 'sidebar-05', 'sidebar-06'] as const;
 
 async function openFullscreen(page: Page, variant: (typeof sidebarVariants)[number]): Promise<Locator> {
 	await page.goto(`/components/sidebar/view/${variant}`);
-	const host = page.locator(`sim-${variant}`);
+	const host = page.locator(`[data-component-id="${variant}"]`);
 	await expect(host).toBeVisible();
 	await expect(host.getByRole('link', { name: 'View fullscreen' })).toHaveCount(0);
 	await waitForRenderedMedia(page, host, variant);

@@ -78,7 +78,7 @@ export function Input48() {
 				aria-valuemin={0}
 				aria-valuemax={4}
 				aria-valuenow={score}>
-				<div className={cn(strengthColor)} style={{ transform: `scaleX(${score / 4})` }} />
+				<div className={cn('h-full', strengthColor, 'origin-left transition-transform duration-300 ease-out motion-reduce:transition-none')} style={{ transform: `scaleX(${score / 4})` }} />
 			</div>
 			<p className="mt-3 mb-2 text-sm">{strengthText}. Must contain:</p>
 			<ul className="space-y-1.5" aria-label="Password requirements">
@@ -89,7 +89,7 @@ export function Input48() {
 						) : (
 							<XIcon className="text-muted-foreground/80 size-4" />
 						)}
-						<span className={cn(str.met ? 'text-emerald-600' : 'text-muted-foreground')}>
+						<span className={cn(str.met ? 'text-emerald-600' : 'text-muted-foreground', 'text-xs')}>
 							{str.text} <span className="sr-only">{str.met ? ' - Requirement met' : ' - Requirement not met'}</span>
 						</span>
 					</li>

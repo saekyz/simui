@@ -21,7 +21,7 @@ export function Radio20() {
 					<Label
 						className="has-data-[state=unchecked]:text-muted-foreground/70 z-10 flex items-center justify-center px-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50"
 						htmlFor={uniqueId('radio-20-month')}>
-						Bill Monthly <RadioGroupItem className="hidden" value="month" id={uniqueId('radio-20-month')} />
+						Bill Monthly <RadioGroupItem className="hidden" value="month" id={uniqueId('radio-20-month')} indicator={false} />
 					</Label>
 					<Label
 						className="has-data-[state=unchecked]:text-muted-foreground/70 z-10 flex items-center justify-center px-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50"
@@ -29,7 +29,7 @@ export function Radio20() {
 						<span>
 							Bill Yearly <span className="group-has-data-[state=year]:text-emerald-600">-20%</span>
 						</span>
-						<RadioGroupItem className="hidden" value="year" id={uniqueId('radio-20-year')} />
+						<RadioGroupItem className="hidden" value="year" id={uniqueId('radio-20-year')} indicator={false} />
 					</Label>
 				</RadioGroup>
 			</div>

@@ -48,7 +48,7 @@ export function Radio19() {
 								src={item.thumbnailPath}
 								alt={item.label}
 							/>
-							<RadioGroupItem className="hidden" value={item.value} id={uniqueId('radio-19-' + item.value)} />
+							<RadioGroupItem className="hidden" value={item.value} id={uniqueId('radio-19-' + item.value)} indicator={false} />
 							<div
 								className="group text-foreground data-[state=unchecked]:text-muted-foreground/70 flex items-center justify-start gap-1 text-xs leading-none font-medium select-none"
 								data-state={theme === item.value ? 'checked' : 'unchecked'}>

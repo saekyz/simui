@@ -35,7 +35,7 @@ export function Radio13() {
 								htmlFor={uniqueId('radio-13-' + item.value)}>
 								<div>
 									<p className="text-foreground text-sm leading-none font-medium select-none">{item.label}</p>
-									<RadioGroupItem value={item.value} id={uniqueId('radio-13-' + item.value)} />
+									<RadioGroupItem value={item.value} id={uniqueId('radio-13-' + item.value)} indicator={false} />
 								</div>
 							</Label>
 						</div>

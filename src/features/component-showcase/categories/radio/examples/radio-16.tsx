@@ -48,7 +48,7 @@ export function Radio16() {
 								<span className={cn(computedStarClass(item.value))}>
 									<RiStarFill className="size-6" />
 								</span>
-								<RadioGroupItem
+								<RadioGroupItem indicator={false}
 									className="space-x-0"
 									value={String(item.value)}
 									id={uniqueId('radio-16-' + item.value)}

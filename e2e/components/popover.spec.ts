@@ -4,7 +4,7 @@ import { COMPONENT_IDS } from '../utils/component-ids';
 import { componentPreview, snapshotVariants, waitForRenderedMedia } from '../utils/visual.helpers';
 
 async function getPopoverTrigger(card: Locator, id: string): Promise<Locator> {
-	const variantHost = card.locator(`sim-${id}`);
+	const variantHost = card;
 	const triggerByDirective = variantHost.locator('[data-slot=popover-trigger]').first();
 	if ((await triggerByDirective.count()) > 0) {
 		return triggerByDirective;

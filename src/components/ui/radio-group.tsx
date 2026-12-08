@@ -20,8 +20,12 @@ export function RadioGroup({ className, ...props }: React.ComponentProps<typeof 
 export function RadioGroupItem({
 	className,
 	children,
+	indicator = true,
 	...props
-}: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {
+}: React.ComponentProps<typeof RadioGroupPrimitive.Item> & {
+	/** Render the default circle when no children are given. Pass `false` for a visually empty item. */
+	indicator?: boolean;
+}) {
 	return (
 		<RadioGroupPrimitive.Item
 			data-slot="radio-group-item"
@@ -30,7 +34,7 @@ export function RadioGroupItem({
 				className,
 			)}
 			{...props}>
-			{children ?? <RadioIndicator />}
+			{children ?? (indicator ? <RadioIndicator /> : null)}
 		</RadioGroupPrimitive.Item>
 	);
 }

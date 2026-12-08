@@ -39,7 +39,7 @@ export function Radio17() {
 								className="hover:bg-accent/80 border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex size-9 cursor-pointer flex-col items-center justify-center rounded-full border text-center text-xl shadow-xs transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 motion-reduce:transition-none"
 								htmlFor={uniqueId('radio-17-' + item.value)}>
 								{item.label}{' '}
-								<RadioGroupItem
+								<RadioGroupItem indicator={false}
 									className="hidden space-x-0"
 									value={String(item.value)}
 									id={uniqueId('radio-17-' + item.value)}

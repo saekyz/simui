@@ -8,7 +8,7 @@ export function Slider04() {
 	return (
 		<div className="w-full">
 			<span className={cn(labelClass, 'mb-4')}>Slider with solid thumb</span>
-			<Slider className="[&>span]:bg-primary [&>div>div]:opacity-70" value={value} onValueChange={setValue} />
+			<Slider className="[&_[data-slot=slider-track]]:opacity-70" value={value} onValueChange={setValue} />
 		</div>
 	);
 }

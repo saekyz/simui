@@ -7,7 +7,7 @@ export function Tabs12() {
 	return (
 		<div className="w-full max-w-[400px]">
 			<Tabs className="w-full" defaultValue="tab01">
-				<ScrollArea>
+				<ScrollArea orientation="horizontal" viewportClassName="pb-2.5">
 					<TabsList
 						className="w-full rounded-none border-b bg-transparent px-0 py-1 group-data-horizontal/tabs:h-11"
 						aria-label="tabs example">

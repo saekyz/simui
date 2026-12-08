@@ -40,7 +40,7 @@ export function Dialog11() {
 										className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex size-9 flex-1 cursor-pointer flex-col items-center justify-center border text-center text-sm transition-[color,box-shadow] duration-150 outline-none first:rounded-s-md last:rounded-e-md has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-data-[state=checked]:z-10 motion-reduce:transition-none"
 										htmlFor={item + 'radio'}>
 										<div>
-											{item} <RadioGroupItem value={String(item)} id={item + 'radio'} />
+											{item} <RadioGroupItem value={String(item)} id={item + 'radio'} indicator={false} />
 										</div>
 									</Label>
 								))}

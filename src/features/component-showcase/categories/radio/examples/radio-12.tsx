@@ -37,7 +37,7 @@ export function Radio12() {
 									{item.label}
 								</div>
 							</div>
-							<RadioGroupItem value={item.value} id={uniqueId('radio-12-' + item.value)} />
+							<RadioGroupItem value={item.value} id={uniqueId('radio-12-' + item.value)} indicator={false} />
 						</Label>
 					</div>
 				))}

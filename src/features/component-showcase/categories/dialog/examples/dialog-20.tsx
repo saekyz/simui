@@ -111,7 +111,7 @@ export function Dialog20() {
 													<span>Monthly</span>
 													<span className="text-muted-foreground">25$/month</span>
 												</div>
-												<RadioGroupItem id="monthly-20" value="monthly" />
+												<RadioGroupItem id="monthly-20" value="monthly" indicator={false} />
 											</Label>
 											<Label
 												className="border-input has-data-[state=checked]:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-ring/50 ease relative flex h-fit flex-1 cursor-pointer flex-col items-start justify-center rounded-md border px-4 py-3 text-center text-sm transition-[color,box-shadow] duration-150 outline-none has-focus-visible:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 has-data-[state=checked]:z-10 motion-reduce:transition-none"
@@ -123,7 +123,7 @@ export function Dialog20() {
 													</div>
 													<span className="text-muted-foreground">19$/month</span>
 												</div>
-												<RadioGroupItem id="yearly-20" value="yearly" />
+												<RadioGroupItem id="yearly-20" value="yearly" indicator={false} />
 											</Label>
 										</RadioGroup>
 									)}
