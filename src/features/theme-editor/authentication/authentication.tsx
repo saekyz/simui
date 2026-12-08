@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { AuthenticationForm } from '@/features/theme-editor/authentication/components/form';
 
 export function AuthenticationExample() {
 	return (
@@ -35,7 +36,7 @@ export function AuthenticationExample() {
 						</div>
 					</div>
 					<div className="lg:p-8">
-						<app-auth-example-form />
+						<AuthenticationForm />
 					</div>
 				</div>
 			</div>

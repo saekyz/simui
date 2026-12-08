@@ -1,19 +1,25 @@
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { CodePreview } from '@/features/component-showcase/shared/code-preview';
+import { ColorTypeSelector } from '@/features/theme-editor/color-type-selector';
+import { ResizableSheetHandle } from '@/shared/components/resizable-sheet-handle';
+import { colorService } from '@core/services/color.service';
+import { useThemeStorageStore } from '@core/services/theme-storage.store';
+import type { ThemePreset, ThemeStyleProps } from '@shared/types/theme';
+import { getShadowMap } from '@shared/utils/shadow.utils';
 import { BracesIcon } from 'lucide-react';
 
 export function ThemeCodeSheet({ preset }: { preset?: ThemePreset }) {
-	// TODO inject: private readonly themeStorage = inject(ThemeStorageService);
-	// TODO inject: private readonly _colorService = inject(ColorService);
+	const themeStorage = useThemeStorageStore();
+	const _colorService = colorService;
 	const cssCode = (() => {
-		const preset = preset;
 		if (!preset) return '';
 		const formatStyles = (styles: ThemeStyleProps) => {
 			return Object.entries(styles as unknown as Record<string, string>)
 				.map(([key, value]) => {
 					// Only convert colors, not other CSS properties like spacing, shadow, radius, etc.
 					const isColorProperty = !key.includes('radius') && !key.includes('shadow') && !key.includes('spacing');
-					const formattedValue = isColorProperty ? _colorService.convertColor(value, themeStorage.colorType()) : value;
+					const formattedValue = isColorProperty ? _colorService.convertColor(value, themeStorage.colorType) : value;
 					return `\t--${key}: ${formattedValue};`;
 				})
 				.join('\n');
@@ -55,7 +61,7 @@ ${darkShadow}
 `;
 	})();
 	return (
-		<div>
+		<>
 			<Sheet>
 				<SheetTrigger asChild>
 					<Button size="sm" variant="ghost">
@@ -65,16 +71,16 @@ ${darkShadow}
 				<SheetContent
 					className="flex max-h-dvh min-h-0 flex-col overflow-visible data-[side=right]:w-[calc(100%-(--spacing(12)))] data-[side=right]:max-w-sm data-[side=right]:sm:max-w-3xl"
 					side="right">
-					<sim-resizable-sheet-handle />
+					<ResizableSheetHandle />
 					<SheetHeader className="flex-row items-center justify-between pr-15">
 						<SheetTitle>Theme CSS code</SheetTitle>
-						<sim-color-type />
+						<ColorTypeSelector />
 					</SheetHeader>
 					<div className="spartan-scroll mb-4 flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pb-4">
-						<sim-code-preview language="css" code={cssCode} />
+						<CodePreview language="css" code={cssCode} />
 					</div>
 				</SheetContent>
 			</Sheet>
-		</div>
+		</>
 	);
 }

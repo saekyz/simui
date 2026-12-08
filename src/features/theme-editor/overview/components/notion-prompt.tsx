@@ -13,6 +13,7 @@ import {
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '@/components/ui/input-group';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Switch } from '@/components/ui/switch';
+import { MentionableItem } from '@/features/theme-editor/overview/components/mentionable-item';
 import { IconCircleDashedPlus } from '@tabler/icons-react';
 import {
 	ArrowUpIcon,
@@ -193,7 +194,7 @@ export function NotionPrompt() {
 														addMention(item);
 														setOpen(false);
 													}}>
-													<app-mentionable-item item={item} /> {item.title}
+													<MentionableItem item={item} /> {item.title}
 												</CommandItem>
 											))}
 										</CommandGroup>
@@ -206,12 +207,12 @@ export function NotionPrompt() {
 					<div className="no-scrollbar -m-1.5 flex gap-1 overflow-y-auto p-1.5">
 						{_mentions.map((mention, index) => (
 							<InputGroupButton
-								key={mention}
+								key={mention.title}
 								className="rounded-full"
 								variant="secondary"
 								size="sm"
 								onClick={() => removeMention(mention)}>
-								<app-mentionable-item item={mention} /> {mention.title} <XIcon className="ml-1 size-4" />
+								<MentionableItem item={mention} /> {mention.title} <XIcon className="ml-1 size-4" />
 							</InputGroupButton>
 						))}
 					</div>

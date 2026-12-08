@@ -1,10 +1,15 @@
+import { ColorCard } from '@/features/theme-editor/color-card';
+import { ColorPairCard } from '@/features/theme-editor/color-pair-card';
+import { ColorTypeSelector } from '@/features/theme-editor/color-type-selector';
+import { useCurrentThemeStyles } from '@core/services/theme-storage.store';
+import type { ThemeStyleProps } from '@shared/types/theme';
 export function ColorPalettes() {
-	// TODO inject: private readonly themeStorageService = inject(ThemeStorageService);
+	const currentStyles = useCurrentThemeStyles();
 	function styles(): ThemeStyleProps {
-		return themeStorageService.currentThemeStyles()!;
+		return currentStyles!;
 	}
 	return (
-		<div>
+		<>
 			<div className="flex flex-col gap-8">
 				<header className="border-border bg-background/95 sticky top-0 z-10 -mx-4 flex flex-col gap-3 overflow-hidden rounded-t-xl border-b px-4 py-3 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
 					<div>
@@ -13,7 +18,7 @@ export function ColorPalettes() {
 					</div>
 					<div className="flex items-center gap-2">
 						<span className="text-muted-foreground text-xs font-medium">Color format</span>
-						<sim-color-type />
+						<ColorTypeSelector />
 					</div>
 				</header>
 				<section className="flex flex-col gap-3" aria-labelledby="core-colors-heading">
@@ -24,7 +29,7 @@ export function ColorPalettes() {
 						<p className="text-muted-foreground text-xs">Page surfaces and primary actions.</p>
 					</div>
 					<div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Page"
 							previewLabel="Body text"
 							surfaceName="Background"
@@ -34,7 +39,7 @@ export function ColorPalettes() {
 							surfaceColor={styles().background}
 							foregroundColor={styles().foreground}
 						/>
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Primary"
 							previewLabel="Primary action"
 							surfaceName="Primary"
@@ -54,7 +59,7 @@ export function ColorPalettes() {
 						<p className="text-muted-foreground text-xs">Secondary actions, highlights, and quiet content.</p>
 					</div>
 					<div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Secondary"
 							previewLabel="Secondary action"
 							surfaceName="Secondary"
@@ -64,7 +69,7 @@ export function ColorPalettes() {
 							surfaceColor={styles().secondary}
 							foregroundColor={styles()['secondary-foreground']}
 						/>
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Accent"
 							previewLabel="Highlighted item"
 							surfaceName="Accent"
@@ -74,7 +79,7 @@ export function ColorPalettes() {
 							surfaceColor={styles().accent}
 							foregroundColor={styles()['accent-foreground']}
 						/>
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Muted"
 							previewLabel="Supporting text"
 							surfaceName="Muted"
@@ -94,7 +99,7 @@ export function ColorPalettes() {
 						<p className="text-muted-foreground text-xs">Containers and floating overlays.</p>
 					</div>
 					<div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Card"
 							previewLabel="Card content"
 							surfaceName="Card"
@@ -104,7 +109,7 @@ export function ColorPalettes() {
 							surfaceColor={styles().card}
 							foregroundColor={styles()['card-foreground']}
 						/>
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Popover"
 							previewLabel="Overlay content"
 							surfaceName="Popover"
@@ -124,9 +129,9 @@ export function ColorPalettes() {
 						<p className="text-muted-foreground text-xs">Borders, form fields, and keyboard focus.</p>
 					</div>
 					<div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-						<sim-color-card name="Border" colorKey="border" color={styles().border} />
-						<sim-color-card name="Input" colorKey="input" color={styles().input} />
-						<sim-color-card name="Focus ring" colorKey="ring" color={styles().ring} />
+						<ColorCard name="Border" colorKey="border" color={styles().border} />
+						<ColorCard name="Input" colorKey="input" color={styles().input} />
+						<ColorCard name="Focus ring" colorKey="ring" color={styles().ring} />
 					</div>
 				</section>
 				<section className="flex flex-col gap-3" aria-labelledby="feedback-colors-heading">
@@ -137,7 +142,7 @@ export function ColorPalettes() {
 						<p className="text-muted-foreground text-xs">Destructive actions and error states.</p>
 					</div>
 					<div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Destructive"
 							previewLabel="Delete item"
 							surfaceName="Destructive"
@@ -157,7 +162,7 @@ export function ColorPalettes() {
 						<p className="text-muted-foreground text-xs">Navigation surfaces, actions, and controls.</p>
 					</div>
 					<div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Sidebar"
 							previewLabel="Navigation item"
 							surfaceName="Sidebar background"
@@ -167,7 +172,7 @@ export function ColorPalettes() {
 							surfaceColor={styles().sidebar}
 							foregroundColor={styles()['sidebar-foreground']}
 						/>
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Sidebar primary"
 							previewLabel="Active item"
 							surfaceName="Sidebar primary"
@@ -177,7 +182,7 @@ export function ColorPalettes() {
 							surfaceColor={styles()['sidebar-primary']}
 							foregroundColor={styles()['sidebar-primary-foreground']}
 						/>
-						<sim-color-pair-card
+						<ColorPairCard
 							label="Sidebar accent"
 							previewLabel="Hovered item"
 							surfaceName="Sidebar accent"
@@ -189,11 +194,11 @@ export function ColorPalettes() {
 						/>
 					</div>
 					<div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-						<sim-color-card name="Sidebar border" colorKey="sidebar-border" color={styles()['sidebar-border']} />
-						<sim-color-card name="Sidebar focus ring" colorKey="sidebar-ring" color={styles()['sidebar-ring']} />
+						<ColorCard name="Sidebar border" colorKey="sidebar-border" color={styles()['sidebar-border']} />
+						<ColorCard name="Sidebar focus ring" colorKey="sidebar-ring" color={styles()['sidebar-ring']} />
 					</div>
 				</section>
 			</div>
-		</div>
+		</>
 	);
 }

@@ -1,6 +1,10 @@
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { useColorEditStore } from '@core/services/color-edit.store';
+import { useThemeStorageStore } from '@core/services/theme-storage.store';
+import type { ThemeStyleProps } from '@shared/types/theme';
+import { formatColorValue } from '@shared/utils/formatters';
 import { wcagContrast } from 'culori';
 import { CheckIcon, CopyIcon, SquarePenIcon } from 'lucide-react';
 import { createElement, useState } from 'react';
@@ -24,11 +28,10 @@ export function ColorPairCard({
 	foregroundColor: string;
 	foregroundKey: keyof ThemeStyleProps;
 }) {
-	// TODO inject: private readonly clipboard = inject(Clipboard);
-	// TODO inject: private readonly colorEditService = inject(ColorEditService);
-	// TODO inject: private readonly themeStorage = inject(ThemeStorageService);
+	const colorEditService = useColorEditStore();
+	const themeStorage = useThemeStorageStore();
 	const [copiedKey, setCopiedKey] = useState<keyof ThemeStyleProps | null>(null);
-	const colorType = themeStorage.colorType();
+	const colorType = themeStorage.colorType;
 	const contrastRatio = wcagContrast(surfaceColor, foregroundColor).toFixed(1);
 	const contrastPasses = Number(contrastRatio) >= 4.5;
 	const contrastGrade = (() => {
@@ -40,7 +43,7 @@ export function ColorPairCard({
 		{ name: foregroundName, color: foregroundColor, key: foregroundKey },
 	];
 	function copy(key: keyof ThemeStyleProps, color: string): void {
-		clipboard.copy(color);
+		void navigator.clipboard.writeText(color);
 		setCopiedKey(key);
 		setTimeout(() => setCopiedKey(null), 1500);
 	}
@@ -48,7 +51,7 @@ export function ColorPairCard({
 		colorEditService.requestEditColor(key);
 	}
 	return (
-		<div>
+		<>
 			<article className="border-border bg-card text-card-foreground overflow-hidden rounded-xl border shadow-sm">
 				<button
 					className="focus-visible:ring-ring relative flex h-24 w-full items-center justify-center overflow-hidden p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset"
@@ -79,12 +82,12 @@ export function ColorPairCard({
 					{tokens.map((token, index) => (
 						<div
 							key={token.key}
-							className={cn('min-w-0 p-3', !index === 0 && 'border-l', !index === 0 && 'border-border')}>
+							className={cn('min-w-0 p-3', index !== 0 && 'border-l', index !== 0 && 'border-border')}>
 							<div className="flex items-start gap-2">
 								<div className="min-w-0 flex-1">
 									<p className="truncate text-xs font-medium">{token.name}</p>
 									<p className="text-muted-foreground mt-0.5 truncate text-xs">
-										{/* TODO pipe colorFormatter */ colorFormatterPipe(token.color, colorType)}
+										{formatColorValue(token.color, colorType)}
 									</p>
 								</div>
 								<div className="flex shrink-0 items-center">
@@ -113,6 +116,6 @@ export function ColorPairCard({
 					))}
 				</div>
 			</article>
-		</div>
+		</>
 	);
 }

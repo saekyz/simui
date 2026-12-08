@@ -6,7 +6,7 @@ import { CopyIcon } from 'lucide-react';
 
 export function PresetShare() {
 	return (
-		<div>
+		<>
 			<Popover>
 				<PopoverTrigger asChild>
 					<Button id="save-presets" variant="secondary">
@@ -37,6 +37,6 @@ export function PresetShare() {
 					</div>
 				</PopoverContent>
 			</Popover>
-		</div>
+		</>
 	);
 }

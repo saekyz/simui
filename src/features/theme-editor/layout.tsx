@@ -1,4 +1,7 @@
 import { Accordion, AccordionContent, AccordionItem } from '@/components/ui/accordion';
+import { RadiusSlider } from '@/features/theme-editor/radius-slider';
+import { ShadowConfig } from '@/features/theme-editor/shadow-config';
+import { SpacingSlider } from '@/features/theme-editor/spacing-slider';
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import { Accordion as AccordionPrimitive } from 'radix-ui';
 import { useRef } from 'react';
@@ -6,7 +9,7 @@ import { useRef } from 'react';
 export function ThemeLayout() {
 	const layoutScrollContainerRef = useRef<HTMLDivElement>(null);
 	return (
-		<div>
+		<>
 			<div className="relative h-full overflow-y-auto pt-2" ref={layoutScrollContainerRef}>
 				<Accordion className="absolute w-full gap-4 px-4 pb-4" type="multiple" defaultValue={['item-1']}>
 					<AccordionItem
@@ -30,7 +33,7 @@ export function ThemeLayout() {
 						</AccordionPrimitive.Header>
 						<AccordionContent className="data-[state=open]:h-fit [&>div]:pb-0">
 							<div className="border-t p-4">
-								<sim-radius-slider />
+								<RadiusSlider />
 							</div>
 						</AccordionContent>
 					</AccordionItem>
@@ -54,7 +57,7 @@ export function ThemeLayout() {
 						</AccordionPrimitive.Header>
 						<AccordionContent className="data-[state=open]:h-fit [&>div]:pb-0">
 							<div className="border-t p-4">
-								<sim-spacing-slider />
+								<SpacingSlider />
 							</div>
 						</AccordionContent>
 					</AccordionItem>
@@ -78,12 +81,12 @@ export function ThemeLayout() {
 						</AccordionPrimitive.Header>
 						<AccordionContent className="data-[state=open]:h-fit [&>div]:pb-0">
 							<div className="border-t p-4">
-								<sim-shadow-config />
+								<ShadowConfig />
 							</div>
 						</AccordionContent>
 					</AccordionItem>
 				</Accordion>
 			</div>
-		</div>
+		</>
 	);
 }

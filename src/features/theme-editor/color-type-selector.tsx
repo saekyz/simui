@@ -6,6 +6,8 @@ import {
 	DropdownMenuGroup,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useThemeStorageStore } from '@core/services/theme-storage.store';
+import type { ColorType, ColorTypeItem } from '@shared/types/theme';
 import { ChevronDownIcon } from 'lucide-react';
 
 const COLOR_TYPES: ColorTypeItem[] = [
@@ -17,8 +19,8 @@ const COLOR_TYPES: ColorTypeItem[] = [
 const colorTypes = COLOR_TYPES;
 
 export function ColorTypeSelector({ select }: { select?: (value: ColorType) => void }) {
-	// TODO inject: private readonly themeStorage = inject(ThemeStorageService);
-	const selectedColorType = themeStorage.colorType();
+	const themeStorage = useThemeStorageStore();
+	const selectedColorType = themeStorage.colorType;
 	const selectedColorTypeLabel = (() => {
 		return colorTypes.find((color) => color.value === selectedColorType)?.label;
 	})();
@@ -27,7 +29,7 @@ export function ColorTypeSelector({ select }: { select?: (value: ColorType) => v
 		select?.(colorType);
 	}
 	return (
-		<div>
+		<>
 			<DropdownMenu>
 				<DropdownMenuTrigger asChild>
 					<Button variant="outline">
@@ -47,6 +49,6 @@ export function ColorTypeSelector({ select }: { select?: (value: ColorType) => v
 					</DropdownMenuGroup>
 				</DropdownMenuContent>
 			</DropdownMenu>
-		</div>
+		</>
 	);
 }

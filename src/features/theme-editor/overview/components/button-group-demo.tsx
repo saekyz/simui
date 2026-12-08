@@ -5,6 +5,7 @@ import {
 	DropdownMenuContent,
 	DropdownMenuGroup,
 	DropdownMenuItem,
+	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuSeparator,
 	DropdownMenuSub,
@@ -88,15 +89,17 @@ export function ButtonGroupDemo() {
 										<ChevronRightIcon className="size-4" />
 									</DropdownMenuSubTrigger>
 									<DropdownMenuSubContent className="w-40">
-										<DropdownMenuRadioItem checked={label === 'personal'} onClick={() => setLabel('personal')}>
-											<span>Personal</span>
-										</DropdownMenuRadioItem>
-										<DropdownMenuRadioItem checked={label === 'work'} onClick={() => setLabel('work')}>
-											<span>Work</span>
-										</DropdownMenuRadioItem>
-										<DropdownMenuRadioItem checked={label === 'other'} onClick={() => setLabel('other')}>
-											<span>Other</span>
-										</DropdownMenuRadioItem>
+										<DropdownMenuRadioGroup value={label} onValueChange={(value) => setLabel(value)}>
+											<DropdownMenuRadioItem value="personal">
+												<span>Personal</span>
+											</DropdownMenuRadioItem>
+											<DropdownMenuRadioItem value="work">
+												<span>Work</span>
+											</DropdownMenuRadioItem>
+											<DropdownMenuRadioItem value="other">
+												<span>Other</span>
+											</DropdownMenuRadioItem>
+										</DropdownMenuRadioGroup>
 									</DropdownMenuSubContent>
 								</DropdownMenuSub>
 							</DropdownMenuGroup>

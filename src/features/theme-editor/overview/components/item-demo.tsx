@@ -4,29 +4,31 @@ import { BadgeCheckIcon, ChevronRightIcon } from 'lucide-react';
 
 export function ItemDemo() {
 	return (
-		<div className="flex w-full max-w-md flex-col gap-6">
-			<Item variant="outline">
-				<ItemContent>
-					<ItemTitle>Two-factor authentication</ItemTitle>
-					<ItemDescription>Verify via email or phone number.</ItemDescription>
-				</ItemContent>
-				<ItemActions>
-					<Button size="sm">Enable</Button>
-				</ItemActions>
-			</Item>
-			<Item variant="outline" size="sm" asChild>
-				<a>
-					<ItemMedia>
-						<BadgeCheckIcon className="size-[20px]" />
-					</ItemMedia>
+		<div>
+			<div className="flex w-full max-w-md flex-col gap-6">
+				<Item variant="outline">
 					<ItemContent>
-						<ItemTitle>Your profile has been verified.</ItemTitle>
+						<ItemTitle>Two-factor authentication</ItemTitle>
+						<ItemDescription>Verify via email or phone number.</ItemDescription>
 					</ItemContent>
 					<ItemActions>
-						<ChevronRightIcon className="size-4" />
+						<Button size="sm">Enable</Button>
 					</ItemActions>
-				</a>
-			</Item>
+				</Item>
+				<Item variant="outline" size="sm" asChild>
+					<a>
+						<ItemMedia>
+							<BadgeCheckIcon className="size-[20px]" />
+						</ItemMedia>
+						<ItemContent>
+							<ItemTitle>Your profile has been verified.</ItemTitle>
+						</ItemContent>
+						<ItemActions>
+							<ChevronRightIcon className="size-4" />
+						</ItemActions>
+					</a>
+				</Item>
+			</div>
 		</div>
 	);
 }

@@ -1,5 +1,11 @@
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { ColorTypeSelector } from '@/features/theme-editor/color-type-selector';
+import { ThemeVersionHistory } from '@/features/theme-editor/theme-version-history';
+import { UnsavedHistory } from '@/features/theme-editor/unsaved-history';
+import { useAppearanceStore } from '@core/services/appearance.store';
+import { useThemeStorageStore } from '@core/services/theme-storage.store';
+import type { ThemeHistory, ThemePreset } from '@shared/types/theme';
 import { ClipboardClockIcon } from 'lucide-react';
 
 const getLabelForProperty = (key?: string): string => {
@@ -30,26 +36,23 @@ const getLabelForProperty = (key?: string): string => {
 };
 
 export function EditorHistory() {
-	// TODO inject: private readonly themeStorageService = inject(ThemeStorageService);
-	// TODO inject: private readonly appearanceService = inject(AppearanceService);
+	const themeStorageService = useThemeStorageStore();
+	const appearanceService = useAppearanceStore();
 	const currentTheme = themeStorageService.currentTheme;
-	const appearance = appearanceService.appearance();
-	const historyList = themeStorageService
-		.history()
-		.filter((h) => h.values && h.action !== 'APPLY')
-		.reverse();
+	const appearance = appearanceService.appearance;
+	const historyList = [...themeStorageService.history].filter((h) => h.values && h.action !== 'APPLY').reverse();
 	const canShowHistory = (() => {
-		const theme = currentTheme();
+		const theme = currentTheme;
 		return theme?.source !== 'BUILT_IN';
 	})();
 	function onRevert(history: ThemeHistory): void {
 		themeStorageService.restore(history);
 	}
 	function getTheme(themeId?: string): ThemePreset | undefined {
-		return themeStorageService.themePresets().find((t) => t.id === themeId);
+		return themeStorageService.themePresets.find((t) => t.id === themeId);
 	}
 	return (
-		<div>
+		<>
 			<Sheet>
 				<SheetTrigger asChild>
 					<Button size="sm" variant="ghost" disabled={!canShowHistory}>
@@ -62,15 +65,15 @@ export function EditorHistory() {
 					<SheetHeader className="flex-row items-center justify-between">
 						<SheetTitle>Change History</SheetTitle>
 						<div className="pr-8">
-							<sim-color-type />
+							<ColorTypeSelector />
 						</div>
 					</SheetHeader>
 					<div className="flex flex-1 flex-col overflow-y-auto px-4 pb-4">
-						<sim-unsaved-history />
-						{canShowHistory ? <sim-theme-version-history currentTheme={currentTheme()} /> : null}
+						<UnsavedHistory />
+						{canShowHistory ? <ThemeVersionHistory currentTheme={currentTheme} /> : null}
 					</div>
 				</SheetContent>
 			</Sheet>
-		</div>
+		</>
 	);
 }

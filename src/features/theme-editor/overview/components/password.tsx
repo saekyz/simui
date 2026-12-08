@@ -1,7 +1,9 @@
+import { Input48 } from '@/features/component-showcase/categories/input/examples/input-48';
+
 export function PasswordDemo() {
 	return (
 		<div className="w-full">
-			<sim-input-48 />
+			<Input48 />
 		</div>
 	);
 }

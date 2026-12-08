@@ -14,6 +14,19 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 import {
+	type ColumnDef,
+	type ColumnFiltersState,
+	flexRender,
+	getCoreRowModel,
+	getFilteredRowModel,
+	getPaginationRowModel,
+	getSortedRowModel,
+	type PaginationState,
+	type SortingState,
+	useReactTable,
+	type VisibilityState,
+} from '@tanstack/react-table';
+import {
 	ChevronLeftIcon,
 	ChevronRightIcon,
 	ChevronsLeftIcon,
@@ -23,100 +36,73 @@ import {
 	LogOutIcon,
 	UserIcon,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import {
+	ActionDropdown,
+	PriorityIconCell,
+	StatusIconCell,
+	TableHeadSelection,
+	TableHeadSortButton,
+	TableRowSelection,
+	TitleCell,
+} from './components/cells';
+import { TableActions } from './components/table-actions';
+import { taskLocalStorageService } from './services/task-local-storage.service';
+import { type Task, TASK_DATA } from './services/tasks.models';
 
-const trackBy: TrackByFunction<Task> = (_: number, p: Task) => p.id;
 const _availablePageSizes = [5, 10, 20, 10000];
 const _columns: ColumnDef<Task>[] = [
 	{
 		accessorKey: 'select',
 		id: 'select',
-		header: () => flexRenderComponent(TableHeadSelection),
-		cell: () => flexRenderComponent(TableRowSelection),
+		header: TableHeadSelection,
+		cell: TableRowSelection,
 		enableSorting: false,
 		enableHiding: false,
 	},
-	{
-		accessorKey: 'id',
-		id: 'id',
-		header: () => flexRenderComponent(TableHeadSortButton, { inputs: { header: '' } }),
-		cell: (info) => info.getValue(),
-	},
-	{
-		accessorKey: 'title',
-		id: 'title',
-		header: () => flexRenderComponent(TableHeadSortButton, { inputs: { header: '' } }),
-		cell: () => flexRenderComponent(TitleCell),
-	},
+	{ accessorKey: 'id', id: 'id', header: TableHeadSortButton, cell: (info) => info.getValue() as string },
+	{ accessorKey: 'title', id: 'title', header: TableHeadSortButton, cell: TitleCell },
 	{
 		accessorKey: 'status',
 		id: 'status',
 		filterFn: 'arrIncludesSome',
-		header: () => flexRenderComponent(TableHeadSortButton, { inputs: { header: '' } }),
-		cell: () => flexRenderComponent(StatusIconCell),
+		header: TableHeadSortButton,
+		cell: StatusIconCell,
 	},
 	{
 		accessorKey: 'priority',
 		id: 'priority',
 		filterFn: 'arrIncludesSome',
-		header: () => flexRenderComponent(TableHeadSortButton, { inputs: { header: '' } }),
-		cell: () => flexRenderComponent(PriorityIconCell),
+		header: TableHeadSortButton,
+		cell: PriorityIconCell,
 	},
-	{
-		id: 'action',
-		enableHiding: false,
-		cell: () => flexRenderComponent(ActionDropdown),
-	},
+	{ id: 'action', enableHiding: false, cell: ActionDropdown },
 ];
 
 export function TasksExample() {
-	const [_pageSize, setPageSize] = useState(_availablePageSizes[1]);
-	// TODO inject: private readonly _localStorageService = inject(TaskLocalStorageService);
-	const [_visibility, setVisibility] = useState<VisibilityState>(DEFAULT_TASK_TABLE_COLUMNS);
-	const [_columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-	const [_sorting, setSorting] = useState<SortingState>([]);
-	const [_pagination, setPagination] = useState<PaginationState>({
-		pageSize: 10,
-		pageIndex: 0,
-	});
-	const table = createAngularTable<Task>(() => ({
+	const [visibility, setVisibility] = useState<VisibilityState>(() => taskLocalStorageService.getTaskTableColumns());
+	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+	const [sorting, setSorting] = useState<SortingState>([]);
+	const [pagination, setPagination] = useState<PaginationState>({ pageSize: 10, pageIndex: 0 });
+	const table = useReactTable<Task>({
 		data: TASK_DATA,
 		columns: _columns,
-		state: {
-			columnFilters: _columnFilters,
-			sorting: _sorting,
-			pagination: _pagination,
-			columnVisibility: _visibility,
-		},
+		state: { columnFilters, sorting, pagination, columnVisibility: visibility },
 		onColumnVisibilityChange: (updater) => {
-			typeof updater === 'function' ? setVisibility(updater) : setVisibility(updater);
-			_localStorageService.saveTaskTableColumns(_visibility);
+			setVisibility((prev) => {
+				const next = typeof updater === 'function' ? updater(prev) : updater;
+				taskLocalStorageService.saveTaskTableColumns(next);
+				return next;
+			});
 		},
-		onColumnFiltersChange: (updater) => {
-			typeof updater === 'function' ? setColumnFilters(updater) : setColumnFilters(updater);
-		},
-		onSortingChange: (updater) => {
-			typeof updater === 'function' ? setSorting(updater) : setSorting(updater);
-		},
-		onPaginationChange: (updater) => {
-			typeof updater === 'function' ? setPagination(updater) : setPagination(updater);
-		},
+		onColumnFiltersChange: setColumnFilters,
+		onSortingChange: setSorting,
+		onPaginationChange: setPagination,
 		getCoreRowModel: getCoreRowModel(),
 		getFilteredRowModel: getFilteredRowModel(),
 		getSortedRowModel: getSortedRowModel(),
 		getPaginationRowModel: getPaginationRowModel(),
-		initialState: {
-			pagination: {
-				pageSize: 10,
-			},
-		},
-	}));
-	useEffect(() => {
-		// TODO constructor
-
-		const cols = _localStorageService.getTaskTableColumns();
-		setVisibility(cols as VisibilityState);
-	}, []);
+	});
 	return (
 		<div className="flex h-full">
 			<div className="flex h-full flex-1 flex-col gap-4 overflow-hidden rounded-lg border p-8 py-6">
@@ -166,41 +152,37 @@ export function TasksExample() {
 						</DropdownMenuContent>
 					</DropdownMenu>
 				</div>
-				<spartan-table-actions table="table" />
-				<div className="mb-auto rounded-md border">
-					<Table>
-						<TableHeader className="bg-background sticky top-0 z-10">
-							{table.getHeaderGroups().map((headerGroup, index) => (
-								<TableRow key={headerGroup.id}>
-									{headerGroup.headers.map((header, index) => (
-										<TableHead key={header.id} colSpan={header.colSpan}>
-											{!header.isPlaceholder ? <div dangerouslySetInnerHTML={{ __html: headerText }} /> : null}
-										</TableHead>
+				<TableActions table={table} />
+				<Table containerClassName="mb-auto rounded-md border">
+					<TableHeader className="bg-background sticky top-0 z-10">
+						{table.getHeaderGroups().map((headerGroup) => (
+							<TableRow key={headerGroup.id}>
+								{headerGroup.headers.map((header) => (
+									<TableHead key={header.id} colSpan={header.colSpan}>
+										{header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
+									</TableHead>
+								))}
+							</TableRow>
+						))}
+					</TableHeader>
+					<TableBody className="w-full">
+						{table.getRowModel().rows.length ? (
+							table.getRowModel().rows.map((row) => (
+								<TableRow key={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}>
+									{row.getVisibleCells().map((cell) => (
+										<TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
 									))}
 								</TableRow>
-							))}
-						</TableHeader>
-						<TableBody className="w-full">
-							{table.getRowModel().rows.length ? (
-								table.getRowModel().rows.map((row, index) => (
-									<TableRow key={row.id} key={row.id} data-state={row.getIsSelected() && 'selected'}>
-										{row.getVisibleCells().map((cell, index) => (
-											<TableCell key={index}>
-												<div dangerouslySetInnerHTML={{ __html: cell }} />
-											</TableCell>
-										))}
-									</TableRow>
-								))
-							) : (
-								<TableRow>
-									<TableCell className="h-24 text-center" colSpan={_columns.length}>
-										No results.
-									</TableCell>
-								</TableRow>
-							)}
-						</TableBody>
-					</Table>
-				</div>
+							))
+						) : (
+							<TableRow>
+								<TableCell className="h-24 text-center" colSpan={_columns.length}>
+									No results.
+								</TableCell>
+							</TableRow>
+						)}
+					</TableBody>
+				</Table>
 				<div className="flex flex-row justify-between sm:items-center">
 					<span className="text-muted-foreground hidden items-center text-sm lg:inline-flex">
 						{table.getSelectedRowModel().rows.length} of {table.getRowCount()} row(s) selected
@@ -212,10 +194,9 @@ export function TasksExample() {
 						<div className="flex gap-2">
 							<span className={cn(labelClass, 'hidden lg:inline-flex')}>Row per page:</span>
 							<Select
-								className="inline-block"
-								ngModel={table.getState().pagination.pageSize}
-								onValueChange={(event) => {
-									table.setPageSize(event);
+								value={String(table.getState().pagination.pageSize)}
+								onValueChange={(value) => {
+									table.setPageSize(Number(value));
 									table.resetPageIndex();
 								}}>
 								<SelectTrigger className="mr-1 inline-flex h-8 w-fit" size="sm">
@@ -223,8 +204,8 @@ export function TasksExample() {
 								</SelectTrigger>
 								<SelectContent>
 									<SelectGroup>
-										{_availablePageSizes.map((size, index) => (
-											<SelectItem key={size} value={size}>
+										{_availablePageSizes.map((size) => (
+											<SelectItem key={size} value={String(size)}>
 												{size === 10000 ? 'All' : size}
 											</SelectItem>
 										))}

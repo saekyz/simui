@@ -10,7 +10,7 @@ import {
 
 export function CodeViewer() {
 	return (
-		<div>
+		<>
 			<Dialog>
 				<DialogTrigger asChild>
 					<Button id="save-presets" variant="secondary">
@@ -72,6 +72,6 @@ export function CodeViewer() {
 					</div>
 				</DialogContent>
 			</Dialog>
-		</div>
+		</>
 	);
 }

@@ -1,6 +1,12 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { ColorBadge } from '@/features/theme-editor/color-badge';
+import { PresetColorPreview } from '@/features/theme-editor/preset-color-preview';
+import { useThemeStorageStore } from '@core/services/theme-storage.store';
+import type { ThemeHistory, ThemePreset } from '@shared/types/theme';
+import { getLabelForColor } from '@shared/utils/color-label.utils';
+import { formatHistoryDate } from '@shared/utils/formatters';
 import { ArrowRightIcon, Undo2Icon } from 'lucide-react';
 
 const getLabelForProperty = (key?: string): string => {
@@ -31,19 +37,16 @@ const getLabelForProperty = (key?: string): string => {
 };
 
 export function UnsavedHistory() {
-	// TODO inject: private readonly themeStorageService = inject(ThemeStorageService);
-	const historyList = themeStorageService
-		.history()
-		.filter((h) => h.values && h.action !== 'APPLY')
-		.reverse();
+	const themeStorageService = useThemeStorageStore();
+	const historyList = [...themeStorageService.history].filter((h) => h.values && h.action !== 'APPLY').reverse();
 	function onRevert(history: ThemeHistory): void {
 		themeStorageService.restore(history);
 	}
 	function getTheme(themeId?: string): ThemePreset | undefined {
-		return themeStorageService.themePresets().find((t) => t.id === themeId);
+		return themeStorageService.themePresets.find((t) => t.id === themeId);
 	}
 	return (
-		<div>
+		<>
 			{historyList.length > 0 ? (
 				<>
 					<Badge className="rounded-full">Unsaved changes</Badge>
@@ -59,45 +62,32 @@ export function UnsavedHistory() {
 									{history.action === 'APPLY' ? (
 										<>
 											<div className="flex items-center gap-2">
-												<p className="text-muted-foreground text-xs">
-													{/* TODO pipe historyDate */ historyDatePipe(history.timestamp)}
-												</p>
+												<p className="text-muted-foreground text-xs">{formatHistoryDate(history.timestamp)}</p>
 											</div>
 											<p className="text-sm">Select new preset</p>
 											<div className="text-muted-foreground flex items-center gap-2 text-sm font-normal">
-												<sim-theme-color-preview
-													preset={getTheme($safeNavigationMigration(history.values?.oldValue))}
-												/>
+												<PresetColorPreview preset={getTheme(history.values?.oldValue)} />
 												<ArrowRightIcon className="size-4" />
-												<sim-theme-color-preview
-													preset={getTheme($safeNavigationMigration(history.values?.newValue))}
-												/>
+												<PresetColorPreview preset={getTheme(history.values?.newValue)} />
 											</div>
 										</>
 									) : history.action === 'SAVE_THEME' ? (
 										<>
 											<div className="flex items-center gap-2">
-												<p className="text-muted-foreground text-xs">
-													{/* TODO pipe historyDate */ historyDatePipe(history.timestamp)}
-												</p>
+												<p className="text-muted-foreground text-xs">{formatHistoryDate(history.timestamp)}</p>
 											</div>
 											<p className="text-sm">Save new theme preset:</p>
 											<div className="text-muted-foreground flex items-center gap-2 text-sm font-normal">
-												<sim-theme-color-preview preset={getTheme(history.preset.id)} />
+												<PresetColorPreview preset={getTheme(history.preset.id)} />
 											</div>
 										</>
 									) : history.action === 'CHANGE_PROPERTY' ? (
 										<>
 											<div className="flex items-center gap-2">
-												<p className="text-muted-foreground text-xs">
-													{/* TODO pipe historyDate */ historyDatePipe(history.timestamp)}
-												</p>
+												<p className="text-muted-foreground text-xs">{formatHistoryDate(history.timestamp)}</p>
 											</div>
 											<p className="text-sm">
-												Change{' '}
-												<span className="font-bold">
-													{getLabelForProperty($safeNavigationMigration(history.values?.targetKey))}
-												</span>
+												Change <span className="font-bold">{getLabelForProperty(history.values?.targetKey)}</span>
 											</p>
 											<div className="text-muted-foreground flex items-center gap-2 text-sm font-normal">
 												<span className="text-foreground text-left text-sm font-medium">
@@ -112,25 +102,19 @@ export function UnsavedHistory() {
 									) : (
 										<>
 											<div className="flex items-center gap-2">
-												<p className="text-muted-foreground text-xs">
-													{/* TODO pipe historyDate */ historyDatePipe(history.timestamp)}
-												</p>
+												<p className="text-muted-foreground text-xs">{formatHistoryDate(history.timestamp)}</p>
 												<Badge className="rounded-full" variant="outline">
 													{history.values?.colorScheme === 'light' ? <>Light</> : null}
 													{history.values?.colorScheme === 'dark' ? <>Dark</> : null}
 												</Badge>
 											</div>
 											<p className="text-sm">
-												Change{' '}
-												<span className="font-bold">
-													{getLabelForColor($safeNavigationMigration(history.values?.targetKey))}
-												</span>{' '}
-												color
+												Change <span className="font-bold">{getLabelForColor(history.values?.targetKey)}</span> color
 											</p>
 											<div className="text-muted-foreground flex items-center gap-2 text-sm font-normal">
-												<sim-color-badge color={history.values?.oldValue ?? ''} />
+												<ColorBadge color={history.values?.oldValue ?? ''} />
 												<ArrowRightIcon className="size-4" />
-												<sim-color-badge color={history.values?.newValue ?? ''} />
+												<ColorBadge color={history.values?.newValue ?? ''} />
 											</div>
 										</>
 									)}
@@ -152,6 +136,6 @@ export function UnsavedHistory() {
 					))}
 				</>
 			) : null}
-		</div>
+		</>
 	);
 }

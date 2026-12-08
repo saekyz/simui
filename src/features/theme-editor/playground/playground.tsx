@@ -3,7 +3,18 @@ import { labelClass } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
+import { CodeViewer } from '@/features/theme-editor/playground/components/code-viewer';
+import { MaxLengthSelector } from '@/features/theme-editor/playground/components/max-length-selector';
+import { ModelSelector } from '@/features/theme-editor/playground/components/model-selector';
+import { PresetActions } from '@/features/theme-editor/playground/components/preset-action';
+import { PresetSave } from '@/features/theme-editor/playground/components/preset-save';
+import { PresetSelector } from '@/features/theme-editor/playground/components/preset-selector';
+import { PresetShare } from '@/features/theme-editor/playground/components/preset-share';
+import { TemperatureSelector } from '@/features/theme-editor/playground/components/temperature-selector';
+import { TopPSelector } from '@/features/theme-editor/playground/components/top-p-selector';
 import { cn } from '@/lib/utils';
+import { MODELS, TYPES } from '@features/theme-editor/playground/data/models';
+import { PRESETS_DATA } from '@features/theme-editor/playground/data/presets';
 import { IconBrowserPlus, IconEdit, IconMessageCheck, IconRotate } from '@tabler/icons-react';
 
 const _presets = PRESETS_DATA;
@@ -17,13 +28,13 @@ export function PlaygroundExample() {
 				<div className="flex flex-col items-start justify-between gap-2 px-8 py-4 sm:flex-row sm:items-center sm:gap-0 md:h-16">
 					<h2 className="pl-0.5 text-lg font-semibold">Playground</h2>
 					<div className="ml-auto flex w-full gap-2 sm:justify-end">
-						<app-preset-selector presets={_presets} />
-						<app-preset-save />
+						<PresetSelector presets={_presets} />
+						<PresetSave />
 						<div className="hidden gap-2 md:flex">
-							<app-code-viewer />
-							<app-preset-share />
+							<CodeViewer />
+							<PresetShare />
 						</div>
-						<app-preset-actions />
+						<PresetActions />
 					</div>
 				</div>
 				<Separator />
@@ -93,10 +104,10 @@ export function PlaygroundExample() {
 								</TabsTrigger>
 							</TabsList>
 						</div>
-						<app-model-selector models={_models} types={_types} />
-						<app-temperature-selector />
-						<app-max-length-selector />
-						<app-top-p-selector />
+						<ModelSelector models={_models} types={_types} />
+						<TemperatureSelector />
+						<MaxLengthSelector />
+						<TopPSelector />
 					</div>
 				</Tabs>
 			</div>

@@ -11,108 +11,137 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Popover, PopoverTrigger } from '@/components/ui/popover';
-import { useEffect, useState } from 'react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
+import { useThemeStorageStore } from '@core/services/theme-storage.store';
+import type { ThemeStyleProps } from '@shared/types/theme';
+import { getLabelForColor } from '@shared/utils/color-label.utils';
+import { memo, useEffect, useId, useRef, useState } from 'react';
 
-const nextId = 0;
-const inputId = `editor-color-picker-${EditorColorPicker.nextId++}`;
-const colorInput = new FormControl('', { nonNullable: true });
-
-export function EditorColorPicker({
+export const EditorColorPicker = memo(function EditorColorPicker({
+	id,
 	colorChange,
 	colorKey = null,
 	highlightedColorKey = null,
 	currentColorStyles = null,
 }: {
+	id?: string;
 	colorChange?: (value: string) => void;
 	colorKey?: keyof ThemeStyleProps | null;
 	highlightedColorKey?: keyof ThemeStyleProps | null;
 	currentColorStyles?: ThemeStyleProps | null;
 }) {
-	// TODO inject: private readonly destroyRef = inject(DestroyRef);
-	// TODO inject: private readonly themeStorage = inject(ThemeStorageService);
-	const [pickerValue, setPickerValue] = useState(() => color ?? '#000000');
-	const [pickerFormat, setPickerFormat] = useState<ColorPickerFormat>(() => themeStorage.colorType());
-	const [invalidText, setInvalidText] = useState(false);
+	const inputId = `editor-color-picker-${useId()}`;
+	const pickerFormat = useThemeStorageStore((s) => s.colorType);
+	const setColorType = useThemeStorageStore((s) => s.setColorType);
 	const isHighlighted = colorKey === highlightedColorKey;
-	const color = (() => {
-		const key = colorKey;
-		const styles = currentColorStyles;
-		return key && styles ? styles[key] : null;
-	})();
+	const color = colorKey && currentColorStyles ? currentColorStyles[colorKey] : null;
 	const label = getLabelForColor(colorKey ?? undefined);
+
+	const [pickerValue, setPickerValue] = useState(color ?? '#000000');
+	const [inputValue, setInputValue] = useState(color ?? '#000000');
+	const [invalidText, setInvalidText] = useState(false);
+	const [prevColor, setPrevColor] = useState(color);
+	if (prevColor !== color) {
+		// Follow external color changes (Angular linkedSignal + effect).
+		setPrevColor(color);
+		setPickerValue(color ?? '#000000');
+		setInputValue(color ?? '#000000');
+		setInvalidText(false);
+	}
+
+	const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+	const lastEmittedRef = useRef<string | undefined>(undefined);
+	const latest = useRef({ color, colorChange });
+	latest.current = { color, colorChange };
+	useEffect(() => () => clearTimeout(timerRef.current), []);
+
+	function matchesCurrentColor(value: NonNullable<ReturnType<typeof parseColor>>): boolean {
+		const current = parseColor(latest.current.color ?? '');
+		return current ? formatColor(value, 'hex') === formatColor(current, 'hex') : false;
+	}
+
+	/** Debounced commit of a typed/picked value (debounceTime(100) + distinctUntilChanged). */
+	function scheduleCommit(value: string): void {
+		clearTimeout(timerRef.current);
+		timerRef.current = setTimeout(() => {
+			if (value === lastEmittedRef.current) return;
+			lastEmittedRef.current = value;
+			const parsed = parseColor(value);
+			setInvalidText(!parsed);
+			if (!parsed) return;
+			setPickerValue(value);
+			if (!matchesCurrentColor(parsed)) latest.current.colorChange?.(value);
+		}, 100);
+	}
+
+	function onInputChange(value: string): void {
+		setInputValue(value);
+		scheduleCommit(value);
+	}
+
 	function onPickerValueChange(value: string): void {
 		if (value === pickerValue) return;
 		setPickerValue(value);
 		setInvalidText(false);
+		setInputValue(value);
 		const parsed = parseColor(value);
-		if (parsed && matchesCurrentColor(parsed)) {
-			colorInput.setValue(value, { emitEvent: false });
-			return;
-		}
-		colorInput.setValue(value);
+		if (parsed && matchesCurrentColor(parsed)) return;
+		scheduleCommit(value);
 	}
+
 	function onPickerFormatChange(format: ColorPickerFormat): void {
 		if (format === pickerFormat) return;
-		setPickerFormat(format);
-		themeStorage.setColorType(format);
+		setColorType(format);
 	}
-	function matchesCurrentColor(value: NonNullable<ReturnType<typeof parseColor>>): boolean {
-		const current = parseColor(color ?? '');
-		return current ? formatColor(value, 'hex') === formatColor(current, 'hex') : false;
-	}
-	useEffect(() => {
-		// TODO constructor
-
-		effect(() => {
-			colorInput.setValue(color ?? '#000000', { emitEvent: false });
-			setInvalidText(false);
-		});
-
-		colorInput.valueChanges
-			.pipe(debounceTime(100), distinctUntilChanged(), takeUntilDestroyed(destroyRef))
-			.subscribe((value) => {
-				const parsed = parseColor(value);
-				setInvalidText(!parsed);
-				if (!parsed) return;
-				setPickerValue(value);
-				if (!matchesCurrentColor(parsed)) colorChange?.(value);
-			});
-	}, []);
 	return (
-		<div>
+		<div id={id} className={cn(isHighlighted && 'ring-primary rounded-md ring-2')}>
 			<div className="flex w-full flex-col items-start gap-2 p-1.5">
 				<Label className="text-xs font-medium" htmlFor={inputId}>
 					{label}
 				</Label>
 				<div className="flex w-full items-center gap-2">
 					<Popover>
-						<PopoverTrigger asChild>
-							<Button
-								className="size-8 shrink-0 p-0.5"
-								type="button"
-								variant="outline"
-								size="icon-sm"
-								aria-label={'Edit ' + label + ' color'}>
-								<span className="size-full rounded-sm border" style={{ background: pickerValue }} />
-							</Button>
-						</PopoverTrigger>
-						<div className="max-h-[calc(100dvh-1rem)] w-auto max-w-[calc(100vw-1rem)] overflow-y-auto bg-transparent p-0 shadow-none ring-0">
+						{/* Block wrapper mirrors the Angular <hlm-popover> host (inline-flex trigger on a line box). */}
+						<div>
+							<PopoverTrigger asChild>
+								<Button
+									className="size-8 shrink-0 p-0.5"
+									type="button"
+									variant="outline"
+									size="icon-sm"
+									aria-label={'Edit ' + label + ' color'}>
+									<span className="size-full rounded-sm border" style={{ background: pickerValue }} />
+								</Button>
+							</PopoverTrigger>
+						</div>
+						<PopoverContent
+							unstyled
+							sideOffset={8}
+							align="start"
+							className="max-h-[calc(100dvh-1rem)] w-auto max-w-[calc(100vw-1rem)] overflow-y-auto bg-transparent p-0 shadow-none ring-0">
 							<ColorPicker
 								value={pickerValue}
 								format={pickerFormat}
-								onValueChange={(event) => onPickerValueChange(event)}
-								onFormatChange={(event) => onPickerFormatChange(event)}>
+								onValueChange={onPickerValueChange}
+								onFormatChange={onPickerFormatChange}>
 								<ColorArea />
 								<ColorAdjustmentControls />
 								<ColorValueEditor />
 								<ColorPresets />
 							</ColorPicker>
-						</div>
+						</PopoverContent>
 					</Popover>
-					<Input className="h-8" type="text" id={inputId} aria-invalid={invalidText} />
+					<Input
+						className="h-8"
+						type="text"
+						id={inputId}
+						value={inputValue}
+						onChange={(event) => onInputChange(event.target.value)}
+						aria-invalid={invalidText}
+					/>
 				</div>
 			</div>
 		</div>
 	);
-}
+});

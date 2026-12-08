@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
+import type { Preset } from '@features/theme-editor/playground/data/presets';
 import { CheckIcon, ChevronsUpDownIcon } from 'lucide-react';
 import { useState } from 'react';
 
@@ -17,7 +18,7 @@ export function PresetSelector({ presets }: { presets: Preset[] }) {
 	const [selectedPreset, setSelectedPreset] = useState<Preset | undefined>(undefined);
 	const [open, setOpen] = useState(false);
 	return (
-		<div>
+		<>
 			<Popover open={open} onOpenChange={setOpen}>
 				<PopoverTrigger asChild>
 					<Button
@@ -57,6 +58,6 @@ export function PresetSelector({ presets }: { presets: Preset[] }) {
 					</Command>
 				</PopoverContent>
 			</Popover>
-		</div>
+		</>
 	);
 }

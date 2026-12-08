@@ -13,7 +13,7 @@ export function ButtonGroupPopover() {
 						<BotIcon className="size-4" /> Copilot
 					</Button>
 					<PopoverTrigger asChild>
-						<Button id="edit-profile" variant="outline" variant="outline" size="icon-sm">
+						<Button id="edit-profile" variant="outline" size="icon-sm">
 							<ChevronDownIcon className="size-4" />
 						</Button>
 					</PopoverTrigger>

@@ -27,14 +27,7 @@ export function AuthenticationForm() {
 						<Label className="sr-only" htmlFor="email">
 							Email
 						</Label>
-						<Input
-							className="w-full"
-							placeholder="Email"
-							type="email"
-							id="email"
-							placeholder="name@example.com"
-							autoComplete="off"
-						/>
+						<Input className="w-full" type="email" id="email" placeholder="name@example.com" autoComplete="off" />
 						<Button className="mt-2 w-full" type="submit" disabled={isLoading}>
 							{isLoading ? <LoaderCircleIcon className="mr-2 size-4 animate-spin motion-reduce:animate-none" /> : null}{' '}
 							Sign In with Email

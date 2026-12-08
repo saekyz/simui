@@ -29,7 +29,7 @@ export function EmptyAvatarGroup() {
 				</EmptyHeader>
 				<EmptyContent>
 					<Button size="sm">
-						<PlusIcon className="size-6" /> Invite Members
+						<PlusIcon /> Invite Members
 					</Button>
 				</EmptyContent>
 			</Empty>

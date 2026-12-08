@@ -1,14 +1,15 @@
 import { SimSlider } from '@/components/sim/slider';
 import { Button } from '@/components/ui/button';
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input-group';
-import { cn } from '@/lib/utils';
+import { useDebouncedCallback } from '@/hooks/use-debounced-callback';
+import { useCurrentThemeStyles, useThemeStorageStore } from '@core/services/theme-storage.store';
+import { themeService } from '@core/services/theme.service';
 import { Settings2Icon, TextCursorInputIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 const DEBOUNCE_TIME = 1000;
 
 type ShadowKey = 'shadow-opacity' | 'shadow-blur' | 'shadow-spread' | 'shadow-offset-x' | 'shadow-offset-y';
-const valueSubject$ = new Subject<number>();
 
 export function ShadowSlider({
 	label,
@@ -17,7 +18,7 @@ export function ShadowSlider({
 	max = 50,
 	step = 0.5,
 	unit = 'px',
-	defaultValue = [0],
+	defaultValue = 0,
 }: {
 	label: string;
 	cssKey: ShadowKey;
@@ -25,70 +26,46 @@ export function ShadowSlider({
 	max?: number;
 	step?: number;
 	unit?: string;
-	defaultValue?: number[];
+	defaultValue?: number;
 }) {
-	// TODO inject: private readonly themeStorageService = inject(ThemeStorageService);
-	// TODO inject: private readonly themeService = inject(ThemeService);
+	const styles = useCurrentThemeStyles();
+	const changeColorForBothModes = useThemeStorageStore((s) => s.changeColorForBothModes);
 	const [mode, setMode] = useState<'slider' | 'input'>('slider');
-	const [value, setValue] = useState<number[]>([0]);
-	const currentValue = (() => {
-		const preset = themeStorageService.currentThemeStyles();
-		const key = cssKey;
-		if (preset?.[key]) {
-			const rawValue = preset[key];
-			// Parse numeric value, removing unit if present
-			return [Number.parseFloat(rawValue.replaceAll(/[^-\d.]/g, '')) || defaultValue[0]];
-		}
-		return defaultValue;
-	})();
-	function onValueChange(newValue: number): void {
-		try {
-			const clampedValue = Math.min(Math.max(newValue, min), max);
-			setValue([clampedValue]);
-			const key = cssKey;
-			const unit = unit;
-			const formattedValue = unit ? `${clampedValue}${unit}` : `${clampedValue}`;
-			// Apply the individual shadow property
-			themeService.applyShadow(key, formattedValue);
-			// Rebuild all shadow variants with updated styles
-			const currentStyles = themeStorageService.currentThemeStyles();
-			if (currentStyles) {
-				const updatedStyles = { ...currentStyles, [key]: formattedValue };
-				themeService.applyShadowVariables(updatedStyles);
-			}
-			valueSubject$.next(clampedValue);
-		} catch (error) {
-			console.error('Failed to update shadow value:', error);
-		}
+	const raw = styles?.[cssKey];
+	const current = raw ? Number.parseFloat(raw.replaceAll(/[^-\d.]/g, '')) || defaultValue : defaultValue;
+	const [value, setValue] = useState<number[]>([current]);
+	const [prev, setPrev] = useState(current);
+	if (prev !== current) {
+		setPrev(current);
+		setValue([current]);
 	}
-	useEffect(() => {
-		// TODO constructor
 
-		effect(() => {
-			setValue(currentValue);
-		});
-		valueSubject$.pipe(debounceTime(DEBOUNCE_TIME), takeUntilDestroyed()).subscribe((newValue) => {
-			const key = cssKey;
-			const unit = unit;
-			const formattedValue = unit ? `${newValue}${unit}` : `${newValue}`;
-			themeStorageService.changeColorForBothModes(key as keyof ThemeStyleProps, formattedValue);
-		});
-	}, []);
+	const format = (next: number) => (unit ? `${next}${unit}` : `${next}`);
+	const commit = useDebouncedCallback((next: number) => changeColorForBothModes(cssKey, format(next)), DEBOUNCE_TIME);
+
+	function onValueChange(next: number): void {
+		if (Number.isNaN(next)) return;
+		const clamped = Math.min(Math.max(next, min), max);
+		setValue([clamped]);
+		const formatted = format(clamped);
+		// Apply the individual shadow property, then rebuild all shadow variants.
+		themeService.applyShadow(cssKey, formatted);
+		if (styles) themeService.applyShadowVariables({ ...styles, [cssKey]: formatted });
+		commit(clamped);
+	}
+
 	return (
-		<div>
+		<>
 			<div className="flex gap-2">
 				{mode === 'input' ? (
-					<InputGroup className={cn('rounded-[8px]', mode === 'slider' && 'hidden')}>
+					<InputGroup className="rounded-[8px]">
 						<InputGroupInput
 							type="number"
 							aria-label={label + ' value'}
 							min={min}
 							max={max}
-							ngModel={value}
-							onChange={(e) => {
-								const event = e.target.value;
-								onValueChange(event);
-							}}
+							value={value[0]}
+							onChange={(event) => onValueChange(event.target.valueAsNumber)}
 						/>
 						<InputGroupAddon className="pl-[15px]">
 							<InputGroupText>{label}:</InputGroupText>
@@ -99,16 +76,12 @@ export function ShadowSlider({
 					</InputGroup>
 				) : (
 					<SimSlider
-						className={cn(mode === 'input' && 'hidden')}
 						label={label}
 						min={min}
 						max={max}
 						step={step}
-						ngModel={value}
-						onChange={(e) => {
-							const event = e.target.value;
-							onValueChange(event);
-						}}
+						value={value}
+						onValueChange={(next) => onValueChange(next[0])}
 					/>
 				)}
 				{mode === 'slider' ? (
@@ -121,6 +94,6 @@ export function ShadowSlider({
 					</Button>
 				)}
 			</div>
-		</div>
+		</>
 	);
 }

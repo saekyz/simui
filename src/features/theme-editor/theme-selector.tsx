@@ -6,27 +6,29 @@ import {
 	DialogDescription,
 	DialogFooter,
 	DialogHeader,
-	DialogTrigger,
+	DialogTitle,
 } from '@/components/ui/dialog';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Separator } from '@/components/ui/separator';
+import { SelectorColorPreview } from '@/features/theme-editor/selector-color-preview';
+import { useThemeStorageStore } from '@core/services/theme-storage.store';
+import type { ThemePreset } from '@shared/types/theme';
 import { CheckIcon, ChevronDownIcon, SearchIcon } from 'lucide-react';
 import * as React from 'react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 export function ThemeSelector() {
-	// TODO inject: private readonly themeStorageService = inject(ThemeStorageService);
+	const themeStorageService = useThemeStorageStore();
 	const themes = themeStorageService.themePresets;
 	const currentPreset = themeStorageService.currentTheme;
 	const [searchQuery, setSearchQuery] = useState('');
 	const [temporarySelectedPreset, setTemporarySelectedPreset] = useState<ThemePreset | null>(null);
-	const changeThemeDialogButtonRef = useRef<HTMLButtonElement>(null);
-	const dialogRefRef = useRef<HTMLElement>(null);
+	const [confirmOpen, setConfirmOpen] = useState(false);
 	const isEditMode = themeStorageService.isInEditMode();
 	const filteredPresets = (() => {
 		const query = searchQuery.toLowerCase();
-		const result = themes().filter((preset) => preset?.label?.toLowerCase().includes(query));
+		const result = themes.filter((preset) => preset?.label?.toLowerCase().includes(query));
 		return result;
 	})();
 	const filteredSavedPresets = filteredPresets.filter((preset) => preset.source === 'SAVED');
@@ -36,31 +38,31 @@ export function ThemeSelector() {
 		setSearchQuery(input.value);
 	}
 	function onPresetSelect(preset: ThemePreset) {
-		if (preset.id === currentPreset()?.id) {
+		if (preset.id === currentPreset?.id) {
 			return;
 		}
 		// Check for unsaved changes in edit mode
-		if (themeStorageService.hasUnsavedChanges() && themeStorageService.isInEditMode()) {
+		if (themeStorageService.hasUnsavedChanges && themeStorageService.isInEditMode()) {
 			setTemporarySelectedPreset(preset);
-			changeThemeDialogButtonRef.current.click();
+			setConfirmOpen(true);
 			return;
 		}
-		if (currentPreset().source === 'UNSAVED') {
+		if (currentPreset.source === 'UNSAVED') {
 			setTemporarySelectedPreset(preset);
-			changeThemeDialogButtonRef.current.click();
+			setConfirmOpen(true);
 			return;
 		}
 		themeStorageService.selectTheme(preset);
 	}
 	function onEditTheme() {
 		// Enter edit mode
-		themeStorageService.enterEditMode(currentPreset());
+		themeStorageService.enterEditMode(currentPreset);
 	}
 	function onDiscardChanges() {
 		themeStorageService.discardChanges();
 	}
 	function cancelChangeTheme() {
-		dialogRefRef.current?.close({});
+		setConfirmOpen(false);
 		setTemporarySelectedPreset(null);
 	}
 	function confirmChangeTheme() {
@@ -68,7 +70,7 @@ export function ThemeSelector() {
 		if (!temporaryTheme) {
 			return;
 		}
-		dialogRefRef.current?.close({});
+		setConfirmOpen(false);
 		// Exit edit mode if in edit mode
 		if (themeStorageService.isInEditMode()) {
 			themeStorageService.exitEditMode();
@@ -77,7 +79,7 @@ export function ThemeSelector() {
 		setTemporarySelectedPreset(null);
 	}
 	function getConfirmMessage(): string {
-		if (themeStorageService.isInEditMode() && themeStorageService.hasUnsavedChanges()) {
+		if (themeStorageService.isInEditMode() && themeStorageService.hasUnsavedChanges) {
 			return 'You have unsaved changes to this theme. Changing themes will discard your edits. Do you want to continue?';
 		}
 		return 'You have unsaved changes in your current theme. Changing the theme will discard these changes. Do you want to continue?';
@@ -87,11 +89,11 @@ export function ThemeSelector() {
 	}
 	return (
 		<div className="w-full max-w-100">
-			<Popover className="w-fit">
+			<Popover>
 				<PopoverTrigger asChild>
 					<Button className="w-full flex-1 justify-between border" variant="outline" size="sm">
 						<span className="flex flex-1 items-center gap-2 truncate">
-							<span className="flex-1 truncate text-left">{currentPreset().label ?? 'Select a theme'}</span>
+							<span className="flex-1 truncate text-left">{currentPreset.label ?? 'Select a theme'}</span>
 							{isEditMode ? (
 								<Badge className="text-xs" variant="secondary">
 									Editing
@@ -101,14 +103,18 @@ export function ThemeSelector() {
 						<ChevronDownIcon className="size-4" />
 					</Button>
 				</PopoverTrigger>
-				<PopoverContent className="grid w-80 gap-0 overflow-hidden rounded-xl p-0" sideOffset={5} align="start">
+				<PopoverContent
+					className="grid w-80 gap-0 overflow-hidden rounded-xl p-0"
+					sideOffset={5}
+					align="start"
+					onOpenAutoFocus={(event) => event.preventDefault()}>
 					<div className="p-1">
 						<InputGroup>
 							<InputGroupInput
 								className="h-8"
 								placeholder="Search..."
 								value={searchQuery}
-								onInput={(event) => onSearch(event)}
+								onChange={(event) => onSearch(event)}
 								onClick={(event) => event.stopPropagation()}
 							/>
 							<InputGroupAddon>
@@ -128,9 +134,9 @@ export function ThemeSelector() {
 											onClick={() => onPresetSelect(preset)}
 											onKeyDown={(event) => event.stopPropagation()}>
 											<span className="flex items-center justify-between gap-2 text-sm">
-												<sim-selector-color-preview preset={preset} />
+												<SelectorColorPreview preset={preset} />
 												<span className="flex-1 truncate text-left">{preset.label}</span>
-												{preset.id === currentPreset().id ? <CheckIcon className="size-4" /> : null}
+												{preset.id === currentPreset.id ? <CheckIcon className="size-4" /> : null}
 											</span>
 										</button>
 									</div>
@@ -149,9 +155,9 @@ export function ThemeSelector() {
 										onClick={() => onPresetSelect(preset)}
 										onKeyDown={(event) => event.stopPropagation()}>
 										<span className="flex items-center justify-between gap-2 text-sm">
-											<sim-selector-color-preview preset={preset} />
+											<SelectorColorPreview preset={preset} />
 											<span className="flex-1 truncate text-left">{preset.label}</span>
-											{preset.id === currentPreset().id ? <CheckIcon className="size-4" /> : null}
+											{preset.id === currentPreset.id ? <CheckIcon className="size-4" /> : null}
 										</span>
 									</button>
 								</div>
@@ -164,15 +170,15 @@ export function ThemeSelector() {
 					</div>
 				</PopoverContent>
 			</Popover>
-			<Dialog ref={dialogRefRef}>
-				<DialogTrigger asChild>
-					<Button className="hidden" id="change-theme-dialog-button" variant="outline" ref={changeThemeDialogButtonRef}>
-						Confirm dialog
-					</Button>
-				</DialogTrigger>
+			<Dialog
+				open={confirmOpen}
+				onOpenChange={(open) => {
+					setConfirmOpen(open);
+					if (!open) setTemporarySelectedPreset(null);
+				}}>
 				<DialogContent className="top-1/2 left-1/2 max-h-[calc(100vh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-lg sm:max-h-[min(640px,80vh)] sm:max-w-[400px]">
 					<DialogHeader>
-						<h2 className="text-lg font-semibold">Unsaved Changes</h2>
+						<DialogTitle className="leading-normal">Unsaved Changes</DialogTitle>
 						<DialogDescription>{getConfirmMessage()}</DialogDescription>
 					</DialogHeader>
 					<DialogFooter className="gap-3 sm:space-x-0">

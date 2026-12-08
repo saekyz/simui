@@ -3,33 +3,26 @@ import { Button } from '@/components/ui/button';
 import { Empty, EmptyDescription, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { useResource } from '@/hooks/use-resource';
 import { cn } from '@/lib/utils';
+import { isFreeUser } from '@core/models/user-role';
+import { useAuthStore } from '@core/services/auth.store';
+import { themeHttpService } from '@core/services/theme-http.service';
+import type { ThemeChange, ThemePreset, ThemeVersionHistoryEntry } from '@shared/types/theme';
+import { formatHistoryDate } from '@shared/utils/formatters';
 import { HistoryIcon, Undo2Icon, ZapIcon } from 'lucide-react';
 import { Link } from 'react-router';
 
 export function ThemeVersionHistory({ currentTheme }: { currentTheme: ThemePreset }) {
-	// TODO inject: private readonly themeHttpService = inject(ThemeHttpService);
-	// TODO inject: private readonly authService = inject(AuthService);
-	const themeHistoryResources = resource({
-		params: () => ({
-			themeId: currentTheme?.id,
-		}),
-		loader: async ({ params }) => {
-			if (params.themeId) {
-				return firstValueFrom(themeHttpService.getThemeHistory(params.themeId));
-			}
-			return [];
-		},
-		defaultValue: [],
-	});
-	const isFreePlan = isFreeUser(authService.currentUser());
-	const loading = themeHistoryResources.status() === 'loading';
-	const historyEntries = (() => {
-		if (themeHistoryResources.hasValue()) {
-			return themeHistoryResources.value();
-		}
-		return [];
-	})();
+	const authService = useAuthStore();
+	const themeHistory = useResource(
+		currentTheme?.id,
+		(themeId) => (themeId ? themeHttpService.getThemeHistory(themeId) : Promise.resolve([])),
+		[] as ThemeVersionHistoryEntry[],
+	);
+	const isFreePlan = isFreeUser(authService.user);
+	const loading = themeHistory.status === 'loading';
+	const historyEntries = themeHistory.value;
 	function selectHistoryEntry(entry: ThemeVersionHistoryEntry): void {
 		// TODO: Implement preview or restore functionality
 		console.log('Selected history entry:', entry);
@@ -76,7 +69,7 @@ export function ThemeVersionHistory({ currentTheme }: { currentTheme: ThemePrese
 		return value.startsWith('#') || value.startsWith('rgb') || value.startsWith('hsl') || value.startsWith('oklch');
 	}
 	return (
-		<div>
+		<>
 			{isFreePlan ? (
 				<div className="border-border bg-muted/30 mb-4 flex items-start gap-2 rounded-md border p-3 text-sm">
 					<ZapIcon className="mt-0.5 size-4 shrink-0 text-yellow-500" />
@@ -116,9 +109,7 @@ export function ThemeVersionHistory({ currentTheme }: { currentTheme: ThemePrese
 								)}>
 								<div className="flex flex-1 flex-col">
 									<div className="flex flex-col items-start">
-										<p className="text-muted-foreground text-xs">
-											{/* TODO pipe historyDate */ historyDatePipe(entry.createdAt)}
-										</p>
+										<p className="text-muted-foreground text-xs">{formatHistoryDate(entry.createdAt)}</p>
 										<p className="text-md font-normal">{entry.changeNote}</p>
 									</div>
 									{entry.changeDetail && entry.changeDetail.length > 0 ? (
@@ -181,6 +172,6 @@ export function ThemeVersionHistory({ currentTheme }: { currentTheme: ThemePrese
 					))}
 				</>
 			)}
-		</div>
+		</>
 	);
 }

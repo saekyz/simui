@@ -1,12 +1,16 @@
 import { Button } from '@/components/ui/button';
+import { EditorHistory } from '@/features/theme-editor/editor-history';
+import { SaveTheme } from '@/features/theme-editor/save-theme';
+import { ThemeCodeSheet } from '@/features/theme-editor/view-code-dialog';
+import { useThemeStorageStore } from '@core/services/theme-storage.store';
 import { RotateCcwIcon, UndoIcon } from 'lucide-react';
 
 export function ThemeAction() {
-	// TODO inject: private readonly themeStorageService = inject(ThemeStorageService);
+	const themeStorageService = useThemeStorageStore();
 	const history = themeStorageService.history;
 	const currentPreset = themeStorageService.currentTheme;
-	const disabledUndo = history().length <= 1;
-	const disabledReset = history().length <= 1;
+	const disabledUndo = history.length <= 1;
+	const disabledReset = history.length <= 1;
 	function undo(): void {
 		themeStorageService.undoHistoryEntry();
 	}
@@ -21,10 +25,10 @@ export function ThemeAction() {
 			<Button size="sm" variant="ghost" disabled={disabledReset} onClick={() => reset()}>
 				<RotateCcwIcon className="size-4" /> Reset
 			</Button>
-			<sim-editor-history />
+			<EditorHistory />
 			<div className="bg-input h-full w-px" />
-			<sim-save-theme />
-			<sim-theme-code-sheet preset={currentPreset()} />
+			<SaveTheme />
+			<ThemeCodeSheet preset={currentPreset} />
 		</div>
 	);
 }

@@ -27,7 +27,7 @@ export function PresetActions() {
 	const contentFilterRef = useRef<HTMLButtonElement>(null);
 	const deleteRef = useRef<HTMLButtonElement>(null);
 	return (
-		<div>
+		<>
 			<DropdownMenu>
 				<DropdownMenuTrigger asChild>
 					<Button variant="secondary" size="icon">
@@ -36,11 +36,11 @@ export function PresetActions() {
 				</DropdownMenuTrigger>
 				<DropdownMenuContent className="w-56" align="end">
 					<DropdownMenuGroup>
-						<DropdownMenuItem onClick={() => contentFilterRef.current.click()}>
+						<DropdownMenuItem onClick={() => contentFilterRef.current?.click()}>
 							<span>Content filter preferences</span>
 						</DropdownMenuItem>
 						<DropdownMenuSeparator />
-						<DropdownMenuItem variant="destructive" onClick={() => deleteRef.current.click()}>
+						<DropdownMenuItem variant="destructive" onClick={() => deleteRef.current?.click()}>
 							<span>Delete preset</span>
 						</DropdownMenuItem>
 					</DropdownMenuGroup>
@@ -103,6 +103,6 @@ export function PresetActions() {
 					</DialogFooter>
 				</DialogContent>
 			</Dialog>
-		</div>
+		</>
 	);
 }

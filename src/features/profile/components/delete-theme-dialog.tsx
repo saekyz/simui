@@ -39,7 +39,7 @@ export function DeleteThemeDialog({ theme, onClose }: DeleteThemeDialogProps) {
 		}
 	}
 	return (
-		<div>
+		<>
 			<Dialog open={theme !== null} onOpenChange={(open) => !open && close()}>
 				<DialogContent className="top-1/2 left-1/2 max-h-[calc(100vh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-lg sm:max-h-[min(640px,80vh)] sm:max-w-[400px]">
 					<div className="flex flex-col items-center gap-2">
@@ -81,6 +81,6 @@ export function DeleteThemeDialog({ theme, onClose }: DeleteThemeDialogProps) {
 					</DialogFooter>
 				</DialogContent>
 			</Dialog>
-		</div>
+		</>
 	);
 }

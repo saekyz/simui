@@ -14,7 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 
 export function PresetSave() {
 	return (
-		<div>
+		<>
 			<Dialog>
 				<DialogTrigger asChild>
 					<Button id="save-presets" variant="secondary">
@@ -35,7 +35,7 @@ export function PresetSave() {
 						</div>
 						<div className="grid gap-3">
 							<Label htmlFor="description">Description</Label>
-							<Textarea id="description" rows="3" />
+							<Textarea id="description" rows={3} />
 						</div>
 					</div>
 					<DialogFooter>
@@ -43,6 +43,6 @@ export function PresetSave() {
 					</DialogFooter>
 				</DialogContent>
 			</Dialog>
-		</div>
+		</>
 	);
 }

@@ -1,3 +1,6 @@
+import { Radio15 } from '@/features/component-showcase/categories/radio/examples/radio-15';
+import { Slider13 } from '@/features/component-showcase/categories/slider/examples/slider-13';
+
 import { Button } from '@/components/ui/button';
 import { ButtonGroup } from '@/components/ui/button-group';
 import {
@@ -55,8 +58,8 @@ export function AppearanceSettings() {
 					</FieldSet>
 				</FieldGroup>
 				<FieldSeparator />
-				<sim-radio-15 />
-				<sim-slider-13 />
+				<Radio15 />
+				<Slider13 />
 				<FieldSeparator />
 				<Field orientation="horizontal">
 					<FieldContent>
@@ -64,7 +67,12 @@ export function AppearanceSettings() {
 						<FieldDescription>You can add more later.</FieldDescription>
 					</FieldContent>
 					<ButtonGroup>
-						<Input className="h-8 w-14! font-mono" id="field-input-preview-gpus" value={_gpuCount} />
+						<Input
+							className="h-8 w-14! font-mono"
+							id="field-input-preview-gpus"
+							value={_gpuCount}
+							onChange={(event) => setGpuCount(Number(event.target.value) || 0)}
+						/>
 						<Button variant="outline" size="icon-sm" onClick={() => _gpuCountDecrease()}>
 							<MinusIcon className="size-4" />
 						</Button>

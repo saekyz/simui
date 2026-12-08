@@ -1,6 +1,10 @@
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { useColorEditStore } from '@core/services/color-edit.store';
+import { useThemeStorageStore } from '@core/services/theme-storage.store';
+import type { ThemeStyleProps } from '@shared/types/theme';
+import { formatColorValue } from '@shared/utils/formatters';
 import { CheckIcon, CopyIcon, SquarePenIcon } from 'lucide-react';
 import { useState } from 'react';
 
@@ -13,14 +17,13 @@ export function ColorCard({
 	name?: string;
 	colorKey?: keyof ThemeStyleProps;
 }) {
-	// TODO inject: private readonly clipboard = inject(Clipboard);
-	// TODO inject: private readonly colorEditService = inject(ColorEditService);
-	// TODO inject: private readonly themeStorage = inject(ThemeStorageService);
+	const colorEditService = useColorEditStore();
+	const themeStorage = useThemeStorageStore();
 	const [copied, setCopied] = useState<boolean>(false);
-	const colorType = themeStorage.colorType();
+	const colorType = themeStorage.colorType;
 	function onSelect(): void {
 		setCopied(true);
-		clipboard.copy(color ?? '');
+		void navigator.clipboard.writeText(color ?? '');
 		setTimeout(() => {
 			setCopied(false);
 		}, 1500);
@@ -32,7 +35,7 @@ export function ColorCard({
 		}
 	}
 	return (
-		<div>
+		<>
 			<article className="border-border bg-card text-card-foreground overflow-hidden rounded-xl border shadow-sm">
 				<button
 					className="focus-visible:ring-ring relative block h-24 w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset"
@@ -46,9 +49,7 @@ export function ColorCard({
 					<p className="text-muted-foreground text-xs">Standalone interface token</p>
 				</div>
 				<div className="border-border flex min-w-0 items-start justify-center gap-2 border-t p-3">
-					<p className="text-muted-foreground min-w-0 flex-1 truncate text-xs">
-						{/* TODO pipe colorFormatter */ colorFormatterPipe(color, colorType)}
-					</p>
+					<p className="text-muted-foreground min-w-0 flex-1 truncate text-xs">{formatColorValue(color, colorType)}</p>
 					<div className="flex shrink-0 items-center">
 						<Tooltip>
 							<TooltipTrigger asChild>
@@ -82,6 +83,6 @@ export function ColorCard({
 					</div>
 				</div>
 			</article>
-		</div>
+		</>
 	);
 }

@@ -1,17 +1,18 @@
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { useThemeStorageStore } from '@core/services/theme-storage.store';
 import { ClipboardXIcon, PencilIcon } from 'lucide-react';
 
 export function EditThemeButton() {
-	// TODO inject: private readonly themeStorageService = inject(ThemeStorageService);
+	const themeStorageService = useThemeStorageStore();
 	const currentPreset = themeStorageService.currentTheme;
 	const isEditMode = themeStorageService.isInEditMode();
 	const canEdit = (() => {
-		const preset = currentPreset();
+		const preset = currentPreset;
 		return preset?.source === 'SAVED';
 	})();
 	function onEditTheme(): void {
-		themeStorageService.enterEditMode(currentPreset());
+		themeStorageService.enterEditMode(currentPreset);
 	}
 	function onDiscardChanges(): void {
 		themeStorageService.discardChanges();

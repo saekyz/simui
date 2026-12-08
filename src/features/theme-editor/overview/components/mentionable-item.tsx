@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import type { MentionItem } from '@features/theme-editor/overview/components/notion-prompt';
 
 export function MentionableItem({ item }: { item: MentionItem }) {
 	return (
