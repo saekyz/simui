@@ -126,8 +126,35 @@ Want to run the docs site locally or contribute new components?
 
 ### Requirements
 
-- **Node.js 24.15+** (see `.nvmrc`)
-- **pnpm 10.17+** (do not use npm or Yarn; the repo ships a `pnpm-lock.yaml`)
+- **Node.js 24** (24.15 or newer; pinned in `.nvmrc` and `.node-version`). Node 26 also works.
+- **pnpm 10** (pinned in `package.json` via `packageManager: pnpm@10.28.0`). Do not use npm or Yarn: the repo ships a `pnpm-lock.yaml`, and `npm start` fails until dependencies are installed with pnpm.
+
+<details>
+<summary><strong>Installing Node 24 and pnpm 10</strong></summary>
+
+Install Node with a version manager so it picks up `.nvmrc` / `.node-version` automatically:
+
+```bash
+# Option A: fnm (https://github.com/Schniz/fnm)
+brew install fnm            # or: curl -fsSL https://fnm.vercel.app/install | bash
+fnm install                 # reads .node-version / .nvmrc
+fnm use
+
+# Option B: nvm (https://github.com/nvm-sh/nvm)
+nvm install                 # reads .nvmrc
+nvm use
+```
+
+Then install pnpm 10:
+
+```bash
+npm i -g pnpm@10            # or: corepack enable (uses the version in packageManager)
+pnpm -v                     # should print 10.x
+```
+
+If you already have a newer pnpm (11 or 12), it reads the `packageManager` field and switches to pnpm 10.28.0 automatically for this repo, so `pnpm install` still works.
+
+</details>
 
 ### Setup
 
